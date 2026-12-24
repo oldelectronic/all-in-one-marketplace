@@ -1,113 +1,192 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Products - All In One Market</title>
+<title>Products | All In One Market</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #172554;
+    background: #f5f7fb;
+    color: #202b3c;
+    padding-bottom: 65px;
 }
 
 header {
-    background: #102a43;
+    background: #102a56;
     color: white;
-    padding: 20px;
-    text-align: center;
+    padding: 20px 5%;
 }
 
-nav {
-    background: white;
-    padding: 15px;
-    text-align: center;
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-nav a {
-    color: #0d9488;
-    text-decoration: none;
-    margin: 8px;
+.logo {
+    font-size: 24px;
     font-weight: bold;
 }
 
-.container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    font-size: 14px;
 }
 
-.search-box {
+.search-area {
+    background: white;
+    padding: 15px 5%;
+}
+
+.search-area input {
     width: 100%;
     padding: 14px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
 }
 
-select {
-    width: 100%;
+.page-title {
+    padding: 35px 5%;
+    background: #173d70;
+    color: white;
+}
+
+.page-title h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.page-title p {
+    color: #dbe5f5;
+}
+
+.container {
+    padding: 30px 5%;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filters select,
+.filters input {
     padding: 12px;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
 }
 
 .products {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 18px;
 }
 
 .product {
     background: white;
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    box-shadow: 0 3px 10px #0001;
+    border: 1px solid #e5eaf2;
+    border-radius: 7px;
+    padding: 18px;
 }
 
-.product-icon {
-    font-size: 55px;
+.product-image {
+    height: 120px;
+    background: #edf2f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    border-radius: 5px;
+    margin-bottom: 15px;
 }
 
 .product h3 {
     margin-bottom: 8px;
 }
 
-.price {
-    color: #0d9488;
-    font-size: 20px;
-    font-weight: bold;
-}
-
 .condition {
-    color: #64748b;
+    color: #667085;
+    font-size: 13px;
 }
 
-button {
-    background: #0d9488;
+.price {
+    color: #16804a;
+    font-weight: bold;
+    font-size: 19px;
+    margin: 12px 0;
+}
+
+.product a {
+    display: block;
+    text-align: center;
+    background: #1769aa;
     color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 6px;
-    cursor: pointer;
+    text-decoration: none;
+    padding: 11px;
+    border-radius: 5px;
 }
 
 footer {
-    background: #102a43;
+    background: #102a56;
     color: white;
     text-align: center;
-    padding: 20px;
-    margin-top: 30px;
+    padding: 25px;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-around;
+    padding: 16px 5px;
+    z-index: 1000;
+}
+
+.bottom-nav a {
+    color: #102a56;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0;
+}
+
+@media(max-width: 700px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-top {
+        align-items: flex-start;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
 }
 </style>
 </head>
@@ -115,132 +194,155 @@ footer {
 <body>
 
 <header>
-<h1>ALL IN ONE MARKET</h1>
-<p>Buy Anything. Sell Everything.</p>
+    <div class="header-top">
+        <div class="logo">ALL IN ONE MARKET</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="customer.html">Customer</a>
+            <a href="seller.html">Seller</a>
+            <a href="login.html">Login</a>
+            <a href="settings.html">Settings</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </div>
 </header>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="products.html">Products</a>
-<a href="customer.html">Customer</a>
-<a href="seller.html">Seller</a>
-<a href="login.html">Login</a>
-</nav>
+<div class="search-area">
+    <input type="search" id="searchInput"
+    placeholder="Search products..."
+    oninput="filterProducts()">
+</div>
 
-<div class="container">
+<section class="page-title">
+    <h1>Explore All Products</h1>
+    <p>Discover new and second-hand products at great prices.</p>
+</section>
 
-<h2>Explore All Products</h2>
+<main class="container">
 
-<input
-type="search"
-id="search"
-class="search-box"
-placeholder="Search products..."
-oninput="filterProducts()">
+<div class="filters">
 
-<select id="category" onchange="filterProducts()">
-<option value="all">All Categories</option>
-<option value="Mobiles">Mobiles</option>
-<option value="Electronics">Electronics</option>
-<option value="Fashion">Fashion</option>
-<option value="Shoes">Shoes</option>
-<option value="Furniture">Furniture</option>
-<option value="Home & Kitchen">Home & Kitchen</option>
-<option value="Books">Books</option>
-<option value="Watches">Watches</option>
-</select>
+    <select id="categoryFilter" onchange="filterProducts()">
+        <option value="all">All Categories</option>
+        <option value="mobiles">Mobiles</option>
+        <option value="electronics">Electronics</option>
+        <option value="fashion">Fashion</option>
+        <option value="furniture">Furniture</option>
+        <option value="watches">Watches</option>
+    </select>
+
+    <select id="conditionFilter" onchange="filterProducts()">
+        <option value="all">All Conditions</option>
+        <option value="new">Brand New</option>
+        <option value="used">Second Hand</option>
+    </select>
+
+</div>
 
 <div class="products" id="productList">
 
-<div class="product" data-category="Mobiles">
-<div class="product-icon">📱</div>
-<h3>Smartphone</h3>
-<p class="condition">Brand New</p>
-<p class="price">₹12,999</p>
-<button onclick="location.href='product-details.html?name=Smartphone&price=12999'">View Product</button>
+    <div class="product" data-category="mobiles" data-condition="new">
+        <div class="product-image">Smartphone</div>
+        <h3>Smartphone</h3>
+        <p class="condition">Brand New</p>
+        <p class="price">₹12,999</p>
+        <a href="product-details.html?name=Smartphone&price=12999">View Product</a>
+    </div>
+
+    <div class="product" data-category="electronics" data-condition="used">
+        <div class="product-image">Laptop</div>
+        <h3>Laptop</h3>
+        <p class="condition">Second Hand</p>
+        <p class="price">₹18,000</p>
+        <a href="product-details.html?name=Laptop&price=18000">View Product</a>
+    </div>
+
+    <div class="product" data-category="electronics" data-condition="new">
+        <div class="product-image">Headphones</div>
+        <h3>Headphones</h3>
+        <p class="condition">Brand New</p>
+        <p class="price">₹1,499</p>
+        <a href="product-details.html?name=Headphones&price=1499">View Product</a>
+    </div>
+
+    <div class="product" data-category="furniture" data-condition="used">
+        <div class="product-image">Office Chair</div>
+        <h3>Office Chair</h3>
+        <p class="condition">Second Hand</p>
+        <p class="price">₹2,500</p>
+        <a href="product-details.html?name=Office%20Chair&price=2500">View Product</a>
+    </div>
+
+    <div class="product" data-category="fashion" data-condition="new">
+        <div class="product-image">T-Shirt</div>
+        <h3>T-Shirt</h3>
+        <p class="condition">Brand New</p>
+        <p class="price">₹499</p>
+        <a href="product-details.html?name=T-Shirt&price=499">View Product</a>
+    </div>
+
+    <div class="product" data-category="watches" data-condition="new">
+        <div class="product-image">Smart Watch</div>
+        <h3>Smart Watch</h3>
+        <p class="condition">Brand New</p>
+        <p class="price">₹1,999</p>
+        <a href="product-details.html?name=Smart%20Watch&price=1999">View Product</a>
+    </div>
+
 </div>
 
-<div class="product" data-category="Electronics">
-<div class="product-icon">💻</div>
-<h3>Laptop</h3>
-<p class="condition">Second Hand</p>
-<p class="price">₹18,000</p>
-<button onclick="location.href='product-details.html?name=Laptop&price=18000'">View Product</button>
-</div>
-
-<div class="product" data-category="Electronics">
-<div class="product-icon">🎧</div>
-<h3>Headphones</h3>
-<p class="condition">Brand New</p>
-<p class="price">₹1,499</p>
-<button onclick="location.href='product-details.html?name=Headphones&price=1499'">View Product</button>
-</div>
-
-<div class="product" data-category="Furniture">
-<div class="product-icon">🪑</div>
-<h3>Office Chair</h3>
-<p class="condition">Second Hand</p>
-<p class="price">₹2,500</p>
-<button onclick="location.href='product-details.html?name=Office%20Chair&price=2500'">View Product</button>
-</div>
-
-<div class="product" data-category="Fashion">
-<div class="product-icon">👕</div>
-<h3>T-Shirt</h3>
-<p class="condition">Brand New</p>
-<p class="price">₹499</p>
-<button onclick="location.href='product-details.html?name=T-Shirt&price=499'">View Product</button>
-</div>
-
-<div class="product" data-category="Watches">
-<div class="product-icon">⌚</div>
-<h3>Smart Watch</h3>
-<p class="condition">Brand New</p>
-<p class="price">₹1,999</p>
-<button onclick="location.href='product-details.html?name=Smart%20Watch&price=1999'">View Product</button>
-</div>
-
-</div>
-
-<p id="noProducts" style="display:none;text-align:center;">
-No products found.
+<p id="noProducts" style="display:none; padding:25px 0;">
+    No products found.
 </p>
 
-</div>
+</main>
 
 <footer>
-<h3>ALL IN ONE MARKET</h3>
-<p>Buy & Sell Everything</p>
-<p>© 2026 All Rights Reserved</p>
+    <h3>ALL IN ONE MARKET</h3>
+    <p>Your One-Stop Online Marketplace</p>
+    <p>© 2026 All Rights Reserved</p>
 </footer>
+
+<nav class="bottom-nav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="seller.html">Seller</a>
+    <a href="cart.html">Cart</a>
+    <a href="settings.html">Settings</a>
+</nav>
 
 <script>
 function filterProducts() {
 
-    const search = document.getElementById("search")
-        .value.toLowerCase();
+    const search = document.getElementById("searchInput").value.toLowerCase();
 
-    const category = document.getElementById("category").value;
+    const category = document.getElementById("categoryFilter").value;
+
+    const condition = document.getElementById("conditionFilter").value;
 
     const products = document.querySelectorAll(".product");
 
-    let visible = 0;
+    let visibleCount = 0;
 
-    products.forEach(function(product) {
+    products.forEach(product => {
 
-        const name = product.querySelector("h3")
-            .innerText.toLowerCase();
+        const name = product.querySelector("h3").textContent.toLowerCase();
 
         const productCategory = product.dataset.category;
 
+        const productCondition = product.dataset.condition;
+
         const matchesSearch = name.includes(search);
 
-        const matchesCategory =
-            category === "all" || category === productCategory;
+        const matchesCategory = category === "all" || category === productCategory;
 
-        if (matchesSearch && matchesCategory) {
+        const matchesCondition = condition === "all" || condition === productCondition;
+
+        if (matchesSearch && matchesCategory && matchesCondition) {
             product.style.display = "block";
-            visible++;
+            visibleCount++;
         } else {
             product.style.display = "none";
         }
@@ -248,7 +350,7 @@ function filterProducts() {
     });
 
     document.getElementById("noProducts").style.display =
-        visible === 0 ? "block" : "none";
+        visibleCount === 0 ? "block" : "none";
 }
 </script>
 
