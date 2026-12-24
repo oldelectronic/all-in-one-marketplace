@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f6fa;
+ color:#202b3c;
+}
+header{
+ background:#193b68;
+ color:white;
+ padding:22px;
+}
+.container{
+ max-width:750px;
+ margin:25px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ box-shadow:0 2px 12px #00000010;
+}
+h1,h2{margin-top:0}
+.empty{
+ text-align:center;
+ padding:35px 10px;
+}
+.empty p{color:#667085}
+button{
+ border:0;
+ border-radius:7px;
+ padding:13px 18px;
+ background:#193b68;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+}
+nav{
+ display:flex;
+ justify-content:space-around;
+ padding:17px 5px;
+ background:white;
+ margin-top:25px;
+}
+nav a{
+ color:#193b68;
+ text-decoration:none;
+ font-weight:bold;
+}
+.note{
+ font-size:13px;
+ color:#667085;
+ line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>Shopping Cart</h1>
+ <p>Review your selected products</p>
+</header>
+
+<div class="container">
+ <div class="card">
+
+  <div class="empty">
+   <h2>Your Cart is Empty</h2>
+   <p>Your selected products will appear here.</p>
+
+   <button onclick="location.href='products.html'">
+    Continue Shopping
+   </button>
+  </div>
+
+  <p class="note">
+   Note: This is currently a demo cart page.
+   Real cart functionality will be connected with the backend.
+  </p>
+
+ </div>
+</div>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="products.html">Products</a>
+ <a href="customer.html">Customer</a>
+ <a href="seller.html">Seller</a>
+</nav>
+
+</body>
+</html>
