@@ -3,58 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seller Dashboard - All In One Market</title>
+<title>Seller Dashboard</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #172554;
+    background: #f4f6fa;
+    color: #202b3c;
 }
 
 header {
-    background: #102a43;
+    background: #193b68;
     color: white;
-    padding: 20px;
-    text-align: center;
+    padding: 22px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+    color: #dce7f5;
 }
 
 .container {
-    max-width: 600px;
+    max-width: 650px;
     margin: 25px auto;
     padding: 20px;
 }
 
 .card {
     background: white;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px #0001;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px #00000010;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
 }
 
 input, select, textarea {
     width: 100%;
-    padding: 12px;
-    margin: 8px 0;
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    padding: 13px;
+    border: 1px solid #ccd3dd;
+    border-radius: 7px;
+    font-size: 16px;
+    background: white;
+}
+
+textarea {
+    min-height: 90px;
+}
+
+.photo-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.photo-buttons button {
+    flex: 1;
+    min-width: 140px;
+    background: #216da5;
 }
 
 button {
-    background: #0d9488;
+    border: 0;
+    border-radius: 7px;
+    padding: 14px;
     color: white;
-    padding: 13px;
-    border: none;
-    border-radius: 6px;
-    width: 100%;
+    font-size: 16px;
     cursor: pointer;
 }
 
-a {
-    color: #0d9488;
+.preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.photo-box {
+    width: 105px;
+    position: relative;
+}
+
+.photo-box img {
+    width: 105px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: #c62828;
+    padding: 5px 9px;
+    font-size: 12px;
+}
+
+.submit {
+    width: 100%;
+    margin-top: 24px;
+    background: #198754;
+}
+
+.note {
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 17px 5px;
+    background: white;
+    margin-top: 25px;
+}
+
+nav a {
+    color: #193b68;
+    text-decoration: none;
+    font-weight: bold;
 }
 </style>
 </head>
@@ -62,99 +150,158 @@ a {
 <body>
 
 <header>
-<h1>ALL IN ONE MARKET</h1>
-<p>Seller Dashboard</p>
+    <h1>Seller Dashboard</h1>
+    <p>List your products for customers</p>
 </header>
 
 <div class="container">
-
 <div class="card">
-<h2>Welcome, Seller!</h2>
-<p>Manage your products and sales.</p>
-</div>
 
-<div class="card">
 <h2>Add New Product</h2>
 
-<form onsubmit="addProduct(event)">
+<form id="productForm">
 
-<input type="text" id="productName"
-placeholder="Product Name" required>
+<label>Product Name</label>
+<input type="text" placeholder="Enter product name" required>
 
-<select id="category" required>
-<option value="">Select Category</option>
-<option>Mobiles</option>
-<option>Electronics</option>
-<option>Fashion</option>
-<option>Shoes</option>
-<option>Home & Kitchen</option>
-<option>Furniture</option>
-<option>Books</option>
-<option>Watches</option>
+<label>Product Price (₹)</label>
+<input type="number" min="1" placeholder="Enter price" required>
+
+<label>Category</label>
+<select required>
+    <option value="">Select Category</option>
+    <option>Electronics</option>
+    <option>Fashion</option>
+    <option>Home & Furniture</option>
+    <option>Accessories</option>
+    <option>Other</option>
 </select>
 
-<select id="condition" required>
-<option value="">Product Condition</option>
-<option>Brand New</option>
-<option>Second Hand</option>
+<label>Product Condition</label>
+<select required>
+    <option value="">Select Condition</option>
+    <option>Brand New</option>
+    <option>Second Hand</option>
+    <option>Refurbished</option>
 </select>
 
-<input type="number" id="price"
-placeholder="Product Price ₹" min="1" required>
+<label>Product Description</label>
+<textarea placeholder="Describe your product"></textarea>
 
-<textarea id="description"
-placeholder="Product Description" required></textarea>
+<label>Product Photos</label>
 
-<button type="submit">Add Product</button>
+<div class="photo-buttons">
+
+<button type="button" onclick="document.getElementById('galleryInput').click()">
+    Choose from Gallery
+</button>
+
+<button type="button" onclick="document.getElementById('cameraInput').click()">
+    Take Photo with Camera
+</button>
+
+</div>
+
+<input
+    type="file"
+    id="galleryInput"
+    accept="image/*"
+    multiple
+    hidden
+>
+
+<input
+    type="file"
+    id="cameraInput"
+    accept="image/*"
+    capture="environment"
+    hidden
+>
+
+<p class="note">
+    Select multiple photos from your gallery or take a new photo using your camera.
+</p>
+
+<div class="preview" id="preview"></div>
+
+<button type="submit" class="submit">
+    Submit Product
+</button>
 
 </form>
 </div>
-
-<div class="card">
-<h2>My Products</h2>
-<div id="productList">
-<p>No products added yet.</p>
-</div>
 </div>
 
-<p><a href="index.html">← Back to Homepage</a></p>
-
-</div>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="seller.html">Seller</a>
+    <a href="cart.html">Cart</a>
+</nav>
 
 <script>
-function addProduct(event) {
+let selectedFiles = [];
+
+const galleryInput = document.getElementById("galleryInput");
+const cameraInput = document.getElementById("cameraInput");
+const preview = document.getElementById("preview");
+
+function addPhotos(files) {
+    for (const file of files) {
+        if (file.type.startsWith("image/")) {
+            selectedFiles.push(file);
+        }
+    }
+    showPreview();
+}
+
+galleryInput.addEventListener("change", function() {
+    addPhotos(this.files);
+    this.value = "";
+});
+
+cameraInput.addEventListener("change", function() {
+    addPhotos(this.files);
+    this.value = "";
+});
+
+function showPreview() {
+    preview.innerHTML = "";
+
+    selectedFiles.forEach((file, index) => {
+        const box = document.createElement("div");
+        box.className = "photo-box";
+
+        const img = document.createElement("img");
+        const url = URL.createObjectURL(file);
+        img.src = url;
+
+        const remove = document.createElement("button");
+        remove.className = "remove";
+        remove.textContent = "X";
+
+        remove.onclick = function() {
+            URL.revokeObjectURL(url);
+            selectedFiles.splice(index, 1);
+            showPreview();
+        };
+
+        box.appendChild(img);
+        box.appendChild(remove);
+        preview.appendChild(box);
+    });
+}
+
+document.getElementById("productForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const name = document.getElementById("productName").value;
-    const category = document.getElementById("category").value;
-    const condition = document.getElementById("condition").value;
-    const price = document.getElementById("price").value;
-    const description = document.getElementById("description").value;
-
-    const list = document.getElementById("productList");
-
-    if (list.innerText.includes("No products")) {
-        list.innerHTML = "";
+    if (selectedFiles.length === 0) {
+        alert("Please add at least one product photo.");
+        return;
     }
 
-    const product = document.createElement("div");
-    product.className = "card";
-
-    const title = document.createElement("h3");
-    title.textContent = name;
-
-    const details = document.createElement("p");
-    details.textContent = category + " | " + condition + " | ₹" + price;
-
-    const info = document.createElement("p");
-    info.textContent = description;
-
-    product.append(title, details, info);
-    list.appendChild(product);
-
-    event.target.reset();
-    alert("Demo product added!");
-}
+    alert("Demo only: Product submission and photo storage will be enabled after backend setup.");
+});
 </script>
 
 </body>
