@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Products - All In One Market</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172554;
+}
+
+header {
+    background: #102a43;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: #0d9488;
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.product {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px #0001;
+}
+
+.product-icon {
+    font-size: 55px;
+}
+
+.product h3 {
+    margin-bottom: 8px;
+}
+
+.price {
+    color: #0d9488;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.condition {
+    color: #64748b;
+}
+
+button {
+    background: #0d9488;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+footer {
+    background: #102a43;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ALL IN ONE MARKET</h1>
+<p>Buy Anything. Sell Everything.</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="customer.html">Customer</a>
+<a href="seller.html">Seller</a>
+<a href="login.html">Login</a>
+</nav>
+
+<div class="container">
+
+<h2>Explore All Products</h2>
+
+<input
+type="search"
+id="search"
+class="search-box"
+placeholder="Search products..."
+oninput="filterProducts()">
+
+<select id="category" onchange="filterProducts()">
+<option value="all">All Categories</option>
+<option value="Mobiles">Mobiles</option>
+<option value="Electronics">Electronics</option>
+<option value="Fashion">Fashion</option>
+<option value="Shoes">Shoes</option>
+<option value="Furniture">Furniture</option>
+<option value="Home & Kitchen">Home & Kitchen</option>
+<option value="Books">Books</option>
+<option value="Watches">Watches</option>
+</select>
+
+<div class="products" id="productList">
+
+<div class="product" data-category="Mobiles">
+<div class="product-icon">📱</div>
+<h3>Smartphone</h3>
+<p class="condition">Brand New</p>
+<p class="price">₹12,999</p>
+<button onclick="showMessage()">View Product</button>
+</div>
+
+<div class="product" data-category="Electronics">
+<div class="product-icon">💻</div>
+<h3>Laptop</h3>
+<p class="condition">Second Hand</p>
+<p class="price">₹18,000</p>
+<button onclick="showMessage()">View Product</button>
+</div>
+
+<div class="product" data-category="Electronics">
+<div class="product-icon">🎧</div>
+<h3>Headphones</h3>
+<p class="condition">Brand New</p>
+<p class="price">₹1,499</p>
+<button onclick="showMessage()">View Product</button>
+</div>
+
+<div class="product" data-category="Furniture">
+<div class="product-icon">🪑</div>
+<h3>Office Chair</h3>
+<p class="condition">Second Hand</p>
+<p class="price">₹2,500</p>
+<button onclick="showMessage()">View Product</button>
+</div>
+
+<div class="product" data-category="Fashion">
+<div class="product-icon">👕</div>
+<h3>T-Shirt</h3>
+<p class="condition">Brand New</p>
+<p class="price">₹499</p>
+<button onclick="showMessage()">View Product</button>
+</div>
+
+<div class="product" data-category="Watches">
+<div class="product-icon">⌚</div>
+<h3>Smart Watch</h3>
+<p class="condition">Brand New</p>
+<p class="price">₹1,999</p>
+<button onclick="showMessage()">View Product</button>
+</div>
+
+</div>
+
+<p id="noProducts" style="display:none;text-align:center;">
+No products found.
+</p>
+
+</div>
+
+<footer>
+<h3>ALL IN ONE MARKET</h3>
+<p>Buy & Sell Everything</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+function filterProducts() {
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const category = document.getElementById("category").value;
+
+    const products = document.querySelectorAll(".product");
+
+    let visible = 0;
+
+    products.forEach(function(product) {
+
+        const name = product.querySelector("h3")
+            .innerText.toLowerCase();
+
+        const productCategory = product.dataset.category;
+
+        const matchesSearch = name.includes(search);
+
+        const matchesCategory =
+            category === "all" || category === productCategory;
+
+        if (matchesSearch && matchesCategory) {
+            product.style.display = "block";
+            visible++;
+        } else {
+            product.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("noProducts").style.display =
+        visible === 0 ? "block" : "none";
+}
+
+function showMessage() {
+    alert("Product details will be available after backend integration.");
+}
+</script>
+
+</body>
+</html>
