@@ -67,9 +67,9 @@ a {
 
 <div class="image">📱</div>
 
-<h2>Smartphone</h2>
+<h2 id="productName">Smartphone</h2>
 
-<p class="price">₹12,999</p>
+<p class="price" id="productPrice">₹12,999</p>
 
 <p><b>Condition:</b> Brand New</p>
 
@@ -100,6 +100,16 @@ Contact Seller
 
 </div>
 </div>
+<script>
+const params = new URLSearchParams(window.location.search);
 
+const name = params.get("name") || "Smartphone";
+const price = params.get("price") || "12999";
+
+document.getElementById("productName").textContent = name;
+
+document.getElementById("productPrice").textContent =
+"₹" + Number(price).toLocaleString("en-IN");
+</script>
 </body>
 </html>
