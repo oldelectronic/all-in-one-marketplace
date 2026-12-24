@@ -3,43 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Customer Dashboard - All In One Market</title>
+<title>Customer Dashboard</title>
 
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #172554;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f6fa;
+ color:#202b3c;
 }
-header {
-    background: #102a43;
-    color: white;
-    text-align: center;
-    padding: 20px;
+header{
+ background:#193b68;
+ color:white;
+ padding:22px;
 }
-.container {
-    max-width: 650px;
-    margin: auto;
-    padding: 20px;
+header h1{margin:0 0 8px}
+header p{margin:0;color:#dce7f5}
+.container{
+ max-width:850px;
+ margin:25px auto;
+ padding:15px;
 }
-.card {
-    background: white;
-    padding: 18px;
-    margin: 15px 0;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px #0001;
+.welcome,.card{
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ margin-bottom:18px;
+ box-shadow:0 2px 12px #00000010;
 }
-button {
-    background: #0d9488;
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 6px;
-    cursor: pointer;
+h2{margin-top:0}
+.search{
+ width:100%;
+ padding:14px;
+ border:1px solid #ccd3dd;
+ border-radius:8px;
+ font-size:16px;
 }
-a {
-    color: #0d9488;
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.item{
+ background:#f4f6fa;
+ padding:18px;
+ border-radius:9px;
+ text-align:center;
+}
+.item h3{margin:0 0 8px;color:#193b68}
+.item p{margin:0;color:#667085}
+button{
+ background:#193b68;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:12px 16px;
+ font-size:15px;
+ cursor:pointer;
+}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+}
+.actions button{flex:1}
+nav{
+ display:flex;
+ justify-content:space-around;
+ padding:17px 5px;
+ background:white;
+ margin-top:25px;
+}
+nav a{
+ color:#193b68;
+ text-decoration:none;
+ font-weight:bold;
+}
+.note{
+ font-size:13px;
+ color:#667085;
+ line-height:1.5;
+}
+@media(max-width:450px){
+ .grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -47,40 +94,95 @@ a {
 <body>
 
 <header>
-<h1>ALL IN ONE MARKET</h1>
-<p>Customer Dashboard</p>
+ <h1>Customer Dashboard</h1>
+ <p>Your personal shopping space</p>
 </header>
 
 <div class="container">
 
-<div class="card">
-<h2>Welcome, Customer!</h2>
-<p>Manage your shopping activity here.</p>
+ <section class="welcome">
+  <h2>Welcome to Your Account</h2>
+  <p>Discover products, manage your wishlist and view your orders.</p>
+  <button onclick="location.href='products.html'">
+   Explore Products
+  </button>
+ </section>
+
+ <section class="card">
+  <h2>Search Products</h2>
+  <input
+   class="search"
+   type="search"
+   id="searchInput"
+   placeholder="Search products..."
+  >
+  <br><br>
+  <button onclick="searchProducts()">Search</button>
+ </section>
+
+ <section class="card">
+  <h2>My Shopping</h2>
+
+  <div class="grid">
+   <div class="item">
+    <h3>My Orders</h3>
+    <p>View your orders</p>
+   </div>
+
+   <div class="item">
+    <h3>Wishlist</h3>
+    <p>Saved products</p>
+   </div>
+
+   <div class="item">
+    <h3>Shopping Cart</h3>
+    <p>Manage your cart</p>
+    <br>
+    <button onclick="location.href='cart.html'">Open Cart</button>
+   </div>
+
+   <div class="item">
+    <h3>Order Tracking</h3>
+    <p>Track your orders</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Quick Links</h2>
+  <div class="actions">
+   <button onclick="location.href='products.html'">Products</button>
+   <button onclick="location.href='seller.html'">Become a Seller</button>
+   <button onclick="location.href='settings.html'">Settings</button>
+  </div>
+ </section>
+
+ <p class="note">
+  Note: This is currently a demo dashboard. Real accounts,
+  order history, wishlist, cart and order tracking will be
+  connected after backend development.
+ </p>
+
 </div>
 
-<div class="card">
-<h2>My Orders</h2>
-<p>You have no orders yet.</p>
-</div>
+<nav>
+ <a href="index.html">Home</a>
+ <a href="products.html">Products</a>
+ <a href="customer.html">Customer</a>
+ <a href="cart.html">Cart</a>
+</nav>
 
-<div class="card">
-<h2>My Wishlist</h2>
-<p>Your favourite products will appear here.</p>
-</div>
+<script>
+function searchProducts(){
+ const value=document.getElementById("searchInput").value.trim();
 
-<div class="card">
-<h2>My Account</h2>
-<p>Account details and settings will appear here.</p>
-</div>
-
-<div class="card">
-<h2>Quick Links</h2>
-<p><a href="index.html">🏠 Homepage</a></p>
-<p><a href="seller.html">🛍️ Seller Dashboard</a></p>
-<p><a href="login.html">🔐 Login / Signup</a></p>
-</div>
-
-</div>
+ if(value){
+  location.href="products.html?search="+encodeURIComponent(value);
+ }else{
+  alert("Please enter a product name.");
+ }
+}
+</script>
 
 </body>
 </html>
