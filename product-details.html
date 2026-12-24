@@ -1,56 +1,189 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Product Details - All In One Market</title>
+
+<title>Product Details | All In One Market</title>
 
 <style>
-body {
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #172554;
 }
+
+body {
+    background: #f5f7fb;
+    color: #202b3c;
+    padding-bottom: 75px;
+}
+
 header {
-    background: #102a43;
+    background: #102a56;
     color: white;
-    padding: 20px;
-    text-align: center;
+    padding: 20px 5%;
 }
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 14px;
+    font-size: 14px;
+}
+
 .container {
-    max-width: 650px;
-    margin: 25px auto;
-    padding: 20px;
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 0 16px;
 }
-.card {
+
+.product-details {
     background: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #0002;
+    padding: 25px;
+    border: 1px solid #e5eaf2;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
 }
-.image {
-    font-size: 100px;
+
+.product-image {
+    min-height: 280px;
+    background: #edf2f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+    border-radius: 6px;
+}
+
+.product-info h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #16804a;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 18px 0;
+}
+
+.condition {
+    color: #667085;
+    margin-bottom: 15px;
+}
+
+.description {
+    line-height: 1.7;
+    color: #555;
+    margin: 18px 0;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.buttons button {
+    border: none;
+    padding: 13px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cart-button {
+    background: #1769aa;
+    color: white;
+}
+
+.buy-button {
+    background: #16804a;
+    color: white;
+}
+
+.contact-button {
+    background: #edf2f8;
+    color: #102a56;
+}
+
+.seller-info {
+    background: #f5f7fb;
+    border: 1px solid #e5eaf2;
+    padding: 16px;
+    margin-top: 20px;
+    border-radius: 6px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #1769aa;
+    text-decoration: none;
+}
+
+footer {
+    background: #102a56;
+    color: white;
     text-align: center;
     padding: 25px;
 }
-.price {
-    color: #0d9488;
-    font-size: 25px;
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-around;
+    padding: 16px 5px;
+}
+
+.bottom-nav a {
+    color: #102a56;
+    text-decoration: none;
+    font-size: 13px;
     font-weight: bold;
 }
-button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 12px;
-    background: #0d9488;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    font-size: 16px;
-}
-a {
-    color: #0d9488;
+
+@media(max-width: 650px) {
+    .product-details {
+        grid-template-columns: 1fr;
+    }
+
+    .product-info h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
 }
 </style>
 </head>
@@ -58,48 +191,85 @@ a {
 <body>
 
 <header>
-<h1>ALL IN ONE MARKET</h1>
-<p>Product Details</p>
+    <div class="header-top">
+        <div class="logo">ALL IN ONE MARKET</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="customer.html">Customer</a>
+            <a href="seller.html">Seller</a>
+            <a href="login.html">Login</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+    </div>
 </header>
 
-<div class="container">
-<div class="card">
+<main class="container">
 
-<div class="image">📱</div>
+    <div class="product-details">
 
-<h2 id="productName">Smartphone</h2>
+        <div class="product-image" id="productImage">
+            Product
+        </div>
 
-<p class="price" id="productPrice">₹12,999</p>
+        <div class="product-info">
 
-<p><b>Condition:</b> Brand New</p>
+            <h1 id="productName">Smartphone</h1>
 
-<p><b>Category:</b> Mobiles</p>
+            <p class="condition">
+                Condition: <span id="productCondition">Product condition</span>
+            </p>
 
-<h3>Product Description</h3>
+            <p class="price" id="productPrice">₹12,999</p>
 
-<p>
-This is a sample smartphone listing.
-More product information will be added later.
-</p>
+            <p class="description">
+                View product information and seller details.
+                Please contact the seller for more information.
+            </p>
 
-<h3>Seller Information</h3>
+            <div class="buttons">
+                <button class="cart-button" onclick="showDemoMessage()">
+                    Add to Cart
+                </button>
 
-<p>Seller Name: Demo Seller</p>
+                <button class="buy-button" onclick="showDemoMessage()">
+                    Buy Now
+                </button>
 
-<button onclick="alert('Shopping feature will be activated after backend integration.')">
-Buy Now
-</button>
+                <button class="contact-button" onclick="showDemoMessage()">
+                    Contact Seller
+                </button>
+            </div>
 
-<button onclick="alert('Seller contact feature will be activated later.')">
-Contact Seller
-</button>
+            <div class="seller-info">
+                <h3>Seller Information</h3>
+                <p>Seller: Demo Seller</p>
+                <p>Location: Not Available</p>
+            </div>
 
-<p><a href="products.html">← Back to Products</a></p>
+            <a href="products.html" class="back-link">
+                Back to Products
+            </a>
 
-<p><a href="index.html">← Back to Homepage</a></p>
+        </div>
+    </div>
 
-</div>
-</div>
+</main>
+
+<footer>
+    <h3>ALL IN ONE MARKET</h3>
+    <p>Your One-Stop Online Marketplace</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<nav class="bottom-nav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="seller.html">Seller</a>
+    <a href="settings.html">Settings</a>
+</nav>
+
 <script>
 const params = new URLSearchParams(window.location.search);
 
@@ -109,7 +279,24 @@ const price = params.get("price") || "12999";
 document.getElementById("productName").textContent = name;
 
 document.getElementById("productPrice").textContent =
-"₹" + Number(price).toLocaleString("en-IN");
+    "₹" + Number(price).toLocaleString("en-IN");
+
+const conditions = {
+    "Smartphone": "Brand New",
+    "Laptop": "Second Hand",
+    "Headphones": "Brand New",
+    "Office Chair": "Second Hand",
+    "T-Shirt": "Brand New",
+    "Smart Watch": "Brand New"
+};
+
+document.getElementById("productCondition").textContent =
+    conditions[name] || "Not Specified";
+
+function showDemoMessage() {
+    alert("This feature will be available soon.");
+}
 </script>
+
 </body>
 </html>
