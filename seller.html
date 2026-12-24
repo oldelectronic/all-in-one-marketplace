@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Dashboard - All In One Market</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172554;
+}
+
+header {
+    background: #102a43;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #0001;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background: #0d9488;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+}
+
+a {
+    color: #0d9488;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ALL IN ONE MARKET</h1>
+<p>Seller Dashboard</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Welcome, Seller!</h2>
+<p>Manage your products and sales.</p>
+</div>
+
+<div class="card">
+<h2>Add New Product</h2>
+
+<form onsubmit="addProduct(event)">
+
+<input type="text" id="productName"
+placeholder="Product Name" required>
+
+<select id="category" required>
+<option value="">Select Category</option>
+<option>Mobiles</option>
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Shoes</option>
+<option>Home & Kitchen</option>
+<option>Furniture</option>
+<option>Books</option>
+<option>Watches</option>
+</select>
+
+<select id="condition" required>
+<option value="">Product Condition</option>
+<option>Brand New</option>
+<option>Second Hand</option>
+</select>
+
+<input type="number" id="price"
+placeholder="Product Price ₹" min="1" required>
+
+<textarea id="description"
+placeholder="Product Description" required></textarea>
+
+<button type="submit">Add Product</button>
+
+</form>
+</div>
+
+<div class="card">
+<h2>My Products</h2>
+<div id="productList">
+<p>No products added yet.</p>
+</div>
+</div>
+
+<p><a href="index.html">← Back to Homepage</a></p>
+
+</div>
+
+<script>
+function addProduct(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("productName").value;
+    const category = document.getElementById("category").value;
+    const condition = document.getElementById("condition").value;
+    const price = document.getElementById("price").value;
+    const description = document.getElementById("description").value;
+
+    const list = document.getElementById("productList");
+
+    if (list.innerText.includes("No products")) {
+        list.innerHTML = "";
+    }
+
+    const product = document.createElement("div");
+    product.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = name;
+
+    const details = document.createElement("p");
+    details.textContent = category + " | " + condition + " | ₹" + price;
+
+    const info = document.createElement("p");
+    info.textContent = description;
+
+    product.append(title, details, info);
+    list.appendChild(product);
+
+    event.target.reset();
+    alert("Demo product added!");
+}
+</script>
+
+</body>
+</html>
