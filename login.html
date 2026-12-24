@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Signup - All In One Marketplace</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172554;
+}
+
+header {
+    background: #102a43;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 420px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+h2 {
+    text-align: center;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: #dbeafe;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.tabs button.active {
+    background: #102a43;
+    color: white;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: #0d9488;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.form {
+    display: none;
+}
+
+.form.active {
+    display: block;
+}
+
+.note {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #0d9488;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ALL IN ONE MARKETPLACE</h1>
+    <p>Buy Anything. Sell Everything.</p>
+</header>
+
+<div class="container">
+
+    <h2>Welcome!</h2>
+
+    <div class="tabs">
+        <button id="loginTab" class="active"
+        onclick="showForm('login')">Login</button>
+
+        <button id="signupTab"
+        onclick="showForm('signup')">Sign Up</button>
+    </div>
+
+    <form class="form active" id="loginForm"
+    onsubmit="demoMessage(event)">
+
+        <h3>Login to Your Account</h3>
+
+        <input type="email"
+        placeholder="Enter Email Address" required>
+
+        <input type="password"
+        placeholder="Enter Password" required>
+
+        <button class="submit-btn" type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <form class="form" id="signupForm"
+    onsubmit="demoMessage(event)">
+
+        <h3>Create New Account</h3>
+
+        <input type="text"
+        placeholder="Full Name" required>
+
+        <input type="email"
+        placeholder="Email Address" required>
+
+        <input type="tel"
+        placeholder="Mobile Number" required>
+
+        <input type="password"
+        placeholder="Create Password" required>
+
+        <select required>
+            <option value="">Select Account Type</option>
+            <option>Customer</option>
+            <option>Seller</option>
+            <option>Buyer & Seller</option>
+        </select>
+
+        <button class="submit-btn" type="submit">
+            Create Account
+        </button>
+
+    </form>
+
+    <p class="note">
+        This is a design demo. Real account creation
+        will be activated after backend integration.
+    </p>
+
+    <a class="back" href="index.html">
+        ← Back to Homepage
+    </a>
+
+</div>
+
+<script>
+function showForm(type) {
+    document.getElementById("loginForm")
+    .classList.toggle("active", type === "login");
+
+    document.getElementById("signupForm")
+    .classList.toggle("active", type === "signup");
+
+    document.getElementById("loginTab")
+    .classList.toggle("active", type === "login");
+
+    document.getElementById("signupTab")
+    .classList.toggle("active", type === "signup");
+}
+
+function demoMessage(event) {
+    event.preventDefault();
+    alert("This is a demo. Real login and signup will be activated after backend integration.");
+}
+</script>
+
+</body>
+</html>
