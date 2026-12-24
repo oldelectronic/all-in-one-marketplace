@@ -1,64 +1,83 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Settings - All In One Market</title>
+
+<title>Settings | All In One Market</title>
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
 
 body {
-    background: #f4f6fa;
+    background: #f5f7fb;
+    color: #263247;
     padding-bottom: 75px;
-    color: #222;
 }
 
 header {
     background: #102a56;
     color: white;
-    text-align: center;
-    padding: 25px 10px;
+    padding: 25px 20px;
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #dbe5f5;
 }
 
 .container {
-    padding: 20px 15px;
+    max-width: 900px;
+    margin: auto;
+    padding: 25px 16px;
 }
 
 .container h2 {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
+    font-size: 22px;
 }
 
 .setting-card {
     background: white;
-    padding: 18px;
-    margin-bottom: 12px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    padding: 22px;
+    margin-bottom: 15px;
+    border: 1px solid #e5eaf2;
+    border-radius: 8px;
 }
 
 .setting-card h3 {
-    margin-bottom: 8px;
-    color: #1769aa;
+    color: #102a56;
+    font-size: 18px;
+    margin-bottom: 9px;
 }
 
 .setting-card p {
-    margin-bottom: 12px;
-    line-height: 1.5;
+    color: #667085;
+    line-height: 1.6;
+    margin-bottom: 15px;
 }
 
 .setting-card a {
     display: inline-block;
     background: #1769aa;
     color: white;
-    padding: 10px 18px;
-    border-radius: 6px;
+    padding: 11px 20px;
+    border-radius: 5px;
     text-decoration: none;
+    font-size: 14px;
+}
+
+.setting-card a:hover {
+    background: #102a56;
 }
 
 .bottom-nav {
@@ -67,24 +86,28 @@ header {
     left: 0;
     width: 100%;
     background: white;
+    border-top: 1px solid #e5eaf2;
     display: flex;
     justify-content: space-around;
-    padding: 12px 3px;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+    padding: 16px 5px;
 }
 
 .bottom-nav a {
     text-decoration: none;
-    color: #102a56;
-    text-align: center;
-    font-size: 12px;
+    color: #344054;
+    font-size: 14px;
     font-weight: bold;
 }
 
-.bottom-nav span {
-    display: block;
-    font-size: 21px;
-    margin-bottom: 3px;
+.bottom-nav a:hover {
+    color: #1769aa;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #667085;
+    font-size: 13px;
 }
 </style>
 </head>
@@ -92,56 +115,55 @@ header {
 <body>
 
 <header>
-    <h1>⚙️ Settings</h1>
-    <p>All In One Market - सभी सुविधाएँ</p>
+    <h1>Settings</h1>
+    <p>Manage your marketplace navigation and preferences.</p>
 </header>
 
-<div class="container">
+<main class="container">
 
 <h2>Website Navigation</h2>
 
 <div class="setting-card">
-    <h3>🏠 Home</h3>
-    <p>वेबसाइट के मुख्य पेज पर जाएँ।</p>
+    <h3>Home</h3>
+    <p>Visit the main marketplace homepage.</p>
     <a href="index.html">Open Home</a>
 </div>
 
 <div class="setting-card">
-    <h3>🛍️ Products</h3>
-    <p>सभी नए और पुराने प्रोडक्ट देखें।</p>
-    <a href="products.html">Open Products</a>
+    <h3>Products</h3>
+    <p>Browse new and second-hand products.</p>
+    <a href="products.html">View Products</a>
 </div>
 
 <div class="setting-card">
-    <h3>👤 Customer</h3>
-    <p>ग्राहकों के लिए उपलब्ध पेज।</p>
+    <h3>Customer</h3>
+    <p>Access customer marketplace features.</p>
     <a href="customer.html">Open Customer</a>
 </div>
 
 <div class="setting-card">
-    <h3>🏪 Seller</h3>
-    <p>अपने प्रोडक्ट बेचने के लिए Seller पेज खोलें।</p>
+    <h3>Seller</h3>
+    <p>Access seller features and product listings.</p>
     <a href="seller.html">Open Seller</a>
 </div>
 
 <div class="setting-card">
-    <h3>🔐 Login / Sign Up</h3>
-    <p>लॉगिन और अकाउंट पेज खोलें।</p>
-    <a href="login.html">Open Login</a>
+    <h3>Account</h3>
+    <p>Access your login and registration page.</p>
+    <a href="login.html">Open Account</a>
 </div>
 
-<div class="setting-card">
-    <h3>⚙️ Settings</h3>
-    <p>आप अभी Settings पेज पर हैं।</p>
-</div>
+</main>
 
-</div>
+<footer>
+    All In One Market | All Rights Reserved
+</footer>
 
 <nav class="bottom-nav">
-    <a href="index.html"><span>🏠</span>Home</a>
-    <a href="products.html"><span>🛍️</span>Products</a>
-    <a href="seller.html"><span>🏪</span>Seller</a>
-    <a href="settings.html"><span>⚙️</span>Settings</a>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="seller.html">Seller</a>
+    <a href="settings.html">Settings</a>
 </nav>
 
 </body>
