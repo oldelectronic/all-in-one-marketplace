@@ -68,7 +68,8 @@ nav a {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 75px;
+    font-size: 30px;
+    color: #667085;
     border-radius: 6px;
 }
 
@@ -201,6 +202,7 @@ footer {
             <a href="seller.html">Seller</a>
             <a href="login.html">Login</a>
             <a href="settings.html">Settings</a>
+            <a href="cart.html">Cart</a>
         </nav>
     </div>
 </header>
@@ -218,7 +220,8 @@ footer {
             <h1 id="productName">Smartphone</h1>
 
             <p class="condition">
-                Condition: <span id="productCondition">Product condition</span>
+                Condition:
+                <span id="productCondition">Product condition</span>
             </p>
 
             <p class="price" id="productPrice">₹12,999</p>
@@ -229,7 +232,8 @@ footer {
             </p>
 
             <div class="buttons">
-                <button class="cart-button" onclick="showDemoMessage()">
+
+                <button class="cart-button" onclick="addToCart()">
                     Add to Cart
                 </button>
 
@@ -240,6 +244,7 @@ footer {
                 <button class="contact-button" onclick="showDemoMessage()">
                     Contact Seller
                 </button>
+
             </div>
 
             <div class="seller-info">
@@ -267,10 +272,12 @@ footer {
     <a href="index.html">Home</a>
     <a href="products.html">Products</a>
     <a href="seller.html">Seller</a>
+    <a href="cart.html">Cart</a>
     <a href="settings.html">Settings</a>
 </nav>
 
 <script>
+
 const params = new URLSearchParams(window.location.search);
 
 const name = params.get("name") || "Smartphone";
@@ -293,9 +300,62 @@ const conditions = {
 document.getElementById("productCondition").textContent =
     conditions[name] || "Not Specified";
 
+
+/* ADD TO CART FUNCTION */
+
+function addToCart() {
+
+    const productName =
+        document.getElementById("productName").textContent;
+
+    const priceText =
+        document.getElementById("productPrice").textContent;
+
+    const productPrice =
+        Number(priceText.replace(/[^\d.]/g, ""));
+
+    if (!productName || !Number.isFinite(productPrice) || productPrice <= 0) {
+        alert("Product information is missing.");
+        return;
+    }
+
+    let cart = [];
+
+    try {
+        cart = JSON.parse(
+            localStorage.getItem("shoppingCart")
+        ) || [];
+
+        if (!Array.isArray(cart)) {
+            cart = [];
+        }
+
+    } catch (error) {
+        cart = [];
+    }
+
+    cart.push({
+        name: productName,
+        price: productPrice,
+        quantity: 1
+    });
+
+    localStorage.setItem(
+        "shoppingCart",
+        JSON.stringify(cart)
+    );
+
+    alert(productName + " added to your cart successfully!");
+
+}
+
+
+/* DEMO BUTTON MESSAGE */
+
 function showDemoMessage() {
     alert("This feature will be available soon.");
 }
+
 </script>
 
 </body>
