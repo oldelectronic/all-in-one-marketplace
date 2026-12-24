@@ -157,7 +157,7 @@ oninput="filterProducts()">
 <h3>Smartphone</h3>
 <p class="condition">Brand New</p>
 <p class="price">₹12,999</p>
-<button onclick="showMessage()">View Product</button>
+<button onclick="location.href='product-details.html?name=Smartphone&price=12999'">View Product</button>
 </div>
 
 <div class="product" data-category="Electronics">
@@ -165,7 +165,7 @@ oninput="filterProducts()">
 <h3>Laptop</h3>
 <p class="condition">Second Hand</p>
 <p class="price">₹18,000</p>
-<button onclick="showMessage()">View Product</button>
+<button onclick="location.href='product-details.html?name=Laptop&price=18000'">View Product</button>
 </div>
 
 <div class="product" data-category="Electronics">
@@ -173,7 +173,7 @@ oninput="filterProducts()">
 <h3>Headphones</h3>
 <p class="condition">Brand New</p>
 <p class="price">₹1,499</p>
-<button onclick="showMessage()">View Product</button>
+<button onclick="location.href='product-details.html?name=Headphones&price=1499'">View Product</button>
 </div>
 
 <div class="product" data-category="Furniture">
@@ -181,7 +181,7 @@ oninput="filterProducts()">
 <h3>Office Chair</h3>
 <p class="condition">Second Hand</p>
 <p class="price">₹2,500</p>
-<button onclick="showMessage()">View Product</button>
+<button onclick="location.href='product-details.html?name=Office%20Chair&price=2500'">View Product</button>
 </div>
 
 <div class="product" data-category="Fashion">
@@ -189,7 +189,7 @@ oninput="filterProducts()">
 <h3>T-Shirt</h3>
 <p class="condition">Brand New</p>
 <p class="price">₹499</p>
-<button onclick="showMessage()">View Product</button>
+<button onclick="location.href='product-details.html?name=T-Shirt&price=499'">View Product</button>
 </div>
 
 <div class="product" data-category="Watches">
@@ -197,7 +197,7 @@ oninput="filterProducts()">
 <h3>Smart Watch</h3>
 <p class="condition">Brand New</p>
 <p class="price">₹1,999</p>
-<button onclick="showMessage()">View Product</button>
+<button onclick="location.href='product-details.html?name=Smart%20Watch&price=1999'">View Product</button>
 </div>
 
 </div>
@@ -249,10 +249,6 @@ function filterProducts() {
 
     document.getElementById("noProducts").style.display =
         visible === 0 ? "block" : "none";
-}
-
-function showMessage() {
-    alert("Product details will be available after backend integration.");
 }
 </script>
 
