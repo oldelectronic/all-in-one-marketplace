@@ -33,6 +33,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .info{display:block;background:#eaf2fb;color:#193b68}
 nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;padding:17px 5px;background:white;border-top:1px solid #ddd;z-index:1000}
 nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
+.hidden-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 @media(max-width:480px){.container{padding:14px}.card{padding:17px}}
 </style>
 </head>
@@ -140,8 +141,8 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 <button type="button" id="cameraButton">Take Photo with Camera</button>
 </div>
 
-<input type="file" id="galleryInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
-<input type="file" id="cameraInput" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+<input type="file" id="galleryInput" accept="image/*" multiple class="hidden-file">
+<input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden-file">
 
 <p class="note">
 Select up to 6 product photos. Each photo must be 5 MB or smaller.
@@ -216,6 +217,7 @@ function showMessage(text, type) {
 
 categorySelect.addEventListener("change", function() {
     const category = this.value;
+
     subcategorySelect.innerHTML =
         '<option value="">Select Subcategory</option>';
 
@@ -233,9 +235,15 @@ cameraButton.addEventListener("click", () => cameraInput.click());
 function addPhotos(files) {
     const rejected = [];
 
-    for (const file of files) {
-        if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    for (const file of Array.from(files)) {
+
+        if (!file.type || !file.type.startsWith("image/")) {
             rejected.push(file.name + ": Unsupported image format");
+            continue;
+        }
+
+        if (file.size <= 0) {
+            rejected.push(file.name + ": Empty image file");
             continue;
         }
 
@@ -257,17 +265,27 @@ function addPhotos(files) {
     if (rejected.length) {
         showMessage(rejected.join(". "), "error");
     } else if (selectedFiles.length) {
-        showMessage(selectedFiles.length + " photo(s) selected successfully.", "success");
+        showMessage(
+            selectedFiles.length + " photo(s) selected successfully.",
+            "success"
+        );
     }
 }
 
 galleryInput.addEventListener("change", function() {
-    addPhotos(this.files);
+    if (this.files && this.files.length) {
+        addPhotos(this.files);
+    }
     this.value = "";
 });
 
 cameraInput.addEventListener("change", function() {
-    addPhotos(this.files);
+    if (this.files && this.files.length) {
+        addPhotos(this.files);
+    } else {
+        showMessage("No camera photo was selected. Please try again.", "error");
+    }
+
     this.value = "";
 });
 
@@ -280,10 +298,16 @@ function showPreview() {
 
         const img = document.createElement("img");
         const url = URL.createObjectURL(file);
+
         img.src = url;
         img.alt = "Product photo " + (index + 1);
 
         img.onload = () => URL.revokeObjectURL(url);
+
+        img.onerror = () => {
+            URL.revokeObjectURL(url);
+            img.alt = "Preview unavailable";
+        };
 
         const remove = document.createElement("button");
         remove.type = "button";
@@ -302,29 +326,58 @@ function showPreview() {
     });
 }
 
+function getFileExtension(file) {
+    const name = file.name || "";
+    const parts = name.split(".");
+    const extension = parts.length > 1
+        ? parts.pop().toLowerCase()
+        : "";
+
+    const allowed = ["jpg", "jpeg", "png", "webp", "heic", "heif", "gif", "avif"];
+
+    if (allowed.includes(extension)) return extension;
+
+    const mimeExtensions = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp",
+        "image/heic": "heic",
+        "image/heif": "heif",
+        "image/gif": "gif",
+        "image/avif": "avif"
+    };
+
+    return mimeExtensions[file.type] || "jpg";
+}
+
 async function uploadPhotos(userId) {
     const urls = [];
     const paths = [];
 
     for (const file of selectedFiles) {
-        const extension = file.name.split(".").pop().toLowerCase();
-        const safeExtension =
-            ["jpg","jpeg","png","webp"].includes(extension)
-            ? extension : "jpg";
+
+        const extension = getFileExtension(file);
 
         const filePath =
-            userId + "/" + crypto.randomUUID() + "." + safeExtension;
+            userId + "/" + crypto.randomUUID() + "." + extension;
+
+        const uploadOptions = {
+            cacheControl: "3600",
+            upsert: false
+        };
+
+        if (file.type) {
+            uploadOptions.contentType = file.type;
+        }
 
         const { data, error } = await supabase.storage
             .from(STORAGE_BUCKET)
-            .upload(filePath, file, {
-                cacheControl: "3600",
-                upsert: false,
-                contentType: file.type
-            });
+            .upload(filePath, file, uploadOptions);
 
         if (error) {
-            throw new Error("Photo upload failed: " + error.message);
+            throw new Error(
+                file.name + ": Photo upload failed: " + error.message
+            );
         }
 
         paths.push(data.path);
@@ -346,7 +399,9 @@ async function deleteUploadedPhotos(paths) {
         .from(STORAGE_BUCKET)
         .remove(paths);
 
-    if (error) console.error("Photo cleanup failed:", error);
+    if (error) {
+        console.error("Photo cleanup failed:", error);
+    }
 }
 
 form.addEventListener("submit", async function(event) {
@@ -443,6 +498,7 @@ form.addEventListener("submit", async function(event) {
         form.reset();
         selectedFiles = [];
         preview.innerHTML = "";
+
         subcategorySelect.innerHTML =
             '<option value="">Select Subcategory</option>';
 
@@ -453,7 +509,11 @@ form.addEventListener("submit", async function(event) {
 
     } catch (error) {
         console.error("Product submission error:", error);
-        showMessage(error.message || "Something went wrong. Please try again.", "error");
+
+        showMessage(
+            error.message || "Something went wrong. Please try again.",
+            "error"
+        );
 
     } finally {
         submitButton.disabled = false;
