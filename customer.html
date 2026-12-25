@@ -20,6 +20,8 @@ body {
     padding-bottom: 85px;
 }
 
+/* HEADER */
+
 header {
     background: #102a56;
     color: white;
@@ -28,28 +30,35 @@ header {
 
 .header-top {
     position: relative;
-    min-height: 100px;
+    width: 100%;
+}
+
+.brand-row {
+    position: relative;
+    min-height: 42px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 0 50px;
 }
 
 .logo {
     font-size: clamp(17px, 5vw, 26px);
     font-weight: 900;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     text-align: center;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .header-info {
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    width: 100%;
+    min-height: 48px;
     margin-top: 12px;
-    padding-right: 48px;
 }
 
 .user-area {
@@ -64,7 +73,7 @@ header {
     height: 42px;
     border-radius: 50%;
     border: 2px solid #f5d58a;
-    background: #193b68;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -98,37 +107,40 @@ header {
 .profile-hint {
     font-size: 10px;
     color: #d5deeb;
-    margin-top: 3px;
+    margin-top: 4px;
 }
+
+/* CLOCK */
 
 .clock-area {
     text-align: right;
     flex-shrink: 0;
-    padding-right: 2px;
+    padding-right: 48px;
 }
 
 .clock-time {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: bold;
     color: white;
+    letter-spacing: .5px;
 }
 
 .clock-date {
-    font-size: 10px;
+    font-size: 11px;
     color: #f5d58a;
-    margin-top: 4px;
+    margin-top: 5px;
 }
+
+/* RIGHT MENU */
 
 .menu-button {
     position: absolute;
     right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 42px;
-    height: 42px;
-    background: #193b68;
-    border: 1px solid white;
-    border-radius: 9px;
+    top: 21px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -137,9 +149,13 @@ header {
     cursor: pointer;
 }
 
+.menu-button:hover {
+    background: transparent;
+}
+
 .menu-button span {
-    width: 21px;
-    height: 2.5px;
+    width: 23px;
+    height: 2px;
     background: white;
     border-radius: 5px;
 }
@@ -147,11 +163,11 @@ header {
 .dropdown-menu {
     display: none;
     position: absolute;
-    top: 105px;
+    top: 68px;
     right: 0;
     width: 220px;
     background: white;
-    border-radius: 10px;
+    border-radius: 9px;
     box-shadow: 0 5px 20px #0003;
     z-index: 2000;
     overflow: hidden;
@@ -169,6 +185,8 @@ header {
     border-bottom: 1px solid #eee;
     font-size: 14px;
 }
+
+/* MAIN */
 
 .container {
     max-width: 950px;
@@ -190,24 +208,31 @@ h2 {
     margin-bottom: 15px;
 }
 
+/* ALL BUTTONS - NAVY BLUE THEME */
+
 button {
     background: #193b68;
-    color: white;
-    border: none;
+    color: #ffffff;
+    border: 1px solid #193b68;
     border-radius: 8px;
     padding: 11px 15px;
     font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
 }
 
 button:hover {
     background: #102a56;
+    border-color: #102a56;
 }
 
 button:disabled {
     opacity: .6;
     cursor: not-allowed;
 }
+
+/* ORDERS */
 
 .order-card {
     border: 1px solid #e1e6ee;
@@ -304,14 +329,19 @@ button:disabled {
     border-bottom: none;
 }
 
+/* RETURN BUTTON */
+
 .return-button {
     margin-top: 10px;
-    background: #b58b35;
     width: 100%;
+    background: #193b68;
+    color: #ffffff;
+    border: 1px solid #193b68;
 }
 
 .return-button:hover {
-    background: #987126;
+    background: #102a56;
+    border-color: #102a56;
 }
 
 .return-status {
@@ -350,6 +380,8 @@ button:disabled {
     color: #667085;
     line-height: 1.5;
 }
+
+/* RETURN MODAL */
 
 .return-panel {
     display: none;
@@ -445,10 +477,21 @@ button:disabled {
     min-width: 110px;
 }
 
+/* CANCEL BUTTON - WHITE WITH NAVY TEXT */
+
 .cancel-button {
-    background: #e9edf3;
-    color: #344054;
+    background: #ffffff;
+    color: #193b68;
+    border: 1px solid #193b68;
 }
+
+.cancel-button:hover {
+    background: #edf2f8;
+    color: #102a56;
+    border-color: #102a56;
+}
+
+/* BOTTOM NAVIGATION */
 
 .bottom-nav {
     position: fixed;
@@ -491,20 +534,39 @@ button:disabled {
 }
 
 .bottom-nav a.active {
-    color: #b58b35;
+    color: #193b68;
 }
 
+/* MOBILE */
+
 @media(max-width:450px) {
+    header {
+        padding: 12px 4%;
+    }
+
     .card {
         padding: 16px;
     }
 
     .user-name {
-        max-width: 115px;
+        max-width: 105px;
     }
 
     .clock-time {
         font-size: 14px;
+    }
+
+    .clock-date {
+        font-size: 10px;
+    }
+
+    .profile-upload {
+        width: 38px;
+        height: 38px;
+    }
+
+    .logo {
+        letter-spacing: .6px;
     }
 }
 
@@ -513,9 +575,20 @@ button:disabled {
         font-size: 10px;
     }
 
-    .profile-upload {
-        width: 36px;
-        height: 36px;
+    .header-info {
+        gap: 5px;
+    }
+
+    .user-name {
+        max-width: 85px;
+    }
+
+    .clock-area {
+        padding-right: 42px;
+    }
+
+    .clock-time {
+        font-size: 12px;
     }
 }
 </style>
@@ -526,12 +599,23 @@ button:disabled {
 <header>
     <div class="header-top">
 
-        <div class="logo">ALL IN ONE MARKET</div>
+        <div class="brand-row">
+            <div class="logo">ALL IN ONE MARKET</div>
+
+            <button class="menu-button"
+                    id="menuButton"
+                    type="button"
+                    aria-label="Open menu"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
 
         <div class="header-info">
 
             <div class="user-area">
-
                 <label class="profile-upload" for="profilePhotoInput"
                        title="Change profile picture">
                     <img id="profilePhoto" alt="Profile picture"
@@ -548,7 +632,6 @@ button:disabled {
                     </div>
                     <div class="profile-hint">Tap photo to change</div>
                 </div>
-
             </div>
 
             <div class="clock-area">
@@ -557,16 +640,6 @@ button:disabled {
             </div>
 
         </div>
-
-        <button class="menu-button"
-                id="menuButton"
-                type="button"
-                aria-label="Open menu"
-                aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
 
         <div class="dropdown-menu" id="dropdownMenu">
             <a href="index.html">Home</a>
@@ -609,7 +682,6 @@ button:disabled {
 <!-- RETURN REQUEST MODAL -->
 
 <div class="return-panel" id="returnPanel">
-
     <div class="return-content">
 
         <h2>Return Order</h2>
@@ -657,9 +729,7 @@ button:disabled {
             </div>
 
         </form>
-
     </div>
-
 </div>
 
 <!-- BOTTOM NAVIGATION -->
