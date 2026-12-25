@@ -61,37 +61,39 @@ header {
 }
 
 .settings-button {
-    width: 39px;
-    height: 39px;
+    width: 42px;
+    height: 42px;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.5);
-    border-radius: 7px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 10px;
     cursor: pointer;
     color: white;
+    transition: 0.2s ease;
 }
 
 .settings-button:hover {
-    background: #173d70;
+    background: #f5b544;
+    color: #102a56;
     border-color: #f5b544;
 }
 
 .settings-button svg {
-    width: 22px;
-    height: 22px;
+    width: 23px;
+    height: 23px;
 }
 
 .settings-menu {
     display: none;
     position: absolute;
-    top: 48px;
+    top: 50px;
     right: 0;
     width: 245px;
     background: white;
     border: 1px solid #e5eaf2;
-    border-radius: 8px;
+    border-radius: 9px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.15);
     z-index: 2000;
     overflow: hidden;
@@ -286,7 +288,7 @@ footer {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    padding: 12px 5px;
+    padding: 14px 5px;
     z-index: 1000;
 }
 
@@ -295,24 +297,6 @@ footer {
     color: #102a56;
     font-size: 13px;
     font-weight: bold;
-}
-
-.bottom-settings {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    border: none;
-    background: transparent;
-    color: #102a56;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.bottom-settings svg {
-    width: 21px;
-    height: 21px;
 }
 
 @media(max-width: 700px) {
@@ -357,22 +341,25 @@ footer {
             <a href="login.html">Login</a>
             <a href="cart.html">Cart</a>
 
-            <!-- Settings Icon -->
             <div class="settings-wrapper">
 
                 <button class="settings-button"
                         id="settingsButton"
                         aria-label="Settings"
                         aria-expanded="false"
+                        aria-controls="settingsMenu"
                         onclick="toggleSettingsMenu()">
 
-                    <svg viewBox="0 0 24 24" fill="none"
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
                          stroke="currentColor"
                          stroke-width="1.8"
                          stroke-linecap="round"
-                         stroke-linejoin="round">
+                         stroke-linejoin="round"
+                         aria-hidden="true">
 
-                        <circle cx="12" cy="12" r="3"></circle>
+                        <circle cx="12" cy="12" r="3.2"></circle>
+
                         <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.7-1.7.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.4 1z">
                         </path>
                     </svg>
@@ -503,30 +490,11 @@ footer {
 </footer>
 
 <nav class="bottom-nav">
-
     <a href="admin.html">Admin</a>
     <a href="index.html">Home</a>
     <a href="products.html">Products</a>
     <a href="seller.html">Seller</a>
     <a href="cart.html">Cart</a>
-
-    <button class="bottom-settings"
-            onclick="toggleSettingsMenu()"
-            aria-label="Open Settings">
-
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.7-1.7.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.4 1z">
-            </path>
-        </svg>
-
-        Settings
-    </button>
-
 </nav>
 
 <script>
@@ -538,26 +506,19 @@ function toggleSettingsMenu() {
 
     menu.classList.toggle("show");
 
-    if (button) {
-        button.setAttribute(
-            "aria-expanded",
-            menu.classList.contains("show")
-        );
-    }
+    button.setAttribute(
+        "aria-expanded",
+        menu.classList.contains("show")
+    );
 }
 
 document.addEventListener("click", function(event) {
 
     const menu = document.getElementById("settingsMenu");
-
     const settingsArea = document.querySelector(".settings-wrapper");
 
-    const bottomButton = document.querySelector(".bottom-settings");
+    if (!settingsArea.contains(event.target)) {
 
-    if (
-        !settingsArea.contains(event.target) &&
-        !bottomButton.contains(event.target)
-    ) {
         menu.classList.remove("show");
 
         document.getElementById("settingsButton")
