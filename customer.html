@@ -279,7 +279,9 @@ button:disabled {
     margin-bottom: 7px;
 }
 
-.form-group input {
+.form-group input,
+.form-group select,
+.form-group textarea {
     width: 100%;
     padding: 13px;
     border: 1px solid #ccd3dd;
@@ -288,7 +290,14 @@ button:disabled {
     outline: none;
 }
 
-.form-group input:focus {
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
     border-color: #193b68;
 }
 
@@ -493,6 +502,46 @@ button:disabled {
     font-size: 14px;
 }
 
+.order-product {
+    border-bottom: 1px solid #e1e6ee;
+    padding: 12px 0;
+}
+
+.order-product:last-child {
+    border-bottom: none;
+}
+
+.return-button {
+    margin-top: 10px;
+    background: #b58b35;
+    width: 100%;
+}
+
+.return-button:hover {
+    background: #987126;
+}
+
+.return-status {
+    display: block;
+    margin-top: 10px;
+    padding: 10px;
+    background: #fff4d6;
+    color: #946200;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.return-status.completed {
+    background: #e2f7e9;
+    color: #16733b;
+}
+
+.return-status.rejected {
+    background: #ffe7e7;
+    color: #b42318;
+}
+
 .empty-state {
     text-align: center;
     padding: 22px 10px;
@@ -513,6 +562,64 @@ button:disabled {
     font-size: 13px;
     color: #667085;
     line-height: 1.5;
+}
+
+/* RETURN FORM */
+
+.return-panel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 6000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.return-panel.show {
+    display: flex;
+}
+
+.return-content {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.return-content h2 {
+    margin-bottom: 8px;
+}
+
+.return-product-name {
+    color: #667085;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.return-message {
+    display: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.return-message.error {
+    display: block;
+    background: #ffe7e7;
+    color: #b42318;
+}
+
+.return-message.success {
+    display: block;
+    background: #e5f7eb;
+    color: #16733b;
 }
 
 /* PHOTO MODAL */
@@ -763,9 +870,7 @@ button:disabled {
 
         <div class="form-group">
             <label for="editEmail">Email Address</label>
-            <input type="email"
-                   id="editEmail"
-                   readonly>
+            <input type="email" id="editEmail" readonly>
             <p class="note" style="margin-top:6px;">
                 Email is connected to your login account.
             </p>
@@ -819,7 +924,6 @@ button:disabled {
     <!-- WELCOME -->
 
     <section class="welcome">
-
         <h2>Welcome to Your Account</h2>
 
         <p>
@@ -830,13 +934,11 @@ button:disabled {
         <button onclick="location.href='products.html'">
             Explore Products
         </button>
-
     </section>
 
     <!-- SEARCH -->
 
     <section class="card">
-
         <h2>Search Products</h2>
 
         <input class="search"
@@ -850,7 +952,6 @@ button:disabled {
         <button onclick="searchProducts()">
             Search Products
         </button>
-
     </section>
 
     <!-- ORDERS -->
@@ -868,7 +969,7 @@ button:disabled {
         </div>
 
         <p class="note">
-            View your purchases, order IDs and delivery status.
+            View your purchases, order IDs, delivery status and return requests.
         </p>
 
         <div id="ordersMessage" class="message">
@@ -882,7 +983,6 @@ button:disabled {
     <!-- SHOPPING -->
 
     <section class="card">
-
         <h2>My Shopping</h2>
 
         <div class="grid">
@@ -916,17 +1016,14 @@ button:disabled {
             </div>
 
         </div>
-
     </section>
 
     <!-- QUICK LINKS -->
 
     <section class="card">
-
         <h2>Quick Links</h2>
 
         <div class="actions">
-
             <button onclick="location.href='products.html'">
                 Products
             </button>
@@ -938,9 +1035,7 @@ button:disabled {
             <button onclick="location.href='settings.html'">
                 Settings
             </button>
-
         </div>
-
     </section>
 
     <p class="note">
@@ -949,10 +1044,65 @@ button:disabled {
 
 </main>
 
+<!-- RETURN REQUEST MODAL -->
+
+<div class="return-panel" id="returnPanel">
+    <div class="return-content">
+
+        <h2>Return Order</h2>
+
+        <p class="return-product-name" id="returnProductName">
+            Product
+        </p>
+
+        <div id="returnMessage" class="return-message"></div>
+
+        <form id="returnForm">
+
+            <div class="form-group">
+                <label for="returnReason">Select Return Reason</label>
+
+                <select id="returnReason" required>
+                    <option value="">Select a reason</option>
+                    <option value="Product Damaged">Product Damaged</option>
+                    <option value="Wrong Product Received">Wrong Product Received</option>
+                    <option value="Product Not Working">Product Not Working</option>
+                    <option value="Product Different From Description">Product Different From Description</option>
+                    <option value="Missing Accessories">Missing Accessories</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="returnDescription">
+                    Describe the Problem
+                </label>
+
+                <textarea id="returnDescription"
+                          maxlength="1000"
+                          placeholder="Explain why you want to return this product..."></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="submitReturnBtn">
+                    Submit Request
+                </button>
+
+                <button type="button"
+                        class="cancel-button"
+                        onclick="closeReturnForm()">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
 <!-- PHOTO MODAL -->
 
 <div class="modal" id="photoModal">
-
     <div class="modal-content">
 
         <h3 id="modalTitle">Edit Photo</h3>
@@ -978,7 +1128,6 @@ button:disabled {
         </button>
 
     </div>
-
 </div>
 
 <input type="file"
@@ -1119,6 +1268,9 @@ const cameraInput = $("cameraInput");
 let currentUser = null;
 let currentProfile = null;
 let selectedPhotoType = "avatar";
+let selectedReturnItem = null;
+
+/* PROFILE STATUS */
 
 function showStatus(message) {
     profileStatus.textContent = message;
@@ -1176,7 +1328,6 @@ function renderProfile(profile) {
     $("viewEmail").textContent = email;
     $("viewMobile").textContent = mobile;
     $("viewAccountType").textContent = accountType;
-
 }
 
 /* PHOTO EDITOR */
@@ -1354,9 +1505,7 @@ window.saveProfile = async function() {
             .select()
             .single();
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         currentProfile = data;
         renderProfile(currentProfile);
@@ -1365,7 +1514,6 @@ window.saveProfile = async function() {
         $("profileView").style.display = "block";
 
         showSuccess("Profile updated successfully!");
-
         showStatus("Your profile is up to date.");
 
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1431,9 +1579,7 @@ async function uploadImage(file, type) {
                     upsert: false
                 });
 
-        if (uploadError) {
-            throw uploadError;
-        }
+        if (uploadError) throw uploadError;
 
         const columnName =
             type === "avatar"
@@ -1450,9 +1596,7 @@ async function uploadImage(file, type) {
             .select()
             .single();
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         currentProfile = data;
 
@@ -1579,6 +1723,195 @@ function safeText(value) {
         });
 }
 
+/* RETURN STATUS */
+
+function returnStatusClass(status) {
+    if (status === "Return Completed" ||
+        status === "Refund Completed") {
+        return "completed";
+    }
+
+    if (status === "Return Rejected") {
+        return "rejected";
+    }
+
+    return "";
+}
+
+function renderReturnStatus(returnRequest) {
+    return `
+        <div class="return-status ${returnStatusClass(returnRequest.status)}">
+            Return Request: ${safeText(returnRequest.status)}
+            <br>
+            Request Date: ${safeText(formatDate(returnRequest.created_at))}
+        </div>
+    `;
+}
+
+/* LOAD RETURN REQUESTS */
+
+async function loadReturnsForItem(itemId) {
+    const { data, error } = await supabase
+        .from("returns")
+        .select("id, order_item_id, reason, status, created_at")
+        .eq("order_item_id", itemId)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Return requests loading error:", error);
+        return [];
+    }
+
+    return data || [];
+}
+
+/* CHECK PRODUCT DELIVERY STATUS */
+
+async function getItemDeliveryStatus(itemId, orderStatus) {
+    const { data, error } = await supabase
+        .from("order_tracking")
+        .select("status, updated_at")
+        .eq("order_item_id", itemId)
+        .order("updated_at", { ascending: false })
+        .limit(1);
+
+    if (error) {
+        console.error("Tracking status error:", error);
+    }
+
+    if (data && data.length > 0) {
+        return data[0].status || "";
+    }
+
+    return orderStatus || "";
+}
+
+/* RETURN FORM */
+
+window.openReturnForm = function(itemId, productName) {
+    selectedReturnItem = {
+        id: itemId,
+        name: productName
+    };
+
+    $("returnProductName").textContent = productName;
+    $("returnReason").value = "";
+    $("returnDescription").value = "";
+
+    const message = $("returnMessage");
+    message.className = "return-message";
+    message.textContent = "";
+
+    $("returnPanel").classList.add("show");
+};
+
+window.closeReturnForm = function() {
+    $("returnPanel").classList.remove("show");
+    selectedReturnItem = null;
+};
+
+$("returnPanel").addEventListener("click", function(event) {
+    if (event.target === $("returnPanel")) {
+        closeReturnForm();
+    }
+});
+
+/* SUBMIT RETURN REQUEST */
+
+$("returnForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!currentUser) {
+        alert("Please log in first.");
+        return;
+    }
+
+    if (!selectedReturnItem) {
+        return;
+    }
+
+    const reason = $("returnReason").value;
+    const description = $("returnDescription").value.trim();
+    const button = $("submitReturnBtn");
+    const message = $("returnMessage");
+
+    if (!reason) {
+        message.textContent = "Please select a return reason.";
+        message.className = "return-message error";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    message.className = "return-message";
+    message.textContent = "";
+
+    try {
+        const { data: existing, error: existingError } =
+            await supabase
+                .from("returns")
+                .select("id, status")
+                .eq("order_item_id", selectedReturnItem.id);
+
+        if (existingError) throw existingError;
+
+        const activeStatuses = [
+            "Return Requested",
+            "Under Review",
+            "Return Approved",
+            "Pickup Scheduled",
+            "Product Received",
+            "Refund Processing"
+        ];
+
+        const activeRequest = (existing || []).find(
+            item => activeStatuses.includes(item.status)
+        );
+
+        if (activeRequest) {
+            message.textContent =
+                "A return request already exists for this product.";
+            message.className = "return-message error";
+            return;
+        }
+
+        const { error } = await supabase
+            .from("returns")
+            .insert({
+                order_item_id: selectedReturnItem.id,
+                customer_id: currentUser.id,
+                reason: reason,
+                description: description
+            });
+
+        if (error) throw error;
+
+        message.textContent =
+            "Your return request has been submitted successfully.";
+
+        message.className = "return-message success";
+
+        await loadOrders();
+
+        setTimeout(function() {
+            closeReturnForm();
+        }, 1500);
+
+    } catch (error) {
+        console.error("Return request error:", error);
+
+        message.textContent =
+            "Could not submit request: " + error.message;
+
+        message.className = "return-message error";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Submit Request";
+    }
+});
+
 /* LOAD ORDER ITEMS */
 
 async function loadOrderItems(orderId) {
@@ -1597,7 +1930,7 @@ async function loadOrderItems(orderId) {
 
 /* DISPLAY ORDER ITEMS */
 
-function renderOrderItems(items) {
+async function renderOrderItems(items, orderStatus) {
     if (!items || !items.length) {
         return `
             <div class="order-items">
@@ -1606,39 +1939,86 @@ function renderOrderItems(items) {
         `;
     }
 
-    return `
+    let html = `
         <div class="order-items">
             <strong>Products:</strong>
-
-            ${items.map(function(item) {
-                const name =
-                    item.product_name ||
-                    item.name ||
-                    item.title ||
-                    "Product";
-
-                const quantity = item.quantity ?? 1;
-
-                const price =
-                    item.unit_price ??
-                    item.price ??
-                    item.product_price;
-
-                return `
-                    <div>
-                        ${safeText(name)}
-                        — Qty: ${safeText(quantity)}
-                        ${price !== undefined && price !== null
-                            ? " — ₹" + safeText(price)
-                            : ""}
-                    </div>
-                `;
-            }).join("")}
-        </div>
     `;
+
+    for (const item of items) {
+        const name =
+            item.product_name ||
+            item.name ||
+            item.title ||
+            "Product";
+
+        const quantity = item.quantity ?? 1;
+
+        const price =
+            item.unit_price ??
+            item.price ??
+            item.product_price;
+
+        const deliveryStatus =
+            await getItemDeliveryStatus(item.id, orderStatus);
+
+        const isDelivered =
+            String(deliveryStatus).toLowerCase() === "delivered";
+
+        const returnRequests =
+            await loadReturnsForItem(item.id);
+
+        const activeRequest = returnRequests.find(function(request) {
+            return request.status !== "Return Rejected";
+        });
+
+        html += `
+            <div class="order-product">
+
+                <div>
+                    <strong>${safeText(name)}</strong>
+                </div>
+
+                <div>
+                    Qty: ${safeText(quantity)}
+                    ${price !== undefined && price !== null
+                        ? " — ₹" + safeText(price)
+                        : ""}
+                </div>
+
+                <div>
+                    Delivery Status:
+                    <strong>${safeText(deliveryStatus || "Not available")}</strong>
+                </div>
+
+                ${activeRequest
+                    ? renderReturnStatus(activeRequest)
+                    : isDelivered
+                        ? `
+                            <button
+                                class="return-button"
+                                type="button"
+                                data-item-id="${safeText(item.id)}"
+                                data-product-name="${safeText(name)}">
+                                Return Order
+                            </button>
+                        `
+                        : `
+                            <p class="note" style="margin-top:8px;">
+                                Return option will be available after delivery.
+                            </p>
+                        `
+                }
+
+            </div>
+        `;
+    }
+
+    html += "</div>";
+
+    return html;
 }
 
-/* LOAD CUSTOMER ORDERS */
+/* CUSTOMER ORDER LOADING */
 
 window.loadOrders = async function() {
     const button = $("refreshOrdersBtn");
@@ -1659,6 +2039,8 @@ window.loadOrders = async function() {
                 "Please log in to view your orders.";
             return;
         }
+
+        currentUser = authData.user;
 
         const { data: orders, error } = await supabase
             .from("orders")
@@ -1715,6 +2097,12 @@ window.loadOrders = async function() {
 
             const items = await loadOrderItems(orderId);
 
+            const renderedItems =
+                await renderOrderItems(
+                    items,
+                    order.order_status || order.status
+                );
+
             const card = document.createElement("div");
             card.className = "order-card";
 
@@ -1752,7 +2140,7 @@ window.loadOrders = async function() {
                         </div>
                     ` : ""}
 
-                    ${renderOrderItems(items)}
+                    ${renderedItems}
 
                     ${total !== undefined && total !== null ? `
                         <div class="order-total">
@@ -1778,6 +2166,19 @@ window.loadOrders = async function() {
         button.textContent = "Refresh Orders";
     }
 };
+
+/* RETURN BUTTON EVENTS */
+
+ordersList.addEventListener("click", function(event) {
+    const button = event.target.closest(".return-button");
+
+    if (!button) return;
+
+    const itemId = button.dataset.itemId;
+    const productName = button.dataset.productName;
+
+    openReturnForm(itemId, productName);
+});
 
 /* START */
 
