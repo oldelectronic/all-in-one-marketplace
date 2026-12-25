@@ -464,9 +464,9 @@ async function uploadImage(file, type){
 
  if(updateError){
   console.error(updateError);
-  showStatus("Image uploaded, but profile update failed.");
+  showStatus("Profile update failed: " + updateError.message);
   return;
- }
+}
 
  const target =
   type === "avatar" ? profilePreview : coverPreview;
