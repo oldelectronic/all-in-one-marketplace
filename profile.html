@@ -208,6 +208,7 @@ header{
  color:#344054;
  border:0;
  border-radius:8px;
+ cursor:pointer;
 }
 
 input[type="text"],
@@ -324,6 +325,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <h1>My Profile</h1>
   <p>Manage your marketplace account</p>
  </div>
+
  <button type="button" class="menu-button" id="menuButton"
  aria-label="Open menu">☰</button>
 </header>
@@ -343,7 +345,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  <div class="photo-box">
   <h3 id="photoTitle">Edit Photo</h3>
 
-  <button class="photo-option" id="cameraOption">
+  <button type="button" class="photo-option" id="cameraOption">
    <svg viewBox="0 0 24 24">
     <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
     <circle cx="12" cy="13" r="4"/>
@@ -351,7 +353,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
    Take Photo
   </button>
 
-  <button class="photo-option" id="galleryOption">
+  <button type="button" class="photo-option" id="galleryOption">
    <svg viewBox="0 0 24 24">
     <rect x="3" y="3" width="18" height="18" rx="2"/>
     <circle cx="8.5" cy="8.5" r="1.5"/>
@@ -360,7 +362,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
    Choose from Gallery
   </button>
 
-  <button class="cancel-photo" id="cancelPhoto">Cancel</button>
+  <button type="button" class="cancel-photo" id="cancelPhoto">
+   Cancel
+  </button>
  </div>
 </div>
 
@@ -399,31 +403,47 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
 
   <h2 id="profileName">Loading...</h2>
-  <p class="status" id="profileEmail"></p>
-  <p><span class="account-type" id="accountType">Loading...</span></p>
-  <p class="status" id="status">Connecting to your account...</p>
+
+  <!-- Private email is intentionally not displayed -->
+
+  <p>
+   <span class="account-type" id="accountType">
+    Loading...
+   </span>
+  </p>
+
+  <p class="status" id="status">
+   Connecting to your account...
+  </p>
 
  </section>
 
  <section class="card">
   <h2>Edit Profile</h2>
 
-  <label>Username / Full Name</label>
+  <label for="fullName">Username / Full Name</label>
   <input id="fullName" type="text" maxlength="100"
    placeholder="Enter your full name">
 
-  <label>Mobile Number</label>
+  <label for="mobile">Mobile Number</label>
   <input id="mobile" type="tel" maxlength="20"
    placeholder="Enter mobile number">
 
-  <button id="saveBtn" class="save-button"
-   onclick="saveProfile()">Save Profile</button>
+  <button type="button" id="saveBtn" class="save-button">
+   Save Profile
+  </button>
  </section>
 
  <section class="card">
   <h2>Account</h2>
-  <p class="status">Your Customer or Seller account uses this shared profile.</p>
-  <button class="logout" onclick="logout()">Logout</button>
+
+  <p class="status">
+   Your Customer or Seller account uses this shared profile.
+  </p>
+
+  <button type="button" class="logout" id="logoutBtn">
+   Logout
+  </button>
  </section>
 
 </div>
@@ -526,12 +546,20 @@ function closePhotoChooser(){
  $("photoOverlay").classList.remove("open");
 }
 
-$("editAvatarBtn").addEventListener("click",()=>openPhotoChooser("avatar"));
-$("editCoverBtn").addEventListener("click",()=>openPhotoChooser("cover"));
+$("editAvatarBtn").addEventListener("click",()=>{
+ openPhotoChooser("avatar");
+});
+
+$("editCoverBtn").addEventListener("click",()=>{
+ openPhotoChooser("cover");
+});
+
 $("cancelPhoto").addEventListener("click",closePhotoChooser);
 
 $("photoOverlay").addEventListener("click",event=>{
- if(event.target===$("photoOverlay")) closePhotoChooser();
+ if(event.target===$("photoOverlay")){
+  closePhotoChooser();
+ }
 });
 
 $("cameraOption").addEventListener("click",()=>{
@@ -564,6 +592,7 @@ async function loadImage(path,element,type){
  }
 
  element.src=data.signedUrl;
+
  element.onerror=()=>{
   console.error("Could not display image:",type);
   element.removeAttribute("src");
@@ -580,7 +609,9 @@ async function loadProfile(){
 
  if(error || !data.user){
   message("Please login first.");
-  setTimeout(()=>location.href="login.html",1200);
+  setTimeout(()=>{
+   location.href="login.html";
+  },1200);
   return;
  }
 
@@ -588,7 +619,7 @@ async function loadProfile(){
 
  const {data:profile,error:profileError}=await supabase
   .from("profiles")
-  .select("*")
+  .select("id,full_name,account_type,profile_picture,cover_photo,mobile_number")
   .eq("id",currentUser.id)
   .maybeSingle();
 
@@ -608,7 +639,7 @@ async function loadProfile(){
     full_name:currentUser.user_metadata?.full_name || "",
     account_type:currentUser.user_metadata?.account_type || "customer"
    })
-   .select()
+   .select("id,full_name,account_type,profile_picture,cover_photo,mobile_number")
    .single();
 
   if(insertError){
@@ -624,18 +655,26 @@ async function loadProfile(){
  $("fullName").value=currentProfile.full_name || "";
  $("mobile").value=currentProfile.mobile_number || "";
  $("profileName").textContent=name;
- $("profileEmail").textContent=currentUser.email || "";
  $("accountType").textContent=currentProfile.account_type || "customer";
 
- await loadImage(currentProfile.profile_picture,$("avatarPreview"),"avatar");
- await loadImage(currentProfile.cover_photo,$("coverPreview"),"cover");
+ await loadImage(
+  currentProfile.profile_picture,
+  $("avatarPreview"),
+  "avatar"
+ );
+
+ await loadImage(
+  currentProfile.cover_photo,
+  $("coverPreview"),
+  "cover"
+ );
 
  message("Your profile is ready.");
 }
 
 /* SAVE PROFILE */
 
-window.saveProfile=async function(){
+async function saveProfile(){
 
  if(!currentUser || !currentProfile) return;
 
@@ -677,7 +716,9 @@ window.saveProfile=async function(){
  $("profileName").textContent=name;
 
  message("Profile saved successfully!");
-};
+}
+
+$("saveBtn").addEventListener("click",saveProfile);
 
 /* UPLOAD IMAGE */
 
@@ -699,7 +740,11 @@ async function uploadImage(file,type){
 
  message("Uploading image...");
 
- const extension=file.name.split(".").pop().toLowerCase();
+ const extension={
+  "image/jpeg":"jpg",
+  "image/png":"png",
+  "image/webp":"webp"
+ }[file.type];
 
  const path=currentUser.id+"/"+type+"-"+crypto.randomUUID()+"."+extension;
 
@@ -765,7 +810,7 @@ $("galleryFile").addEventListener("change",function(){
 
 /* LOGOUT */
 
-window.logout=async function(){
+async function logout(){
 
  if(!confirm("Are you sure you want to logout?")) return;
 
@@ -777,7 +822,9 @@ window.logout=async function(){
  }
 
  location.href="login.html";
-};
+}
+
+$("logoutBtn").addEventListener("click",logout);
 
 await loadProfile();
 
