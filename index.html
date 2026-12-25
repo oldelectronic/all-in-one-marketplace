@@ -54,10 +54,11 @@ header {
     color: #f5b544;
 }
 
-/* Professional Settings Icon */
+/* Hamburger Menu - Top Right Corner */
 
 .settings-wrapper {
     position: relative;
+    margin-left: auto;
 }
 
 .settings-button {
@@ -81,8 +82,8 @@ header {
 }
 
 .settings-button svg {
-    width: 23px;
-    height: 23px;
+    width: 24px;
+    height: 24px;
 }
 
 .settings-menu {
@@ -317,6 +318,16 @@ footer {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
+        order: 3;
+    }
+
+    .logo {
+        order: 1;
+    }
+
+    .settings-wrapper {
+        order: 2;
+        margin-left: auto;
     }
 
     .settings-menu {
@@ -340,70 +351,71 @@ footer {
             <a href="seller.html">Seller</a>
             <a href="login.html">Login</a>
             <a href="cart.html">Cart</a>
-
-            <div class="settings-wrapper">
-
-                <button class="settings-button"
-                        id="settingsButton"
-                        aria-label="Settings"
-                        aria-expanded="false"
-                        aria-controls="settingsMenu"
-                        onclick="toggleSettingsMenu()">
-
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true">
-
-                        <circle cx="12" cy="12" r="3.2"></circle>
-
-                        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.7-1.7.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.4 1z">
-                        </path>
-                    </svg>
-                </button>
-
-                <div class="settings-menu" id="settingsMenu">
-
-                    <div class="menu-heading">
-                        Account & Settings
-                    </div>
-
-                    <a href="customer.html">My Profile</a>
-                    <a href="customer.html">Edit Profile</a>
-
-                    <a href="settings.html?section=purchase-history">
-                        My Purchase History
-                    </a>
-
-                    <a href="settings.html?section=selling-history">
-                        My Selling History
-                    </a>
-
-                    <a href="customer.html">My Orders</a>
-                    <a href="customer.html">My Wishlist</a>
-                    <a href="cart.html">My Cart</a>
-
-                    <a href="settings.html?section=addresses">
-                        Saved Addresses
-                    </a>
-
-                    <a href="settings.html">Account Settings</a>
-
-                    <a href="settings.html?section=privacy">
-                        Privacy & Security
-                    </a>
-
-                    <a href="#" class="logout-link"
-                       onclick="logoutUser(event)">
-                        Logout
-                    </a>
-
-                </div>
-            </div>
         </nav>
+
+        <!-- Three Line Menu Button -->
+        <div class="settings-wrapper">
+
+            <button class="settings-button"
+                    id="settingsButton"
+                    aria-label="Account Menu"
+                    aria-expanded="false"
+                    aria-controls="settingsMenu"
+                    onclick="toggleSettingsMenu()">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="18" x2="20" y2="18"></line>
+
+                </svg>
+            </button>
+
+            <div class="settings-menu" id="settingsMenu">
+
+                <div class="menu-heading">
+                    Account & Settings
+                </div>
+
+                <a href="customer.html">My Profile</a>
+                <a href="customer.html">Edit Profile</a>
+
+                <a href="settings.html?section=purchase-history">
+                    My Purchase History
+                </a>
+
+                <a href="settings.html?section=selling-history">
+                    My Selling History
+                </a>
+
+                <a href="customer.html">My Orders</a>
+                <a href="customer.html">My Wishlist</a>
+                <a href="cart.html">My Cart</a>
+
+                <a href="settings.html?section=addresses">
+                    Saved Addresses
+                </a>
+
+                <a href="settings.html">Account Settings</a>
+
+                <a href="settings.html?section=privacy">
+                    Privacy & Security
+                </a>
+
+                <a href="#" class="logout-link"
+                   onclick="logoutUser(event)">
+                    Logout
+                </a>
+
+            </div>
+        </div>
+
     </div>
 </header>
 
