@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seller Dashboard</title>
+<title>Seller Dashboard | All In One Market</title>
 
 <style>
 * {
@@ -15,6 +15,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f4f6fa;
     color: #202b3c;
+    padding-bottom: 75px;
 }
 
 header {
@@ -66,6 +67,7 @@ input, select, textarea {
 
 textarea {
     min-height: 90px;
+    resize: vertical;
 }
 
 .photo-buttons {
@@ -88,6 +90,11 @@ button {
     color: white;
     font-size: 16px;
     cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .preview {
@@ -131,18 +138,61 @@ button {
     line-height: 1.5;
 }
 
+.message {
+    display: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 7px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.success {
+    display: block;
+    background: #e6f5ec;
+    color: #176b3a;
+}
+
+.error {
+    display: block;
+    background: #fdeaea;
+    color: #a32121;
+}
+
+.info {
+    display: block;
+    background: #eaf2fb;
+    color: #193b68;
+}
+
 nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
     display: flex;
     justify-content: space-around;
     padding: 17px 5px;
     background: white;
-    margin-top: 25px;
+    border-top: 1px solid #ddd;
+    z-index: 1000;
 }
 
 nav a {
     color: #193b68;
     text-decoration: none;
     font-weight: bold;
+    font-size: 13px;
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 14px;
+    }
+
+    .card {
+        padding: 17px;
+    }
 }
 </style>
 </head>
@@ -161,42 +211,69 @@ nav a {
 
 <form id="productForm">
 
-<label>Product Name</label>
-<input type="text" placeholder="Enter product name" required>
+<label for="productName">Product Name</label>
+<input
+    type="text"
+    id="productName"
+    placeholder="Enter product name"
+    maxlength="150"
+    required
+>
 
-<label>Product Price (₹)</label>
-<input type="number" min="1" placeholder="Enter price" required>
+<label for="productPrice">Product Price (₹)</label>
+<input
+    type="number"
+    id="productPrice"
+    min="1"
+    step="0.01"
+    placeholder="Enter price"
+    required
+>
 
-<label>Category</label>
-<select required>
+<label for="productCategory">Category</label>
+<select id="productCategory" required>
     <option value="">Select Category</option>
-    <option>Electronics</option>
-    <option>Fashion</option>
-    <option>Home & Furniture</option>
-    <option>Accessories</option>
-    <option>Other</option>
+    <option value="Mobiles">Mobiles</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Laptops">Laptops</option>
+    <option value="Fashion">Fashion</option>
+    <option value="Home & Furniture">Home & Furniture</option>
+    <option value="Books">Books</option>
+    <option value="Vehicles">Vehicles</option>
+    <option value="Sports">Sports</option>
+    <option value="Beauty">Beauty</option>
+    <option value="Other">Other</option>
 </select>
 
-<label>Product Condition</label>
-<select required>
+<label for="productCondition">Product Condition</label>
+<select id="productCondition" required>
     <option value="">Select Condition</option>
-    <option>Brand New</option>
-    <option>Second Hand</option>
-    <option>Refurbished</option>
+    <option value="new">Brand New</option>
+    <option value="used">Second Hand</option>
 </select>
 
-<label>Product Description</label>
-<textarea placeholder="Describe your product"></textarea>
+<label for="productDescription">Product Description</label>
+<textarea
+    id="productDescription"
+    placeholder="Describe your product"
+    maxlength="5000"
+></textarea>
 
 <label>Product Photos</label>
 
 <div class="photo-buttons">
 
-<button type="button" onclick="document.getElementById('galleryInput').click()">
+<button
+    type="button"
+    id="galleryButton"
+>
     Choose from Gallery
 </button>
 
-<button type="button" onclick="document.getElementById('cameraInput').click()">
+<button
+    type="button"
+    id="cameraButton"
+>
     Take Photo with Camera
 </button>
 
@@ -205,7 +282,7 @@ nav a {
 <input
     type="file"
     id="galleryInput"
-    accept="image/*"
+    accept="image/jpeg,image/png,image/webp"
     multiple
     hidden
 >
@@ -213,18 +290,20 @@ nav a {
 <input
     type="file"
     id="cameraInput"
-    accept="image/*"
+    accept="image/jpeg,image/png,image/webp"
     capture="environment"
     hidden
 >
 
 <p class="note">
-    Select multiple photos from your gallery or take a new photo using your camera.
+    Select up to 5 product photos. Each photo must be 5 MB or smaller.
 </p>
 
 <div class="preview" id="preview"></div>
 
-<button type="submit" class="submit">
+<div id="message" class="message" role="status" aria-live="polite"></div>
+
+<button type="submit" class="submit" id="submitButton">
     Submit Product
 </button>
 
@@ -239,69 +318,505 @@ nav a {
     <a href="cart.html">Cart</a>
 </nav>
 
-<script>
+<script type="module">
+
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+/* SUPABASE CONNECTION */
+
+const SUPABASE_URL =
+"https://idbhxadgsqcjhiiuduli.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+
+/* STORAGE BUCKET NAME */
+
+const STORAGE_BUCKET = "product-images";
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+/* PAGE ELEMENTS */
+
+const form =
+document.getElementById("productForm");
+
+const galleryInput =
+document.getElementById("galleryInput");
+
+const cameraInput =
+document.getElementById("cameraInput");
+
+const galleryButton =
+document.getElementById("galleryButton");
+
+const cameraButton =
+document.getElementById("cameraButton");
+
+const preview =
+document.getElementById("preview");
+
+const message =
+document.getElementById("message");
+
+const submitButton =
+document.getElementById("submitButton");
+
 let selectedFiles = [];
 
-const galleryInput = document.getElementById("galleryInput");
-const cameraInput = document.getElementById("cameraInput");
-const preview = document.getElementById("preview");
+const MAX_FILES = 5;
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
-function addPhotos(files) {
-    for (const file of files) {
-        if (file.type.startsWith("image/")) {
-            selectedFiles.push(file);
-        }
-    }
-    showPreview();
+/* SHOW MESSAGE */
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+
+    message.className = "message " + type;
+
 }
 
-galleryInput.addEventListener("change", function() {
-    addPhotos(this.files);
-    this.value = "";
+/* OPEN GALLERY */
+
+galleryButton.addEventListener("click", function() {
+
+    galleryInput.click();
+
 });
+
+/* OPEN CAMERA */
+
+cameraButton.addEventListener("click", function() {
+
+    cameraInput.click();
+
+});
+
+/* ADD PHOTOS */
+
+function addPhotos(files) {
+
+    let rejected = [];
+
+    for (const file of files) {
+
+        if (
+            ![
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ].includes(file.type)
+        ) {
+
+            rejected.push(
+                file.name + ": Unsupported image format"
+            );
+
+            continue;
+
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+
+            rejected.push(
+                file.name + ": Image is larger than 5 MB"
+            );
+
+            continue;
+
+        }
+
+        if (selectedFiles.length >= MAX_FILES) {
+
+            rejected.push(
+                "Maximum 5 photos are allowed"
+            );
+
+            break;
+
+        }
+
+        selectedFiles.push(file);
+
+    }
+
+    showPreview();
+
+    if (rejected.length > 0) {
+
+        showMessage(
+            rejected.join(". "),
+            "error"
+        );
+
+    } else {
+
+        showMessage(
+            "Photos added successfully.",
+            "success"
+        );
+
+    }
+
+}
+
+/* GALLERY CHANGE */
+
+galleryInput.addEventListener("change", function() {
+
+    addPhotos(this.files);
+
+    this.value = "";
+
+});
+
+/* CAMERA CHANGE */
 
 cameraInput.addEventListener("change", function() {
+
     addPhotos(this.files);
+
     this.value = "";
+
 });
 
+/* SHOW PHOTO PREVIEW */
+
 function showPreview() {
+
     preview.innerHTML = "";
 
     selectedFiles.forEach((file, index) => {
+
         const box = document.createElement("div");
+
         box.className = "photo-box";
 
         const img = document.createElement("img");
+
         const url = URL.createObjectURL(file);
+
         img.src = url;
 
+        img.alt = "Product photo " + (index + 1);
+
+        img.onload = function() {
+
+            URL.revokeObjectURL(url);
+
+        };
+
         const remove = document.createElement("button");
+
+        remove.type = "button";
+
         remove.className = "remove";
+
         remove.textContent = "X";
 
+        remove.setAttribute(
+            "aria-label",
+            "Remove photo " + (index + 1)
+        );
+
         remove.onclick = function() {
-            URL.revokeObjectURL(url);
+
             selectedFiles.splice(index, 1);
+
             showPreview();
+
         };
 
         box.appendChild(img);
+
         box.appendChild(remove);
+
         preview.appendChild(box);
+
     });
+
 }
 
-document.getElementById("productForm").addEventListener("submit", function(event) {
-    event.preventDefault();
+/* UPLOAD PHOTOS TO SUPABASE */
 
-    if (selectedFiles.length === 0) {
-        alert("Please add at least one product photo.");
+async function uploadPhotos(userId) {
+
+    const uploadedUrls = [];
+
+    const uploadedPaths = [];
+
+    for (const file of selectedFiles) {
+
+        const extension =
+            file.name.split(".").pop().toLowerCase();
+
+        const safeExtension =
+            ["jpg", "jpeg", "png", "webp"].includes(extension)
+                ? extension
+                : "jpg";
+
+        const filePath =
+            userId + "/" +
+            crypto.randomUUID() +
+            "." +
+            safeExtension;
+
+        const { data, error } = await supabase
+            .storage
+            .from(STORAGE_BUCKET)
+            .upload(filePath, file, {
+                cacheControl: "3600",
+                upsert: false,
+                contentType: file.type
+            });
+
+        if (error) {
+
+            throw new Error(
+                "Photo upload failed: " + error.message
+            );
+
+        }
+
+        uploadedPaths.push(data.path);
+
+        const { data: publicData } = supabase
+            .storage
+            .from(STORAGE_BUCKET)
+            .getPublicUrl(data.path);
+
+        uploadedUrls.push(publicData.publicUrl);
+
+    }
+
+    return {
+        urls: uploadedUrls,
+        paths: uploadedPaths
+    };
+
+}
+
+/* DELETE UPLOADED PHOTOS IF DATABASE INSERT FAILS */
+
+async function deleteUploadedPhotos(paths) {
+
+    if (!paths || paths.length === 0) {
         return;
     }
 
-    alert("Demo only: Product submission and photo storage will be enabled after backend setup.");
+    const { error } = await supabase
+        .storage
+        .from(STORAGE_BUCKET)
+        .remove(paths);
+
+    if (error) {
+        console.error(
+            "Uploaded photo cleanup failed:",
+            error
+        );
+    }
+
+}
+
+/* SUBMIT PRODUCT */
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (selectedFiles.length === 0) {
+
+        showMessage(
+            "Please add at least one product photo.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if (selectedFiles.length > MAX_FILES) {
+
+        showMessage(
+            "Maximum 5 photos are allowed.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const name =
+        document.getElementById("productName")
+        .value.trim();
+
+    const price =
+        Number(document.getElementById("productPrice").value);
+
+    const category =
+        document.getElementById("productCategory").value;
+
+    const condition =
+        document.getElementById("productCondition").value;
+
+    const description =
+        document.getElementById("productDescription")
+        .value.trim();
+
+    if (
+        !name ||
+        !Number.isFinite(price) ||
+        price <= 0 ||
+        !category ||
+        !["new", "used"].includes(condition)
+    ) {
+
+        showMessage(
+            "Please enter valid product information.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    submitButton.disabled = true;
+
+    submitButton.textContent = "Submitting...";
+
+    galleryButton.disabled = true;
+
+    cameraButton.disabled = true;
+
+    showMessage(
+        "Checking your login...",
+        "info"
+    );
+
+    let uploadedPaths = [];
+
+    try {
+
+        /* CHECK LOGIN */
+
+        const {
+            data: userData,
+            error: userError
+        } = await supabase.auth.getUser();
+
+        if (userError || !userData.user) {
+
+            showMessage(
+                "Please login before submitting a product.",
+                "error"
+            );
+
+            setTimeout(function() {
+
+                window.location.href = "login.html";
+
+            }, 1500);
+
+            return;
+
+        }
+
+        const userId = userData.user.id;
+
+        /* UPLOAD PHOTOS */
+
+        showMessage(
+            "Uploading product photos...",
+            "info"
+        );
+
+        const uploadResult =
+            await uploadPhotos(userId);
+
+        uploadedPaths = uploadResult.paths;
+
+        /* SAVE PRODUCT IN DATABASE */
+
+        showMessage(
+            "Saving product information...",
+            "info"
+        );
+
+        const { error: insertError } = await supabase
+            .from("products")
+            .insert({
+
+                seller_id: userId,
+
+                name: name,
+
+                price: price,
+
+                category: category,
+
+                condition: condition,
+
+                description: description,
+
+                image_url: uploadResult.urls[0],
+
+                status: "pending"
+
+            });
+
+        if (insertError) {
+
+            await deleteUploadedPhotos(uploadedPaths);
+
+            throw new Error(
+                "Product save failed: " +
+                insertError.message
+            );
+
+        }
+
+        /* SUCCESS */
+
+        form.reset();
+
+        selectedFiles = [];
+
+        preview.innerHTML = "";
+
+        showMessage(
+            "Your product has been submitted successfully! It is waiting for Admin approval.",
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error("Product submission error:", error);
+
+        showMessage(
+            error.message ||
+            "Something went wrong. Please try again.",
+            "error"
+        );
+
+    } finally {
+
+        submitButton.disabled = false;
+
+        submitButton.textContent = "Submit Product";
+
+        galleryButton.disabled = false;
+
+        cameraButton.disabled = false;
+
+    }
+
 });
+
 </script>
 
 </body>
