@@ -6,202 +6,42 @@
 <title>Seller Dashboard | All In One Market</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6fa;
-    color: #202b3c;
-    padding-bottom: 75px;
-}
-
-header {
-    background: #193b68;
-    color: white;
-    padding: 22px;
-}
-
-header h1 {
-    margin: 0 0 8px;
-}
-
-header p {
-    margin: 0;
-    color: #dce7f5;
-}
-
-.container {
-    max-width: 650px;
-    margin: 25px auto;
-    padding: 20px;
-}
-
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 2px 12px #00000010;
-}
-
-h2 {
-    margin-top: 0;
-}
-
-label {
-    display: block;
-    margin: 18px 0 8px;
-    font-weight: bold;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ccd3dd;
-    border-radius: 7px;
-    font-size: 16px;
-    background: white;
-}
-
-textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.photo-buttons {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 12px;
-}
-
-.photo-buttons button {
-    flex: 1;
-    min-width: 140px;
-    background: #216da5;
-}
-
-button {
-    border: 0;
-    border-radius: 7px;
-    padding: 14px;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.preview {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-.photo-box {
-    width: 105px;
-    position: relative;
-}
-
-.photo-box img {
-    width: 105px;
-    height: 105px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-}
-
-.remove {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    background: #c62828;
-    padding: 5px 9px;
-    font-size: 12px;
-}
-
-.submit {
-    width: 100%;
-    margin-top: 24px;
-    background: #198754;
-}
-
-.note {
-    color: #667085;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.message {
-    display: none;
-    padding: 12px;
-    margin-top: 15px;
-    border-radius: 7px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.success {
-    display: block;
-    background: #e6f5ec;
-    color: #176b3a;
-}
-
-.error {
-    display: block;
-    background: #fdeaea;
-    color: #a32121;
-}
-
-.info {
-    display: block;
-    background: #eaf2fb;
-    color: #193b68;
-}
-
-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-    padding: 17px 5px;
-    background: white;
-    border-top: 1px solid #ddd;
-    z-index: 1000;
-}
-
-nav a {
-    color: #193b68;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-@media(max-width:480px) {
-    .container {
-        padding: 14px;
-    }
-
-    .card {
-        padding: 17px;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#202b3c;padding-bottom:75px}
+header{background:#193b68;color:white;padding:22px}
+header h1{margin:0 0 8px}
+header p{margin:0;color:#dce7f5}
+.container{max-width:700px;margin:25px auto;padding:20px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 12px #00000010}
+h2{margin-top:0}
+label{display:block;margin:18px 0 8px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccd3dd;border-radius:7px;font-size:16px;background:white}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:7px;padding:14px;color:white;font-size:16px;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.photo-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.photo-buttons button{flex:1;min-width:140px;background:#216da5}
+.preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.photo-box{width:100px;position:relative}
+.photo-box img{width:100px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #ddd}
+.remove{position:absolute;top:4px;right:4px;background:#c62828;padding:5px 9px;font-size:12px}
+.submit{width:100%;margin-top:24px;background:#198754}
+.note{color:#667085;font-size:13px;line-height:1.5}
+.message{display:none;padding:12px;margin-top:15px;border-radius:7px;line-height:1.5;overflow-wrap:anywhere}
+.success{display:block;background:#e6f5ec;color:#176b3a}
+.error{display:block;background:#fdeaea;color:#a32121}
+.info{display:block;background:#eaf2fb;color:#193b68}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;padding:17px 5px;background:white;border-top:1px solid #ddd;z-index:1000}
+nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
+@media(max-width:480px){.container{padding:14px}.card{padding:17px}}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>Seller Dashboard</h1>
-    <p>List your products for customers</p>
+<h1>Seller Dashboard</h1>
+<p>List your products for customers</p>
 </header>
 
 <div class="container">
@@ -211,111 +51,117 @@ nav a {
 
 <form id="productForm">
 
-<label for="productName">Product Name</label>
-<input
-    type="text"
-    id="productName"
-    placeholder="Enter product name"
-    maxlength="150"
-    required
->
+<label>Product Name</label>
+<input type="text" id="productName" maxlength="150" required placeholder="Enter product name">
 
-<label for="productPrice">Product Price (₹)</label>
-<input
-    type="number"
-    id="productPrice"
-    min="1"
-    step="0.01"
-    placeholder="Enter price"
-    required
->
+<label>Product Price (₹)</label>
+<input type="number" id="productPrice" min="1" step="0.01" required placeholder="Enter price">
 
-<label for="productCategory">Category</label>
+<label>Category</label>
 <select id="productCategory" required>
-    <option value="">Select Category</option>
-    <option value="Mobiles">Mobiles</option>
-    <option value="Electronics">Electronics</option>
-    <option value="Laptops">Laptops</option>
-    <option value="Fashion">Fashion</option>
-    <option value="Home & Furniture">Home & Furniture</option>
-    <option value="Books">Books</option>
-    <option value="Vehicles">Vehicles</option>
-    <option value="Sports">Sports</option>
-    <option value="Beauty">Beauty</option>
-    <option value="Other">Other</option>
+<option value="">Select Category</option>
+<option>Mobiles</option>
+<option>Electronics</option>
+<option>Laptops</option>
+<option>Fashion</option>
+<option>Home & Furniture</option>
+<option>Books</option>
+<option>Vehicles</option>
+<option>Sports</option>
+<option>Beauty</option>
+<option>Other</option>
 </select>
 
-<label for="productCondition">Product Condition</label>
+<label>Subcategory</label>
+<select id="productSubcategory">
+<option value="">Select Subcategory</option>
+</select>
+
+<label>Brand</label>
+<input type="text" id="productBrand" maxlength="100" placeholder="Enter brand">
+
+<label>Model</label>
+<input type="text" id="productModel" maxlength="100" placeholder="Enter model">
+
+<label>Product Type</label>
+<select id="productType">
+<option value="">Select Product Type</option>
+<option>New Product</option>
+<option>Second Hand Product</option>
+<option>Refurbished Product</option>
+<option>Open Box Product</option>
+<option>Other</option>
+</select>
+
+<label>Product Condition</label>
 <select id="productCondition" required>
-    <option value="">Select Condition</option>
-    <option value="new">Brand New</option>
-    <option value="used">Second Hand</option>
+<option value="">Select Condition</option>
+<option value="new">Brand New</option>
+<option value="like_new">Like New</option>
+<option value="excellent">Excellent</option>
+<option value="good">Good</option>
+<option value="fair">Fair</option>
+<option value="refurbished">Refurbished</option>
+<option value="damaged">Damaged</option>
+<option value="for_parts">For Parts</option>
+<option value="non_working">Non-Working</option>
+<option value="open_box">Open Box</option>
 </select>
 
-<label for="productDescription">Product Description</label>
-<textarea
-    id="productDescription"
-    placeholder="Describe your product"
-    maxlength="5000"
-></textarea>
+<label>Warranty Status</label>
+<select id="warrantyStatus">
+<option value="">Select Warranty Status</option>
+<option value="manufacturer">Manufacturer Warranty</option>
+<option value="seller">Seller Warranty</option>
+<option value="expired">Warranty Expired</option>
+<option value="none">No Warranty</option>
+<option value="unknown">Unknown</option>
+</select>
 
-<label>Product Photos</label>
+<label>Bill Available?</label>
+<select id="billAvailable">
+<option value="false">No</option>
+<option value="true">Yes</option>
+</select>
+
+<label>Accessories Available?</label>
+<select id="accessoriesAvailable">
+<option value="false">No</option>
+<option value="true">Yes</option>
+</select>
+
+<label>Product Description</label>
+<textarea id="productDescription" maxlength="5000" placeholder="Describe your product"></textarea>
+
+<label>Product Photos (Maximum 6)</label>
 
 <div class="photo-buttons">
-
-<button
-    type="button"
-    id="galleryButton"
->
-    Choose from Gallery
-</button>
-
-<button
-    type="button"
-    id="cameraButton"
->
-    Take Photo with Camera
-</button>
-
+<button type="button" id="galleryButton">Choose from Gallery</button>
+<button type="button" id="cameraButton">Take Photo with Camera</button>
 </div>
 
-<input
-    type="file"
-    id="galleryInput"
-    accept="image/jpeg,image/png,image/webp"
-    multiple
-    hidden
->
-
-<input
-    type="file"
-    id="cameraInput"
-    accept="image/jpeg,image/png,image/webp"
-    capture="environment"
-    hidden
->
+<input type="file" id="galleryInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<input type="file" id="cameraInput" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
 
 <p class="note">
-    Select up to 5 product photos. Each photo must be 5 MB or smaller.
+Select up to 6 product photos. Each photo must be 5 MB or smaller.
 </p>
 
 <div class="preview" id="preview"></div>
 
 <div id="message" class="message" role="status" aria-live="polite"></div>
 
-<button type="submit" class="submit" id="submitButton">
-    Submit Product
-</button>
+<button type="submit" class="submit" id="submitButton">Submit Product</button>
 
 </form>
 </div>
 </div>
 
 <nav>
-    <a href="index.html">Home</a>
-    <a href="products.html">Products</a>
-    <a href="seller.html">Seller</a>
-    <a href="cart.html">Cart</a>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="seller.html">Seller</a>
+<a href="cart.html">Cart</a>
 </nav>
 
 <script type="module">
@@ -323,251 +169,153 @@ nav a {
 import { createClient } from
 'https://esm.sh/@supabase/supabase-js@2';
 
-/* SUPABASE CONNECTION */
-
 const SUPABASE_URL =
 "https://idbhxadgsqcjhiiuduli.supabase.co";
 
 const SUPABASE_KEY =
 "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
-/* STORAGE BUCKET NAME */
-
 const STORAGE_BUCKET = "product-images";
 
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-/* PAGE ELEMENTS */
+const form = document.getElementById("productForm");
+const galleryInput = document.getElementById("galleryInput");
+const cameraInput = document.getElementById("cameraInput");
+const galleryButton = document.getElementById("galleryButton");
+const cameraButton = document.getElementById("cameraButton");
+const preview = document.getElementById("preview");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
 
-const form =
-document.getElementById("productForm");
-
-const galleryInput =
-document.getElementById("galleryInput");
-
-const cameraInput =
-document.getElementById("cameraInput");
-
-const galleryButton =
-document.getElementById("galleryButton");
-
-const cameraButton =
-document.getElementById("cameraButton");
-
-const preview =
-document.getElementById("preview");
-
-const message =
-document.getElementById("message");
-
-const submitButton =
-document.getElementById("submitButton");
+const categorySelect = document.getElementById("productCategory");
+const subcategorySelect = document.getElementById("productSubcategory");
 
 let selectedFiles = [];
 
-const MAX_FILES = 5;
+const MAX_FILES = 6;
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
-/* SHOW MESSAGE */
+const subcategories = {
+"Mobiles": ["Smartphones","Feature Phones","Mobile Accessories","Tablets","Smartwatches"],
+"Electronics": ["Televisions","Cameras","Headphones","Speakers","Gaming","Accessories"],
+"Laptops": ["Windows Laptops","MacBooks","Chromebooks","Laptop Accessories","Desktop Computers"],
+"Fashion": ["Men Clothing","Women Clothing","Kids Clothing","Footwear","Bags","Watches"],
+"Home & Furniture": ["Furniture","Kitchen Appliances","Home Decor","Lighting","Bedding"],
+"Books": ["Academic Books","Fiction","Non-Fiction","Children Books","Comics"],
+"Vehicles": ["Cars","Motorcycles","Scooters","Bicycles","Vehicle Accessories"],
+"Sports": ["Fitness Equipment","Outdoor Sports","Indoor Games","Sports Accessories"],
+"Beauty": ["Skincare","Haircare","Makeup","Personal Care"],
+"Other": ["Other Products","Collectibles","Musical Instruments","Toys"]
+};
 
 function showMessage(text, type) {
-
     message.textContent = text;
-
     message.className = "message " + type;
-
 }
 
-/* OPEN GALLERY */
+categorySelect.addEventListener("change", function() {
+    const category = this.value;
+    subcategorySelect.innerHTML =
+        '<option value="">Select Subcategory</option>';
 
-galleryButton.addEventListener("click", function() {
-
-    galleryInput.click();
-
+    (subcategories[category] || []).forEach(item => {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        subcategorySelect.appendChild(option);
+    });
 });
 
-/* OPEN CAMERA */
-
-cameraButton.addEventListener("click", function() {
-
-    cameraInput.click();
-
-});
-
-/* ADD PHOTOS */
+galleryButton.addEventListener("click", () => galleryInput.click());
+cameraButton.addEventListener("click", () => cameraInput.click());
 
 function addPhotos(files) {
-
-    let rejected = [];
+    const rejected = [];
 
     for (const file of files) {
-
-        if (
-            ![
-                "image/jpeg",
-                "image/png",
-                "image/webp"
-            ].includes(file.type)
-        ) {
-
-            rejected.push(
-                file.name + ": Unsupported image format"
-            );
-
+        if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+            rejected.push(file.name + ": Unsupported image format");
             continue;
-
         }
 
         if (file.size > MAX_FILE_SIZE) {
-
-            rejected.push(
-                file.name + ": Image is larger than 5 MB"
-            );
-
+            rejected.push(file.name + ": Image is larger than 5 MB");
             continue;
-
         }
 
         if (selectedFiles.length >= MAX_FILES) {
-
-            rejected.push(
-                "Maximum 5 photos are allowed"
-            );
-
+            rejected.push("Maximum 6 photos are allowed");
             break;
-
         }
 
         selectedFiles.push(file);
-
     }
 
     showPreview();
 
-    if (rejected.length > 0) {
-
-        showMessage(
-            rejected.join(". "),
-            "error"
-        );
-
-    } else {
-
-        showMessage(
-            "Photos added successfully.",
-            "success"
-        );
-
+    if (rejected.length) {
+        showMessage(rejected.join(". "), "error");
+    } else if (selectedFiles.length) {
+        showMessage(selectedFiles.length + " photo(s) selected successfully.", "success");
     }
-
 }
 
-/* GALLERY CHANGE */
-
 galleryInput.addEventListener("change", function() {
-
     addPhotos(this.files);
-
     this.value = "";
-
 });
-
-/* CAMERA CHANGE */
 
 cameraInput.addEventListener("change", function() {
-
     addPhotos(this.files);
-
     this.value = "";
-
 });
 
-/* SHOW PHOTO PREVIEW */
-
 function showPreview() {
-
     preview.innerHTML = "";
 
     selectedFiles.forEach((file, index) => {
-
         const box = document.createElement("div");
-
         box.className = "photo-box";
 
         const img = document.createElement("img");
-
         const url = URL.createObjectURL(file);
-
         img.src = url;
-
         img.alt = "Product photo " + (index + 1);
 
-        img.onload = function() {
-
-            URL.revokeObjectURL(url);
-
-        };
+        img.onload = () => URL.revokeObjectURL(url);
 
         const remove = document.createElement("button");
-
         remove.type = "button";
-
         remove.className = "remove";
-
         remove.textContent = "X";
 
-        remove.setAttribute(
-            "aria-label",
-            "Remove photo " + (index + 1)
-        );
-
-        remove.onclick = function() {
-
+        remove.onclick = () => {
             selectedFiles.splice(index, 1);
-
             showPreview();
-
+            showMessage("Photo removed.", "info");
         };
 
         box.appendChild(img);
-
         box.appendChild(remove);
-
         preview.appendChild(box);
-
     });
-
 }
 
-/* UPLOAD PHOTOS TO SUPABASE */
-
 async function uploadPhotos(userId) {
-
-    const uploadedUrls = [];
-
-    const uploadedPaths = [];
+    const urls = [];
+    const paths = [];
 
     for (const file of selectedFiles) {
-
-        const extension =
-            file.name.split(".").pop().toLowerCase();
-
+        const extension = file.name.split(".").pop().toLowerCase();
         const safeExtension =
-            ["jpg", "jpeg", "png", "webp"].includes(extension)
-                ? extension
-                : "jpg";
+            ["jpg","jpeg","png","webp"].includes(extension)
+            ? extension : "jpg";
 
         const filePath =
-            userId + "/" +
-            crypto.randomUUID() +
-            "." +
-            safeExtension;
+            userId + "/" + crypto.randomUUID() + "." + safeExtension;
 
-        const { data, error } = await supabase
-            .storage
+        const { data, error } = await supabase.storage
             .from(STORAGE_BUCKET)
             .upload(filePath, file, {
                 cacheControl: "3600",
@@ -576,217 +324,127 @@ async function uploadPhotos(userId) {
             });
 
         if (error) {
-
-            throw new Error(
-                "Photo upload failed: " + error.message
-            );
-
+            throw new Error("Photo upload failed: " + error.message);
         }
 
-        uploadedPaths.push(data.path);
+        paths.push(data.path);
 
-        const { data: publicData } = supabase
-            .storage
+        const { data: publicData } = supabase.storage
             .from(STORAGE_BUCKET)
             .getPublicUrl(data.path);
 
-        uploadedUrls.push(publicData.publicUrl);
-
+        urls.push(publicData.publicUrl);
     }
 
-    return {
-        urls: uploadedUrls,
-        paths: uploadedPaths
-    };
-
+    return { urls, paths };
 }
 
-/* DELETE UPLOADED PHOTOS IF DATABASE INSERT FAILS */
-
 async function deleteUploadedPhotos(paths) {
+    if (!paths.length) return;
 
-    if (!paths || paths.length === 0) {
-        return;
-    }
-
-    const { error } = await supabase
-        .storage
+    const { error } = await supabase.storage
         .from(STORAGE_BUCKET)
         .remove(paths);
 
-    if (error) {
-        console.error(
-            "Uploaded photo cleanup failed:",
-            error
-        );
-    }
-
+    if (error) console.error("Photo cleanup failed:", error);
 }
 
-/* SUBMIT PRODUCT */
-
 form.addEventListener("submit", async function(event) {
-
     event.preventDefault();
 
     if (selectedFiles.length === 0) {
-
-        showMessage(
-            "Please add at least one product photo.",
-            "error"
-        );
-
+        showMessage("Please add at least one product photo.", "error");
         return;
-
     }
 
     if (selectedFiles.length > MAX_FILES) {
-
-        showMessage(
-            "Maximum 5 photos are allowed.",
-            "error"
-        );
-
+        showMessage("Maximum 6 photos are allowed.", "error");
         return;
-
     }
 
-    const name =
-        document.getElementById("productName")
-        .value.trim();
+    const name = document.getElementById("productName").value.trim();
+    const price = Number(document.getElementById("productPrice").value);
+    const category = categorySelect.value;
+    const subcategory = subcategorySelect.value;
+    const brand = document.getElementById("productBrand").value.trim();
+    const model = document.getElementById("productModel").value.trim();
+    const productType = document.getElementById("productType").value;
+    const condition = document.getElementById("productCondition").value;
+    const warranty = document.getElementById("warrantyStatus").value;
+    const bill = document.getElementById("billAvailable").value === "true";
+    const accessories = document.getElementById("accessoriesAvailable").value === "true";
+    const description = document.getElementById("productDescription").value.trim();
 
-    const price =
-        Number(document.getElementById("productPrice").value);
-
-    const category =
-        document.getElementById("productCategory").value;
-
-    const condition =
-        document.getElementById("productCondition").value;
-
-    const description =
-        document.getElementById("productDescription")
-        .value.trim();
-
-    if (
-        !name ||
-        !Number.isFinite(price) ||
-        price <= 0 ||
-        !category ||
-        !["new", "used"].includes(condition)
-    ) {
-
-        showMessage(
-            "Please enter valid product information.",
-            "error"
-        );
-
+    if (!name || !Number.isFinite(price) || price <= 0 ||
+        !category || !condition) {
+        showMessage("Please enter valid product information.", "error");
         return;
-
     }
 
     submitButton.disabled = true;
-
     submitButton.textContent = "Submitting...";
-
     galleryButton.disabled = true;
-
     cameraButton.disabled = true;
-
-    showMessage(
-        "Checking your login...",
-        "info"
-    );
 
     let uploadedPaths = [];
 
     try {
+        showMessage("Checking your login...", "info");
 
-        /* CHECK LOGIN */
-
-        const {
-            data: userData,
-            error: userError
-        } = await supabase.auth.getUser();
+        const { data: userData, error: userError } =
+            await supabase.auth.getUser();
 
         if (userError || !userData.user) {
+            showMessage("Please login before submitting a product.", "error");
 
-            showMessage(
-                "Please login before submitting a product.",
-                "error"
-            );
-
-            setTimeout(function() {
-
+            setTimeout(() => {
                 window.location.href = "login.html";
-
             }, 1500);
 
             return;
-
         }
 
         const userId = userData.user.id;
 
-        /* UPLOAD PHOTOS */
+        showMessage("Uploading product photos...", "info");
 
-        showMessage(
-            "Uploading product photos...",
-            "info"
-        );
-
-        const uploadResult =
-            await uploadPhotos(userId);
-
+        const uploadResult = await uploadPhotos(userId);
         uploadedPaths = uploadResult.paths;
 
-        /* SAVE PRODUCT IN DATABASE */
-
-        showMessage(
-            "Saving product information...",
-            "info"
-        );
+        showMessage("Saving product information...", "info");
 
         const { error: insertError } = await supabase
             .from("products")
             .insert({
-
                 seller_id: userId,
-
-                name: name,
-
-                price: price,
-
-                category: category,
-
-                condition: condition,
-
-                description: description,
-
+                name,
+                price,
+                category,
+                subcategory: subcategory || null,
+                brand: brand || null,
+                model: model || null,
+                product_type: productType || null,
+                condition,
+                warranty_status: warranty || null,
+                bill_available: bill,
+                accessories_available: accessories,
+                description,
                 image_url: uploadResult.urls[0],
-
+                image_urls: uploadResult.urls,
                 status: "pending"
-
             });
 
         if (insertError) {
-
             await deleteUploadedPhotos(uploadedPaths);
-
-            throw new Error(
-                "Product save failed: " +
-                insertError.message
-            );
-
+            uploadedPaths = [];
+            throw new Error("Product save failed: " + insertError.message);
         }
 
-        /* SUCCESS */
-
         form.reset();
-
         selectedFiles = [];
-
         preview.innerHTML = "";
+        subcategorySelect.innerHTML =
+            '<option value="">Select Subcategory</option>';
 
         showMessage(
             "Your product has been submitted successfully! It is waiting for Admin approval.",
@@ -794,27 +452,15 @@ form.addEventListener("submit", async function(event) {
         );
 
     } catch (error) {
-
         console.error("Product submission error:", error);
-
-        showMessage(
-            error.message ||
-            "Something went wrong. Please try again.",
-            "error"
-        );
+        showMessage(error.message || "Something went wrong. Please try again.", "error");
 
     } finally {
-
         submitButton.disabled = false;
-
         submitButton.textContent = "Submit Product";
-
         galleryButton.disabled = false;
-
         cameraButton.disabled = false;
-
     }
-
 });
 
 </script>
