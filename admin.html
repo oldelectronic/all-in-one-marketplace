@@ -1,57 +1,348 @@
--- Create admin users table
-CREATE TABLE IF NOT EXISTS public.admin_users (
-    user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-    created_at TIMESTAMPTZ DEFAULT NOW()
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Marketplace</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f4f6fa;
+  color:#17243b;
+}
+header{
+  background:#101d35;
+  color:white;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+header h2{font-size:21px}
+button{
+  border:0;
+  padding:11px 16px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.logout{background:#d6b36a;color:#17243b}
+.container{max-width:1100px;margin:25px auto;padding:0 15px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  margin-bottom:25px;
+}
+.stat{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 2px 10px #0000000c;
+}
+.stat h3{font-size:14px;color:#667085;margin-bottom:10px}
+.stat p{font-size:27px;font-weight:bold}
+.section-title{margin:25px 0 15px}
+.product{
+  background:white;
+  border-radius:10px;
+  padding:15px;
+  margin-bottom:15px;
+  display:flex;
+  gap:15px;
+  box-shadow:0 2px 10px #0000000c;
+}
+.product img{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border-radius:8px;
+  background:#eee;
+}
+.details{flex:1;min-width:0}
+.details h3{margin-bottom:8px;overflow-wrap:anywhere}
+.details p{font-size:14px;color:#596579;margin:5px 0;overflow-wrap:anywhere}
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:5px;
+  background:#fff0cf;
+  color:#805800;
+  font-size:12px;
+  margin:5px 0;
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.approve{background:#16834a;color:white}
+.reject{background:#c93636;color:white}
+.refresh{background:#172b4d;color:white}
+.status-active{background:#dcf5e5;color:#16713d}
+.status-rejected{background:#ffe1e1;color:#a32626}
+.message{
+  background:white;
+  padding:20px;
+  border-radius:8px;
+  margin:15px 0;
+  line-height:1.6;
+}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.tabs button{background:#e3e8f0;color:#17243b}
+.tabs button.selected{background:#172b4d;color:white}
+@media(max-width:550px){
+  .product{flex-direction:column}
+  .product img{width:100%;height:190px}
+  header h2{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Marketplace Admin</h2>
+  <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<div class="container">
+
+  <div id="message" class="message">Checking admin access...</div>
+
+  <div id="dashboard" style="display:none">
+
+    <div class="stats">
+      <div class="stat">
+        <h3>Total Products</h3>
+        <p id="totalCount">0</p>
+      </div>
+      <div class="stat">
+        <h3>Pending</h3>
+        <p id="pendingCount">0</p>
+      </div>
+      <div class="stat">
+        <h3>Approved</h3>
+        <p id="activeCount">0</p>
+      </div>
+      <div class="stat">
+        <h3>Rejected</h3>
+        <p id="rejectedCount">0</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Product Management</h2>
+
+    <div class="tabs">
+      <button class="selected" data-filter="pending">Pending</button>
+      <button data-filter="active">Approved</button>
+      <button data-filter="rejected">Rejected</button>
+      <button data-filter="all">All Products</button>
+      <button class="refresh" id="refreshBtn">Refresh</button>
+    </div>
+
+    <div id="productList"></div>
+
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://idbhxadgsqcjhiiuduli.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
--- Enable Row Level Security
-ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
+const message = document.getElementById("message");
+const dashboard = document.getElementById("dashboard");
+const productList = document.getElementById("productList");
 
--- Admin can verify their own account
-DROP POLICY IF EXISTS "Admins can view own record"
-ON public.admin_users;
+let allProducts = [];
+let currentFilter = "pending";
 
-CREATE POLICY "Admins can view own record"
-ON public.admin_users
-FOR SELECT
-TO authenticated
-USING (user_id = auth.uid());
+function showMessage(text){
+  message.style.display = "block";
+  message.textContent = text;
+}
 
--- Allow admins to view all products
-DROP POLICY IF EXISTS "Admins can view all products"
-ON public.products;
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
 
-CREATE POLICY "Admins can view all products"
-ON public.products
-FOR SELECT
-TO authenticated
-USING (
-    EXISTS (
-        SELECT 1
-        FROM public.admin_users
-        WHERE user_id = auth.uid()
-    )
-);
+async function checkAdmin(){
 
--- Allow admins to approve or reject products
-DROP POLICY IF EXISTS "Admins can update products"
-ON public.products;
+  const {data:{user},error} = await db.auth.getUser();
 
-CREATE POLICY "Admins can update products"
-ON public.products
-FOR UPDATE
-TO authenticated
-USING (
-    EXISTS (
-        SELECT 1
-        FROM public.admin_users
-        WHERE user_id = auth.uid()
-    )
-)
-WITH CHECK (
-    EXISTS (
-        SELECT 1
-        FROM public.admin_users
-        WHERE user_id = auth.uid()
-    )
-);
+  if(error || !user){
+    window.location.href = "login.html";
+    return;
+  }
+
+  const {data:admin,error:adminError} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(adminError){
+    showMessage("Admin verification failed: " + adminError.message);
+    return;
+  }
+
+  if(!admin){
+    showMessage("Access denied. Your account is not registered as an admin.");
+    return;
+  }
+
+  message.style.display = "none";
+  dashboard.style.display = "block";
+
+  await loadProducts();
+}
+
+async function loadProducts(){
+
+  productList.innerHTML = '<div class="message">Loading products...</div>';
+
+  const {data,error} = await db
+    .from("products")
+    .select("id,name,description,price,condition,image_url,category,status,seller_id,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    productList.innerHTML =
+      '<div class="message">Could not load products: ' +
+      escapeHTML(error.message) + '</div>';
+    return;
+  }
+
+  allProducts = data || [];
+
+  document.getElementById("totalCount").textContent = allProducts.length;
+  document.getElementById("pendingCount").textContent =
+    allProducts.filter(p => p.status === "pending").length;
+  document.getElementById("activeCount").textContent =
+    allProducts.filter(p => p.status === "active").length;
+  document.getElementById("rejectedCount").textContent =
+    allProducts.filter(p => p.status === "rejected").length;
+
+  renderProducts();
+}
+
+function renderProducts(){
+
+  const products = currentFilter === "all"
+    ? allProducts
+    : allProducts.filter(p => p.status === currentFilter);
+
+  if(products.length === 0){
+    productList.innerHTML =
+      '<div class="message">No products found in this section.</div>';
+    return;
+  }
+
+  productList.innerHTML = products.map(p => {
+
+    const statusClass = p.status === "active"
+      ? "status-active"
+      : p.status === "rejected"
+      ? "status-rejected"
+      : "";
+
+    const image = p.image_url
+      ? escapeHTML(p.image_url)
+      : "";
+
+    return `
+      <div class="product">
+        <img src="${image}" alt="Product"
+          onerror="this.style.display='none'">
+
+        <div class="details">
+          <h3>${escapeHTML(p.name)}</h3>
+
+          <p><strong>Price:</strong> ₹${escapeHTML(p.price)}</p>
+          <p><strong>Category:</strong> ${escapeHTML(p.category)}</p>
+          <p><strong>Condition:</strong> ${escapeHTML(p.condition)}</p>
+          <p><strong>Description:</strong> ${escapeHTML(p.description)}</p>
+          <p><strong>Seller ID:</strong> ${escapeHTML(p.seller_id)}</p>
+
+          <span class="badge ${statusClass}">
+            ${escapeHTML(p.status)}
+          </span>
+
+          <div class="actions">
+            ${p.status !== "active" ? `
+              <button class="approve"
+                onclick="updateStatus(${Number(p.id)},'active')">
+                Approve
+              </button>` : ""}
+
+            ${p.status !== "rejected" ? `
+              <button class="reject"
+                onclick="updateStatus(${Number(p.id)},'rejected')">
+                Reject
+              </button>` : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function updateStatus(id,status){
+
+  const action = status === "active" ? "approve" : "reject";
+
+  if(!confirm("Are you sure you want to " + action + " this product?")){
+    return;
+  }
+
+  const {error} = await db
+    .from("products")
+    .update({status:status})
+    .eq("id",id);
+
+  if(error){
+    alert("Update failed: " + error.message);
+    return;
+  }
+
+  alert("Product " + action + "d successfully!");
+  await loadProducts();
+}
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.addEventListener("click",() => {
+    currentFilter = button.dataset.filter;
+
+    document.querySelectorAll("[data-filter]").forEach(btn =>
+      btn.classList.remove("selected")
+    );
+
+    button.classList.add("selected");
+    renderProducts();
+  });
+});
+
+document.getElementById("refreshBtn").addEventListener("click",loadProducts);
+
+document.getElementById("logoutBtn").addEventListener("click",async () => {
+  await db.auth.signOut();
+  window.location.href = "login.html";
+});
+
+checkAdmin();
+</script>
+
+</body>
+</html>
