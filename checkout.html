@@ -64,7 +64,8 @@ header h1{margin-bottom:8px;}
 }
 
 .form-group input,
-.form-group textarea{
+.form-group textarea,
+.form-group select{
     width:100%;
     padding:13px;
     border:1px solid #d5dce8;
@@ -72,10 +73,12 @@ header h1{margin-bottom:8px;}
     font-size:15px;
     outline:none;
     background:white;
+    color:#202b3c;
 }
 
 .form-group input:focus,
-.form-group textarea:focus{
+.form-group textarea:focus,
+.form-group select:focus{
     border-color:#1769aa;
 }
 
@@ -340,7 +343,9 @@ footer p{margin-top:8px;}
     <div id="emptyCart" class="card empty" style="display:none">
         <h2>Your Cart is Empty</h2>
         <p>Please add products before checkout.</p>
-        <button onclick="location.href='products.html'">
+
+        <button type="button"
+        onclick="location.href='products.html'">
             Continue Shopping
         </button>
     </div>
@@ -372,6 +377,7 @@ footer p{margin-top:8px;}
                             required maxlength="10"
                             pattern="[6-9][0-9]{9}"
                             inputmode="numeric"
+                            autocomplete="tel"
                             placeholder="10 digit mobile number">
                         </div>
 
@@ -379,6 +385,7 @@ footer p{margin-top:8px;}
                             <label for="email">Email Address</label>
                             <input type="email" id="email"
                             maxlength="150"
+                            autocomplete="email"
                             placeholder="Enter email address">
                         </div>
 
@@ -388,6 +395,7 @@ footer p{margin-top:8px;}
                         <label for="address">Full Address *</label>
                         <textarea id="address"
                         required maxlength="500"
+                        autocomplete="street-address"
                         placeholder="House number, street, area"></textarea>
                     </div>
 
@@ -397,14 +405,67 @@ footer p{margin-top:8px;}
                             <label for="city">City *</label>
                             <input type="text" id="city"
                             required maxlength="100"
+                            autocomplete="address-level2"
                             placeholder="Enter city">
                         </div>
 
+                        <!-- STATE DROPDOWN -->
+
                         <div class="form-group">
-                            <label for="state">State *</label>
-                            <input type="text" id="state"
-                            required maxlength="100"
-                            placeholder="Enter state">
+                            <label for="state">State / Union Territory *</label>
+
+                            <select id="state" required
+                            autocomplete="address-level1">
+
+                                <option value="">Select State</option>
+
+                                <optgroup label="States">
+
+                                    <option>Andhra Pradesh</option>
+                                    <option>Arunachal Pradesh</option>
+                                    <option>Assam</option>
+                                    <option>Bihar</option>
+                                    <option>Chhattisgarh</option>
+                                    <option>Goa</option>
+                                    <option>Gujarat</option>
+                                    <option>Haryana</option>
+                                    <option>Himachal Pradesh</option>
+                                    <option>Jharkhand</option>
+                                    <option>Karnataka</option>
+                                    <option>Kerala</option>
+                                    <option>Madhya Pradesh</option>
+                                    <option>Maharashtra</option>
+                                    <option>Manipur</option>
+                                    <option>Meghalaya</option>
+                                    <option>Mizoram</option>
+                                    <option>Nagaland</option>
+                                    <option>Odisha</option>
+                                    <option>Punjab</option>
+                                    <option>Rajasthan</option>
+                                    <option>Sikkim</option>
+                                    <option>Tamil Nadu</option>
+                                    <option>Telangana</option>
+                                    <option>Tripura</option>
+                                    <option>Uttar Pradesh</option>
+                                    <option>Uttarakhand</option>
+                                    <option>West Bengal</option>
+
+                                </optgroup>
+
+                                <optgroup label="Union Territories">
+
+                                    <option>Andaman and Nicobar Islands</option>
+                                    <option>Chandigarh</option>
+                                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                                    <option>Delhi</option>
+                                    <option>Jammu and Kashmir</option>
+                                    <option>Ladakh</option>
+                                    <option>Lakshadweep</option>
+                                    <option>Puducherry</option>
+
+                                </optgroup>
+
+                            </select>
                         </div>
 
                     </div>
@@ -415,6 +476,7 @@ footer p{margin-top:8px;}
                         required maxlength="6"
                         pattern="[1-9][0-9]{5}"
                         inputmode="numeric"
+                        autocomplete="postal-code"
                         placeholder="6 digit PIN code">
                     </div>
 
@@ -531,13 +593,15 @@ footer p{margin-top:8px;}
             ऑर्डर की आगे की जानकारी के लिए अपने ऑर्डर विवरण देखें।
         </p>
 
-        <button onclick="location.href='products.html'">
+        <button type="button"
+        onclick="location.href='products.html'">
             Continue Shopping
         </button>
 
         <br>
 
-        <button onclick="location.href='index.html'">
+        <button type="button"
+        onclick="location.href='index.html'">
             Go to Home
         </button>
 
@@ -575,6 +639,8 @@ const supabase = createClient(
     SUPABASE_KEY
 );
 
+/* GET CART */
+
 function getCart(){
 
     try{
@@ -592,17 +658,23 @@ function getCart(){
     }
 }
 
+/* PRICE FORMAT */
+
 function formatPrice(amount){
 
     return "₹" + Number(amount).toLocaleString("en-IN");
 
 }
 
+/* MESSAGE */
+
 function showMessage(message){
 
     alert(message);
 
 }
+
+/* LOAD CHECKOUT */
 
 function loadCheckout(){
 
@@ -617,6 +689,7 @@ function loadCheckout(){
         form.style.display = "none";
 
         return;
+
     }
 
     emptyCart.style.display = "none";
@@ -630,15 +703,15 @@ function loadCheckout(){
 
     cart.forEach(product => {
 
-        const price = Math.max(
-            0,
-            Number(product.price) || 0
+        const price = Number(product.price);
+
+        const quantity = Math.floor(
+            Number(product.quantity) || 1
         );
 
-        const quantity = Math.max(
-            1,
-            Math.floor(Number(product.quantity) || 1)
-        );
+        if(!Number.isFinite(price) || price < 0){
+            return;
+        }
 
         total += price * quantity;
 
@@ -651,9 +724,7 @@ function loadCheckout(){
         image.alt = product.name || "Product";
 
         image.onerror = function(){
-
             image.style.display = "none";
-
         };
 
         const info = document.createElement("div");
@@ -687,7 +758,6 @@ function loadCheckout(){
 
 }
 
-
 /* PLACE ORDER */
 
 document.getElementById("checkoutForm")
@@ -699,7 +769,8 @@ document.getElementById("checkoutForm")
         return;
     }
 
-    const button = document.getElementById("placeOrderButton");
+    const button =
+        document.getElementById("placeOrderButton");
 
     const cart = getCart();
 
@@ -766,9 +837,7 @@ document.getElementById("checkoutForm")
             await supabase.auth.getSession();
 
         if(sessionError){
-
             throw sessionError;
-
         }
 
         if(!sessionData.session){
@@ -799,7 +868,7 @@ document.getElementById("checkoutForm")
                 document.getElementById("city").value.trim(),
 
             p_state:
-                document.getElementById("state").value.trim(),
+                document.getElementById("state").value,
 
             p_pincode:
                 document.getElementById("pincode").value.trim(),
@@ -817,27 +886,22 @@ document.getElementById("checkoutForm")
             );
 
         if(error){
-
             throw error;
-
         }
 
         if(!orderId){
-
             throw new Error("Order ID was not returned.");
-
         }
 
-        /*
-        Order successfully saved.
-        Now clear cart and show confirmation.
-        */
+        /* ORDER SUCCESS */
 
         localStorage.removeItem("shoppingCart");
 
-        document.getElementById("checkoutForm").style.display = "none";
+        document.getElementById("checkoutForm").style.display =
+            "none";
 
-        document.getElementById("emptyCart").style.display = "none";
+        document.getElementById("emptyCart").style.display =
+            "none";
 
         document.getElementById("confirmedOrderId").textContent =
             "#" + orderId;
@@ -868,6 +932,8 @@ document.getElementById("checkoutForm")
     }
 
 });
+
+/* START */
 
 loadCheckout();
 
