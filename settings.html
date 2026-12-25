@@ -7,7 +7,6 @@
 <title>Account Settings | All In One Market</title>
 
 <style>
-
 *{
  margin:0;
  padding:0;
@@ -30,18 +29,26 @@ body{
 }
 
 .header-inner{
- max-width:1200px;
+ max-width:1100px;
  margin:auto;
  display:flex;
+ justify-content:space-between;
  align-items:center;
  gap:15px;
 }
 
+.logo{
+ font-size:21px;
+ font-weight:bold;
+}
+
+/* RIGHT SIDE MENU BUTTON */
+
 .menu-button{
- width:42px;
- height:42px;
+ width:43px;
+ height:43px;
  background:transparent;
- border:1px solid rgba(255,255,255,.3);
+ border:1px solid rgba(255,255,255,.35);
  border-radius:7px;
  display:flex;
  flex-direction:column;
@@ -57,11 +64,6 @@ body{
  height:2px;
  background:white;
  border-radius:3px;
-}
-
-.logo{
- font-size:21px;
- font-weight:bold;
 }
 
 /* SIDE MENU */
@@ -81,19 +83,19 @@ body{
 .side-menu{
  position:fixed;
  top:0;
- left:-290px;
+ right:-290px;
  width:270px;
  max-width:80%;
  height:100%;
  background:white;
  z-index:1101;
- box-shadow:3px 0 15px rgba(0,0,0,.15);
- transition:left .25s ease;
+ box-shadow:-3px 0 15px rgba(0,0,0,.15);
+ transition:right .25s ease;
  overflow-y:auto;
 }
 
 .side-menu.open{
- left:0;
+ right:0;
 }
 
 .menu-header{
@@ -114,6 +116,8 @@ body{
  color:white;
  font-size:27px;
  padding:0 5px;
+ border:0;
+ cursor:pointer;
 }
 
 .menu-links{
@@ -140,208 +144,142 @@ body{
 .page-heading{
  background:#173d70;
  color:white;
- padding:35px 5%;
+ padding:32px 5%;
 }
 
 .page-heading-inner{
- max-width:1200px;
+ max-width:1100px;
  margin:auto;
 }
 
 .page-heading h1{
- font-size:29px;
- margin-bottom:10px;
+ font-size:27px;
+ margin-bottom:9px;
 }
 
 .page-heading p{
  color:#dbe5f5;
  font-size:14px;
- line-height:1.5;
+ line-height:1.6;
 }
 
-/* MAIN LAYOUT */
+/* MAIN CONTENT */
 
-.dashboard{
- max-width:1200px;
- margin:30px auto;
- padding:0 20px;
- display:grid;
- grid-template-columns:265px 1fr;
- gap:25px;
-}
-
-/* SIDEBAR */
-
-.sidebar{
- background:white;
- border:1px solid #e5eaf2;
- border-radius:9px;
- padding:20px;
- height:fit-content;
-}
-
-.sidebar-title{
- font-size:17px;
- font-weight:bold;
- color:#102a56;
- margin-bottom:18px;
-}
-
-.sidebar a{
- display:flex;
- align-items:center;
- gap:12px;
- padding:13px 12px;
- margin-bottom:5px;
- text-decoration:none;
- color:#475467;
- font-size:14px;
- border-radius:6px;
- transition:.2s;
-}
-
-.sidebar a:hover,
-.sidebar a.active{
- background:#edf3fb;
- color:#1769aa;
-}
-
-.sidebar a.active{
- font-weight:bold;
- border-left:3px solid #f5b544;
-}
-
-.sidebar .logout{
- color:#c0392b;
- border-top:1px solid #edf0f5;
- margin-top:12px;
- padding-top:18px;
-}
-
-/* CONTENT */
-
-.content{
- min-width:0;
+.container{
+ max-width:900px;
+ margin:28px auto;
+ padding:0 16px;
 }
 
 .welcome-card{
  background:white;
  border:1px solid #e5eaf2;
- border-radius:9px;
- padding:25px;
+ border-radius:10px;
+ padding:23px;
  margin-bottom:22px;
 }
 
 .welcome-card h2{
  color:#102a56;
- font-size:21px;
- margin-bottom:9px;
-}
-
-.welcome-card p{
- color:#667085;
- line-height:1.6;
- font-size:14px;
-}
-
-/* QUICK CARDS */
-
-.quick-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:17px;
- margin-bottom:25px;
-}
-
-.quick-card{
- background:white;
- border:1px solid #e5eaf2;
- border-radius:9px;
- padding:22px;
- transition:.2s;
-}
-
-.quick-card:hover{
- border-color:#1769aa;
- transform:translateY(-2px);
-}
-
-.quick-card h3{
- color:#102a56;
- font-size:17px;
+ font-size:20px;
  margin-bottom:10px;
 }
 
-.quick-card p{
- color:#667085;
- font-size:13px;
- line-height:1.6;
- margin-bottom:17px;
-}
-
-.quick-card a{
- display:inline-block;
- background:#1769aa;
- color:white;
- padding:10px 17px;
- border-radius:5px;
- text-decoration:none;
- font-size:13px;
-}
-
-/* SECTION CARDS */
-
-.section-card{
- background:white;
- border:1px solid #e5eaf2;
- border-radius:9px;
- padding:24px;
- margin-bottom:20px;
- scroll-margin-top:20px;
-}
-
-.section-card h2{
- color:#102a56;
- font-size:19px;
- margin-bottom:12px;
-}
-
-.section-card p{
+.welcome-card p{
  color:#667085;
  font-size:14px;
  line-height:1.7;
 }
 
-.section-action{
+/* SETTINGS SECTION */
+
+.settings-heading{
+ color:#102a56;
+ font-size:18px;
+ margin:25px 0 13px;
+}
+
+.settings-list{
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.setting-card{
+ background:white;
+ border:1px solid #e5eaf2;
+ border-radius:9px;
+ padding:19px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ transition:.2s;
+}
+
+.setting-card:hover{
+ border-color:#c49a45;
+ box-shadow:0 3px 12px rgba(16,42,86,.06);
+}
+
+.setting-info{
+ min-width:0;
+ flex:1;
+}
+
+.setting-info h3{
+ color:#102a56;
+ font-size:16px;
+ margin-bottom:7px;
+}
+
+.setting-info p{
+ color:#667085;
+ font-size:13px;
+ line-height:1.6;
+}
+
+.setting-button{
  display:inline-block;
- margin-top:16px;
- padding:10px 17px;
+ flex-shrink:0;
  background:#1769aa;
  color:white;
- text-decoration:none;
+ padding:10px 15px;
  border-radius:5px;
- font-size:13px;
+ text-decoration:none;
+ font-size:12px;
+ font-weight:bold;
 }
 
-.empty-state{
- background:#f7f9fc;
- border:1px dashed #cbd5e1;
- padding:22px;
- border-radius:7px;
- margin-top:15px;
+.setting-button:hover{
+ background:#102a56;
 }
 
-.empty-state strong{
- display:block;
- color:#344054;
- margin-bottom:8px;
- font-size:14px;
+.setting-button.gold{
+ background:#b68a35;
+}
+
+.setting-button.danger{
+ background:#c0392b;
 }
 
 .status-note{
- margin-top:12px;
  color:#9a6700!important;
+ margin-top:8px;
  font-size:12px!important;
+}
+
+/* HISTORY INFORMATION */
+
+.history-box{
+ background:#f7f9fc;
+ border:1px dashed #cbd5e1;
+ border-radius:7px;
+ padding:13px;
+ margin-top:12px;
+ color:#475467;
+ font-size:13px;
+ line-height:1.6;
 }
 
 /* FOOTER */
@@ -350,7 +288,7 @@ footer{
  background:#102a56;
  color:white;
  text-align:center;
- padding:28px 15px;
+ padding:27px 15px;
  margin-top:35px;
 }
 
@@ -360,7 +298,7 @@ footer p{
  margin-top:8px;
 }
 
-/* BOTTOM NAVIGATION */
+/* FIXED BOTTOM NAVIGATION */
 
 .bottom-nav{
  position:fixed;
@@ -405,57 +343,55 @@ footer p{
  color:#c49a45;
 }
 
-/* RESPONSIVE */
+/* MOBILE */
 
-@media(max-width:750px){
+@media(max-width:550px){
 
- .dashboard{
-  grid-template-columns:1fr;
-  margin-top:18px;
-  padding:0 13px;
+ .header{
+  padding:13px 4%;
  }
-
- .sidebar{
-  padding:14px;
- }
-
- .sidebar-links{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:4px;
- }
-
- .sidebar a{
-  font-size:12px;
-  padding:11px 8px;
- }
-
- .quick-grid{
-  grid-template-columns:1fr;
- }
-
- .page-heading h1{
-  font-size:24px;
- }
-
- .page-heading{
-  padding:28px 5%;
- }
-
- .welcome-card{
-  padding:19px;
- }
-
- .section-card{
-  padding:19px;
- }
-
-}
-
-@media(max-width:380px){
 
  .logo{
   font-size:18px;
+ }
+
+ .page-heading{
+  padding:26px 5%;
+ }
+
+ .page-heading h1{
+  font-size:23px;
+ }
+
+ .container{
+  margin:18px auto;
+  padding:0 11px;
+ }
+
+ .welcome-card{
+  padding:18px;
+ }
+
+ .setting-card{
+  padding:15px 13px;
+  gap:9px;
+ }
+
+ .setting-info h3{
+  font-size:14px;
+ }
+
+ .setting-info p{
+  font-size:12px;
+ }
+
+ .setting-button{
+  padding:9px 10px;
+  font-size:11px;
+ }
+
+ .bottom-nav{
+  height:72px;
  }
 
  .bottom-nav a{
@@ -469,6 +405,18 @@ footer p{
 
 }
 
+@media(max-width:350px){
+
+ .setting-card{
+  align-items:flex-start;
+  flex-direction:column;
+ }
+
+ .setting-button{
+  margin-top:5px;
+ }
+
+}
 </style>
 </head>
 
@@ -480,6 +428,10 @@ footer p{
 
  <div class="header-inner">
 
+  <div class="logo">ALL IN ONE MARKET</div>
+
+  <!-- RIGHT SIDE HAMBURGER -->
+
   <button class="menu-button"
    onclick="openMenu()"
    aria-label="Open menu">
@@ -490,16 +442,12 @@ footer p{
 
   </button>
 
-  <div class="logo">
-   ALL IN ONE MARKET
-  </div>
-
  </div>
 
 </header>
 
 
-<!-- HAMBURGER MENU -->
+<!-- RIGHT SIDE MENU -->
 
 <div class="menu-overlay"
  id="menuOverlay"
@@ -513,28 +461,19 @@ footer p{
   <h2>All In One Market</h2>
 
   <button class="close-menu"
-   onclick="closeMenu()">
-   ×
-  </button>
+   onclick="closeMenu()">×</button>
 
  </div>
 
  <div class="menu-links">
 
   <a href="index.html">Home</a>
-
   <a href="products.html">All Products</a>
-
   <a href="customer.html">Customer Dashboard</a>
-
   <a href="seller.html">Seller Dashboard</a>
-
   <a href="cart.html">Shopping Cart</a>
-
   <a href="profile.html">My Profile</a>
-
   <a href="settings.html">Account Settings</a>
-
   <a href="login.html">Login / Sign Up</a>
 
  </div>
@@ -559,71 +498,33 @@ footer p{
 </section>
 
 
-<!-- DASHBOARD -->
-
-<main class="dashboard">
-
-
-<!-- SIDEBAR -->
-
-<aside class="sidebar">
-
- <div class="sidebar-title">
-  MY ACCOUNT
- </div>
-
- <nav class="sidebar-links">
-
-  <a href="profile.html">My Profile</a>
-
-  <a href="profile.html">Edit Profile</a>
-
-  <a href="#purchase-history">Purchase History</a>
-
-  <a href="#selling-history">Selling History</a>
-
-  <a href="customer.html">My Orders</a>
-
-  <a href="customer.html">My Wishlist</a>
-
-  <a href="cart.html">My Cart</a>
-
-  <a href="#addresses">Saved Addresses</a>
-
-  <a href="#account-security">Account Security</a>
-
-  <a href="#privacy">Privacy Settings</a>
-
-  <a href="login.html" class="logout">Logout</a>
-
- </nav>
-
-</aside>
-
-
 <!-- MAIN CONTENT -->
 
-<section class="content">
+<main class="container">
+
+ <div class="welcome-card">
+
+  <h2>Welcome to Your Account</h2>
+
+  <p>
+   Manage your marketplace account from one place.
+   View your profile, track purchases, manage selling
+   activities and control your account preferences.
+  </p>
+
+ </div>
 
 
-<div class="welcome-card">
+<h2 class="settings-heading">MY ACCOUNT</h2>
 
- <h2>Welcome to Your Account</h2>
-
- <p>
-  Manage your marketplace account from one place.
-  View your profile, track purchases, manage selling
-  activities and control your account preferences.
- </p>
-
-</div>
+<div class="settings-list">
 
 
-<!-- QUICK ACCESS -->
+<!-- PROFILE -->
 
-<div class="quick-grid">
+<div class="setting-card">
 
- <div class="quick-card">
+ <div class="setting-info">
 
   <h3>My Profile</h3>
 
@@ -631,105 +532,85 @@ footer p{
    View and update your personal information and profile picture.
   </p>
 
-  <a href="profile.html">Manage Profile</a>
-
  </div>
 
+ <a href="profile.html" class="setting-button">
+  Manage Profile
+ </a>
 
- <div class="quick-card">
+</div>
 
-  <h3>Purchase History</h3>
+
+<!-- EDIT PROFILE -->
+
+<div class="setting-card">
+
+ <div class="setting-info">
+
+  <h3>Edit Profile</h3>
 
   <p>
-   View products you have purchased and your order history.
+   Update your name, contact information and profile details.
   </p>
-
-  <a href="#purchase-history">View History</a>
 
  </div>
 
-
- <div class="quick-card">
-
-  <h3>Selling History</h3>
-
-  <p>
-   Keep track of products you have listed and sold.
-  </p>
-
-  <a href="#selling-history">View History</a>
-
- </div>
-
-
- <div class="quick-card">
-
-  <h3>My Cart</h3>
-
-  <p>
-   Review products added to your shopping cart.
-  </p>
-
-  <a href="cart.html">Open Cart</a>
-
- </div>
+ <a href="profile.html" class="setting-button">
+  Edit Profile
+ </a>
 
 </div>
 
 
 <!-- PURCHASE HISTORY -->
 
-<div class="section-card" id="purchase-history">
+<div class="setting-card" id="purchase-history">
 
- <h2>My Purchase History</h2>
+ <div class="setting-info">
 
- <p>
-  Your purchased products, order dates, payment details
-  and delivery status will appear here.
- </p>
+  <h3>Purchase History</h3>
 
- <div class="empty-state">
+  <p>
+   View products you have purchased, order dates and delivery status.
+  </p>
 
-  <strong>Purchase History</strong>
+  <div class="history-box">
+   No purchase records are available yet.
+  </div>
 
-  No purchase records are available yet.
+  <p class="status-note">
+   Purchase history display requires order history integration.
+  </p>
 
  </div>
 
- <p class="status-note">
-  Purchase history will become available after
-  order management and database integration.
- </p>
+ <a href="customer.html" class="setting-button">
+  View History
+ </a>
 
 </div>
 
 
 <!-- SELLING HISTORY -->
 
-<div class="section-card" id="selling-history">
+<div class="setting-card" id="selling-history">
 
- <h2>My Selling History</h2>
+ <div class="setting-info">
 
- <p>
-  Track your listed products, sold products,
-  selling prices and order status.
- </p>
+  <h3>Selling History</h3>
 
- <div class="empty-state">
+  <p>
+   Track your listed products, sold products and selling activities.
+  </p>
 
-  <strong>Selling History</strong>
-
-  No selling records are available yet.
+  <div class="history-box">
+   Selling records are not available here yet.
+  </div>
 
  </div>
 
- <p class="status-note">
-  Real selling records require seller product
-  and order database integration.
- </p>
-
- <a href="seller.html" class="section-action">
-  Open Seller Dashboard
+ <a href="seller.html" class="setting-button">
+  View History
  </a>
 
 </div>
@@ -737,16 +618,20 @@ footer p{
 
 <!-- ORDERS -->
 
-<div class="section-card" id="orders">
+<div class="setting-card" id="orders">
 
- <h2>My Orders</h2>
+ <div class="setting-info">
 
- <p>
-  View your orders and manage your shopping activities.
- </p>
+  <h3>My Orders</h3>
 
- <a href="customer.html" class="section-action">
-  Open Customer Dashboard
+  <p>
+   View your orders and manage your shopping activities.
+  </p>
+
+ </div>
+
+ <a href="customer.html" class="setting-button">
+  Open Orders
  </a>
 
 </div>
@@ -754,16 +639,41 @@ footer p{
 
 <!-- WISHLIST -->
 
-<div class="section-card" id="wishlist">
+<div class="setting-card" id="wishlist">
 
- <h2>My Wishlist</h2>
+ <div class="setting-info">
 
- <p>
-  Access products saved to your wishlist.
- </p>
+  <h3>My Wishlist</h3>
 
- <a href="customer.html" class="section-action">
+  <p>
+   Access products saved to your wishlist.
+  </p>
+
+ </div>
+
+ <a href="customer.html" class="setting-button">
   Open Wishlist
+ </a>
+
+</div>
+
+
+<!-- CART -->
+
+<div class="setting-card">
+
+ <div class="setting-info">
+
+  <h3>My Cart</h3>
+
+  <p>
+   Review products added to your shopping cart.
+  </p>
+
+ </div>
+
+ <a href="cart.html" class="setting-button">
+  Open Cart
  </a>
 
 </div>
@@ -771,33 +681,44 @@ footer p{
 
 <!-- ADDRESSES -->
 
-<div class="section-card" id="addresses">
+<div class="setting-card" id="addresses">
 
- <h2>Saved Addresses</h2>
+ <div class="setting-info">
 
- <p>
-  Manage your delivery addresses and contact details.
- </p>
+  <h3>Saved Addresses</h3>
 
- <p class="status-note">
-  Address management will be connected to the
-  customer profile database in the next development step.
- </p>
+  <p>
+   Manage your delivery addresses and contact details.
+  </p>
+
+  <p class="status-note">
+   Address management will be connected to the customer profile database.
+  </p>
+
+ </div>
+
+ <a href="profile.html" class="setting-button">
+  View Profile
+ </a>
 
 </div>
 
 
 <!-- SECURITY -->
 
-<div class="section-card" id="account-security">
+<div class="setting-card" id="account-security">
 
- <h2>Account Security</h2>
+ <div class="setting-info">
 
- <p>
-  Manage your login credentials and protect your account.
- </p>
+  <h3>Account Security</h3>
 
- <a href="login.html" class="section-action">
+  <p>
+   Manage your login credentials and protect your account.
+  </p>
+
+ </div>
+
+ <a href="login.html" class="setting-button">
   Account Login
  </a>
 
@@ -806,18 +727,47 @@ footer p{
 
 <!-- PRIVACY -->
 
-<div class="section-card" id="privacy">
+<div class="setting-card" id="privacy">
 
- <h2>Privacy Settings</h2>
+ <div class="setting-info">
 
- <p>
-  Privacy and account preferences will be managed here.
- </p>
+  <h3>Privacy Settings</h3>
+
+  <p>
+   Privacy and account preferences will be managed here.
+  </p>
+
+ </div>
+
+ <a href="profile.html" class="setting-button">
+  Account Profile
+ </a>
 
 </div>
 
 
-</section>
+<!-- LOGOUT -->
+
+<div class="setting-card">
+
+ <div class="setting-info">
+
+  <h3>Logout</h3>
+
+  <p>
+   Sign out of your marketplace account.
+  </p>
+
+ </div>
+
+ <a href="login.html" class="setting-button danger">
+  Logout
+ </a>
+
+</div>
+
+
+</div>
 
 </main>
 
@@ -835,7 +785,7 @@ footer p{
 </footer>
 
 
-<!-- FIXED BOTTOM NAVIGATION -->
+<!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav">
 
@@ -895,7 +845,7 @@ footer p{
 
   <svg viewBox="0 0 24 24">
    <circle cx="12" cy="12" r="3"/>
-   <path d="M19.4 15a1.7 1.7 0 00.3 1.9l-1.7 2.9a1.7 1.7 0 00-1.8.3h-3.4a1.7 1.7 0 00-1.6-1l-2.9-1.7a1.7 1.7 0 00-.3-1.8v-3.4a1.7 1.7 0 001-1.6l-1.7-2.9a1.7 1.7 0 001.8-.3h3.4a1.7 1.7 0 001.6 1l2.9 1.7a1.7 1.7 0 00.3 1.8z"/>
+   <path d="M19.4 15l.3 1.9-1.7 2.9-1.8-.3-1.7 1h-3.4l-1.6-1-1.9.3-1.7-2.9.3-1.9-1-1.6v-3.4l1-1.6-.3-1.9 1.7-2.9 1.9.3 1.6-1h3.4l1.7 1 1.8-.3 1.7 2.9-.3 1.9 1 1.6v3.4z"/>
   </svg>
 
   <span>Settings</span>
@@ -907,7 +857,7 @@ footer p{
 
 <script>
 
-/* HAMBURGER MENU */
+/* RIGHT SIDE HAMBURGER */
 
 function openMenu(){
 
