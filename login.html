@@ -89,9 +89,12 @@ input,select{
 <label>Email</label>
 <input id="loginEmail" type="email" required>
 
-<label>Password</label>
-<input id="loginPassword" type="password" required>
 
+<label>Password</label>
+<div style="display:flex; gap:8px; align-items:center;">
+    <input id="loginPassword" type="password" required style="flex:1;">
+    <button type="button" onclick="togglePassword('loginPassword')" style="padding:12px;">👁️</button>
+</div>
 <button class="submit" type="submit">Login</button>
 </form>
 
@@ -125,6 +128,17 @@ input,select{
 </div>
 
 <script type="module">
+    <script type="module">
+window.togglePassword = function(id) {
+    const input = document.getElementById(id);
+
+    if (input.type === 'password') {
+        input.type = 'text';
+    } else {
+        input.type = 'password';
+    }
+};
+
 import { createClient }
 from 'https://esm.sh/@supabase/supabase-js@2';
 
