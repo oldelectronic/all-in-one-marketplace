@@ -23,13 +23,14 @@ body {
 header {
     background: #102a56;
     color: white;
-    padding: 14px 5%;
+    padding: 12px 5%;
 }
 
 .header-top {
     position: relative;
-    min-height: 48px;
+    min-height: 65px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
@@ -39,6 +40,16 @@ header {
     font-weight: 900;
     letter-spacing: 1px;
     text-align: center;
+}
+
+.user-badge {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #f5d58a;
+    max-width: 75%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .menu-button {
@@ -69,7 +80,7 @@ header {
 .dropdown-menu {
     display: none;
     position: absolute;
-    top: 58px;
+    top: 70px;
     right: 0;
     width: 220px;
     background: white;
@@ -134,204 +145,6 @@ button:hover {
 button:disabled {
     opacity: .6;
     cursor: not-allowed;
-}
-
-.edit-button {
-    background: #b58b35;
-}
-
-.edit-button:hover {
-    background: #987126;
-}
-
-/* PROFILE */
-
-.profile-box {
-    text-align: center;
-    overflow: hidden;
-}
-
-.cover-area {
-    margin-bottom: 65px;
-}
-
-.cover-preview {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 11px;
-    background: linear-gradient(120deg,#193b68,#b58b35);
-    display: block;
-}
-
-.avatar-area {
-    width: 125px;
-    margin: -115px auto 12px;
-}
-
-.avatar-preview {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #e5eaf1;
-    border: 5px solid white;
-    display: block;
-    box-shadow: 0 2px 12px #0002;
-}
-
-.profile-name {
-    font-size: 21px;
-    font-weight: bold;
-    color: #102a56;
-    margin-top: 12px;
-}
-
-.profile-email {
-    color: #667085;
-    font-size: 14px;
-    margin-top: 6px;
-    overflow-wrap: anywhere;
-}
-
-.profile-details {
-    margin: 20px 0;
-    text-align: left;
-    border: 1px solid #e5eaf2;
-    border-radius: 11px;
-    overflow: hidden;
-}
-
-.detail-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px;
-    border-bottom: 1px solid #edf0f4;
-    font-size: 14px;
-}
-
-.detail-row:last-child {
-    border-bottom: none;
-}
-
-.detail-label {
-    color: #667085;
-    font-weight: 600;
-}
-
-.detail-value {
-    color: #102a56;
-    text-align: right;
-    overflow-wrap: anywhere;
-}
-
-.profile-buttons {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.success-box {
-    display: none;
-    background: #e5f7eb;
-    color: #16733b;
-    border: 1px solid #a8dfb8;
-    padding: 14px;
-    border-radius: 9px;
-    margin-bottom: 16px;
-    text-align: left;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.success-box.show {
-    display: block;
-}
-
-.profile-status {
-    margin-top: 13px;
-    font-size: 13px;
-    color: #667085;
-}
-
-/* EDIT PROFILE */
-
-.edit-panel {
-    display: none;
-}
-
-.edit-panel.show {
-    display: block;
-}
-
-.form-group {
-    text-align: left;
-    margin-bottom: 16px;
-}
-
-.form-group label {
-    display: block;
-    color: #344054;
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 7px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ccd3dd;
-    border-radius: 8px;
-    font-size: 15px;
-    outline: none;
-}
-
-.form-group textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: #193b68;
-}
-
-.form-group input[readonly] {
-    background: #f2f4f7;
-    color: #667085;
-}
-
-.form-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.form-actions button {
-    flex: 1;
-    min-width: 110px;
-}
-
-.cancel-button {
-    background: #e9edf3;
-    color: #344054;
-}
-
-.photo-edit-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 15px 0;
-}
-
-.photo-edit-actions button {
-    flex: 1;
-    min-width: 120px;
 }
 
 /* WELCOME */
@@ -622,55 +435,45 @@ button:disabled {
     color: #16733b;
 }
 
-/* PHOTO MODAL */
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #0009;
-    z-index: 5000;
-    justify-content: center;
-    align-items: center;
-    padding: 18px;
+.form-group {
+    text-align: left;
+    margin-bottom: 16px;
 }
 
-.modal.show {
-    display: flex;
+.form-group label {
+    display: block;
+    color: #344054;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 7px;
 }
 
-.modal-content {
-    background: white;
+.form-group select,
+.form-group textarea {
     width: 100%;
-    max-width: 350px;
-    border-radius: 15px;
-    padding: 24px;
-    text-align: center;
-}
-
-.modal-content h3 {
-    color: #102a56;
-    margin-bottom: 10px;
-}
-
-.modal-content p {
-    color: #667085;
-    font-size: 13px;
-    margin-bottom: 18px;
-}
-
-.modal-option {
-    width: 100%;
-    margin-bottom: 12px;
-    padding: 14px;
+    padding: 13px;
+    border: 1px solid #ccd3dd;
+    border-radius: 8px;
     font-size: 15px;
 }
 
-.camera-button {
-    background: #b58b35;
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
 }
 
-.close-button {
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.form-actions button {
+    flex: 1;
+    min-width: 110px;
+}
+
+.cancel-button {
     background: #e9edf3;
     color: #344054;
 }
@@ -726,23 +529,6 @@ button:disabled {
     .welcome {
         padding: 17px;
     }
-
-    .cover-preview {
-        height: 145px;
-    }
-
-    .avatar-area {
-        margin-top: -105px;
-    }
-
-    .detail-row {
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .detail-value {
-        text-align: left;
-    }
 }
 
 @media(max-width:360px) {
@@ -757,7 +543,12 @@ button:disabled {
 
 <header>
     <div class="header-top">
+
         <div class="logo">ALL IN ONE MARKET</div>
+
+        <div class="user-badge" id="headerUsername">
+            Loading account...
+        </div>
 
         <button class="menu-button"
                 id="menuButton"
@@ -779,147 +570,11 @@ button:disabled {
             <a href="cart.html">My Cart</a>
             <a href="settings.html">Settings</a>
         </div>
+
     </div>
 </header>
 
 <main class="container">
-
-    <!-- PROFILE VIEW -->
-
-    <section class="card profile-box" id="profileView">
-
-        <h2>My Profile</h2>
-
-        <div class="success-box" id="successBox">
-            ✓ Profile updated successfully!
-        </div>
-
-        <div class="cover-area">
-            <img id="coverPreview"
-                 class="cover-preview"
-                 alt="Cover Photo">
-        </div>
-
-        <div class="avatar-area">
-            <img id="profilePreview"
-                 class="avatar-preview"
-                 alt="Profile Picture">
-        </div>
-
-        <div class="profile-name" id="profileName">
-            Loading profile...
-        </div>
-
-        <div class="profile-email" id="profileEmail"></div>
-
-        <div class="profile-details">
-
-            <div class="detail-row">
-                <span class="detail-label">Full Name</span>
-                <span class="detail-value" id="viewFullName">Loading...</span>
-            </div>
-
-            <div class="detail-row">
-                <span class="detail-label">Email Address</span>
-                <span class="detail-value" id="viewEmail">Loading...</span>
-            </div>
-
-            <div class="detail-row">
-                <span class="detail-label">Mobile Number</span>
-                <span class="detail-value" id="viewMobile">Not added</span>
-            </div>
-
-            <div class="detail-row">
-                <span class="detail-label">Account Type</span>
-                <span class="detail-value" id="viewAccountType">Customer</span>
-            </div>
-
-        </div>
-
-        <div class="profile-buttons">
-            <button class="edit-button"
-                    type="button"
-                    onclick="openEditProfile()">
-                ✎ Edit Profile
-            </button>
-        </div>
-
-        <p id="profileStatus" class="profile-status">
-            Connecting to your account...
-        </p>
-
-    </section>
-
-    <!-- EDIT PROFILE PANEL -->
-
-    <section class="card edit-panel" id="editPanel">
-
-        <h2>Edit Profile</h2>
-
-        <p class="note" style="margin-bottom:18px;">
-            Update your personal information and profile photos.
-        </p>
-
-        <div class="form-group">
-            <label for="editFullName">Username / Full Name</label>
-            <input type="text"
-                   id="editFullName"
-                   maxlength="100"
-                   placeholder="Enter your full name">
-        </div>
-
-        <div class="form-group">
-            <label for="editEmail">Email Address</label>
-            <input type="email" id="editEmail" readonly>
-            <p class="note" style="margin-top:6px;">
-                Email is connected to your login account.
-            </p>
-        </div>
-
-        <div class="form-group">
-            <label for="editMobile">Mobile Number</label>
-            <input type="tel"
-                   id="editMobile"
-                   maxlength="20"
-                   inputmode="tel"
-                   placeholder="Enter mobile number">
-        </div>
-
-        <h2 style="font-size:17px;margin-top:22px;">
-            Profile Photos
-        </h2>
-
-        <div class="photo-edit-actions">
-            <button class="edit-button"
-                    type="button"
-                    onclick="openPhotoEditor('avatar')">
-                Edit Profile Picture
-            </button>
-
-            <button class="edit-button"
-                    type="button"
-                    onclick="openPhotoEditor('cover')">
-                Edit Cover Photo
-            </button>
-        </div>
-
-        <div class="message" id="editMessage" style="display:none;"></div>
-
-        <div class="form-actions">
-            <button type="button"
-                    id="saveProfileBtn"
-                    onclick="saveProfile()">
-                Save Changes
-            </button>
-
-            <button type="button"
-                    class="cancel-button"
-                    onclick="cancelEditProfile()">
-                Cancel
-            </button>
-        </div>
-
-    </section>
 
     <!-- WELCOME -->
 
@@ -939,6 +594,7 @@ button:disabled {
     <!-- SEARCH -->
 
     <section class="card">
+
         <h2>Search Products</h2>
 
         <input class="search"
@@ -952,6 +608,7 @@ button:disabled {
         <button onclick="searchProducts()">
             Search Products
         </button>
+
     </section>
 
     <!-- ORDERS -->
@@ -959,6 +616,7 @@ button:disabled {
     <section class="card" id="ordersSection">
 
         <div class="order-top">
+
             <h2>My Orders</h2>
 
             <button id="refreshOrdersBtn"
@@ -966,6 +624,7 @@ button:disabled {
                     onclick="loadOrders()">
                 Refresh Orders
             </button>
+
         </div>
 
         <p class="note">
@@ -983,6 +642,7 @@ button:disabled {
     <!-- SHOPPING -->
 
     <section class="card">
+
         <h2>My Shopping</h2>
 
         <div class="grid">
@@ -1016,14 +676,17 @@ button:disabled {
             </div>
 
         </div>
+
     </section>
 
     <!-- QUICK LINKS -->
 
     <section class="card">
+
         <h2>Quick Links</h2>
 
         <div class="actions">
+
             <button onclick="location.href='products.html'">
                 Products
             </button>
@@ -1035,7 +698,9 @@ button:disabled {
             <button onclick="location.href='settings.html'">
                 Settings
             </button>
+
         </div>
+
     </section>
 
     <p class="note">
@@ -1047,6 +712,7 @@ button:disabled {
 <!-- RETURN REQUEST MODAL -->
 
 <div class="return-panel" id="returnPanel">
+
     <div class="return-content">
 
         <h2>Return Order</h2>
@@ -1060,9 +726,13 @@ button:disabled {
         <form id="returnForm">
 
             <div class="form-group">
-                <label for="returnReason">Select Return Reason</label>
+
+                <label for="returnReason">
+                    Select Return Reason
+                </label>
 
                 <select id="returnReason" required>
+
                     <option value="">Select a reason</option>
                     <option value="Product Damaged">Product Damaged</option>
                     <option value="Wrong Product Received">Wrong Product Received</option>
@@ -1070,10 +740,13 @@ button:disabled {
                     <option value="Product Different From Description">Product Different From Description</option>
                     <option value="Missing Accessories">Missing Accessories</option>
                     <option value="Other">Other</option>
+
                 </select>
+
             </div>
 
             <div class="form-group">
+
                 <label for="returnDescription">
                     Describe the Problem
                 </label>
@@ -1081,9 +754,11 @@ button:disabled {
                 <textarea id="returnDescription"
                           maxlength="1000"
                           placeholder="Explain why you want to return this product..."></textarea>
+
             </div>
 
             <div class="form-actions">
+
                 <button type="submit" id="submitReturnBtn">
                     Submit Request
                 </button>
@@ -1093,53 +768,14 @@ button:disabled {
                         onclick="closeReturnForm()">
                     Cancel
                 </button>
+
             </div>
 
         </form>
 
     </div>
+
 </div>
-
-<!-- PHOTO MODAL -->
-
-<div class="modal" id="photoModal">
-    <div class="modal-content">
-
-        <h3 id="modalTitle">Edit Photo</h3>
-
-        <p>Choose how you want to add your photo.</p>
-
-        <button class="modal-option"
-                type="button"
-                onclick="chooseGallery()">
-            Open Gallery
-        </button>
-
-        <button class="modal-option camera-button"
-                type="button"
-                onclick="chooseCamera()">
-            Open Camera
-        </button>
-
-        <button class="modal-option close-button"
-                type="button"
-                onclick="closePhotoEditor()">
-            Cancel
-        </button>
-
-    </div>
-</div>
-
-<input type="file"
-       id="galleryInput"
-       accept="image/jpeg,image/png,image/webp"
-       hidden>
-
-<input type="file"
-       id="cameraInput"
-       accept="image/jpeg,image/png,image/webp"
-       capture="environment"
-       hidden>
 
 <!-- BOTTOM NAVIGATION -->
 
@@ -1195,19 +831,24 @@ button:disabled {
 
 <script>
 function searchProducts() {
-    const value = document.getElementById("searchInput").value.trim();
+
+    const value =
+        document.getElementById("searchInput").value.trim();
 
     if (!value) {
         alert("Please enter a product name.");
         return;
     }
 
-    location.href = "products.html?search=" + encodeURIComponent(value);
+    location.href =
+        "products.html?search=" + encodeURIComponent(value);
 }
 
 function goToOrders() {
+
     document.getElementById("ordersSection")
         .scrollIntoView({ behavior: "smooth" });
+
 }
 </script>
 
@@ -1229,432 +870,93 @@ const supabase = createClient(
 
 const $ = id => document.getElementById(id);
 
+let currentUser = null;
+let selectedReturnItem = null;
+
+const ordersList = $("ordersList");
+const ordersMessage = $("ordersMessage");
+
 /* MENU */
 
 const menuButton = $("menuButton");
 const dropdownMenu = $("dropdownMenu");
 
 menuButton.addEventListener("click", function(event) {
+
     event.stopPropagation();
+
     dropdownMenu.classList.toggle("show");
 
     menuButton.setAttribute(
         "aria-expanded",
         dropdownMenu.classList.contains("show")
     );
+
 });
 
 document.addEventListener("click", function(event) {
+
     if (
         !dropdownMenu.contains(event.target) &&
         !menuButton.contains(event.target)
     ) {
+
         dropdownMenu.classList.remove("show");
+
         menuButton.setAttribute("aria-expanded", "false");
+
     }
+
 });
 
-/* ELEMENTS */
+/* USERNAME */
 
-const profilePreview = $("profilePreview");
-const coverPreview = $("coverPreview");
-const profileStatus = $("profileStatus");
-const ordersList = $("ordersList");
-const ordersMessage = $("ordersMessage");
-const photoModal = $("photoModal");
-const galleryInput = $("galleryInput");
-const cameraInput = $("cameraInput");
+async function loadUsername() {
 
-let currentUser = null;
-let currentProfile = null;
-let selectedPhotoType = "avatar";
-let selectedReturnItem = null;
+    const { data, error } =
+        await supabase.auth.getUser();
 
-/* PROFILE STATUS */
+    if (error || !data.user) {
 
-function showStatus(message) {
-    profileStatus.textContent = message;
-}
+        $("headerUsername").textContent = "Please Login";
 
-/* PROFILE VIEW / EDIT */
-
-window.openEditProfile = function() {
-    if (!currentUser || !currentProfile) {
-        showStatus("Please wait for your profile to load.");
         return;
+
     }
 
-    $("editFullName").value = currentProfile.full_name || "";
-    $("editEmail").value = currentUser.email || "";
-    $("editMobile").value = currentProfile.mobile_number || "";
+    currentUser = data.user;
 
-    $("editMessage").style.display = "none";
-    $("profileView").style.display = "none";
-    $("editPanel").classList.add("show");
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
-window.cancelEditProfile = function() {
-    $("editPanel").classList.remove("show");
-    $("profileView").style.display = "block";
-    $("editMessage").style.display = "none";
-};
-
-function showSuccess(message) {
-    const box = $("successBox");
-    box.textContent = "✓ " + message;
-    box.classList.add("show");
-
-    setTimeout(function() {
-        box.classList.remove("show");
-    }, 6000);
-}
-
-/* DISPLAY PROFILE */
-
-function renderProfile(profile) {
-    currentProfile = profile;
-
-    const fullName = profile.full_name || "Customer";
-    const email = currentUser?.email || "Not available";
-    const mobile = profile.mobile_number || "Not added";
-    const accountType = profile.account_type || "Customer";
-
-    $("profileName").textContent = fullName;
-    $("profileEmail").textContent = email;
-
-    $("viewFullName").textContent = fullName;
-    $("viewEmail").textContent = email;
-    $("viewMobile").textContent = mobile;
-    $("viewAccountType").textContent = accountType;
-}
-
-/* PHOTO EDITOR */
-
-window.openPhotoEditor = function(type) {
-    selectedPhotoType = type;
-
-    $("modalTitle").textContent =
-        type === "avatar"
-            ? "Edit Profile Picture"
-            : "Edit Cover Photo";
-
-    photoModal.classList.add("show");
-};
-
-window.closePhotoEditor = function() {
-    photoModal.classList.remove("show");
-};
-
-window.chooseGallery = function() {
-    closePhotoEditor();
-    galleryInput.click();
-};
-
-window.chooseCamera = function() {
-    closePhotoEditor();
-    cameraInput.click();
-};
-
-photoModal.addEventListener("click", function(event) {
-    if (event.target === photoModal) {
-        closePhotoEditor();
-    }
-});
-
-/* LOAD STORED IMAGE */
-
-async function displayStoredImage(path, element) {
-    if (!path) {
-        element.removeAttribute("src");
-        return;
-    }
-
-    const { data, error } = await supabase.storage
-        .from("profile-pictures")
-        .createSignedUrl(path, 3600);
-
-    if (error) {
-        console.error("Image loading error:", error);
-        element.removeAttribute("src");
-        return;
-    }
-
-    element.src = data.signedUrl;
-}
-
-/* LOAD PROFILE */
-
-async function loadProfile() {
-    showStatus("Loading your profile...");
-
-    try {
-        const { data: authData, error: authError } =
-            await supabase.auth.getUser();
-
-        if (authError || !authData.user) {
-            $("profileName").textContent = "Please log in first.";
-            showStatus("You must log in to use your profile.");
-            return;
-        }
-
-        currentUser = authData.user;
-
-        const { data: profile, error } = await supabase
+    const { data: profile, error: profileError } =
+        await supabase
             .from("profiles")
-            .select("*")
+            .select("full_name")
             .eq("id", currentUser.id)
             .maybeSingle();
 
-        if (error) {
-            console.error(error);
-            showStatus("Could not load profile: " + error.message);
-            return;
-        }
-
-        if (!profile) {
-            const { data: newProfile, error: insertError } =
-                await supabase
-                    .from("profiles")
-                    .upsert({
-                        id: currentUser.id,
-                        full_name:
-                            currentUser.user_metadata?.full_name || "",
-                        account_type:
-                            currentUser.user_metadata?.account_type || "customer",
-                        mobile_number: ""
-                    })
-                    .select()
-                    .single();
-
-            if (insertError) {
-                console.error(insertError);
-                showStatus("Could not create your profile: " + insertError.message);
-                return;
-            }
-
-            currentProfile = newProfile;
-        } else {
-            currentProfile = profile;
-        }
-
-        renderProfile(currentProfile);
-
-        $("editEmail").value = currentUser.email || "";
-
-        await displayStoredImage(
-            currentProfile.profile_picture,
-            profilePreview
-        );
-
-        await displayStoredImage(
-            currentProfile.cover_photo,
-            coverPreview
-        );
-
-        showStatus("Your profile is ready.");
-
-    } catch (error) {
-        console.error(error);
-        showStatus("Something went wrong while loading your profile.");
+    if (profileError) {
+        console.error("Username loading error:", profileError);
     }
+
+    const username =
+        profile?.full_name ||
+        currentUser.user_metadata?.full_name ||
+        currentUser.email?.split("@")[0] ||
+        "Customer";
+
+    $("headerUsername").textContent = "👤 " + username;
+
 }
 
-/* SAVE PROFILE */
-
-window.saveProfile = async function() {
-    const button = $("saveProfileBtn");
-    const fullName = $("editFullName").value.trim();
-    const mobile = $("editMobile").value.trim();
-
-    if (!currentUser) {
-        $("editMessage").textContent = "Please log in first.";
-        $("editMessage").style.display = "block";
-        return;
-    }
-
-    if (!fullName) {
-        $("editMessage").textContent = "Please enter your full name.";
-        $("editMessage").style.display = "block";
-        $("editFullName").focus();
-        return;
-    }
-
-    if (mobile && !/^[0-9+\-\s()]{7,20}$/.test(mobile)) {
-        $("editMessage").textContent =
-            "Please enter a valid mobile number.";
-        $("editMessage").style.display = "block";
-        $("editMobile").focus();
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Saving...";
-
-    $("editMessage").style.display = "none";
-
-    try {
-        const { data, error } = await supabase
-            .from("profiles")
-            .update({
-                full_name: fullName,
-                mobile_number: mobile
-            })
-            .eq("id", currentUser.id)
-            .select()
-            .single();
-
-        if (error) throw error;
-
-        currentProfile = data;
-        renderProfile(currentProfile);
-
-        $("editPanel").classList.remove("show");
-        $("profileView").style.display = "block";
-
-        showSuccess("Profile updated successfully!");
-        showStatus("Your profile is up to date.");
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
-
-    } catch (error) {
-        console.error("Profile save error:", error);
-
-        $("editMessage").textContent =
-            "Could not save profile: " + error.message;
-
-        $("editMessage").style.display = "block";
-
-    } finally {
-        button.disabled = false;
-        button.textContent = "Save Changes";
-    }
-};
-
-/* UPLOAD IMAGE */
-
-async function uploadImage(file, type) {
-    if (!currentUser) {
-        showStatus("Please log in first.");
-        return;
-    }
-
-    if (!file) return;
-
-    const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-        showStatus("Please select JPG, PNG or WEBP image.");
-        return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-        showStatus("Image size must be 5 MB or less.");
-        return;
-    }
-
-    showStatus("Uploading image... Please wait.");
-
-    try {
-        const extension = file.name.split(".").pop().toLowerCase();
-
-        const uniqueId = crypto.randomUUID
-            ? crypto.randomUUID()
-            : Date.now() + "-" + Math.random().toString(16).slice(2);
-
-        const filePath =
-            currentUser.id + "/" +
-            type + "-" + uniqueId + "." + extension;
-
-        const { data: uploadData, error: uploadError } =
-            await supabase.storage
-                .from("profile-pictures")
-                .upload(filePath, file, {
-                    contentType: file.type,
-                    upsert: false
-                });
-
-        if (uploadError) throw uploadError;
-
-        const columnName =
-            type === "avatar"
-                ? "profile_picture"
-                : "cover_photo";
-
-        const updateData = {};
-        updateData[columnName] = uploadData.path;
-
-        const { data, error } = await supabase
-            .from("profiles")
-            .update(updateData)
-            .eq("id", currentUser.id)
-            .select()
-            .single();
-
-        if (error) throw error;
-
-        currentProfile = data;
-
-        const target =
-            type === "avatar"
-                ? profilePreview
-                : coverPreview;
-
-        await displayStoredImage(uploadData.path, target);
-
-        showStatus(
-            type === "avatar"
-                ? "Profile picture saved successfully!"
-                : "Cover photo saved successfully!"
-        );
-
-        showSuccess(
-            type === "avatar"
-                ? "Profile picture updated successfully!"
-                : "Cover photo updated successfully!"
-        );
-
-    } catch (error) {
-        console.error("Image upload error:", error);
-        showStatus("Image upload failed: " + error.message);
-    }
-}
-
-/* GALLERY AND CAMERA */
-
-galleryInput.addEventListener("change", async function() {
-    const file = this.files[0];
-
-    if (file) {
-        await uploadImage(file, selectedPhotoType);
-    }
-
-    this.value = "";
-});
-
-cameraInput.addEventListener("change", async function() {
-    const file = this.files[0];
-
-    if (file) {
-        await uploadImage(file, selectedPhotoType);
-    }
-
-    this.value = "";
-});
-
-/* ORDER STATUS */
+/* STATUS */
 
 function getStatus(status) {
+
     const value = String(status || "pending")
         .toLowerCase()
         .replaceAll(" ", "_");
 
     const labels = {
+
         pending: "Pending",
         confirmed: "Confirmed",
         accepted: "Accepted",
@@ -1666,9 +968,11 @@ function getStatus(status) {
         rejected: "Rejected",
         order_placed: "Order Placed",
         order_confirmed: "Order Confirmed"
+
     };
 
     const classes = {
+
         pending: "status-pending",
         confirmed: "status-confirmed",
         accepted: "status-confirmed",
@@ -1680,17 +984,22 @@ function getStatus(status) {
         rejected: "status-cancelled",
         order_placed: "status-pending",
         order_confirmed: "status-confirmed"
+
     };
 
     return {
+
         label: labels[value] || value.replaceAll("_", " "),
         className: classes[value] || ""
+
     };
+
 }
 
-/* DATE FORMAT */
+/* DATE */
 
 function formatDate(value) {
+
     if (!value) return "Date not available";
 
     const date = new Date(value);
@@ -1700,34 +1009,46 @@ function formatDate(value) {
     }
 
     return date.toLocaleString("en-IN", {
+
         day: "2-digit",
         month: "short",
         year: "numeric",
         hour: "2-digit",
         minute: "2-digit"
+
     });
+
 }
 
 /* SAFE TEXT */
 
 function safeText(value) {
+
     return String(value ?? "")
         .replace(/[&<>"']/g, function(character) {
+
             return {
+
                 "&": "&amp;",
                 "<": "&lt;",
                 ">": "&gt;",
                 '"': "&quot;",
                 "'": "&#039;"
+
             }[character];
+
         });
+
 }
 
 /* RETURN STATUS */
 
 function returnStatusClass(status) {
-    if (status === "Return Completed" ||
-        status === "Refund Completed") {
+
+    if (
+        status === "Return Completed" ||
+        status === "Refund Completed"
+    ) {
         return "completed";
     }
 
@@ -1736,21 +1057,32 @@ function returnStatusClass(status) {
     }
 
     return "";
+
 }
 
-function renderReturnStatus(returnRequest) {
+function renderReturnStatus(request) {
+
     return `
-        <div class="return-status ${returnStatusClass(returnRequest.status)}">
-            Return Request: ${safeText(returnRequest.status)}
+
+        <div class="return-status ${returnStatusClass(request.status)}">
+
+            Return Request: ${safeText(request.status)}
+
             <br>
-            Request Date: ${safeText(formatDate(returnRequest.created_at))}
+
+            Request Date:
+            ${safeText(formatDate(request.created_at))}
+
         </div>
+
     `;
+
 }
 
 /* LOAD RETURN REQUESTS */
 
 async function loadReturnsForItem(itemId) {
+
     const { data, error } = await supabase
         .from("returns")
         .select("id, order_item_id, reason, status, created_at")
@@ -1758,96 +1090,137 @@ async function loadReturnsForItem(itemId) {
         .order("created_at", { ascending: false });
 
     if (error) {
+
         console.error("Return requests loading error:", error);
+
         return [];
+
     }
 
     return data || [];
+
 }
 
-/* CHECK PRODUCT DELIVERY STATUS */
+/* DELIVERY STATUS */
 
 async function getItemDeliveryStatus(itemId, orderStatus) {
+
     const { data, error } = await supabase
         .from("order_tracking")
-        .select("status, updated_at")
+        .select("status, created_at")
         .eq("order_item_id", itemId)
-        .order("updated_at", { ascending: false })
+        .order("created_at", { ascending: false })
         .limit(1);
 
     if (error) {
+
         console.error("Tracking status error:", error);
+
+        return orderStatus || "";
+
     }
 
     if (data && data.length > 0) {
-        return data[0].status || "";
+
+        return data[0].status || orderStatus || "";
+
     }
 
     return orderStatus || "";
+
 }
 
 /* RETURN FORM */
 
 window.openReturnForm = function(itemId, productName) {
+
     selectedReturnItem = {
+
         id: itemId,
         name: productName
+
     };
 
     $("returnProductName").textContent = productName;
+
     $("returnReason").value = "";
+
     $("returnDescription").value = "";
 
     const message = $("returnMessage");
+
     message.className = "return-message";
+
     message.textContent = "";
 
     $("returnPanel").classList.add("show");
+
 };
 
 window.closeReturnForm = function() {
+
     $("returnPanel").classList.remove("show");
+
     selectedReturnItem = null;
+
 };
 
 $("returnPanel").addEventListener("click", function(event) {
+
     if (event.target === $("returnPanel")) {
+
         closeReturnForm();
+
     }
+
 });
 
 /* SUBMIT RETURN REQUEST */
 
 $("returnForm").addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     if (!currentUser) {
+
         alert("Please log in first.");
+
         return;
+
     }
 
-    if (!selectedReturnItem) {
-        return;
-    }
+    if (!selectedReturnItem) return;
 
     const reason = $("returnReason").value;
-    const description = $("returnDescription").value.trim();
+
+    const description =
+        $("returnDescription").value.trim();
+
     const button = $("submitReturnBtn");
+
     const message = $("returnMessage");
 
     if (!reason) {
-        message.textContent = "Please select a return reason.";
+
+        message.textContent =
+            "Please select a return reason.";
+
         message.className = "return-message error";
+
         return;
+
     }
 
     button.disabled = true;
+
     button.textContent = "Submitting...";
 
     message.className = "return-message";
+
     message.textContent = "";
 
     try {
+
         const { data: existing, error: existingError } =
             await supabase
                 .from("returns")
@@ -1857,12 +1230,14 @@ $("returnForm").addEventListener("submit", async function(event) {
         if (existingError) throw existingError;
 
         const activeStatuses = [
+
             "Return Requested",
             "Under Review",
             "Return Approved",
             "Pickup Scheduled",
             "Product Received",
             "Refund Processing"
+
         ];
 
         const activeRequest = (existing || []).find(
@@ -1870,19 +1245,25 @@ $("returnForm").addEventListener("submit", async function(event) {
         );
 
         if (activeRequest) {
+
             message.textContent =
                 "A return request already exists for this product.";
+
             message.className = "return-message error";
+
             return;
+
         }
 
         const { error } = await supabase
             .from("returns")
             .insert({
+
                 order_item_id: selectedReturnItem.id,
                 customer_id: currentUser.id,
                 reason: reason,
                 description: description
+
             });
 
         if (error) throw error;
@@ -1895,10 +1276,13 @@ $("returnForm").addEventListener("submit", async function(event) {
         await loadOrders();
 
         setTimeout(function() {
+
             closeReturnForm();
+
         }, 1500);
 
     } catch (error) {
+
         console.error("Return request error:", error);
 
         message.textContent =
@@ -1907,44 +1291,64 @@ $("returnForm").addEventListener("submit", async function(event) {
         message.className = "return-message error";
 
     } finally {
+
         button.disabled = false;
+
         button.textContent = "Submit Request";
+
     }
+
 });
 
 /* LOAD ORDER ITEMS */
 
 async function loadOrderItems(orderId) {
+
     const { data, error } = await supabase
         .from("order_items")
         .select("*")
         .eq("order_id", orderId);
 
     if (error) {
+
         console.error("Order items error:", error);
+
         return null;
+
     }
 
     return data || [];
+
 }
 
 /* DISPLAY ORDER ITEMS */
 
 async function renderOrderItems(items, orderStatus) {
+
     if (!items || !items.length) {
+
         return `
+
             <div class="order-items">
+
                 Product details are not available.
+
             </div>
+
         `;
+
     }
 
     let html = `
+
         <div class="order-items">
+
             <strong>Products:</strong>
+
     `;
 
     for (const item of items) {
+
         const name =
             item.product_name ||
             item.name ||
@@ -1959,19 +1363,32 @@ async function renderOrderItems(items, orderStatus) {
             item.product_price;
 
         const deliveryStatus =
-            await getItemDeliveryStatus(item.id, orderStatus);
+            await getItemDeliveryStatus(
+                item.id,
+                orderStatus
+            );
+
+        const normalizedStatus =
+            String(deliveryStatus || "")
+                .trim()
+                .toLowerCase();
 
         const isDelivered =
-            String(deliveryStatus).toLowerCase() === "delivered";
+            normalizedStatus === "delivered";
+
+        const isCancelled =
+            normalizedStatus === "cancelled" ||
+            normalizedStatus === "rejected";
 
         const returnRequests =
             await loadReturnsForItem(item.id);
 
-        const activeRequest = returnRequests.find(function(request) {
-            return request.status !== "Return Rejected";
-        });
+        const activeRequest = returnRequests.find(
+            request => request.status !== "Return Rejected"
+        );
 
         html += `
+
             <div class="order-product">
 
                 <div>
@@ -1979,65 +1396,103 @@ async function renderOrderItems(items, orderStatus) {
                 </div>
 
                 <div>
+
                     Qty: ${safeText(quantity)}
-                    ${price !== undefined && price !== null
-                        ? " — ₹" + safeText(price)
-                        : ""}
+
+                    ${
+                        price !== undefined && price !== null
+                            ? " — ₹" + safeText(price)
+                            : ""
+                    }
+
                 </div>
 
                 <div>
+
                     Delivery Status:
-                    <strong>${safeText(deliveryStatus || "Not available")}</strong>
+
+                    <strong>
+                        ${safeText(deliveryStatus || "Not available")}
+                    </strong>
+
                 </div>
 
-                ${activeRequest
-                    ? renderReturnStatus(activeRequest)
-                    : isDelivered
-                        ? `
-                            <button
-                                class="return-button"
-                                type="button"
-                                data-item-id="${safeText(item.id)}"
-                                data-product-name="${safeText(name)}">
-                                Return Order
-                            </button>
-                        `
-                        : `
-                            <p class="note" style="margin-top:8px;">
-                                Return option will be available after delivery.
-                            </p>
-                        `
+                ${
+                    activeRequest
+                        ? renderReturnStatus(activeRequest)
+                        : isDelivered
+                            ? `
+
+                                <button
+                                    class="return-button"
+                                    type="button"
+                                    data-item-id="${safeText(item.id)}"
+                                    data-product-name="${safeText(name)}">
+
+                                    Return Order
+
+                                </button>
+
+                            `
+                            : isCancelled
+                                ? `
+
+                                    <p class="note" style="margin-top:8px;">
+                                        Return is not available for cancelled or rejected orders.
+                                    </p>
+
+                                `
+                                : `
+
+                                    <p class="note" style="margin-top:8px;">
+                                        Return option will be available after delivery.
+                                    </p>
+
+                                `
                 }
 
             </div>
+
         `;
+
     }
 
     html += "</div>";
 
     return html;
+
 }
 
-/* CUSTOMER ORDER LOADING */
+/* LOAD CUSTOMER ORDERS */
 
 window.loadOrders = async function() {
+
     const button = $("refreshOrdersBtn");
 
     button.disabled = true;
+
     button.textContent = "Loading...";
 
     ordersList.innerHTML = "";
+
     ordersMessage.style.display = "block";
+
     ordersMessage.textContent = "Loading your orders...";
 
     try {
+
         const { data: authData, error: authError } =
             await supabase.auth.getUser();
 
         if (authError || !authData.user) {
+
+            currentUser = null;
+
             ordersMessage.textContent =
                 "Please log in to view your orders.";
+
             return;
+
         }
 
         currentUser = authData.user;
@@ -2048,21 +1503,29 @@ window.loadOrders = async function() {
             .order("created_at", { ascending: false });
 
         if (error) {
+
             console.error("Orders loading error:", error);
+
             ordersMessage.textContent =
                 "Could not load orders: " + error.message;
+
             return;
+
         }
 
         if (!orders || orders.length === 0) {
+
             ordersMessage.textContent =
                 "You have not placed any orders yet.";
+
             return;
+
         }
 
         ordersMessage.style.display = "none";
 
         for (const order of orders) {
+
             const orderId = order.id;
 
             const status = getStatus(
@@ -2084,10 +1547,12 @@ window.loadOrders = async function() {
                 "Not available";
 
             const addressParts = [
+
                 order.address,
                 order.city,
                 order.state,
                 order.pincode
+
             ].filter(Boolean);
 
             const address =
@@ -2095,7 +1560,8 @@ window.loadOrders = async function() {
                 order.delivery_address ||
                 "";
 
-            const items = await loadOrderItems(orderId);
+            const items =
+                await loadOrderItems(orderId);
 
             const renderedItems =
                 await renderOrderItems(
@@ -2104,10 +1570,13 @@ window.loadOrders = async function() {
                 );
 
             const card = document.createElement("div");
+
             card.className = "order-card";
 
             card.innerHTML = `
+
                 <div class="order-top">
+
                     <div class="order-id">
                         Order #${safeText(orderId)}
                     </div>
@@ -2115,74 +1584,113 @@ window.loadOrders = async function() {
                     <span class="order-status ${status.className}">
                         ${safeText(status.label)}
                     </span>
+
                 </div>
 
                 <div class="order-date">
+
                     Ordered: ${safeText(formatDate(orderDate))}
+
                 </div>
 
                 <div class="order-detail">
 
                     <div>
+
                         <strong>Payment Method:</strong>
+
                         ${safeText(payment)}
+
                     </div>
 
                     <div>
+
                         <strong>Payment Status:</strong>
+
                         ${safeText(order.payment_status || "Not available")}
+
                     </div>
 
-                    ${address ? `
-                        <div>
-                            <strong>Delivery Address:</strong>
-                            ${safeText(address)}
-                        </div>
-                    ` : ""}
+                    ${
+                        address
+                            ? `
+
+                                <div>
+
+                                    <strong>Delivery Address:</strong>
+
+                                    ${safeText(address)}
+
+                                </div>
+
+                            `
+                            : ""
+                    }
 
                     ${renderedItems}
 
-                    ${total !== undefined && total !== null ? `
-                        <div class="order-total">
-                            Total: ₹${safeText(total)}
-                        </div>
-                    ` : ""}
+                    ${
+                        total !== undefined && total !== null
+                            ? `
+
+                                <div class="order-total">
+
+                                    Total: ₹${safeText(total)}
+
+                                </div>
+
+                            `
+                            : ""
+                    }
 
                 </div>
+
             `;
 
             ordersList.appendChild(card);
+
         }
 
     } catch (error) {
+
         console.error(error);
 
         ordersMessage.style.display = "block";
+
         ordersMessage.textContent =
             "Something went wrong while loading orders.";
 
     } finally {
+
         button.disabled = false;
+
         button.textContent = "Refresh Orders";
+
     }
+
 };
 
 /* RETURN BUTTON EVENTS */
 
 ordersList.addEventListener("click", function(event) {
-    const button = event.target.closest(".return-button");
+
+    const button =
+        event.target.closest(".return-button");
 
     if (!button) return;
 
     const itemId = button.dataset.itemId;
+
     const productName = button.dataset.productName;
 
     openReturnForm(itemId, productName);
+
 });
 
 /* START */
 
-await loadProfile();
+await loadUsername();
+
 await loadOrders();
 
 </script>
