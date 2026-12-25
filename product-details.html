@@ -6,184 +6,231 @@
 
 <title>Product Details | All In One Market</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
 }
 
-body {
-    background: #f5f7fb;
-    color: #202b3c;
-    padding-bottom: 75px;
+body{
+    background:#f5f7fb;
+    color:#202b3c;
+    padding-bottom:75px;
 }
 
-header {
-    background: #102a56;
-    color: white;
-    padding: 20px 5%;
+header{
+    background:#102a56;
+    color:white;
+    padding:20px 5%;
 }
 
-.header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+.header-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
 }
 
-.logo {
-    font-size: 23px;
-    font-weight: bold;
+.logo{
+    font-size:23px;
+    font-weight:bold;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 14px;
-    font-size: 14px;
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:14px;
+    font-size:14px;
 }
 
-.container {
-    max-width: 950px;
-    margin: 35px auto;
-    padding: 0 16px;
+.container{
+    max-width:950px;
+    margin:35px auto;
+    padding:0 16px;
 }
 
-.product-details {
-    background: white;
-    padding: 25px;
-    border: 1px solid #e5eaf2;
-    border-radius: 8px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
+.product-details{
+    background:white;
+    padding:25px;
+    border:1px solid #e5eaf2;
+    border-radius:8px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
 }
 
-.product-image {
-    min-height: 280px;
-    background: #edf2f8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    color: #667085;
-    border-radius: 6px;
+.product-image{
+    min-height:280px;
+    background:#edf2f8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:6px;
+    overflow:hidden;
 }
 
-.product-info h1 {
-    font-size: 28px;
-    margin-bottom: 15px;
+.product-image img{
+    width:100%;
+    height:100%;
+    min-height:280px;
+    object-fit:contain;
 }
 
-.price {
-    color: #16804a;
-    font-size: 27px;
-    font-weight: bold;
-    margin: 18px 0;
+.no-image{
+    font-size:22px;
+    color:#667085;
 }
 
-.condition {
-    color: #667085;
-    margin-bottom: 15px;
+.product-info h1{
+    font-size:28px;
+    margin-bottom:15px;
+    overflow-wrap:anywhere;
 }
 
-.description {
-    line-height: 1.7;
-    color: #555;
-    margin: 18px 0;
+.price{
+    color:#16804a;
+    font-size:27px;
+    font-weight:bold;
+    margin:18px 0;
 }
 
-.buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
+.condition{
+    color:#667085;
+    margin-bottom:15px;
 }
 
-.buttons button {
-    border: none;
-    padding: 13px 18px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
+.description{
+    line-height:1.7;
+    color:#555;
+    margin:18px 0;
+    overflow-wrap:anywhere;
 }
 
-.cart-button {
-    background: #1769aa;
-    color: white;
+.category{
+    color:#667085;
+    margin:10px 0;
 }
 
-.buy-button {
-    background: #16804a;
-    color: white;
+.buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:22px;
 }
 
-.contact-button {
-    background: #edf2f8;
-    color: #102a56;
+.buttons button{
+    border:none;
+    padding:13px 18px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
 }
 
-.seller-info {
-    background: #f5f7fb;
-    border: 1px solid #e5eaf2;
-    padding: 16px;
-    margin-top: 20px;
-    border-radius: 6px;
+.cart-button{
+    background:#1769aa;
+    color:white;
 }
 
-.back-link {
-    display: inline-block;
-    margin-top: 22px;
-    color: #1769aa;
-    text-decoration: none;
+.buy-button{
+    background:#16804a;
+    color:white;
 }
 
-footer {
-    background: #102a56;
-    color: white;
-    text-align: center;
-    padding: 25px;
+.contact-button{
+    background:#edf2f8;
+    color:#102a56;
 }
 
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: white;
-    border-top: 1px solid #ddd;
-    display: flex;
-    justify-content: space-around;
-    padding: 16px 5px;
+.seller-info{
+    background:#f5f7fb;
+    border:1px solid #e5eaf2;
+    padding:16px;
+    margin-top:20px;
+    border-radius:6px;
+    overflow-wrap:anywhere;
 }
 
-.bottom-nav a {
-    color: #102a56;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
+.seller-info h3{
+    margin-bottom:12px;
 }
 
-@media(max-width: 650px) {
-    .product-details {
-        grid-template-columns: 1fr;
+.seller-info p{
+    margin:7px 0;
+}
+
+.back-link{
+    display:inline-block;
+    margin-top:22px;
+    color:#1769aa;
+    text-decoration:none;
+}
+
+footer{
+    background:#102a56;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+footer p{
+    margin-top:8px;
+}
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:white;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    padding:16px 5px;
+    z-index:10;
+}
+
+.bottom-nav a{
+    color:#102a56;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.loading{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:8px;
+    line-height:1.7;
+}
+
+@media(max-width:650px){
+
+    .product-details{
+        grid-template-columns:1fr;
     }
 
-    .product-info h1 {
-        font-size: 24px;
+    .product-info h1{
+        font-size:24px;
     }
 
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
+    header{
+        padding:18px 5%;
     }
 
-    nav a {
-        margin: 0;
+    nav{
+        display:flex;
+        flex-wrap:wrap;
+        gap:12px;
+    }
+
+    nav a{
+        margin:0;
     }
 }
 </style>
@@ -209,27 +256,34 @@ footer {
 
 <main class="container">
 
-    <div class="product-details">
+    <div id="loading" class="loading">
+        Loading product details...
+    </div>
+
+    <div class="product-details" id="productDetails"
+         style="display:none">
 
         <div class="product-image" id="productImage">
-            Product
+            <span class="no-image">Product Image</span>
         </div>
 
         <div class="product-info">
 
-            <h1 id="productName">Smartphone</h1>
+            <h1 id="productName"></h1>
 
             <p class="condition">
                 Condition:
-                <span id="productCondition">Product condition</span>
+                <span id="productCondition"></span>
             </p>
 
-            <p class="price" id="productPrice">₹12,999</p>
-
-            <p class="description">
-                View product information and seller details.
-                Please contact the seller for more information.
+            <p class="category">
+                Category:
+                <span id="productCategory"></span>
             </p>
+
+            <p class="price" id="productPrice"></p>
+
+            <p class="description" id="productDescription"></p>
 
             <div class="buttons">
 
@@ -237,11 +291,11 @@ footer {
                     Add to Cart
                 </button>
 
-                <button class="buy-button" onclick="showDemoMessage()">
+                <button class="buy-button" onclick="buyNow()">
                     Buy Now
                 </button>
 
-                <button class="contact-button" onclick="showDemoMessage()">
+                <button class="contact-button" onclick="contactSeller()">
                     Contact Seller
                 </button>
 
@@ -249,8 +303,7 @@ footer {
 
             <div class="seller-info">
                 <h3>Seller Information</h3>
-                <p>Seller: Demo Seller</p>
-                <p>Location: Not Available</p>
+                <p>Seller ID: <span id="sellerId">Loading...</span></p>
             </div>
 
             <a href="products.html" class="back-link">
@@ -278,83 +331,194 @@ footer {
 
 <script>
 
+const SUPABASE_URL =
+"https://idbhxadgsqcjhiiuduli.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+let currentProduct = null;
+
 const params = new URLSearchParams(window.location.search);
+const productId = params.get("id");
 
-const name = params.get("name") || "Smartphone";
-const price = params.get("price") || "12999";
+function showError(text){
 
-document.getElementById("productName").textContent = name;
+    document.getElementById("loading").textContent = text;
 
-document.getElementById("productPrice").textContent =
-    "₹" + Number(price).toLocaleString("en-IN");
+}
 
-const conditions = {
-    "Smartphone": "Brand New",
-    "Laptop": "Second Hand",
-    "Headphones": "Brand New",
-    "Office Chair": "Second Hand",
-    "T-Shirt": "Brand New",
-    "Smart Watch": "Brand New"
-};
+async function loadProduct(){
 
-document.getElementById("productCondition").textContent =
-    conditions[name] || "Not Specified";
+    if(!productId || !/^\d+$/.test(productId)){
+        showError("Invalid product link. Please return to Products.");
+        return;
+    }
+
+    const {data,error} = await db
+        .from("products")
+        .select("id,name,description,price,condition,image_url,category,status,seller_id")
+        .eq("id",productId)
+        .eq("status","active")
+        .maybeSingle();
+
+    if(error){
+        showError("Unable to load product: " + error.message);
+        return;
+    }
+
+    if(!data){
+        showError("Product not found or is no longer available.");
+        return;
+    }
+
+    currentProduct = data;
+
+    document.getElementById("productName").textContent =
+        data.name || "Product";
+
+    document.getElementById("productPrice").textContent =
+        "₹" + Number(data.price).toLocaleString("en-IN");
+
+    document.getElementById("productCondition").textContent =
+        data.condition === "new" ? "Brand New" :
+        data.condition === "used" ? "Second Hand" :
+        "Not Specified";
+
+    document.getElementById("productCategory").textContent =
+        data.category || "Other";
+
+    document.getElementById("productDescription").textContent =
+        data.description || "No description available.";
+
+    document.getElementById("sellerId").textContent =
+        data.seller_id || "Not Available";
+
+    const imageBox = document.getElementById("productImage");
+
+    imageBox.innerHTML = "";
+
+    if(data.image_url){
+
+        const img = document.createElement("img");
+
+        img.src = data.image_url;
+        img.alt = data.name || "Product";
+
+        img.onerror = function(){
+            imageBox.innerHTML =
+                '<span class="no-image">Image Not Available</span>';
+        };
+
+        imageBox.appendChild(img);
+
+    }else{
+
+        imageBox.innerHTML =
+            '<span class="no-image">Image Not Available</span>';
+
+    }
+
+    document.getElementById("loading").style.display = "none";
+
+    document.getElementById("productDetails").style.display = "grid";
+
+}
 
 
-/* ADD TO CART FUNCTION */
+/* ADD TO CART */
 
-function addToCart() {
+function addToCart(){
 
-    const productName =
-        document.getElementById("productName").textContent;
-
-    const priceText =
-        document.getElementById("productPrice").textContent;
-
-    const productPrice =
-        Number(priceText.replace(/[^\d.]/g, ""));
-
-    if (!productName || !Number.isFinite(productPrice) || productPrice <= 0) {
-        alert("Product information is missing.");
+    if(!currentProduct){
+        alert("Product information is not available.");
         return;
     }
 
     let cart = [];
 
-    try {
+    try{
+
         cart = JSON.parse(
             localStorage.getItem("shoppingCart")
         ) || [];
 
-        if (!Array.isArray(cart)) {
+        if(!Array.isArray(cart)){
             cart = [];
         }
 
-    } catch (error) {
+    }catch(error){
+
         cart = [];
+
     }
 
-    cart.push({
-        name: productName,
-        price: productPrice,
-        quantity: 1
-    });
+    const existingItem = cart.find(item =>
+        String(item.id) === String(currentProduct.id)
+    );
+
+    if(existingItem){
+
+        existingItem.quantity =
+            Number(existingItem.quantity || 1) + 1;
+
+    }else{
+
+        cart.push({
+            id:currentProduct.id,
+            name:currentProduct.name,
+            price:Number(currentProduct.price),
+            image_url:currentProduct.image_url,
+            quantity:1
+        });
+
+    }
 
     localStorage.setItem(
         "shoppingCart",
         JSON.stringify(cart)
     );
 
-    alert(productName + " added to your cart successfully!");
+    alert("Product added to cart successfully!");
 
 }
 
 
-/* DEMO BUTTON MESSAGE */
+/* BUY NOW */
 
-function showDemoMessage() {
-    alert("This feature will be available soon.");
+function buyNow(){
+
+    if(!currentProduct){
+        alert("Product information is not available.");
+        return;
+    }
+
+    addToCart();
+
+    window.location.href = "cart.html";
+
 }
+
+
+/* CONTACT SELLER */
+
+function contactSeller(){
+
+    if(!currentProduct){
+        alert("Product information is not available.");
+        return;
+    }
+
+    alert("Seller contact system will be connected soon.");
+
+}
+
+loadProduct();
 
 </script>
 
