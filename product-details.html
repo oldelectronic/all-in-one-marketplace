@@ -459,7 +459,7 @@ function addToCart(){
         JSON.stringify(cart)
     );
 
-    alert("Product added to cart successfully!");
+    window.location.href = "cart.html";
 
 }
 
@@ -468,14 +468,7 @@ function addToCart(){
 
 function buyNow(){
 
-    if(!currentProduct){
-        alert("Product information is not available.");
-        return;
-    }
-
     addToCart();
-
-    window.location.href = "cart.html";
 
 }
 
