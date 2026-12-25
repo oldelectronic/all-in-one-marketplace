@@ -47,7 +47,6 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 
 <div class="container">
 <div class="card">
-
 <h2>Add New Product</h2>
 
 <form id="productForm">
@@ -145,11 +144,10 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden-file">
 
 <p class="note">
-Select up to 6 product photos. Each photo must be 5 MB or smaller.
+Select up to 6 product photos. Photos will be automatically compressed before upload.
 </p>
 
 <div class="preview" id="preview"></div>
-
 <div id="message" class="message" role="status" aria-live="polite"></div>
 
 <button type="submit" class="submit" id="submitButton">Submit Product</button>
@@ -177,7 +175,6 @@ const SUPABASE_KEY =
 "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
 const STORAGE_BUCKET = "product-images";
-
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const form = document.getElementById("productForm");
@@ -217,7 +214,6 @@ function showMessage(text, type) {
 
 categorySelect.addEventListener("change", function() {
     const category = this.value;
-
     subcategorySelect.innerHTML =
         '<option value="">Select Subcategory</option>';
 
@@ -232,41 +228,113 @@ categorySelect.addEventListener("change", function() {
 galleryButton.addEventListener("click", () => galleryInput.click());
 cameraButton.addEventListener("click", () => cameraInput.click());
 
-function addPhotos(files) {
+function loadImage(file) {
+    return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+
+        img.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve(img);
+        };
+
+        img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error("This image format cannot be opened by your browser."));
+        };
+
+        img.src = url;
+    });
+}
+
+async function compressImage(file) {
+    if (file.size <= MAX_FILE_SIZE) {
+        return file;
+    }
+
+    const img = await loadImage(file);
+
+    const canvas = document.createElement("canvas");
+    const maxDimension = 2000;
+
+    let width = img.naturalWidth;
+    let height = img.naturalHeight;
+
+    if (width > maxDimension || height > maxDimension) {
+        const scale = Math.min(maxDimension / width, maxDimension / height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+    }
+
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+        throw new Error("Image compression is not supported by this browser.");
+    }
+
+    ctx.drawImage(img, 0, 0, width, height);
+
+    let quality = 0.85;
+    let blob = null;
+
+    while (quality >= 0.35) {
+        blob = await new Promise(resolve =>
+            canvas.toBlob(resolve, "image/jpeg", quality)
+        );
+
+        if (blob && blob.size <= MAX_FILE_SIZE) break;
+
+        quality -= 0.10;
+    }
+
+    if (!blob || blob.size > MAX_FILE_SIZE) {
+        throw new Error("Could not reduce this photo below 5 MB.");
+    }
+
+    return new File(
+        [blob],
+        "product-" + Date.now() + ".jpg",
+        { type: "image/jpeg" }
+    );
+}
+
+async function addPhotos(files) {
+    const incoming = Array.from(files);
     const rejected = [];
 
-    for (const file of Array.from(files)) {
+    for (const originalFile of incoming) {
 
-        if (!file.type || !file.type.startsWith("image/")) {
-            rejected.push(file.name + ": Unsupported image format");
-            continue;
-        }
-
-        if (file.size <= 0) {
-            rejected.push(file.name + ": Empty image file");
-            continue;
-        }
-
-        if (file.size > MAX_FILE_SIZE) {
-            rejected.push(file.name + ": Image is larger than 5 MB");
+        if (!originalFile.type.startsWith("image/")) {
+            rejected.push(originalFile.name + ": Not a supported image.");
             continue;
         }
 
         if (selectedFiles.length >= MAX_FILES) {
-            rejected.push("Maximum 6 photos are allowed");
+            rejected.push("Maximum 6 photos are allowed.");
             break;
         }
 
-        selectedFiles.push(file);
+        try {
+            showMessage("Preparing photo: " + originalFile.name, "info");
+
+            const file = await compressImage(originalFile);
+
+            selectedFiles.push(file);
+            showPreview();
+
+        } catch (error) {
+            rejected.push(originalFile.name + ": " + error.message);
+        }
     }
 
-    showPreview();
-
     if (rejected.length) {
-        showMessage(rejected.join(". "), "error");
+        showMessage(rejected.join(" | "), "error");
     } else if (selectedFiles.length) {
         showMessage(
-            selectedFiles.length + " photo(s) selected successfully.",
+            selectedFiles.length + " photo(s) ready for upload.",
             "success"
         );
     }
@@ -283,9 +351,8 @@ cameraInput.addEventListener("change", function() {
     if (this.files && this.files.length) {
         addPhotos(this.files);
     } else {
-        showMessage("No camera photo was selected. Please try again.", "error");
+        showMessage("No camera photo was selected.", "error");
     }
-
     this.value = "";
 });
 
@@ -304,11 +371,6 @@ function showPreview() {
 
         img.onload = () => URL.revokeObjectURL(url);
 
-        img.onerror = () => {
-            URL.revokeObjectURL(url);
-            img.alt = "Preview unavailable";
-        };
-
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "remove";
@@ -326,58 +388,29 @@ function showPreview() {
     });
 }
 
-function getFileExtension(file) {
-    const name = file.name || "";
-    const parts = name.split(".");
-    const extension = parts.length > 1
-        ? parts.pop().toLowerCase()
-        : "";
-
-    const allowed = ["jpg", "jpeg", "png", "webp", "heic", "heif", "gif", "avif"];
-
-    if (allowed.includes(extension)) return extension;
-
-    const mimeExtensions = {
-        "image/jpeg": "jpg",
-        "image/png": "png",
-        "image/webp": "webp",
-        "image/heic": "heic",
-        "image/heif": "heif",
-        "image/gif": "gif",
-        "image/avif": "avif"
-    };
-
-    return mimeExtensions[file.type] || "jpg";
-}
-
 async function uploadPhotos(userId) {
     const urls = [];
     const paths = [];
 
     for (const file of selectedFiles) {
 
-        const extension = getFileExtension(file);
+        if (file.size > MAX_FILE_SIZE) {
+            throw new Error("A photo is still larger than 5 MB.");
+        }
 
         const filePath =
-            userId + "/" + crypto.randomUUID() + "." + extension;
-
-        const uploadOptions = {
-            cacheControl: "3600",
-            upsert: false
-        };
-
-        if (file.type) {
-            uploadOptions.contentType = file.type;
-        }
+            userId + "/" + crypto.randomUUID() + ".jpg";
 
         const { data, error } = await supabase.storage
             .from(STORAGE_BUCKET)
-            .upload(filePath, file, uploadOptions);
+            .upload(filePath, file, {
+                cacheControl: "3600",
+                upsert: false,
+                contentType: "image/jpeg"
+            });
 
         if (error) {
-            throw new Error(
-                file.name + ": Photo upload failed: " + error.message
-            );
+            throw new Error("Photo upload failed: " + error.message);
         }
 
         paths.push(data.path);
@@ -399,9 +432,7 @@ async function deleteUploadedPhotos(paths) {
         .from(STORAGE_BUCKET)
         .remove(paths);
 
-    if (error) {
-        console.error("Photo cleanup failed:", error);
-    }
+    if (error) console.error("Photo cleanup failed:", error);
 }
 
 form.addEventListener("submit", async function(event) {
@@ -409,11 +440,6 @@ form.addEventListener("submit", async function(event) {
 
     if (selectedFiles.length === 0) {
         showMessage("Please add at least one product photo.", "error");
-        return;
-    }
-
-    if (selectedFiles.length > MAX_FILES) {
-        showMessage("Maximum 6 photos are allowed.", "error");
         return;
     }
 
@@ -459,11 +485,9 @@ form.addEventListener("submit", async function(event) {
             return;
         }
 
-        const userId = userData.user.id;
+        showMessage("Uploading compressed photos...", "info");
 
-        showMessage("Uploading product photos...", "info");
-
-        const uploadResult = await uploadPhotos(userId);
+        const uploadResult = await uploadPhotos(userData.user.id);
         uploadedPaths = uploadResult.paths;
 
         showMessage("Saving product information...", "info");
@@ -471,7 +495,7 @@ form.addEventListener("submit", async function(event) {
         const { error: insertError } = await supabase
             .from("products")
             .insert({
-                seller_id: userId,
+                seller_id: userData.user.id,
                 name,
                 price,
                 category,
@@ -509,11 +533,7 @@ form.addEventListener("submit", async function(event) {
 
     } catch (error) {
         console.error("Product submission error:", error);
-
-        showMessage(
-            error.message || "Something went wrong. Please try again.",
-            "error"
-        );
+        showMessage(error.message || "Something went wrong. Please try again.", "error");
 
     } finally {
         submitButton.disabled = false;
