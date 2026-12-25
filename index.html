@@ -18,6 +18,7 @@
 body{
     background:#f5f7fb;
     color:#202b3c;
+    padding-bottom:75px;
 }
 
 /* HEADER */
@@ -283,6 +284,41 @@ header{
     color:#667085;
 }
 
+/* BOTTOM NAVIGATION */
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:white;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:8px 4px;
+    min-height:65px;
+    z-index:1500;
+}
+
+.bottom-nav a{
+    text-decoration:none;
+    color:#102a56;
+    font-size:13px;
+    font-weight:bold;
+    padding:10px 5px;
+    min-height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:1;
+}
+
+.bottom-nav a:hover,
+.bottom-nav a.active{
+    color:#1769aa;
+}
+
 /* MOBILE */
 
 @media(max-width:700px){
@@ -315,6 +351,7 @@ header{
     .search-area button{
         padding:12px;
     }
+
 }
 
 @media(max-width:360px){
@@ -332,6 +369,12 @@ header{
     .product-image{
         height:110px;
     }
+
+    .bottom-nav a{
+        font-size:11px;
+        padding:8px 2px;
+    }
+
 }
 </style>
 </head>
@@ -379,28 +422,16 @@ header{
                     ALL IN ONE MARKET
                 </div>
 
-                <!-- SHOP -->
-
                 <div class="menu-subheading">
                     SHOP
                 </div>
 
-                <a href="products.html">
-                    Explore Products
-                </a>
-
-                <a href="cart.html">
-                    My Cart
-                </a>
-
-                <a href="profile.html?section=wishlist">
-                    My Wishlist
-                </a>
-
-                <!-- CATEGORIES -->
+                <a href="products.html">Explore Products</a>
+                <a href="cart.html">My Cart</a>
+                <a href="profile.html?section=wishlist">My Wishlist</a>
 
                 <div class="menu-subheading">
-                    Shop By Categories
+                    SHOP BY CATEGORIES
                 </div>
 
                 <a href="products.html?category=Mobiles">Mobiles</a>
@@ -414,61 +445,29 @@ header{
                 <a href="products.html?category=Beauty">Beauty</a>
                 <a href="products.html?category=Other">Other</a>
 
-                <!-- SELLER -->
-
                 <div class="menu-subheading">
                     SELLER
                 </div>
 
-                <a href="seller.html">
-                    Seller Dashboard
-                </a>
-
-                <a href="seller.html">
-                    Become a Seller
-                </a>
-
-                <a href="settings.html?section=selling-history">
-                    My Selling History
-                </a>
-
-                <!-- CUSTOMER -->
+                <a href="seller.html">Seller Dashboard</a>
+                <a href="seller.html">Become a Seller</a>
+                <a href="settings.html?section=selling-history">My Selling History</a>
 
                 <div class="menu-subheading">
                     CUSTOMER ACCOUNT
                 </div>
 
-                <a href="profile.html">
-                    My Profile
-                </a>
-
-                <a href="customer.html#ordersSection">
-                    My Orders
-                </a>
-
-                <a href="settings.html?section=purchase-history">
-                    My Purchase History
-                </a>
-
-                <a href="settings.html?section=addresses">
-                    Saved Addresses
-                </a>
-
-                <!-- SETTINGS -->
+                <a href="profile.html">My Profile</a>
+                <a href="customer.html#ordersSection">My Orders</a>
+                <a href="settings.html?section=purchase-history">My Purchase History</a>
+                <a href="settings.html?section=addresses">Saved Addresses</a>
 
                 <div class="menu-subheading">
                     ACCOUNT & SETTINGS
                 </div>
 
-                <a href="settings.html">
-                    Account Settings
-                </a>
-
-                <a href="settings.html?section=privacy">
-                    Privacy & Security
-                </a>
-
-                <!-- LANGUAGE -->
+                <a href="settings.html">Account Settings</a>
+                <a href="settings.html?section=privacy">Privacy & Security</a>
 
                 <div class="menu-subheading">
                     LANGUAGE
@@ -481,7 +480,6 @@ header{
                     </label>
 
                     <select id="languageSelect">
-
                         <option value="en">English</option>
                         <option value="hi">हिन्दी</option>
                         <option value="bn">বাংলা</option>
@@ -494,12 +492,9 @@ header{
                         <option value="kn">ಕನ್ನಡ</option>
                         <option value="ml">മലയാളം</option>
                         <option value="ne">नेपाली</option>
-
                     </select>
 
                 </div>
-
-                <!-- LOGIN LOGOUT -->
 
                 <div class="menu-subheading">
                     ACCOUNT ACCESS
@@ -512,9 +507,7 @@ header{
                 <a href="#" class="logout-link"
                    id="logoutLink"
                    style="display:none">
-
                     Logout
-
                 </a>
 
             </div>
@@ -556,6 +549,32 @@ header{
     </div>
 
 </section>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <a href="index.html" class="active">
+        Home
+    </a>
+
+    <a href="products.html">
+        Products
+    </a>
+
+    <a href="seller.html">
+        Seller
+    </a>
+
+    <a href="cart.html">
+        Cart
+    </a>
+
+    <a href="profile.html">
+        Profile
+    </a>
+
+</nav>
 
 <script type="module">
 
@@ -773,13 +792,11 @@ function escapeHTML(value){
         function(char){
 
             return {
-
                 "&":"&amp;",
                 "<":"&lt;",
                 ">":"&gt;",
                 '"':"&quot;",
                 "'":"&#039;"
-
             }[char];
 
         }
@@ -873,8 +890,6 @@ async function loadFeaturedProducts(){
 
             card.className = "product";
 
-            /* PRODUCT IMAGE */
-
             let image = "";
 
             if(
@@ -899,8 +914,6 @@ async function loadFeaturedProducts(){
 
                 : `<span style="font-size:42px">📦</span>`;
 
-            /* PRODUCT PRICE */
-
             const numericPrice =
             Number(product.price);
 
@@ -909,14 +922,10 @@ async function loadFeaturedProducts(){
             ? numericPrice.toLocaleString("en-IN")
             : "Price unavailable";
 
-            /* PRODUCT CARD */
-
             card.innerHTML = `
 
                 <div class="product-image">
-
                     ${imageHTML}
-
                 </div>
 
                 <h3>
@@ -924,36 +933,26 @@ async function loadFeaturedProducts(){
                 </h3>
 
                 <p class="condition">
-
                     ${escapeHTML(
                         getCondition(product.condition)
                     )}
-
                 </p>
 
                 <p class="product-category">
-
                     ${escapeHTML(
                         product.category || "Other"
                     )}
-
                 </p>
 
                 <p class="price">
-
                     ₹${price}
-
                 </p>
 
                 <a href="product-details.html?id=${encodeURIComponent(product.id)}">
-
                     View Product
-
                 </a>
 
             `;
-
-            /* IMAGE ERROR */
 
             const img =
             card.querySelector("img");
@@ -985,11 +984,8 @@ async function loadFeaturedProducts(){
         container.innerHTML = `
 
             <div class="empty-products">
-
                 Products could not be loaded.
-
                 Please refresh the page.
-
             </div>
 
         `;
