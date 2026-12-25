@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a56">
 
 <title>Customer Dashboard | All In One Market</title>
 
@@ -15,7 +16,7 @@
 }
 
 body {
-    background: #f4f6fa;
+    background: #f3f6fb;
     color: #202b3c;
     padding-bottom: 85px;
 }
@@ -23,22 +24,22 @@ body {
 header {
     background: #102a56;
     color: white;
-    padding: 15px 5%;
+    padding: 14px 5%;
 }
 
 .header-top {
     position: relative;
-    min-height: 50px;
+    min-height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .logo {
-    text-align: center;
-    font-size: clamp(18px, 5vw, 27px);
+    font-size: clamp(17px, 5vw, 26px);
     font-weight: 900;
     letter-spacing: 1px;
+    text-align: center;
 }
 
 .menu-button {
@@ -48,14 +49,14 @@ header {
     transform: translateY(-50%);
     width: 42px;
     height: 42px;
+    background: #193b68;
+    border: 1px solid white;
+    border-radius: 9px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 5px;
-    background: #193b68;
-    border: 1px solid white;
-    border-radius: 9px;
     cursor: pointer;
 }
 
@@ -69,12 +70,12 @@ header {
 .dropdown-menu {
     display: none;
     position: absolute;
-    top: 60px;
+    top: 58px;
     right: 0;
     width: 220px;
     background: white;
-    border-radius: 9px;
-    box-shadow: 0 5px 18px rgba(0,0,0,.2);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px #0003;
     z-index: 2000;
     overflow: hidden;
 }
@@ -88,28 +89,33 @@ header {
     padding: 13px 16px;
     color: #102a56;
     text-decoration: none;
-    font-size: 14px;
     border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.dropdown-menu a:hover {
+    background: #f3f6fb;
 }
 
 .container {
-    max-width: 900px;
-    margin: 25px auto;
-    padding: 15px;
+    max-width: 950px;
+    margin: 24px auto;
+    padding: 14px;
 }
 
 .card,
 .welcome {
     background: white;
     padding: 22px;
-    border-radius: 12px;
+    border-radius: 13px;
     margin-bottom: 18px;
-    box-shadow: 0 2px 12px #00000010;
+    box-shadow: 0 3px 14px #102a5610;
 }
 
 h2 {
-    margin-bottom: 15px;
     color: #102a56;
+    font-size: 20px;
+    margin-bottom: 15px;
 }
 
 p {
@@ -119,8 +125,8 @@ p {
 button {
     background: #193b68;
     color: white;
-    border: 0;
-    border-radius: 7px;
+    border: none;
+    border-radius: 8px;
     padding: 12px 16px;
     font-size: 14px;
     cursor: pointer;
@@ -133,6 +139,14 @@ button:hover {
 button:disabled {
     opacity: .6;
     cursor: not-allowed;
+}
+
+.edit-button {
+    background: #b58b35;
+}
+
+.edit-button:hover {
+    background: #987126;
 }
 
 /* PROFILE */
@@ -151,7 +165,7 @@ button:disabled {
     width: 100%;
     height: 180px;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 11px;
     background: linear-gradient(120deg,#193b68,#b58b35);
     display: block;
 }
@@ -187,96 +201,41 @@ button:disabled {
     font-size: 21px;
     font-weight: bold;
     color: #102a56;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 .profile-email {
     color: #667085;
     font-size: 14px;
-    margin-top: 5px;
+    margin-top: 6px;
     overflow-wrap: anywhere;
 }
 
 .profile-status {
-    margin-top: 14px;
+    margin-top: 13px;
     font-size: 13px;
     color: #193b68;
-    line-height: 1.5;
 }
 
-.edit-button {
-    background: #b58b35;
+/* WELCOME */
+
+.welcome {
+    background: linear-gradient(120deg,#102a56,#24528b);
     color: white;
-    padding: 9px 14px;
-    font-size: 13px;
-    border-radius: 7px;
 }
 
-.edit-button:hover {
-    background: #987126;
+.welcome h2 {
+    color: white;
+    font-size: 23px;
 }
 
-/* PHOTO EDIT MODAL */
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.55);
-    z-index: 5000;
-    justify-content: center;
-    align-items: center;
-    padding: 18px;
+.welcome p {
+    color: #e5edf8;
+    margin-bottom: 17px;
 }
 
-.modal.show {
-    display: flex;
-}
-
-.modal-content {
-    background: white;
-    width: 100%;
-    max-width: 350px;
-    border-radius: 15px;
-    padding: 24px;
-    text-align: center;
-    box-shadow: 0 10px 35px #0003;
-}
-
-.modal-content h3 {
-    color: #102a56;
-    margin-bottom: 10px;
-}
-
-.modal-content p {
-    color: #667085;
-    font-size: 13px;
-    margin-bottom: 18px;
-}
-
-.modal-option {
-    width: 100%;
-    margin-bottom: 12px;
-    padding: 14px;
-    font-size: 15px;
-}
-
-.gallery-button {
-    background: #193b68;
-}
-
-.camera-button {
+.welcome button {
     background: #b58b35;
-}
-
-.close-button {
-    width: 100%;
-    background: #e9edf3;
-    color: #344054;
-}
-
-.close-button:hover {
-    background: #dce2eb;
 }
 
 /* SEARCH */
@@ -287,6 +246,11 @@ button:disabled {
     border: 1px solid #ccd3dd;
     border-radius: 8px;
     font-size: 16px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #193b68;
 }
 
 /* GRID */
@@ -299,14 +263,15 @@ button:disabled {
 
 .item {
     background: #f4f6fa;
-    padding: 18px;
-    border-radius: 9px;
+    padding: 17px;
+    border-radius: 10px;
     text-align: center;
 }
 
 .item h3 {
     margin-bottom: 8px;
     color: #193b68;
+    font-size: 16px;
 }
 
 .item p {
@@ -329,13 +294,14 @@ button:disabled {
 
 .actions button {
     flex: 1;
+    min-width: 100px;
 }
 
 /* ORDERS */
 
 .order-card {
     border: 1px solid #e1e6ee;
-    border-radius: 10px;
+    border-radius: 11px;
     padding: 16px;
     margin: 14px 0;
     background: white;
@@ -413,7 +379,7 @@ button:disabled {
 
 .order-items {
     margin-top: 10px;
-    padding: 10px;
+    padding: 12px;
     background: #f4f6fa;
     border-radius: 8px;
     font-size: 14px;
@@ -441,7 +407,60 @@ button:disabled {
     line-height: 1.5;
 }
 
-/* BOTTOM NAVIGATION */
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 5000;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 350px;
+    border-radius: 15px;
+    padding: 24px;
+    text-align: center;
+}
+
+.modal-content h3 {
+    color: #102a56;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: #667085;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.modal-option {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 14px;
+    font-size: 15px;
+}
+
+.camera-button {
+    background: #b58b35;
+}
+
+.close-button {
+    background: #e9edf3;
+    color: #344054;
+}
+
+/* BOTTOM NAV */
 
 .bottom-nav {
     position: fixed;
@@ -456,7 +475,7 @@ button:disabled {
     align-items: center;
     padding: 5px 2px;
     z-index: 1000;
-    box-shadow: 0 -3px 12px rgba(16,42,86,.06);
+    box-shadow: 0 -3px 12px #102a5610;
 }
 
 .bottom-nav a {
@@ -488,8 +507,8 @@ button:disabled {
 }
 
 @media(max-width:450px) {
-    .welcome,
-    .card {
+    .card,
+    .welcome {
         padding: 17px;
     }
 
@@ -517,13 +536,11 @@ button:disabled {
 
         <div class="logo">ALL IN ONE MARKET</div>
 
-        <button
-            class="menu-button"
-            id="menuButton"
-            type="button"
-            aria-label="Open menu"
-            aria-expanded="false"
-        >
+        <button class="menu-button"
+                id="menuButton"
+                type="button"
+                aria-label="Open menu"
+                aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
@@ -543,47 +560,33 @@ button:disabled {
     </div>
 </header>
 
-<div class="container">
-
-    <!-- PROFILE -->
+<main class="container">
 
     <section class="card profile-box">
 
         <h2>My Profile</h2>
 
         <div class="cover-area">
+            <img id="coverPreview"
+                 class="cover-preview"
+                 alt="Cover Photo">
 
-            <img
-                id="coverPreview"
-                class="cover-preview"
-                alt="Cover Photo"
-            >
-
-            <button
-                class="edit-button cover-edit"
-                type="button"
-                onclick="openPhotoEditor('cover')"
-            >
+            <button class="edit-button cover-edit"
+                    type="button"
+                    onclick="openPhotoEditor('cover')">
                 Edit Cover Photo
             </button>
-
         </div>
 
         <div class="avatar-area">
-
-            <img
-                id="profilePreview"
-                class="avatar-preview"
-                alt="Profile Picture"
-            >
-
+            <img id="profilePreview"
+                 class="avatar-preview"
+                 alt="Profile Picture">
         </div>
 
-        <button
-            class="edit-button avatar-edit"
-            type="button"
-            onclick="openPhotoEditor('avatar')"
-        >
+        <button class="edit-button avatar-edit"
+                type="button"
+                onclick="openPhotoEditor('avatar')">
             Edit Profile Picture
         </button>
 
@@ -599,8 +602,6 @@ button:disabled {
 
     </section>
 
-    <!-- WELCOME -->
-
     <section class="welcome">
 
         <h2>Welcome to Your Account</h2>
@@ -610,36 +611,29 @@ button:disabled {
             and view your orders.
         </p>
 
-        <br>
-
         <button onclick="location.href='products.html'">
             Explore Products
         </button>
 
     </section>
 
-    <!-- SEARCH -->
-
     <section class="card">
 
         <h2>Search Products</h2>
 
-        <input
-            class="search"
-            type="search"
-            id="searchInput"
-            placeholder="Search products..."
-        >
+        <input class="search"
+               type="search"
+               id="searchInput"
+               placeholder="Search products..."
+               aria-label="Search products">
 
         <br><br>
 
         <button onclick="searchProducts()">
-            Search
+            Search Products
         </button>
 
     </section>
-
-    <!-- ORDERS -->
 
     <section class="card" id="ordersSection">
 
@@ -647,10 +641,9 @@ button:disabled {
 
             <h2>My Orders</h2>
 
-            <button
-                id="refreshOrdersBtn"
-                onclick="loadOrders()"
-            >
+            <button id="refreshOrdersBtn"
+                    type="button"
+                    onclick="loadOrders()">
                 Refresh Orders
             </button>
 
@@ -668,8 +661,6 @@ button:disabled {
 
     </section>
 
-    <!-- SHOPPING -->
-
     <section class="card">
 
         <h2>My Shopping</h2>
@@ -679,9 +670,7 @@ button:disabled {
             <div class="item">
                 <h3>My Orders</h3>
                 <p>View your purchases</p>
-                <button onclick="goToOrders()">
-                    View Orders
-                </button>
+                <button onclick="goToOrders()">View Orders</button>
             </div>
 
             <div class="item">
@@ -703,16 +692,12 @@ button:disabled {
             <div class="item">
                 <h3>Order Tracking</h3>
                 <p>Track your orders</p>
-                <button onclick="goToOrders()">
-                    Track Orders
-                </button>
+                <button onclick="goToOrders()">Track Orders</button>
             </div>
 
         </div>
 
     </section>
-
-    <!-- QUICK LINKS -->
 
     <section class="card">
 
@@ -737,12 +722,12 @@ button:disabled {
     </section>
 
     <p class="note">
-        Your order information is loaded from your marketplace account.
+        Your order information is loaded securely from your marketplace account.
     </p>
 
-</div>
+</main>
 
-<!-- PHOTO EDIT MODAL -->
+<!-- PHOTO MODAL -->
 
 <div class="modal" id="photoModal">
 
@@ -750,31 +735,23 @@ button:disabled {
 
         <h3 id="modalTitle">Edit Photo</h3>
 
-        <p>
-            Choose how you want to add your photo.
-        </p>
+        <p>Choose how you want to add your photo.</p>
 
-        <button
-            class="modal-option gallery-button"
-            type="button"
-            onclick="chooseGallery()"
-        >
+        <button class="modal-option"
+                type="button"
+                onclick="chooseGallery()">
             Open Gallery
         </button>
 
-        <button
-            class="modal-option camera-button"
-            type="button"
-            onclick="chooseCamera()"
-        >
+        <button class="modal-option camera-button"
+                type="button"
+                onclick="chooseCamera()">
             Open Camera
         </button>
 
-        <button
-            class="modal-option close-button"
-            type="button"
-            onclick="closePhotoEditor()"
-        >
+        <button class="modal-option close-button"
+                type="button"
+                onclick="closePhotoEditor()">
             Cancel
         </button>
 
@@ -782,22 +759,16 @@ button:disabled {
 
 </div>
 
-<!-- HIDDEN PHOTO INPUTS -->
+<input type="file"
+       id="galleryInput"
+       accept="image/jpeg,image/png,image/webp"
+       hidden>
 
-<input
-    type="file"
-    id="galleryInput"
-    accept="image/jpeg,image/png,image/webp"
-    hidden
->
-
-<input
-    type="file"
-    id="cameraInput"
-    accept="image/*"
-    capture="environment"
-    hidden
->
+<input type="file"
+       id="cameraInput"
+       accept="image/*"
+       capture="environment"
+       hidden>
 
 <!-- BOTTOM NAVIGATION -->
 
@@ -852,36 +823,21 @@ button:disabled {
 </nav>
 
 <script>
-
-/* SEARCH */
-
 function searchProducts() {
+    const value = document.getElementById("searchInput").value.trim();
 
-    const value =
-        document.getElementById("searchInput").value.trim();
-
-    if (value) {
-
-        location.href =
-            "products.html?search=" + encodeURIComponent(value);
-
-    } else {
-
+    if (!value) {
         alert("Please enter a product name.");
-
+        return;
     }
 
+    location.href = "products.html?search=" + encodeURIComponent(value);
 }
-
-/* SCROLL TO ORDERS */
 
 function goToOrders() {
-
     document.getElementById("ordersSection")
         .scrollIntoView({ behavior: "smooth" });
-
 }
-
 </script>
 
 <script type="module">
@@ -902,14 +858,10 @@ const supabase = createClient(
 
 /* MENU */
 
-const menuButton =
-document.getElementById("menuButton");
-
-const dropdownMenu =
-document.getElementById("dropdownMenu");
+const menuButton = document.getElementById("menuButton");
+const dropdownMenu = document.getElementById("dropdownMenu");
 
 menuButton.addEventListener("click", function(event) {
-
     event.stopPropagation();
 
     dropdownMenu.classList.toggle("show");
@@ -918,54 +870,31 @@ menuButton.addEventListener("click", function(event) {
         "aria-expanded",
         dropdownMenu.classList.contains("show")
     );
-
 });
 
 document.addEventListener("click", function(event) {
-
     if (
         !dropdownMenu.contains(event.target) &&
         !menuButton.contains(event.target)
     ) {
-
         dropdownMenu.classList.remove("show");
-
         menuButton.setAttribute("aria-expanded", "false");
-
     }
-
 });
 
 /* ELEMENTS */
 
-const profilePreview =
-document.getElementById("profilePreview");
-
-const coverPreview =
-document.getElementById("coverPreview");
-
-const profileStatus =
-document.getElementById("profileStatus");
-
-const ordersList =
-document.getElementById("ordersList");
-
-const ordersMessage =
-document.getElementById("ordersMessage");
-
-const photoModal =
-document.getElementById("photoModal");
-
-const galleryInput =
-document.getElementById("galleryInput");
-
-const cameraInput =
-document.getElementById("cameraInput");
+const profilePreview = document.getElementById("profilePreview");
+const coverPreview = document.getElementById("coverPreview");
+const profileStatus = document.getElementById("profileStatus");
+const ordersList = document.getElementById("ordersList");
+const ordersMessage = document.getElementById("ordersMessage");
+const photoModal = document.getElementById("photoModal");
+const galleryInput = document.getElementById("galleryInput");
+const cameraInput = document.getElementById("cameraInput");
 
 let currentUser = null;
 let selectedPhotoType = "avatar";
-
-/* PROFILE STATUS */
 
 function showStatus(message) {
     profileStatus.textContent = message;
@@ -974,7 +903,6 @@ function showStatus(message) {
 /* PHOTO EDITOR */
 
 window.openPhotoEditor = function(type) {
-
     selectedPhotoType = type;
 
     document.getElementById("modalTitle").textContent =
@@ -983,45 +911,31 @@ window.openPhotoEditor = function(type) {
             : "Edit Cover Photo";
 
     photoModal.classList.add("show");
-
 };
 
 window.closePhotoEditor = function() {
-
     photoModal.classList.remove("show");
-
 };
 
 window.chooseGallery = function() {
-
     closePhotoEditor();
-
     galleryInput.click();
-
 };
 
 window.chooseCamera = function() {
-
     closePhotoEditor();
-
     cameraInput.click();
-
 };
 
-/* CLOSE MODAL ON BACKGROUND CLICK */
-
 photoModal.addEventListener("click", function(event) {
-
     if (event.target === photoModal) {
         closePhotoEditor();
     }
-
 });
 
 /* LOAD STORED IMAGE */
 
 async function displayStoredImage(path, element) {
-
     if (!path) {
         element.removeAttribute("src");
         return;
@@ -1032,113 +946,100 @@ async function displayStoredImage(path, element) {
         .createSignedUrl(path, 3600);
 
     if (error) {
-        console.error(error);
+        console.error("Image loading error:", error);
         element.removeAttribute("src");
         return;
     }
 
     element.src = data.signedUrl;
-
 }
 
 /* LOAD PROFILE */
 
 async function loadProfile() {
-
     showStatus("Loading your profile...");
 
-    const { data: authData, error: authError } =
-        await supabase.auth.getUser();
+    try {
+        const { data: authData, error: authError } =
+            await supabase.auth.getUser();
 
-    if (authError || !authData.user) {
+        if (authError || !authData.user) {
+            document.getElementById("profileName").textContent =
+                "Please log in first.";
 
-        document.getElementById("profileName")
-            .textContent = "Please log in first.";
-
-        showStatus("You must log in to use your profile.");
-
-        return;
-
-    }
-
-    currentUser = authData.user;
-
-    document.getElementById("profileEmail")
-        .textContent = currentUser.email || "";
-
-    const { data: profile, error } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", currentUser.id)
-        .maybeSingle();
-
-    if (error) {
-
-        console.error(error);
-
-        showStatus("Could not load profile: " + error.message);
-
-        return;
-
-    }
-
-    let currentProfile = profile;
-
-    if (!currentProfile) {
-
-        const { data: newProfile, error: insertError } =
-            await supabase
-                .from("profiles")
-                .upsert({
-                    id: currentUser.id,
-                    full_name:
-                        currentUser.user_metadata?.full_name || "",
-                    account_type:
-                        currentUser.user_metadata?.account_type || "customer"
-                })
-                .select()
-                .single();
-
-        if (insertError) {
-
-            console.error(insertError);
-
-            showStatus("Could not create your profile.");
-
+            showStatus("You must log in to use your profile.");
             return;
-
         }
 
-        currentProfile = newProfile;
+        currentUser = authData.user;
 
+        document.getElementById("profileEmail").textContent =
+            currentUser.email || "";
+
+        const { data: profile, error } = await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+        if (error) {
+            console.error(error);
+            showStatus("Could not load profile: " + error.message);
+            return;
+        }
+
+        let currentProfile = profile;
+
+        if (!currentProfile) {
+            const { data: newProfile, error: insertError } =
+                await supabase
+                    .from("profiles")
+                    .upsert({
+                        id: currentUser.id,
+                        full_name:
+                            currentUser.user_metadata?.full_name || "",
+                        account_type:
+                            currentUser.user_metadata?.account_type || "customer"
+                    })
+                    .select()
+                    .single();
+
+            if (insertError) {
+                console.error(insertError);
+                showStatus("Could not create your profile.");
+                return;
+            }
+
+            currentProfile = newProfile;
+        }
+
+        document.getElementById("profileName").textContent =
+            currentProfile.full_name || "Customer";
+
+        await displayStoredImage(
+            currentProfile.profile_picture,
+            profilePreview
+        );
+
+        await displayStoredImage(
+            currentProfile.cover_photo,
+            coverPreview
+        );
+
+        showStatus("Your profile is ready.");
+
+    } catch (error) {
+        console.error(error);
+        showStatus("Something went wrong while loading your profile.");
     }
-
-    document.getElementById("profileName")
-        .textContent = currentProfile.full_name || "Customer";
-
-    await displayStoredImage(
-        currentProfile.profile_picture,
-        profilePreview
-    );
-
-    await displayStoredImage(
-        currentProfile.cover_photo,
-        coverPreview
-    );
-
-    showStatus("Your profile is ready.");
-
 }
 
 /* UPLOAD IMAGE */
 
 async function uploadImage(file, type) {
-
     if (!currentUser) {
-
         showStatus("Please log in first.");
         return;
-
     }
 
     if (!file) return;
@@ -1150,93 +1051,81 @@ async function uploadImage(file, type) {
     ];
 
     if (!allowedTypes.includes(file.type)) {
-
         showStatus("Please select JPG, PNG or WEBP image.");
         return;
-
     }
 
     if (file.size > 5 * 1024 * 1024) {
-
         showStatus("Image size must be 5 MB or less.");
         return;
-
     }
 
     showStatus("Uploading image... Please wait.");
 
-    const extension =
-        file.name.split(".").pop().toLowerCase();
+    try {
+        const extension = file.name.split(".").pop().toLowerCase();
 
-    const filePath =
-        currentUser.id + "/" +
-        type + "-" + crypto.randomUUID() + "." + extension;
+        const filePath =
+            currentUser.id + "/" +
+            type + "-" + crypto.randomUUID() + "." + extension;
 
-    const { data: uploadData, error: uploadError } =
-        await supabase.storage
-            .from("profile-pictures")
-            .upload(filePath, file, {
-                contentType: file.type,
-                upsert: false
-            });
+        const { data: uploadData, error: uploadError } =
+            await supabase.storage
+                .from("profile-pictures")
+                .upload(filePath, file, {
+                    contentType: file.type,
+                    upsert: false
+                });
 
-    if (uploadError) {
+        if (uploadError) {
+            console.error(uploadError);
+            showStatus("Upload failed: " + uploadError.message);
+            return;
+        }
 
-        console.error(uploadError);
+        const columnName =
+            type === "avatar"
+                ? "profile_picture"
+                : "cover_photo";
 
-        showStatus("Upload failed: " + uploadError.message);
+        const updateData = {};
+        updateData[columnName] = uploadData.path;
 
-        return;
+        const { data: updateResult, error: updateError } =
+            await supabase
+                .from("profiles")
+                .update(updateData)
+                .eq("id", currentUser.id)
+                .select("id");
 
-    }
+        if (updateError || !updateResult || !updateResult.length) {
+            console.error(updateError);
+            showStatus("Profile update failed. Check profile permissions.");
+            return;
+        }
 
-    const columnName =
-        type === "avatar"
-            ? "profile_picture"
-            : "cover_photo";
+        const target =
+            type === "avatar"
+                ? profilePreview
+                : coverPreview;
 
-    const updateData = {};
-
-    updateData[columnName] = uploadData.path;
-
-    const { data: updateResult, error: updateError } =
-        await supabase
-            .from("profiles")
-            .update(updateData)
-            .eq("id", currentUser.id)
-            .select("id");
-
-    if (updateError || !updateResult || !updateResult.length) {
-
-        console.error(updateError);
+        await displayStoredImage(uploadData.path, target);
 
         showStatus(
-            "Profile update failed. Please check your profile permissions."
+            type === "avatar"
+                ? "Profile picture saved successfully!"
+                : "Cover photo saved successfully!"
         );
 
-        return;
-
+    } catch (error) {
+        console.error(error);
+        showStatus("Image upload failed. Please try again.");
     }
-
-    const target =
-        type === "avatar"
-            ? profilePreview
-            : coverPreview;
-
-    await displayStoredImage(uploadData.path, target);
-
-    showStatus(
-        type === "avatar"
-            ? "Profile picture saved successfully!"
-            : "Cover photo saved successfully!"
-    );
-
 }
 
-/* GALLERY AND CAMERA EVENTS */
+/* GALLERY AND CAMERA */
 
 galleryInput.addEventListener("change", async function() {
-
     const file = this.files[0];
 
     if (file) {
@@ -1244,11 +1133,9 @@ galleryInput.addEventListener("change", async function() {
     }
 
     this.value = "";
-
 });
 
 cameraInput.addEventListener("change", async function() {
-
     const file = this.files[0];
 
     if (file) {
@@ -1256,13 +1143,11 @@ cameraInput.addEventListener("change", async function() {
     }
 
     this.value = "";
-
 });
 
 /* ORDER STATUS */
 
 function getStatus(status) {
-
     const value = String(status || "pending")
         .toLowerCase()
         .replaceAll(" ", "_");
@@ -1270,12 +1155,13 @@ function getStatus(status) {
     const labels = {
         pending: "Pending",
         confirmed: "Confirmed",
+        accepted: "Accepted",
         processing: "Processing",
         shipped: "Shipped",
         out_for_delivery: "Out for Delivery",
         delivered: "Delivered",
         cancelled: "Cancelled",
-        rejected: "Cancelled",
+        rejected: "Rejected",
         order_placed: "Order Placed",
         order_confirmed: "Order Confirmed"
     };
@@ -1283,6 +1169,7 @@ function getStatus(status) {
     const classes = {
         pending: "status-pending",
         confirmed: "status-confirmed",
+        accepted: "status-confirmed",
         processing: "status-confirmed",
         shipped: "status-shipped",
         out_for_delivery: "status-shipped",
@@ -1297,13 +1184,11 @@ function getStatus(status) {
         label: labels[value] || value.replaceAll("_", " "),
         className: classes[value] || ""
     };
-
 }
 
-/* FORMAT DATE */
+/* DATE FORMAT */
 
 function formatDate(value) {
-
     if (!value) return "Date not available";
 
     const date = new Date(value);
@@ -1319,16 +1204,13 @@ function formatDate(value) {
         hour: "2-digit",
         minute: "2-digit"
     });
-
 }
 
 /* SAFE TEXT */
 
 function safeText(value) {
-
     return String(value ?? "")
         .replace(/[&<>"']/g, function(character) {
-
             return {
                 "&": "&amp;",
                 "<": "&lt;",
@@ -1336,44 +1218,34 @@ function safeText(value) {
                 '"': "&quot;",
                 "'": "&#039;"
             }[character];
-
         });
-
 }
 
 /* LOAD ORDER ITEMS */
 
 async function loadOrderItems(orderId) {
-
     const { data, error } = await supabase
         .from("order_items")
         .select("*")
         .eq("order_id", orderId);
 
     if (error) {
-
         console.error("Order items error:", error);
-
         return null;
-
     }
 
     return data || [];
-
 }
 
 /* DISPLAY ORDER ITEMS */
 
 function renderOrderItems(items) {
-
     if (!items || !items.length) {
-
         return `
             <div class="order-items">
                 Product details are not available.
             </div>
         `;
-
     }
 
     return `
@@ -1381,15 +1253,13 @@ function renderOrderItems(items) {
             <strong>Products:</strong>
 
             ${items.map(function(item) {
-
                 const name =
                     item.product_name ||
                     item.name ||
                     item.title ||
                     "Product";
 
-                const quantity =
-                    item.quantity ?? 1;
+                const quantity = item.quantity ?? 1;
 
                 const price =
                     item.unit_price ??
@@ -1405,41 +1275,31 @@ function renderOrderItems(items) {
                             : ""}
                     </div>
                 `;
-
             }).join("")}
-
         </div>
     `;
-
 }
 
 /* LOAD CUSTOMER ORDERS */
 
 window.loadOrders = async function() {
-
-    const button =
-        document.getElementById("refreshOrdersBtn");
+    const button = document.getElementById("refreshOrdersBtn");
 
     button.disabled = true;
     button.textContent = "Loading...";
 
     ordersList.innerHTML = "";
-
     ordersMessage.style.display = "block";
     ordersMessage.textContent = "Loading your orders...";
 
     try {
-
         const { data: authData, error: authError } =
             await supabase.auth.getUser();
 
         if (authError || !authData.user) {
-
             ordersMessage.textContent =
                 "Please log in to view your orders.";
-
             return;
-
         }
 
         const { data: orders, error } = await supabase
@@ -1448,29 +1308,21 @@ window.loadOrders = async function() {
             .order("created_at", { ascending: false });
 
         if (error) {
-
             console.error("Orders loading error:", error);
-
             ordersMessage.textContent =
                 "Could not load orders: " + error.message;
-
             return;
-
         }
 
         if (!orders || orders.length === 0) {
-
             ordersMessage.textContent =
                 "You have not placed any orders yet.";
-
             return;
-
         }
 
         ordersMessage.style.display = "none";
 
         for (const order of orders) {
-
             const orderId = order.id;
 
             const status = getStatus(
@@ -1503,18 +1355,13 @@ window.loadOrders = async function() {
                 order.delivery_address ||
                 "";
 
-            const items =
-                await loadOrderItems(orderId);
+            const items = await loadOrderItems(orderId);
 
-            const card =
-                document.createElement("div");
-
+            const card = document.createElement("div");
             card.className = "order-card";
 
             card.innerHTML = `
-
                 <div class="order-top">
-
                     <div class="order-id">
                         Order #${safeText(orderId)}
                     </div>
@@ -1522,7 +1369,6 @@ window.loadOrders = async function() {
                     <span class="order-status ${status.className}">
                         ${safeText(status.label)}
                     </span>
-
                 </div>
 
                 <div class="order-date">
@@ -1557,29 +1403,22 @@ window.loadOrders = async function() {
                     ` : ""}
 
                 </div>
-
             `;
 
             ordersList.appendChild(card);
-
         }
 
     } catch (error) {
-
         console.error(error);
 
         ordersMessage.style.display = "block";
-
         ordersMessage.textContent =
             "Something went wrong while loading orders.";
 
     } finally {
-
         button.disabled = false;
         button.textContent = "Refresh Orders";
-
     }
-
 };
 
 /* START */
