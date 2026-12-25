@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Customer Dashboard | All In One Market</title>
 
 <style>
@@ -18,8 +19,6 @@ body {
     color: #202b3c;
     padding-bottom: 85px;
 }
-
-/* HEADER */
 
 header {
     background: #102a56;
@@ -42,43 +41,30 @@ header {
     letter-spacing: 1px;
 }
 
-/* HAMBURGER BUTTON */
-
 .menu-button {
     position: absolute;
     right: 0;
     top: 50%;
     transform: translateY(-50%);
-
     width: 42px;
     height: 42px;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 5px;
-
     background: #193b68;
     border: 1px solid white;
     border-radius: 9px;
-
     cursor: pointer;
-    padding: 0;
-
-    -webkit-appearance: none;
-    appearance: none;
 }
 
 .menu-button span {
-    display: block;
     width: 21px;
     height: 2.5px;
     background: white;
     border-radius: 5px;
 }
-
-/* RIGHT SIDE MENU */
 
 .dropdown-menu {
     display: none;
@@ -106,20 +92,14 @@ header {
     border-bottom: 1px solid #eee;
 }
 
-.dropdown-menu a:hover {
-    background: #f1f5fa;
-}
-
-/* MAIN CONTAINER */
-
 .container {
-    max-width: 850px;
+    max-width: 900px;
     margin: 25px auto;
     padding: 15px;
 }
 
-.welcome,
-.card {
+.card,
+.welcome {
     background: white;
     padding: 22px;
     border-radius: 12px;
@@ -128,7 +108,6 @@ header {
 }
 
 h2 {
-    margin-top: 0;
     margin-bottom: 15px;
     color: #102a56;
 }
@@ -137,15 +116,13 @@ p {
     line-height: 1.6;
 }
 
-/* BUTTONS */
-
 button {
     background: #193b68;
     color: white;
     border: 0;
     border-radius: 7px;
     padding: 12px 16px;
-    font-size: 15px;
+    font-size: 14px;
     cursor: pointer;
 }
 
@@ -156,6 +133,150 @@ button:hover {
 button:disabled {
     opacity: .6;
     cursor: not-allowed;
+}
+
+/* PROFILE */
+
+.profile-box {
+    text-align: center;
+    overflow: hidden;
+}
+
+.cover-area {
+    position: relative;
+    margin-bottom: 65px;
+}
+
+.cover-preview {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: linear-gradient(120deg,#193b68,#b58b35);
+    display: block;
+}
+
+.cover-edit {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+}
+
+.avatar-area {
+    position: relative;
+    width: 125px;
+    margin: -115px auto 12px;
+}
+
+.avatar-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e5eaf1;
+    border: 5px solid white;
+    display: block;
+    box-shadow: 0 2px 12px #0002;
+}
+
+.avatar-edit {
+    margin-top: 8px;
+}
+
+.profile-name {
+    font-size: 21px;
+    font-weight: bold;
+    color: #102a56;
+    margin-top: 10px;
+}
+
+.profile-email {
+    color: #667085;
+    font-size: 14px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.profile-status {
+    margin-top: 14px;
+    font-size: 13px;
+    color: #193b68;
+    line-height: 1.5;
+}
+
+.edit-button {
+    background: #b58b35;
+    color: white;
+    padding: 9px 14px;
+    font-size: 13px;
+    border-radius: 7px;
+}
+
+.edit-button:hover {
+    background: #987126;
+}
+
+/* PHOTO EDIT MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 5000;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 350px;
+    border-radius: 15px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 10px 35px #0003;
+}
+
+.modal-content h3 {
+    color: #102a56;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: #667085;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.modal-option {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 14px;
+    font-size: 15px;
+}
+
+.gallery-button {
+    background: #193b68;
+}
+
+.camera-button {
+    background: #b58b35;
+}
+
+.close-button {
+    width: 100%;
+    background: #e9edf3;
+    color: #344054;
+}
+
+.close-button:hover {
+    background: #dce2eb;
 }
 
 /* SEARCH */
@@ -172,7 +293,7 @@ button:disabled {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2,1fr);
     gap: 12px;
 }
 
@@ -184,13 +305,18 @@ button:disabled {
 }
 
 .item h3 {
-    margin: 0 0 8px;
+    margin-bottom: 8px;
     color: #193b68;
 }
 
 .item p {
-    margin: 0;
     color: #667085;
+    font-size: 13px;
+}
+
+.item button {
+    margin-top: 12px;
+    width: 100%;
 }
 
 /* ACTIONS */
@@ -203,64 +329,6 @@ button:disabled {
 
 .actions button {
     flex: 1;
-}
-
-/* PROFILE */
-
-.profile-box {
-    text-align: center;
-}
-
-.cover-preview {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 10px;
-    background: #e5eaf1;
-    display: block;
-    margin-bottom: 15px;
-}
-
-.avatar-preview {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #e5eaf1;
-    border: 4px solid white;
-    margin: 0 auto 15px;
-    display: block;
-}
-
-.upload-label {
-    display: block;
-    margin: 15px 0 8px;
-    font-weight: bold;
-    color: #193b68;
-    text-align: left;
-}
-
-.file-input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccd3dd;
-    border-radius: 8px;
-    background: white;
-}
-
-#profileStatus {
-    font-size: 14px;
-    color: #193b68;
-    line-height: 1.5;
-    margin-top: 12px;
-}
-
-/* NOTES */
-
-.note {
-    font-size: 13px;
-    color: #667085;
-    line-height: 1.5;
 }
 
 /* ORDERS */
@@ -333,6 +401,7 @@ button:disabled {
     padding-top: 12px;
     font-size: 14px;
     line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 .order-total {
@@ -366,6 +435,12 @@ button:disabled {
     line-height: 1.5;
 }
 
+.note {
+    font-size: 13px;
+    color: #667085;
+    line-height: 1.5;
+}
+
 /* BOTTOM NAVIGATION */
 
 .bottom-nav {
@@ -376,15 +451,12 @@ button:disabled {
     height: 68px;
     background: white;
     border-top: 1px solid #e5eaf2;
-
     display: flex;
     justify-content: space-around;
     align-items: center;
-
     padding: 5px 2px;
     z-index: 1000;
-
-    box-shadow: 0 -3px 12px rgba(16,42,86,0.06);
+    box-shadow: 0 -3px 12px rgba(16,42,86,.06);
 }
 
 .bottom-nav a {
@@ -395,14 +467,13 @@ button:disabled {
     justify-content: center;
     align-items: center;
     gap: 4px;
-
     color: #667085;
     text-decoration: none;
     font-size: 11px;
     font-weight: 600;
 }
 
-.bottom-nav a svg {
+.bottom-nav svg {
     width: 22px;
     height: 22px;
     stroke: currentColor;
@@ -416,20 +487,18 @@ button:disabled {
     color: #b58b35;
 }
 
-.bottom-nav a:active {
-    opacity: .7;
-}
-
-/* RESPONSIVE */
-
 @media(max-width:450px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .welcome,
     .card {
         padding: 17px;
+    }
+
+    .cover-preview {
+        height: 145px;
+    }
+
+    .avatar-area {
+        margin-top: -105px;
     }
 }
 
@@ -437,21 +506,13 @@ button:disabled {
     .bottom-nav a {
         font-size: 10px;
     }
-
-    .bottom-nav a svg {
-        width: 20px;
-        height: 20px;
-    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
-
     <div class="header-top">
 
         <div class="logo">ALL IN ONE MARKET</div>
@@ -462,7 +523,6 @@ button:disabled {
             type="button"
             aria-label="Open menu"
             aria-expanded="false"
-            aria-controls="dropdownMenu"
         >
             <span></span>
             <span></span>
@@ -470,7 +530,6 @@ button:disabled {
         </button>
 
         <div class="dropdown-menu" id="dropdownMenu">
-
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
             <a href="customer.html">Customer Dashboard</a>
@@ -479,14 +538,10 @@ button:disabled {
             <a href="login.html">Login / Signup</a>
             <a href="cart.html">My Cart</a>
             <a href="settings.html">Settings</a>
-
         </div>
 
     </div>
-
 </header>
-
-<!-- MAIN -->
 
 <div class="container">
 
@@ -496,46 +551,49 @@ button:disabled {
 
         <h2>My Profile</h2>
 
-        <img
-            id="coverPreview"
-            class="cover-preview"
-            alt="Cover Photo"
+        <div class="cover-area">
+
+            <img
+                id="coverPreview"
+                class="cover-preview"
+                alt="Cover Photo"
+            >
+
+            <button
+                class="edit-button cover-edit"
+                type="button"
+                onclick="openPhotoEditor('cover')"
+            >
+                Edit Cover Photo
+            </button>
+
+        </div>
+
+        <div class="avatar-area">
+
+            <img
+                id="profilePreview"
+                class="avatar-preview"
+                alt="Profile Picture"
+            >
+
+        </div>
+
+        <button
+            class="edit-button avatar-edit"
+            type="button"
+            onclick="openPhotoEditor('avatar')"
         >
+            Edit Profile Picture
+        </button>
 
-        <img
-            id="profilePreview"
-            class="avatar-preview"
-            alt="Profile Picture"
-        >
+        <div class="profile-name" id="profileName">
+            Loading profile...
+        </div>
 
-        <p id="profileName">Loading profile...</p>
-        <p id="profileEmail"></p>
+        <div class="profile-email" id="profileEmail"></div>
 
-        <label class="upload-label" for="profileFile">
-            Upload Profile Picture
-        </label>
-
-        <input
-            type="file"
-            id="profileFile"
-            class="file-input"
-            accept="image/jpeg,image/png,image/webp"
-        >
-
-        <br><br>
-
-        <label class="upload-label" for="coverFile">
-            Upload Cover Photo
-        </label>
-
-        <input
-            type="file"
-            id="coverFile"
-            class="file-input"
-            accept="image/jpeg,image/png,image/webp"
-        >
-
-        <p id="profileStatus">
+        <p id="profileStatus" class="profile-status">
             Connecting to your account...
         </p>
 
@@ -581,7 +639,7 @@ button:disabled {
 
     </section>
 
-    <!-- MY ORDERS -->
+    <!-- ORDERS -->
 
     <section class="card" id="ordersSection">
 
@@ -610,7 +668,7 @@ button:disabled {
 
     </section>
 
-    <!-- MY SHOPPING -->
+    <!-- SHOPPING -->
 
     <section class="card">
 
@@ -621,7 +679,6 @@ button:disabled {
             <div class="item">
                 <h3>My Orders</h3>
                 <p>View your purchases</p>
-                <br>
                 <button onclick="goToOrders()">
                     View Orders
                 </button>
@@ -630,7 +687,6 @@ button:disabled {
             <div class="item">
                 <h3>Wishlist</h3>
                 <p>Saved products</p>
-                <br>
                 <button onclick="alert('Wishlist feature is coming soon.')">
                     Wishlist
                 </button>
@@ -639,7 +695,6 @@ button:disabled {
             <div class="item">
                 <h3>Shopping Cart</h3>
                 <p>Manage your cart</p>
-                <br>
                 <button onclick="location.href='cart.html'">
                     Open Cart
                 </button>
@@ -648,7 +703,6 @@ button:disabled {
             <div class="item">
                 <h3>Order Tracking</h3>
                 <p>Track your orders</p>
-                <br>
                 <button onclick="goToOrders()">
                     Track Orders
                 </button>
@@ -688,76 +742,118 @@ button:disabled {
 
 </div>
 
+<!-- PHOTO EDIT MODAL -->
+
+<div class="modal" id="photoModal">
+
+    <div class="modal-content">
+
+        <h3 id="modalTitle">Edit Photo</h3>
+
+        <p>
+            Choose how you want to add your photo.
+        </p>
+
+        <button
+            class="modal-option gallery-button"
+            type="button"
+            onclick="chooseGallery()"
+        >
+            Open Gallery
+        </button>
+
+        <button
+            class="modal-option camera-button"
+            type="button"
+            onclick="chooseCamera()"
+        >
+            Open Camera
+        </button>
+
+        <button
+            class="modal-option close-button"
+            type="button"
+            onclick="closePhotoEditor()"
+        >
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+<!-- HIDDEN PHOTO INPUTS -->
+
+<input
+    type="file"
+    id="galleryInput"
+    accept="image/jpeg,image/png,image/webp"
+    hidden
+>
+
+<input
+    type="file"
+    id="cameraInput"
+    accept="image/*"
+    capture="environment"
+    hidden
+>
+
 <!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav">
 
     <a href="index.html">
-
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
             <path d="M3 10.5L12 3l9 7.5"></path>
             <path d="M5.5 9.5V21h13V9.5"></path>
             <path d="M9 21v-7h6v7"></path>
         </svg>
-
         <span>Home</span>
-
     </a>
 
     <a href="products.html">
-
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1"></rect>
             <rect x="3" y="14" width="7" height="7" rx="1"></rect>
             <rect x="14" y="14" width="7" height="7" rx="1"></rect>
         </svg>
-
         <span>Products</span>
-
     </a>
 
     <a href="seller.html">
-
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
             <path d="M3 10l2-6h14l2 6"></path>
             <path d="M4 10v10h16V10"></path>
             <path d="M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"></path>
             <path d="M9 20v-6h6v6"></path>
         </svg>
-
         <span>Seller</span>
-
     </a>
 
     <a href="cart.html">
-
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
             <path d="M3 3h2l2.2 12.2a2 2 0 002 1.6h9.5a2 2 0 002-1.6L22 8H6"></path>
             <circle cx="10" cy="20" r="1"></circle>
             <circle cx="18" cy="20" r="1"></circle>
         </svg>
-
         <span>Cart</span>
-
     </a>
 
     <a href="settings.html">
-
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.1h-2.6v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6v-2.6h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1L9 6.6l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.1h2.6v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.1V14h-.1a1.7 1.7 0 00-1.5 1z"></path>
         </svg>
-
         <span>Settings</span>
-
     </a>
 
 </nav>
 
-<!-- GENERAL JAVASCRIPT -->
-
 <script>
+
+/* SEARCH */
 
 function searchProducts() {
 
@@ -777,6 +873,8 @@ function searchProducts() {
 
 }
 
+/* SCROLL TO ORDERS */
+
 function goToOrders() {
 
     document.getElementById("ordersSection")
@@ -785,8 +883,6 @@ function goToOrders() {
 }
 
 </script>
-
-<!-- SUPABASE -->
 
 <script type="module">
 
@@ -804,7 +900,7 @@ const supabase = createClient(
     SUPABASE_KEY
 );
 
-/* HAMBURGER MENU */
+/* MENU */
 
 const menuButton =
 document.getElementById("menuButton");
@@ -857,25 +953,78 @@ document.getElementById("ordersList");
 const ordersMessage =
 document.getElementById("ordersMessage");
 
+const photoModal =
+document.getElementById("photoModal");
+
+const galleryInput =
+document.getElementById("galleryInput");
+
+const cameraInput =
+document.getElementById("cameraInput");
+
 let currentUser = null;
+let selectedPhotoType = "avatar";
 
 /* PROFILE STATUS */
 
 function showStatus(message) {
-
     profileStatus.textContent = message;
-
 }
 
-/* LOAD PROFILE IMAGE */
+/* PHOTO EDITOR */
+
+window.openPhotoEditor = function(type) {
+
+    selectedPhotoType = type;
+
+    document.getElementById("modalTitle").textContent =
+        type === "avatar"
+            ? "Edit Profile Picture"
+            : "Edit Cover Photo";
+
+    photoModal.classList.add("show");
+
+};
+
+window.closePhotoEditor = function() {
+
+    photoModal.classList.remove("show");
+
+};
+
+window.chooseGallery = function() {
+
+    closePhotoEditor();
+
+    galleryInput.click();
+
+};
+
+window.chooseCamera = function() {
+
+    closePhotoEditor();
+
+    cameraInput.click();
+
+};
+
+/* CLOSE MODAL ON BACKGROUND CLICK */
+
+photoModal.addEventListener("click", function(event) {
+
+    if (event.target === photoModal) {
+        closePhotoEditor();
+    }
+
+});
+
+/* LOAD STORED IMAGE */
 
 async function displayStoredImage(path, element) {
 
     if (!path) {
-
         element.removeAttribute("src");
         return;
-
     }
 
     const { data, error } = await supabase.storage
@@ -883,11 +1032,9 @@ async function displayStoredImage(path, element) {
         .createSignedUrl(path, 3600);
 
     if (error) {
-
         console.error(error);
         element.removeAttribute("src");
         return;
-
     }
 
     element.src = data.signedUrl;
@@ -983,7 +1130,7 @@ async function loadProfile() {
 
 }
 
-/* UPLOAD PROFILE OR COVER IMAGE */
+/* UPLOAD IMAGE */
 
 async function uploadImage(file, type) {
 
@@ -1086,33 +1233,31 @@ async function uploadImage(file, type) {
 
 }
 
-/* PROFILE FILE EVENTS */
+/* GALLERY AND CAMERA EVENTS */
 
-document.getElementById("profileFile")
-    .addEventListener("change", async function() {
+galleryInput.addEventListener("change", async function() {
 
-        const file = this.files[0];
+    const file = this.files[0];
 
-        if (file) {
-            await uploadImage(file, "avatar");
-        }
+    if (file) {
+        await uploadImage(file, selectedPhotoType);
+    }
 
-        this.value = "";
+    this.value = "";
 
-    });
+});
 
-document.getElementById("coverFile")
-    .addEventListener("change", async function() {
+cameraInput.addEventListener("change", async function() {
 
-        const file = this.files[0];
+    const file = this.files[0];
 
-        if (file) {
-            await uploadImage(file, "cover");
-        }
+    if (file) {
+        await uploadImage(file, selectedPhotoType);
+    }
 
-        this.value = "";
+    this.value = "";
 
-    });
+});
 
 /* ORDER STATUS */
 
@@ -1270,7 +1415,7 @@ function renderOrderItems(items) {
 
 /* LOAD CUSTOMER ORDERS */
 
-async function loadOrders() {
+window.loadOrders = async function() {
 
     const button =
         document.getElementById("refreshOrdersBtn");
@@ -1344,7 +1489,6 @@ async function loadOrders() {
 
             const payment =
                 order.payment_method ||
-                order.payment_status ||
                 "Not available";
 
             const addressParts = [
@@ -1436,9 +1580,9 @@ async function loadOrders() {
 
     }
 
-}
+};
 
-/* START DASHBOARD */
+/* START */
 
 await loadProfile();
 await loadOrders();
