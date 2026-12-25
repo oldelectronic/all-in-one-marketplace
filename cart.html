@@ -26,8 +26,26 @@ header{
  padding:17px 5%;
  display:flex;
  align-items:center;
+ justify-content:space-between;
  gap:15px;
 }
+
+.header-text{
+ flex:1;
+}
+
+.header-text h1{
+ margin:0 0 6px;
+ font-size:22px;
+}
+
+.header-text p{
+ margin:0;
+ font-size:13px;
+ color:#d7e2f3;
+}
+
+/* RIGHT HAMBURGER */
 
 .menu-button{
  width:42px;
@@ -42,6 +60,7 @@ header{
  gap:5px;
  cursor:pointer;
  flex-shrink:0;
+ order:2;
 }
 
 .menu-button span{
@@ -51,18 +70,7 @@ header{
  border-radius:3px;
 }
 
-.header-text h1{
- margin:0 0 6px;
- font-size:22px;
-}
-
-.header-text p{
- margin:0;
- font-size:13px;
- color:#d7e2f3;
-}
-
-/* SIDE MENU */
+/* RIGHT SIDE MENU */
 
 .menu-overlay{
  display:none;
@@ -79,19 +87,20 @@ header{
 .side-menu{
  position:fixed;
  top:0;
- left:-290px;
+ right:-290px;
+ left:auto;
  width:270px;
  max-width:80%;
  height:100%;
  background:white;
  z-index:1001;
- box-shadow:3px 0 15px rgba(0,0,0,.15);
- transition:left .25s ease;
+ box-shadow:-3px 0 15px rgba(0,0,0,.15);
+ transition:right .25s ease;
  overflow-y:auto;
 }
 
 .side-menu.open{
- left:0;
+ right:0;
 }
 
 .menu-header{
@@ -394,9 +403,16 @@ button{
 
 <header>
 
+ <div class="header-text">
+  <h1>Shopping Cart</h1>
+  <p>Review your selected products</p>
+ </div>
+
  <button class="menu-button"
   onclick="openMenu()"
-  aria-label="Open menu">
+  aria-label="Open menu"
+  aria-expanded="false"
+  id="menuButton">
 
   <span></span>
   <span></span>
@@ -404,15 +420,10 @@ button{
 
  </button>
 
- <div class="header-text">
-  <h1>Shopping Cart</h1>
-  <p>Review your selected products</p>
- </div>
-
 </header>
 
 
-<!-- SIDE MENU -->
+<!-- RIGHT SIDE MENU -->
 
 <div class="menu-overlay"
  id="menuOverlay"
@@ -426,7 +437,8 @@ button{
   <h2>All In One Market</h2>
 
   <button class="close-menu"
-   onclick="closeMenu()">
+   onclick="closeMenu()"
+   aria-label="Close menu">
    ×
   </button>
 
@@ -483,7 +495,6 @@ button{
 
  </a>
 
-
  <a href="products.html">
 
   <svg viewBox="0 0 24 24">
@@ -494,7 +505,6 @@ button{
   <span>Products</span>
 
  </a>
-
 
  <a href="seller.html">
 
@@ -509,7 +519,6 @@ button{
 
  </a>
 
-
  <a href="cart.html" class="active">
 
   <svg viewBox="0 0 24 24">
@@ -521,7 +530,6 @@ button{
   <span>Cart</span>
 
  </a>
-
 
  <a href="settings.html">
 
@@ -549,6 +557,9 @@ function openMenu(){
  document.getElementById("menuOverlay")
   .classList.add("show");
 
+ document.getElementById("menuButton")
+  .setAttribute("aria-expanded","true");
+
 }
 
 function closeMenu(){
@@ -558,6 +569,9 @@ function closeMenu(){
 
  document.getElementById("menuOverlay")
   .classList.remove("show");
+
+ document.getElementById("menuButton")
+  .setAttribute("aria-expanded","false");
 
 }
 
