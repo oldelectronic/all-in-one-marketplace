@@ -62,8 +62,6 @@ header{
  font-weight:bold;
 }
 
-.menu-panel a:hover{background:#f0f4fa}
-
 .menu-overlay{
  display:none;
  position:fixed;
@@ -123,13 +121,13 @@ header{
  color:white;
  border:2px solid white;
  border-radius:50%;
- width:34px;
- height:34px;
+ width:35px;
+ height:35px;
  padding:0;
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:17px;
+ font-size:18px;
  cursor:pointer;
 }
 
@@ -140,6 +138,49 @@ header{
 }
 
 .hidden-file{display:none}
+
+/* Photo chooser */
+
+.photo-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0007;
+ z-index:2000;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.photo-overlay.open{display:flex}
+
+.photo-box{
+ background:white;
+ width:100%;
+ max-width:320px;
+ border-radius:14px;
+ padding:22px;
+ text-align:center;
+ box-shadow:0 5px 25px #0004;
+}
+
+.photo-box h3{
+ margin:0 0 18px;
+ color:#193b68;
+}
+
+.photo-option{
+ width:100%;
+ margin:7px 0;
+ padding:14px;
+ font-size:16px;
+}
+
+.cancel-photo{
+ background:#777;
+ width:100%;
+ margin-top:8px;
+}
 
 input[type="text"],
 input[type="tel"]{
@@ -168,30 +209,49 @@ button{
 
 button:disabled{opacity:.6;cursor:not-allowed}
 
-/* All six account buttons in one horizontal line */
+/* Individual account button boxes */
 
-.menu{
+.account-buttons{
  display:flex;
+ flex-direction:row;
  flex-wrap:nowrap;
- gap:10px;
+ align-items:stretch;
+ gap:12px;
+ width:100%;
  overflow-x:auto;
  overflow-y:hidden;
- padding:5px 2px 12px;
+ padding:8px 4px 14px;
  -webkit-overflow-scrolling:touch;
 }
 
-.menu button{
+.account-buttons button{
+ display:flex;
  flex:0 0 125px;
  width:125px;
+ min-width:125px;
  min-height:65px;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
  white-space:normal;
+ padding:12px 8px;
+ background:#193b68;
+ color:white;
+ border:1px solid #193b68;
+ border-radius:9px;
+ box-shadow:0 2px 6px #0002;
+ font-weight:bold;
 }
 
-.menu::-webkit-scrollbar{
+.account-buttons button:active{
+ background:#102b4d;
+}
+
+.account-buttons::-webkit-scrollbar{
  height:6px;
 }
 
-.menu::-webkit-scrollbar-thumb{
+.account-buttons::-webkit-scrollbar-thumb{
  background:#aab6c7;
  border-radius:10px;
 }
@@ -218,7 +278,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </div>
 
  <button type="button" class="menu-button"
- id="menuButton" aria-label="Open menu">☰</button>
+ id="menuButton">☰</button>
 </header>
 
 <div class="menu-overlay" id="menuOverlay"></div>
@@ -233,6 +293,30 @@ button:disabled{opacity:.6;cursor:not-allowed}
  <a href="profile.html">My Profile</a>
 </nav>
 
+<div class="photo-overlay" id="photoOverlay">
+ <div class="photo-box">
+  <h3 id="photoTitle">Edit Photo</h3>
+
+  <button class="photo-option" id="cameraOption">
+   📷 Take Photo
+  </button>
+
+  <button class="photo-option" id="galleryOption">
+   🖼️ Choose from Gallery
+  </button>
+
+  <button class="cancel-photo" id="cancelPhoto">
+   Cancel
+  </button>
+ </div>
+</div>
+
+<input type="file" id="cameraFile"
+ class="hidden-file" accept="image/*" capture="environment">
+
+<input type="file" id="galleryFile"
+ class="hidden-file" accept="image/*">
+
 <div class="container">
 
  <section class="card">
@@ -241,24 +325,17 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <img id="coverPreview" class="cover" alt="Cover Photo">
 
    <button type="button" class="edit-photo cover-edit"
-    id="editCoverBtn" aria-label="Edit cover photo">✎</button>
-
-   <input type="file" id="coverFile" class="hidden-file"
-    accept="image/*">
+    id="editCoverBtn">✎</button>
   </div>
 
   <div class="avatar-wrap">
    <img id="avatarPreview" class="avatar" alt="Profile Picture">
 
    <button type="button" class="edit-photo"
-    id="editAvatarBtn" aria-label="Edit profile picture">✎</button>
-
-   <input type="file" id="avatarFile" class="hidden-file"
-    accept="image/*">
+    id="editAvatarBtn">✎</button>
   </div>
 
   <h2 id="profileName">Loading...</h2>
-
   <p id="profileUsername" class="status"></p>
 
   <p class="status" id="status">
@@ -289,7 +366,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
   <h2>My Account</h2>
 
-  <div class="menu">
+  <div class="account-buttons">
 
    <button onclick="location.href='customer.html#ordersSection'">
     My Orders
@@ -345,35 +422,78 @@ const supabase = createClient(
 
 let currentUser = null;
 let currentProfile = null;
+let selectedPhotoType = "avatar";
 
 const $ = id => document.getElementById(id);
 
-/* Hamburger Menu */
+/* Hamburger */
 
-const menuButton = $("menuButton");
 const menuPanel = $("menuPanel");
 const menuOverlay = $("menuOverlay");
 
-function toggleMenu(){
+$("menuButton").addEventListener("click",()=>{
  menuPanel.classList.toggle("open");
  menuOverlay.classList.toggle("open");
-}
+});
 
-function closeMenu(){
+menuOverlay.addEventListener("click",()=>{
  menuPanel.classList.remove("open");
  menuOverlay.classList.remove("open");
-}
+});
 
-menuButton.addEventListener("click",toggleMenu);
-menuOverlay.addEventListener("click",closeMenu);
-
-/* Status Message */
+/* Status */
 
 function message(text){
  $("status").textContent = text;
 }
 
-/* Load Private Images */
+/* Photo chooser */
+
+function openPhotoChooser(type){
+
+ selectedPhotoType = type;
+
+ $("photoTitle").textContent =
+  type === "avatar" ? "Edit Profile Picture" : "Edit Cover Photo";
+
+ $("photoOverlay").classList.add("open");
+}
+
+function closePhotoChooser(){
+ $("photoOverlay").classList.remove("open");
+}
+
+$("editAvatarBtn").addEventListener("click",()=>{
+ openPhotoChooser("avatar");
+});
+
+$("editCoverBtn").addEventListener("click",()=>{
+ openPhotoChooser("cover");
+});
+
+$("cancelPhoto").addEventListener("click",closePhotoChooser);
+
+$("photoOverlay").addEventListener("click",event=>{
+ if(event.target === $("photoOverlay")){
+  closePhotoChooser();
+ }
+});
+
+/* Camera */
+
+$("cameraOption").addEventListener("click",()=>{
+ closePhotoChooser();
+ $("cameraFile").click();
+});
+
+/* Gallery */
+
+$("galleryOption").addEventListener("click",()=>{
+ closePhotoChooser();
+ $("galleryFile").click();
+});
+
+/* Load image */
 
 async function loadImage(path,element){
 
@@ -395,7 +515,7 @@ async function loadImage(path,element){
  element.src = data.signedUrl;
 }
 
-/* Load Profile */
+/* Load profile */
 
 async function loadProfile(){
 
@@ -451,7 +571,8 @@ async function loadProfile(){
   currentProfile = newProfile;
  }
 
- const username = currentProfile.full_name || "Marketplace User";
+ const username =
+  currentProfile.full_name || "Marketplace User";
 
  $("fullName").value = currentProfile.full_name || "";
  $("mobile").value = currentProfile.mobile_number || "";
@@ -472,7 +593,7 @@ async function loadProfile(){
  message("Your profile is ready.");
 }
 
-/* Save Profile */
+/* Save profile */
 
 window.saveProfile = async function(){
 
@@ -519,7 +640,7 @@ window.saveProfile = async function(){
  message("Profile saved successfully!");
 }
 
-/* Upload Profile and Cover Images */
+/* Upload image */
 
 async function uploadImage(file,type){
 
@@ -588,24 +709,25 @@ async function uploadImage(file,type){
  message("Image saved successfully!");
 }
 
-/* Photo Selection: Camera or Gallery */
+/* Camera and gallery selection */
 
-$("editAvatarBtn").addEventListener("click",()=>{
- $("avatarFile").click();
+async function handleSelectedFile(input){
+
+ const file = input.files[0];
+
+ if(file){
+  await uploadImage(file,selectedPhotoType);
+ }
+
+ input.value = "";
+}
+
+$("cameraFile").addEventListener("change",function(){
+ handleSelectedFile(this);
 });
 
-$("editCoverBtn").addEventListener("click",()=>{
- $("coverFile").click();
-});
-
-$("avatarFile").addEventListener("change",async function(){
- await uploadImage(this.files[0],"avatar");
- this.value="";
-});
-
-$("coverFile").addEventListener("change",async function(){
- await uploadImage(this.files[0],"cover");
- this.value="";
+$("galleryFile").addEventListener("change",function(){
+ handleSelectedFile(this);
 });
 
 /* Logout */
