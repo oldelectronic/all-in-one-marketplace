@@ -518,15 +518,11 @@ function displayProducts(products) {
             const img = document.createElement("img");
 
             img.src = product.image_url;
-
             img.alt = product.name || "Product";
-
             img.loading = "lazy";
 
             img.onerror = function() {
-
                 imageBox.innerHTML = "📦";
-
             };
 
             imageBox.appendChild(img);
@@ -553,7 +549,9 @@ function displayProducts(products) {
         condition.textContent =
         product.condition === "used"
             ? "Second Hand"
-            : "Brand New";
+            : product.condition === "new"
+            ? "Brand New"
+            : "Not Specified";
 
         /* PRODUCT PRICE */
 
@@ -573,11 +571,7 @@ function displayProducts(products) {
 
         link.href =
             "product-details.html?id=" +
-            encodeURIComponent(product.id) +
-            "&name=" +
-            encodeURIComponent(product.name || "") +
-            "&price=" +
-            encodeURIComponent(product.price || 0);
+            encodeURIComponent(product.id);
 
         /* ADD ELEMENTS */
 
