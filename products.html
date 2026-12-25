@@ -16,33 +16,76 @@
 body {
     background: #f5f7fb;
     color: #202b3c;
-    padding-bottom: 65px;
+    padding-bottom: 75px;
 }
 
 header {
     background: #102a56;
     color: white;
-    padding: 20px 5%;
+    padding: 15px 5%;
 }
 
 .header-top {
+    position: relative;
+    min-height: 50px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    justify-content: center;
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(19px, 5vw, 30px);
+    font-weight: 900;
+    letter-spacing: 1px;
 }
 
-nav a {
+.menu-button {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
     color: white;
+    font-size: 32px;
+    cursor: pointer;
+    padding: 5px;
+    line-height: 1;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 60px;
+    width: 190px;
+    background: white;
+    border-radius: 7px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.2);
+    z-index: 2000;
+    overflow: hidden;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 13px 16px;
+    color: #102a56;
     text-decoration: none;
-    margin-left: 15px;
-    font-size: 14px;
+    font-size: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-menu a:hover {
+    background: #edf2f8;
 }
 
 .search-area {
@@ -55,6 +98,7 @@ nav a {
     padding: 14px;
     border: 1px solid #ddd;
     border-radius: 5px;
+    font-size: 15px;
 }
 
 .page-title {
@@ -83,12 +127,12 @@ nav a {
     margin-bottom: 25px;
 }
 
-.filters select,
-.filters input {
+.filters select {
     padding: 12px;
     border: 1px solid #ddd;
     border-radius: 5px;
     background: white;
+    max-width: 100%;
 }
 
 .products {
@@ -124,6 +168,7 @@ nav a {
 
 .product h3 {
     margin-bottom: 8px;
+    overflow-wrap: anywhere;
 }
 
 .condition {
@@ -148,7 +193,8 @@ nav a {
     border-radius: 5px;
 }
 
-#statusMessage {
+#statusMessage,
+#noProducts {
     padding: 20px 0;
     color: #667085;
 }
@@ -158,6 +204,7 @@ footer {
     color: white;
     text-align: center;
     padding: 25px;
+    line-height: 1.8;
 }
 
 .bottom-nav {
@@ -178,26 +225,38 @@ footer {
     text-decoration: none;
     font-size: 13px;
     font-weight: bold;
-    margin: 0;
 }
 
-@media(max-width: 700px) {
+@media(max-width:700px) {
     .products {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .header-top {
-        align-items: flex-start;
-    }
-
-    nav {
-        display: flex;
-        flex-wrap: wrap;
         gap: 12px;
     }
 
-    nav a {
-        margin: 0;
+    .product {
+        padding: 12px;
+    }
+
+    .product-image {
+        height: 120px;
+    }
+
+    .filters select {
+        width: 100%;
+    }
+
+    .page-title h1 {
+        font-size: 25px;
+    }
+}
+
+@media(max-width:360px) {
+    .logo {
+        font-size: 17px;
+    }
+
+    .bottom-nav a {
+        font-size: 11px;
     }
 }
 </style>
@@ -207,17 +266,27 @@ footer {
 
 <header>
     <div class="header-top">
+
         <div class="logo">ALL IN ONE MARKET</div>
 
-        <nav>
+        <button
+            class="menu-button"
+            id="menuButton"
+            aria-label="Open menu"
+            aria-expanded="false"
+            type="button"
+        >☰</button>
+
+        <div class="dropdown-menu" id="dropdownMenu">
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
-            <a href="customer.html">Customer</a>
-            <a href="seller.html">Seller</a>
-            <a href="login.html">Login</a>
+            <a href="customer.html">Customer Dashboard</a>
+            <a href="seller.html">Seller Dashboard</a>
+            <a href="login.html">Login / Signup</a>
+            <a href="cart.html">My Cart</a>
             <a href="settings.html">Settings</a>
-            <a href="cart.html">Cart</a>
-        </nav>
+        </div>
+
     </div>
 </header>
 
@@ -236,37 +305,37 @@ footer {
 
 <main class="container">
 
-<div class="filters">
+    <div class="filters">
 
-    <select id="categoryFilter">
-        <option value="all">All Categories</option>
-        <option value="mobiles">Mobiles</option>
-        <option value="electronics">Electronics</option>
-        <option value="laptops">Laptops</option>
-        <option value="fashion">Fashion</option>
-        <option value="furniture">Home & Furniture</option>
-        <option value="books">Books</option>
-        <option value="vehicles">Vehicles</option>
-        <option value="sports">Sports</option>
-        <option value="beauty">Beauty</option>
-        <option value="other">Other</option>
-    </select>
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="mobiles">Mobiles</option>
+            <option value="electronics">Electronics</option>
+            <option value="laptops">Laptops</option>
+            <option value="fashion">Fashion</option>
+            <option value="homefurniture">Home & Furniture</option>
+            <option value="books">Books</option>
+            <option value="vehicles">Vehicles</option>
+            <option value="sports">Sports</option>
+            <option value="beauty">Beauty</option>
+            <option value="other">Other</option>
+        </select>
 
-    <select id="conditionFilter">
-        <option value="all">All Conditions</option>
-        <option value="new">Brand New</option>
-        <option value="used">Second Hand</option>
-    </select>
+        <select id="conditionFilter">
+            <option value="all">All Conditions</option>
+            <option value="new">Brand New</option>
+            <option value="used">Second Hand</option>
+        </select>
 
-</div>
+    </div>
 
-<p id="statusMessage">Loading products...</p>
+    <p id="statusMessage">Loading products...</p>
 
-<div class="products" id="productList"></div>
+    <div class="products" id="productList"></div>
 
-<p id="noProducts" style="display:none; padding:25px 0;">
-    No products found.
-</p>
+    <p id="noProducts" style="display:none;">
+        No products found.
+    </p>
 
 </main>
 
@@ -289,25 +358,77 @@ footer {
 import { createClient } from
 'https://esm.sh/@supabase/supabase-js@2';
 
-/* SUPABASE CONFIGURATION */
+/* SUPABASE CONNECTION */
 
-const SUPABASE_URL = "https://idbhxadgsqcjhiiuduli.supabase.co";
+const SUPABASE_URL =
+"https://idbhxadgsqcjhiiuduli.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+const SUPABASE_KEY =
+"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
 const supabase = createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
 
-/* ELEMENTS */
+/* HAMBURGER MENU */
 
-const productList = document.getElementById("productList");
-const searchInput = document.getElementById("searchInput");
-const categoryFilter = document.getElementById("categoryFilter");
-const conditionFilter = document.getElementById("conditionFilter");
-const noProducts = document.getElementById("noProducts");
-const statusMessage = document.getElementById("statusMessage");
+const menuButton =
+document.getElementById("menuButton");
+
+const dropdownMenu =
+document.getElementById("dropdownMenu");
+
+menuButton.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    dropdownMenu.classList.toggle("show");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        dropdownMenu.classList.contains("show")
+    );
+
+});
+
+document.addEventListener("click", function(event) {
+
+    if (
+        !dropdownMenu.contains(event.target) &&
+        !menuButton.contains(event.target)
+    ) {
+
+        dropdownMenu.classList.remove("show");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+
+});
+
+/* PAGE ELEMENTS */
+
+const productList =
+document.getElementById("productList");
+
+const searchInput =
+document.getElementById("searchInput");
+
+const categoryFilter =
+document.getElementById("categoryFilter");
+
+const conditionFilter =
+document.getElementById("conditionFilter");
+
+const noProducts =
+document.getElementById("noProducts");
+
+const statusMessage =
+document.getElementById("statusMessage");
 
 let allProducts = [];
 
@@ -321,32 +442,38 @@ function normalizeCategory(value) {
 
 }
 
-/* SAFE TEXT */
-
-function safeText(value) {
-
-    return String(value ?? "");
-
-}
-
 /* LOAD PRODUCTS FROM SUPABASE */
 
 async function loadProducts() {
 
+    statusMessage.style.display = "block";
     statusMessage.textContent = "Loading products...";
+
+    productList.innerHTML = "";
+    noProducts.style.display = "none";
 
     const { data, error } = await supabase
         .from("products")
-        .select("id, name, description, price, condition, image_url, category")
+        .select(`
+            id,
+            name,
+            description,
+            price,
+            condition,
+            image_url,
+            category
+        `)
         .eq("status", "active")
-        .order("created_at", { ascending: false });
+        .order("created_at", {
+            ascending: false
+        });
 
     if (error) {
 
         console.error("Supabase error:", error);
 
         statusMessage.textContent =
-            "Unable to load products. Please try again.";
+        "Unable to load products. Please try again.";
 
         return;
 
@@ -379,11 +506,11 @@ function displayProducts(products) {
     products.forEach(product => {
 
         const card = document.createElement("div");
-
         card.className = "product";
 
-        const imageBox = document.createElement("div");
+        /* PRODUCT IMAGE */
 
+        const imageBox = document.createElement("div");
         imageBox.className = "product-image";
 
         if (product.image_url) {
@@ -391,8 +518,16 @@ function displayProducts(products) {
             const img = document.createElement("img");
 
             img.src = product.image_url;
-            img.alt = safeText(product.name);
+
+            img.alt = product.name || "Product";
+
             img.loading = "lazy";
+
+            img.onerror = function() {
+
+                imageBox.innerHTML = "📦";
+
+            };
 
             imageBox.appendChild(img);
 
@@ -402,25 +537,35 @@ function displayProducts(products) {
 
         }
 
+        /* PRODUCT NAME */
+
         const title = document.createElement("h3");
 
-        title.textContent = safeText(product.name);
+        title.textContent =
+        product.name || "Unnamed Product";
+
+        /* PRODUCT CONDITION */
 
         const condition = document.createElement("p");
 
         condition.className = "condition";
 
         condition.textContent =
-            product.condition === "used"
+        product.condition === "used"
             ? "Second Hand"
             : "Brand New";
+
+        /* PRODUCT PRICE */
 
         const price = document.createElement("p");
 
         price.className = "price";
 
         price.textContent =
-            "₹" + Number(product.price || 0).toLocaleString("en-IN");
+        "₹" + Number(product.price || 0)
+            .toLocaleString("en-IN");
+
+        /* VIEW PRODUCT BUTTON */
 
         const link = document.createElement("a");
 
@@ -434,11 +579,15 @@ function displayProducts(products) {
             "&price=" +
             encodeURIComponent(product.price || 0);
 
-        card.appendChild(imageBox);
-        card.appendChild(title);
-        card.appendChild(condition);
-        card.appendChild(price);
-        card.appendChild(link);
+        /* ADD ELEMENTS */
+
+        card.append(
+            imageBox,
+            title,
+            condition,
+            price,
+            link
+        );
 
         productList.appendChild(card);
 
@@ -450,20 +599,22 @@ function displayProducts(products) {
 
 function filterProducts() {
 
-    const search = searchInput.value
-        .trim()
-        .toLowerCase();
+    const search =
+        searchInput.value.trim().toLowerCase();
 
-    const category = categoryFilter.value;
+    const category =
+        categoryFilter.value;
 
-    const condition = conditionFilter.value;
+    const condition =
+        conditionFilter.value;
 
     const filtered = allProducts.filter(product => {
 
-        const name = safeText(product.name).toLowerCase();
+        const name =
+            String(product.name || "").toLowerCase();
 
         const description =
-            safeText(product.description).toLowerCase();
+            String(product.description || "").toLowerCase();
 
         const productCategory =
             normalizeCategory(product.category);
@@ -474,7 +625,7 @@ function filterProducts() {
 
         const matchesCategory =
             category === "all" ||
-            productCategory === normalizeCategory(category);
+            productCategory === category;
 
         const matchesCondition =
             condition === "all" ||
@@ -492,19 +643,30 @@ function filterProducts() {
 
 }
 
-/* EVENT LISTENERS */
+/* FILTER EVENTS */
 
-searchInput.addEventListener("input", filterProducts);
+searchInput.addEventListener(
+    "input",
+    filterProducts
+);
 
-categoryFilter.addEventListener("change", filterProducts);
+categoryFilter.addEventListener(
+    "change",
+    filterProducts
+);
 
-conditionFilter.addEventListener("change", filterProducts);
+conditionFilter.addEventListener(
+    "change",
+    filterProducts
+);
 
-/* INITIAL SEARCH FROM URL */
+/* URL SEARCH PARAMETER */
 
-const params = new URLSearchParams(window.location.search);
+const params =
+new URLSearchParams(window.location.search);
 
-searchInput.value = params.get("search") || "";
+searchInput.value =
+params.get("search") || "";
 
 /* START */
 
