@@ -18,12 +18,61 @@ body{
 header{
  background:#193b68;
  color:white;
- padding:20px;
+ padding:16px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:relative;
 }
 
-header h1{margin:0 0 6px}
+.header-title h1{margin:0 0 6px;font-size:24px}
+.header-title p{margin:0;color:#dce7f5;font-size:14px}
 
-header p{margin:0;color:#dce7f5}
+.menu-button{
+ background:transparent;
+ color:white;
+ border:1px solid #ffffff55;
+ border-radius:8px;
+ font-size:26px;
+ padding:5px 12px;
+ cursor:pointer;
+}
+
+.menu-panel{
+ display:none;
+ position:absolute;
+ top:68px;
+ right:12px;
+ width:210px;
+ background:white;
+ border-radius:10px;
+ box-shadow:0 5px 20px #0003;
+ z-index:1000;
+ overflow:hidden;
+}
+
+.menu-panel.open{display:block}
+
+.menu-panel a{
+ display:block;
+ padding:14px 16px;
+ color:#193b68;
+ text-decoration:none;
+ border-bottom:1px solid #eee;
+ font-weight:bold;
+}
+
+.menu-panel a:hover{background:#f0f4fa}
+
+.menu-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0003;
+ z-index:900;
+}
+
+.menu-overlay.open{display:block}
 
 .container{
  max-width:750px;
@@ -39,12 +88,21 @@ header p{margin:0;color:#dce7f5}
  box-shadow:0 2px 12px #00000010;
 }
 
+.cover-wrap{position:relative}
+
 .cover{
  width:100%;
  height:160px;
  object-fit:cover;
  background:#e5eaf1;
  border-radius:10px;
+ display:block;
+}
+
+.avatar-wrap{
+ position:relative;
+ width:110px;
+ margin-top:-55px;
 }
 
 .avatar{
@@ -54,12 +112,37 @@ header p{margin:0;color:#dce7f5}
  border-radius:50%;
  border:4px solid white;
  background:#e5eaf1;
- margin-top:-55px;
- position:relative;
  display:block;
 }
 
-input{
+.edit-photo{
+ position:absolute;
+ right:5px;
+ bottom:5px;
+ background:#193b68;
+ color:white;
+ border:2px solid white;
+ border-radius:50%;
+ width:34px;
+ height:34px;
+ padding:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:17px;
+ cursor:pointer;
+}
+
+.cover-edit{
+ position:absolute;
+ right:10px;
+ bottom:10px;
+}
+
+.hidden-file{display:none}
+
+input[type="text"],
+input[type="tel"]{
  width:100%;
  padding:13px;
  border:1px solid #ccd3dd;
@@ -82,6 +165,8 @@ button{
  cursor:pointer;
  font-size:15px;
 }
+
+button:disabled{opacity:.6;cursor:not-allowed}
 
 .menu{
  display:grid;
@@ -114,20 +199,54 @@ button{
 <body>
 
 <header>
- <h1>My Profile</h1>
- <p>Manage your marketplace account</p>
+ <div class="header-title">
+  <h1>My Profile</h1>
+  <p>Manage your marketplace account</p>
+ </div>
+
+ <button type="button" class="menu-button"
+ id="menuButton" aria-label="Open menu">☰</button>
 </header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<nav class="menu-panel" id="menuPanel">
+ <a href="index.html">Home</a>
+ <a href="products.html">Explore Products</a>
+ <a href="customer.html#ordersSection">My Orders</a>
+ <a href="seller.html">Seller Dashboard</a>
+ <a href="cart.html">Shopping Cart</a>
+ <a href="settings.html">Account Settings</a>
+ <a href="profile.html">My Profile</a>
+</nav>
 
 <div class="container">
 
  <section class="card">
 
-  <img id="coverPreview" class="cover" alt="Cover Photo">
+  <div class="cover-wrap">
+   <img id="coverPreview" class="cover" alt="Cover Photo">
 
-  <img id="avatarPreview" class="avatar" alt="Profile Picture">
+   <button type="button" class="edit-photo cover-edit"
+    id="editCoverBtn" aria-label="Edit cover photo">✎</button>
+
+   <input type="file" id="coverFile" class="hidden-file"
+    accept="image/*" capture="environment">
+  </div>
+
+  <div class="avatar-wrap">
+   <img id="avatarPreview" class="avatar" alt="Profile Picture">
+
+   <button type="button" class="edit-photo"
+    id="editAvatarBtn" aria-label="Edit profile picture">✎</button>
+
+   <input type="file" id="avatarFile" class="hidden-file"
+    accept="image/*" capture="user">
+  </div>
 
   <h2 id="profileName">Loading...</h2>
-  <p id="profileEmail"></p>
+
+  <p id="profileUsername" class="status"></p>
 
   <p class="status" id="status">
    Connecting to your account...
@@ -139,31 +258,17 @@ button{
 
   <h2>Edit Profile</h2>
 
-  <label>Full Name</label>
+  <label>Username / Full Name</label>
   <input id="fullName" type="text" maxlength="100"
-         placeholder="Enter your full name">
+   placeholder="Enter your username">
 
   <label>Mobile Number</label>
   <input id="mobile" type="tel" maxlength="20"
-         placeholder="Enter mobile number">
+   placeholder="Enter mobile number">
 
   <button id="saveBtn" onclick="saveProfile()">
    Save Profile
   </button>
-
- </section>
-
- <section class="card">
-
-  <h2>Profile Picture</h2>
-
-  <input type="file" id="avatarFile"
-         accept="image/jpeg,image/png,image/webp">
-
-  <h2>Cover Photo</h2>
-
-  <input type="file" id="coverFile"
-         accept="image/jpeg,image/png,image/webp">
 
  </section>
 
@@ -230,9 +335,32 @@ let currentProfile = null;
 
 const $ = id => document.getElementById(id);
 
+/* Hamburger Menu */
+
+const menuButton = $("menuButton");
+const menuPanel = $("menuPanel");
+const menuOverlay = $("menuOverlay");
+
+function toggleMenu(){
+ menuPanel.classList.toggle("open");
+ menuOverlay.classList.toggle("open");
+}
+
+function closeMenu(){
+ menuPanel.classList.remove("open");
+ menuOverlay.classList.remove("open");
+}
+
+menuButton.addEventListener("click",toggleMenu);
+menuOverlay.addEventListener("click",closeMenu);
+
+/* Status Message */
+
 function message(text){
  $("status").textContent = text;
 }
+
+/* Load Private Images */
 
 async function loadImage(path,element){
 
@@ -254,6 +382,8 @@ async function loadImage(path,element){
  element.src = data.signedUrl;
 }
 
+/* Load Profile */
+
 async function loadProfile(){
 
  message("Loading profile...");
@@ -272,9 +402,6 @@ async function loadProfile(){
  }
 
  currentUser = data.user;
-
- $("profileEmail").textContent =
-  currentUser.email || "";
 
  const {data:profile,error:profileError} =
   await supabase
@@ -311,14 +438,13 @@ async function loadProfile(){
   currentProfile = newProfile;
  }
 
- $("fullName").value =
-  currentProfile.full_name || "";
+ const username = currentProfile.full_name || "Marketplace User";
 
- $("mobile").value =
-  currentProfile.mobile_number || "";
+ $("fullName").value = currentProfile.full_name || "";
+ $("mobile").value = currentProfile.mobile_number || "";
 
- $("profileName").textContent =
-  currentProfile.full_name || "My Profile";
+ $("profileName").textContent = username;
+ $("profileUsername").textContent = "Username: " + username;
 
  await loadImage(
   currentProfile.profile_picture,
@@ -331,8 +457,9 @@ async function loadProfile(){
  );
 
  message("Your profile is ready.");
-
 }
+
+/* Save Profile */
 
 window.saveProfile = async function(){
 
@@ -342,7 +469,7 @@ window.saveProfile = async function(){
  const mobile = $("mobile").value.trim();
 
  if(!name){
-  message("Please enter your full name.");
+  message("Please enter your username.");
   return;
  }
 
@@ -370,11 +497,16 @@ window.saveProfile = async function(){
   return;
  }
 
+ currentProfile.full_name = name;
+ currentProfile.mobile_number = mobile;
+
  $("profileName").textContent = name;
+ $("profileUsername").textContent = "Username: " + name;
 
  message("Profile saved successfully!");
-
 }
+
+/* Upload Profile and Cover Images */
 
 async function uploadImage(file,type){
 
@@ -441,22 +573,29 @@ async function uploadImage(file,type){
  );
 
  message("Image saved successfully!");
-
 }
 
-$("avatarFile").addEventListener("change",async function(){
+/* Photo Selection */
 
+$("editAvatarBtn").addEventListener("click",()=>{
+ $("avatarFile").click();
+});
+
+$("editCoverBtn").addEventListener("click",()=>{
+ $("coverFile").click();
+});
+
+$("avatarFile").addEventListener("change",async function(){
  await uploadImage(this.files[0],"avatar");
  this.value="";
-
 });
 
 $("coverFile").addEventListener("change",async function(){
-
  await uploadImage(this.files[0],"cover");
  this.value="";
-
 });
+
+/* Logout */
 
 window.logout = async function(){
 
@@ -470,7 +609,6 @@ window.logout = async function(){
  }
 
  location.href="login.html";
-
 };
 
 await loadProfile();
