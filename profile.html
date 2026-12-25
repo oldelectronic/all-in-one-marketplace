@@ -6,14 +6,19 @@
 <title>My Profile | Marketplace</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
 
 body{
  margin:0;
+ padding:0 0 85px;
  font-family:Arial,sans-serif;
  background:#f4f6fa;
  color:#202b3c;
 }
+
+/* HEADER */
 
 header{
  background:#193b68;
@@ -25,18 +30,28 @@ header{
  position:relative;
 }
 
-.header-title h1{margin:0 0 6px;font-size:24px}
-.header-title p{margin:0;color:#dce7f5;font-size:14px}
+.header-title h1{
+ margin:0 0 6px;
+ font-size:24px;
+}
+
+.header-title p{
+ margin:0;
+ color:#dce7f5;
+ font-size:14px;
+}
 
 .menu-button{
  background:transparent;
  color:white;
  border:1px solid #ffffff55;
  border-radius:8px;
- font-size:26px;
+ font-size:25px;
  padding:5px 12px;
  cursor:pointer;
 }
+
+/* HAMBURGER MENU */
 
 .menu-panel{
  display:none;
@@ -51,7 +66,9 @@ header{
  overflow:hidden;
 }
 
-.menu-panel.open{display:block}
+.menu-panel.open{
+ display:block;
+}
 
 .menu-panel a{
  display:block;
@@ -70,7 +87,11 @@ header{
  z-index:900;
 }
 
-.menu-overlay.open{display:block}
+.menu-overlay.open{
+ display:block;
+}
+
+/* MAIN CONTAINER */
 
 .container{
  max-width:750px;
@@ -86,7 +107,11 @@ header{
  box-shadow:0 2px 12px #00000010;
 }
 
-.cover-wrap{position:relative}
+/* COVER PHOTO */
+
+.cover-wrap{
+ position:relative;
+}
 
 .cover{
  width:100%;
@@ -96,6 +121,8 @@ header{
  border-radius:10px;
  display:block;
 }
+
+/* PROFILE PHOTO */
 
 .avatar-wrap{
  position:relative;
@@ -113,6 +140,8 @@ header{
  display:block;
 }
 
+/* PROFESSIONAL EDIT ICON */
+
 .edit-photo{
  position:absolute;
  right:5px;
@@ -121,66 +150,100 @@ header{
  color:white;
  border:2px solid white;
  border-radius:50%;
- width:35px;
- height:35px;
- padding:0;
+ width:36px;
+ height:36px;
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:18px;
  cursor:pointer;
+ box-shadow:0 2px 7px #0003;
+}
+
+.edit-photo svg{
+ width:17px;
+ height:17px;
+ fill:none;
+ stroke:white;
+ stroke-width:2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
 
 .cover-edit{
- position:absolute;
  right:10px;
  bottom:10px;
 }
 
-.hidden-file{display:none}
+.hidden-file{
+ display:none;
+}
 
-/* Photo chooser */
+/* PHOTO POPUP */
 
 .photo-overlay{
  display:none;
  position:fixed;
  inset:0;
- background:#0007;
+ background:#0008;
  z-index:2000;
  align-items:center;
  justify-content:center;
  padding:20px;
 }
 
-.photo-overlay.open{display:flex}
+.photo-overlay.open{
+ display:flex;
+}
 
 .photo-box{
  background:white;
  width:100%;
- max-width:320px;
+ max-width:340px;
  border-radius:14px;
- padding:22px;
+ padding:24px;
  text-align:center;
  box-shadow:0 5px 25px #0004;
 }
 
 .photo-box h3{
- margin:0 0 18px;
+ margin:0 0 20px;
  color:#193b68;
+ font-size:19px;
 }
 
 .photo-option{
  width:100%;
  margin:7px 0;
  padding:14px;
- font-size:16px;
+ font-size:15px;
+ background:#f4f6fa;
+ color:#193b68;
+ border:1px solid #dce2eb;
+ border-radius:9px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ font-weight:bold;
+}
+
+.photo-option svg{
+ width:22px;
+ height:22px;
+ fill:none;
+ stroke:#193b68;
+ stroke-width:2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
 
 .cancel-photo{
- background:#777;
  width:100%;
- margin-top:8px;
+ margin-top:12px;
+ background:#e9edf3;
+ color:#344054;
 }
+
+/* INPUTS */
 
 input[type="text"],
 input[type="tel"]{
@@ -198,73 +261,111 @@ label{
 }
 
 button{
+ cursor:pointer;
+}
+
+.save-button{
  background:#193b68;
  color:white;
  border:0;
  border-radius:7px;
- padding:12px 17px;
- cursor:pointer;
- font-size:15px;
-}
-
-button:disabled{opacity:.6;cursor:not-allowed}
-
-/* Individual account button boxes */
-
-.account-buttons{
- display:flex;
- flex-direction:row;
- flex-wrap:nowrap;
- align-items:stretch;
- gap:12px;
+ padding:13px 18px;
  width:100%;
- overflow-x:auto;
- overflow-y:hidden;
- padding:8px 4px 14px;
- -webkit-overflow-scrolling:touch;
-}
-
-.account-buttons button{
- display:flex;
- flex:0 0 125px;
- width:125px;
- min-width:125px;
- min-height:65px;
- align-items:center;
- justify-content:center;
- text-align:center;
- white-space:normal;
- padding:12px 8px;
- background:#193b68;
- color:white;
- border:1px solid #193b68;
- border-radius:9px;
- box-shadow:0 2px 6px #0002;
+ font-size:15px;
  font-weight:bold;
 }
 
-.account-buttons button:active{
- background:#102b4d;
+button:disabled{
+ opacity:.6;
+ cursor:not-allowed;
 }
 
-.account-buttons::-webkit-scrollbar{
- height:6px;
-}
-
-.account-buttons::-webkit-scrollbar-thumb{
- background:#aab6c7;
- border-radius:10px;
-}
-
-.logout{
- background:#b42318;
- width:100%;
-}
+/* STATUS */
 
 .status{
  color:#193b68;
  font-size:14px;
  line-height:1.5;
+}
+
+/* LOGOUT */
+
+.logout{
+ background:#b42318;
+ color:white;
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+ font-size:15px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:68px;
+ background:#ffffff;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ border-top:1px solid #dce2eb;
+ box-shadow:0 -2px 10px #00000012;
+ z-index:800;
+ padding-bottom:env(safe-area-inset-bottom);
+}
+
+.bottom-nav a{
+ flex:1;
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ text-decoration:none;
+ color:#64748b;
+}
+
+.bottom-nav a svg{
+ width:22px;
+ height:22px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.bottom-nav a small{
+ font-size:11px;
+ font-weight:600;
+}
+
+.bottom-nav a.active{
+ color:#193b68;
+}
+
+.bottom-nav a.active small{
+ font-weight:bold;
+}
+
+@media(max-width:380px){
+ .header-title h1{
+  font-size:21px;
+ }
+
+ .card{
+  padding:17px;
+ }
+
+ .bottom-nav a small{
+  font-size:10px;
+ }
 }
 </style>
 </head>
@@ -272,13 +373,15 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <body>
 
 <header>
+
  <div class="header-title">
   <h1>My Profile</h1>
   <p>Manage your marketplace account</p>
  </div>
 
  <button type="button" class="menu-button"
- id="menuButton">☰</button>
+ id="menuButton" aria-label="Open menu">☰</button>
+
 </header>
 
 <div class="menu-overlay" id="menuOverlay"></div>
@@ -293,49 +396,98 @@ button:disabled{opacity:.6;cursor:not-allowed}
  <a href="profile.html">My Profile</a>
 </nav>
 
+<!-- PHOTO CHOOSER -->
+
 <div class="photo-overlay" id="photoOverlay">
+
  <div class="photo-box">
+
   <h3 id="photoTitle">Edit Photo</h3>
 
   <button class="photo-option" id="cameraOption">
-   📷 Take Photo
+
+   <svg viewBox="0 0 24 24">
+    <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+    <circle cx="12" cy="13" r="4"/>
+   </svg>
+
+   Take Photo
+
   </button>
 
   <button class="photo-option" id="galleryOption">
-   🖼️ Choose from Gallery
+
+   <svg viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="2"/>
+    <circle cx="8.5" cy="8.5" r="1.5"/>
+    <path d="m21 15-5-5L5 21"/>
+   </svg>
+
+   Choose from Gallery
+
   </button>
 
   <button class="cancel-photo" id="cancelPhoto">
    Cancel
   </button>
+
  </div>
+
 </div>
 
 <input type="file" id="cameraFile"
- class="hidden-file" accept="image/*" capture="environment">
+ class="hidden-file" accept="image/jpeg,image/png,image/webp"
+ capture="environment">
 
 <input type="file" id="galleryFile"
- class="hidden-file" accept="image/*">
+ class="hidden-file" accept="image/jpeg,image/png,image/webp">
 
 <div class="container">
+
+ <!-- PROFILE CARD -->
 
  <section class="card">
 
   <div class="cover-wrap">
-   <img id="coverPreview" class="cover" alt="Cover Photo">
 
-   <button type="button" class="edit-photo cover-edit"
-    id="editCoverBtn">✎</button>
+   <img id="coverPreview"
+    class="cover" alt="Cover Photo">
+
+   <button type="button"
+    class="edit-photo cover-edit"
+    id="editCoverBtn"
+    aria-label="Edit cover photo">
+
+    <svg viewBox="0 0 24 24">
+     <path d="M12 20h9"/>
+     <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
+    </svg>
+
+   </button>
+
   </div>
 
   <div class="avatar-wrap">
-   <img id="avatarPreview" class="avatar" alt="Profile Picture">
 
-   <button type="button" class="edit-photo"
-    id="editAvatarBtn">✎</button>
+   <img id="avatarPreview"
+    class="avatar" alt="Profile Picture">
+
+   <button type="button"
+    class="edit-photo"
+    id="editAvatarBtn"
+    aria-label="Edit profile picture">
+
+    <svg viewBox="0 0 24 24">
+     <path d="M12 20h9"/>
+     <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
+    </svg>
+
+   </button>
+
   </div>
 
   <h2 id="profileName">Loading...</h2>
+
   <p id="profileUsername" class="status"></p>
 
   <p class="status" id="status">
@@ -344,57 +496,45 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
  </section>
 
+ <!-- EDIT PROFILE -->
+
  <section class="card">
 
   <h2>Edit Profile</h2>
 
   <label>Username / Full Name</label>
-  <input id="fullName" type="text" maxlength="100"
+
+  <input id="fullName"
+   type="text"
+   maxlength="100"
    placeholder="Enter your username">
 
   <label>Mobile Number</label>
-  <input id="mobile" type="tel" maxlength="20"
+
+  <input id="mobile"
+   type="tel"
+   maxlength="20"
    placeholder="Enter mobile number">
 
-  <button id="saveBtn" onclick="saveProfile()">
+  <button id="saveBtn"
+   class="save-button"
+   onclick="saveProfile()">
+
    Save Profile
+
   </button>
 
  </section>
 
+ <!-- ACCOUNT -->
+
  <section class="card">
 
-  <h2>My Account</h2>
+  <h2>Account</h2>
 
-  <div class="account-buttons">
-
-   <button onclick="location.href='customer.html#ordersSection'">
-    My Orders
-   </button>
-
-   <button onclick="location.href='seller.html'">
-    Seller Dashboard
-   </button>
-
-   <button onclick="location.href='settings.html'">
-    Account Settings
-   </button>
-
-   <button onclick="location.href='products.html'">
-    Explore Products
-   </button>
-
-   <button onclick="location.href='cart.html'">
-    Shopping Cart
-   </button>
-
-   <button onclick="location.href='index.html'">
-    Home
-   </button>
-
-  </div>
-
-  <br>
+  <p class="status">
+   Manage your account using the navigation bar below.
+  </p>
 
   <button class="logout" onclick="logout()">
    Logout
@@ -403,6 +543,71 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </section>
 
 </div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+ <a href="index.html">
+
+  <svg viewBox="0 0 24 24">
+   <path d="m3 10 9-7 9 7"/>
+   <path d="M5 9v12h14V9"/>
+   <path d="M9 21v-7h6v7"/>
+  </svg>
+
+  <small>Home</small>
+
+ </a>
+
+ <a href="products.html">
+
+  <svg viewBox="0 0 24 24">
+   <rect x="3" y="3" width="8" height="8" rx="1"/>
+   <rect x="13" y="3" width="8" height="8" rx="1"/>
+   <rect x="3" y="13" width="8" height="8" rx="1"/>
+   <rect x="13" y="13" width="8" height="8" rx="1"/>
+  </svg>
+
+  <small>Products</small>
+
+ </a>
+
+ <a href="seller.html">
+
+  <svg viewBox="0 0 24 24">
+   <circle cx="12" cy="8" r="4"/>
+   <path d="M4 21a8 8 0 0 1 16 0"/>
+  </svg>
+
+  <small>Seller</small>
+
+ </a>
+
+ <a href="cart.html">
+
+  <svg viewBox="0 0 24 24">
+   <path d="M3 3h2l2.5 12h11L21 7H6"/>
+   <circle cx="9" cy="20" r="1"/>
+   <circle cx="18" cy="20" r="1"/>
+  </svg>
+
+  <small>Cart</small>
+
+ </a>
+
+ <a href="settings.html">
+
+  <svg viewBox="0 0 24 24">
+   <circle cx="12" cy="12" r="3"/>
+   <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.3l-.1.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.5-1l-.2.1-3-1.7.1-.2a1.7 1.7 0 0 0-.3-1.8l-.1-.1v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.5l-.1-.2 1.7-3 .2.1a1.7 1.7 0 0 0 1.8-.3l.1-.1h3.4l.1.2a1.7 1.7 0 0 0 1.5 1l.2-.1 3 1.7-.1.2a1.7 1.7 0 0 0 .3 1.8l.1.1z"/>
+  </svg>
+
+  <small>Settings</small>
+
+ </a>
+
+</nav>
 
 <script type="module">
 
@@ -426,7 +631,7 @@ let selectedPhotoType = "avatar";
 
 const $ = id => document.getElementById(id);
 
-/* Hamburger */
+/* HAMBURGER */
 
 const menuPanel = $("menuPanel");
 const menuOverlay = $("menuOverlay");
@@ -441,20 +646,22 @@ menuOverlay.addEventListener("click",()=>{
  menuOverlay.classList.remove("open");
 });
 
-/* Status */
+/* STATUS */
 
 function message(text){
  $("status").textContent = text;
 }
 
-/* Photo chooser */
+/* PHOTO CHOOSER */
 
 function openPhotoChooser(type){
 
  selectedPhotoType = type;
 
  $("photoTitle").textContent =
-  type === "avatar" ? "Edit Profile Picture" : "Edit Cover Photo";
+  type === "avatar"
+  ? "Edit Profile Picture"
+  : "Edit Cover Photo";
 
  $("photoOverlay").classList.add("open");
 }
@@ -479,21 +686,21 @@ $("photoOverlay").addEventListener("click",event=>{
  }
 });
 
-/* Camera */
+/* CAMERA */
 
 $("cameraOption").addEventListener("click",()=>{
  closePhotoChooser();
  $("cameraFile").click();
 });
 
-/* Gallery */
+/* GALLERY */
 
 $("galleryOption").addEventListener("click",()=>{
  closePhotoChooser();
  $("galleryFile").click();
 });
 
-/* Load image */
+/* LOAD IMAGE */
 
 async function loadImage(path,element){
 
@@ -515,7 +722,7 @@ async function loadImage(path,element){
  element.src = data.signedUrl;
 }
 
-/* Load profile */
+/* LOAD PROFILE */
 
 async function loadProfile(){
 
@@ -593,7 +800,7 @@ async function loadProfile(){
  message("Your profile is ready.");
 }
 
-/* Save profile */
+/* SAVE PROFILE */
 
 window.saveProfile = async function(){
 
@@ -638,9 +845,9 @@ window.saveProfile = async function(){
  $("profileUsername").textContent = "Username: " + name;
 
  message("Profile saved successfully!");
-}
+};
 
-/* Upload image */
+/* UPLOAD IMAGE */
 
 async function uploadImage(file,type){
 
@@ -709,7 +916,7 @@ async function uploadImage(file,type){
  message("Image saved successfully!");
 }
 
-/* Camera and gallery selection */
+/* CAMERA AND GALLERY FILE SELECTION */
 
 async function handleSelectedFile(input){
 
@@ -730,7 +937,7 @@ $("galleryFile").addEventListener("change",function(){
  handleSelectedFile(this);
 });
 
-/* Logout */
+/* LOGOUT */
 
 window.logout = async function(){
 
