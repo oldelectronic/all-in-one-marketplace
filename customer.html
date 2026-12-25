@@ -3,1100 +3,1440 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Customer Dashboard</title>
+<title>Customer Dashboard | All In One Market</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f4f6fa;
- color:#202b3c;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
 }
 
-header{
- background:#193b68;
- color:white;
- padding:22px;
+body {
+    background: #f4f6fa;
+    color: #202b3c;
+    padding-bottom: 85px;
 }
 
-header h1{margin:0 0 8px}
-header p{margin:0;color:#dce7f5}
+/* HEADER */
 
-.container{
- max-width:850px;
- margin:25px auto;
- padding:15px;
+header {
+    background: #102a56;
+    color: white;
+    padding: 15px 5%;
 }
 
-.welcome,.card{
- background:white;
- padding:22px;
- border-radius:12px;
- margin-bottom:18px;
- box-shadow:0 2px 12px #00000010;
+.header-top {
+    position: relative;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-h2{margin-top:0}
-
-.search{
- width:100%;
- padding:14px;
- border:1px solid #ccd3dd;
- border-radius:8px;
- font-size:16px;
+.logo {
+    text-align: center;
+    font-size: clamp(18px, 5vw, 27px);
+    font-weight: 900;
+    letter-spacing: 1px;
 }
 
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
+/* HAMBURGER BUTTON */
+
+.menu-button {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    background: #193b68;
+    border: 1px solid white;
+    border-radius: 9px;
+
+    cursor: pointer;
+    padding: 0;
+
+    -webkit-appearance: none;
+    appearance: none;
 }
 
-.item{
- background:#f4f6fa;
- padding:18px;
- border-radius:9px;
- text-align:center;
+.menu-button span {
+    display: block;
+    width: 21px;
+    height: 2.5px;
+    background: white;
+    border-radius: 5px;
 }
 
-.item h3{
- margin:0 0 8px;
- color:#193b68;
+/* RIGHT SIDE MENU */
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 220px;
+    background: white;
+    border-radius: 9px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.2);
+    z-index: 2000;
+    overflow: hidden;
 }
 
-.item p{
- margin:0;
- color:#667085;
+.dropdown-menu.show {
+    display: block;
 }
 
-button{
- background:#193b68;
- color:white;
- border:0;
- border-radius:7px;
- padding:12px 16px;
- font-size:15px;
- cursor:pointer;
+.dropdown-menu a {
+    display: block;
+    padding: 13px 16px;
+    color: #102a56;
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
 }
 
-button:disabled{
- opacity:.6;
- cursor:not-allowed;
+.dropdown-menu a:hover {
+    background: #f1f5fa;
 }
 
-.actions{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 15px;
 }
 
-.actions button{flex:1}
-
-nav{
- display:flex;
- justify-content:space-around;
- padding:17px 5px;
- background:white;
- margin-top:25px;
+.welcome,
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 12px #00000010;
 }
 
-nav a{
- color:#193b68;
- text-decoration:none;
- font-weight:bold;
+h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #102a56;
 }
 
-.note{
- font-size:13px;
- color:#667085;
- line-height:1.5;
+p {
+    line-height: 1.6;
 }
 
-.profile-box{text-align:center}
+/* BUTTONS */
 
-.cover-preview{
- width:100%;
- height:150px;
- object-fit:cover;
- border-radius:10px;
- background:#e5eaf1;
- display:block;
- margin-bottom:15px;
+button {
+    background: #193b68;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 16px;
+    font-size: 15px;
+    cursor: pointer;
 }
 
-.avatar-preview{
- width:110px;
- height:110px;
- border-radius:50%;
- object-fit:cover;
- background:#e5eaf1;
- border:4px solid white;
- margin:0 auto 15px;
- display:block;
+button:hover {
+    background: #102a56;
 }
 
-.upload-label{
- display:block;
- margin:15px 0 8px;
- font-weight:bold;
- color:#193b68;
- text-align:left;
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
 }
 
-.file-input{
- width:100%;
- padding:12px;
- border:1px solid #ccd3dd;
- border-radius:8px;
- background:#fff;
+/* SEARCH */
+
+.search {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccd3dd;
+    border-radius: 8px;
+    font-size: 16px;
 }
 
-#profileStatus{
- font-size:14px;
- color:#193b68;
- line-height:1.5;
- margin-top:12px;
+/* GRID */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
 }
 
-/* Orders */
-
-.order-card{
- border:1px solid #e1e6ee;
- border-radius:10px;
- padding:16px;
- margin:14px 0;
- background:#fff;
+.item {
+    background: #f4f6fa;
+    padding: 18px;
+    border-radius: 9px;
+    text-align: center;
 }
 
-.order-top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
+.item h3 {
+    margin: 0 0 8px;
+    color: #193b68;
 }
 
-.order-id{
- font-weight:bold;
- color:#193b68;
+.item p {
+    margin: 0;
+    color: #667085;
 }
 
-.order-date{
- color:#667085;
- font-size:13px;
- margin-top:7px;
+/* ACTIONS */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-.order-status{
- display:inline-block;
- padding:7px 11px;
- border-radius:20px;
- font-size:12px;
- font-weight:bold;
- background:#eef2f7;
- color:#475467;
+.actions button {
+    flex: 1;
 }
 
-.status-pending{
- background:#fff4d6;
- color:#946200;
+/* PROFILE */
+
+.profile-box {
+    text-align: center;
 }
 
-.status-confirmed{
- background:#e5f0ff;
- color:#1756a9;
+.cover-preview {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #e5eaf1;
+    display: block;
+    margin-bottom: 15px;
 }
 
-.status-shipped{
- background:#eee8ff;
- color:#6841a5;
+.avatar-preview {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e5eaf1;
+    border: 4px solid white;
+    margin: 0 auto 15px;
+    display: block;
 }
 
-.status-delivered{
- background:#e2f7e9;
- color:#16733b;
+.upload-label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+    color: #193b68;
+    text-align: left;
 }
 
-.status-cancelled{
- background:#ffe7e7;
- color:#b42318;
+.file-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd3dd;
+    border-radius: 8px;
+    background: white;
 }
 
-.order-detail{
- border-top:1px solid #edf0f4;
- margin-top:13px;
- padding-top:12px;
- font-size:14px;
- line-height:1.7;
+#profileStatus {
+    font-size: 14px;
+    color: #193b68;
+    line-height: 1.5;
+    margin-top: 12px;
 }
 
-.order-total{
- font-size:17px;
- font-weight:bold;
- color:#193b68;
- margin-top:10px;
+/* NOTES */
+
+.note {
+    font-size: 13px;
+    color: #667085;
+    line-height: 1.5;
 }
 
-.order-items{
- margin-top:10px;
- padding:10px;
- background:#f4f6fa;
- border-radius:8px;
- font-size:14px;
+/* ORDERS */
+
+.order-card {
+    border: 1px solid #e1e6ee;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+    background: white;
 }
 
-.empty-state{
- text-align:center;
- padding:22px 10px;
- color:#667085;
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-.message{
- padding:12px;
- border-radius:8px;
- background:#f4f6fa;
- color:#475467;
- font-size:14px;
- margin-top:12px;
- line-height:1.5;
+.order-id {
+    font-weight: bold;
+    color: #193b68;
 }
 
-@media(max-width:450px){
- .grid{grid-template-columns:1fr 1fr}
- .welcome,.card{padding:17px}
+.order-date {
+    color: #667085;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.order-status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #eef2f7;
+    color: #475467;
+}
+
+.status-pending {
+    background: #fff4d6;
+    color: #946200;
+}
+
+.status-confirmed {
+    background: #e5f0ff;
+    color: #1756a9;
+}
+
+.status-shipped {
+    background: #eee8ff;
+    color: #6841a5;
+}
+
+.status-delivered {
+    background: #e2f7e9;
+    color: #16733b;
+}
+
+.status-cancelled {
+    background: #ffe7e7;
+    color: #b42318;
+}
+
+.order-detail {
+    border-top: 1px solid #edf0f4;
+    margin-top: 13px;
+    padding-top: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.order-total {
+    font-size: 17px;
+    font-weight: bold;
+    color: #193b68;
+    margin-top: 10px;
+}
+
+.order-items {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f4f6fa;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 22px 10px;
+    color: #667085;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    background: #f4f6fa;
+    color: #475467;
+    font-size: 14px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 68px;
+    background: white;
+    border-top: 1px solid #e5eaf2;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    padding: 5px 2px;
+    z-index: 1000;
+
+    box-shadow: 0 -3px 12px rgba(16,42,86,0.06);
+}
+
+.bottom-nav a {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+
+    color: #667085;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bottom-nav a svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bottom-nav a.active {
+    color: #b58b35;
+}
+
+.bottom-nav a:active {
+    opacity: .7;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:450px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .welcome,
+    .card {
+        padding: 17px;
+    }
+}
+
+@media(max-width:360px) {
+    .bottom-nav a {
+        font-size: 10px;
+    }
+
+    .bottom-nav a svg {
+        width: 20px;
+        height: 20px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
- <h1>Customer Dashboard</h1>
- <p>Your personal shopping space</p>
+
+    <div class="header-top">
+
+        <div class="logo">ALL IN ONE MARKET</div>
+
+        <button
+            class="menu-button"
+            id="menuButton"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="dropdownMenu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="dropdown-menu" id="dropdownMenu">
+
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="customer.html">Customer Dashboard</a>
+            <a href="seller.html">Seller Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="login.html">Login / Signup</a>
+            <a href="cart.html">My Cart</a>
+            <a href="settings.html">Settings</a>
+
+        </div>
+
+    </div>
+
 </header>
+
+<!-- MAIN -->
 
 <div class="container">
 
- <!-- PROFILE -->
+    <!-- PROFILE -->
 
- <section class="card profile-box">
+    <section class="card profile-box">
 
-  <h2>My Profile</h2>
+        <h2>My Profile</h2>
 
-  <img id="coverPreview"
-       class="cover-preview"
-       alt="Cover Photo">
+        <img
+            id="coverPreview"
+            class="cover-preview"
+            alt="Cover Photo"
+        >
 
-  <img id="profilePreview"
-       class="avatar-preview"
-       alt="Profile Picture">
+        <img
+            id="profilePreview"
+            class="avatar-preview"
+            alt="Profile Picture"
+        >
 
-  <p id="profileName">Loading profile...</p>
-  <p id="profileEmail"></p>
+        <p id="profileName">Loading profile...</p>
+        <p id="profileEmail"></p>
 
-  <label class="upload-label" for="profileFile">
-   Upload Profile Picture
-  </label>
+        <label class="upload-label" for="profileFile">
+            Upload Profile Picture
+        </label>
 
-  <input type="file"
-         id="profileFile"
-         class="file-input"
-         accept="image/jpeg,image/png,image/webp">
+        <input
+            type="file"
+            id="profileFile"
+            class="file-input"
+            accept="image/jpeg,image/png,image/webp"
+        >
 
-  <br><br>
+        <br><br>
 
-  <label class="upload-label" for="coverFile">
-   Upload Cover Photo
-  </label>
+        <label class="upload-label" for="coverFile">
+            Upload Cover Photo
+        </label>
 
-  <input type="file"
-         id="coverFile"
-         class="file-input"
-         accept="image/jpeg,image/png,image/webp">
+        <input
+            type="file"
+            id="coverFile"
+            class="file-input"
+            accept="image/jpeg,image/png,image/webp"
+        >
 
-  <p id="profileStatus">
-   Connecting to your account...
-  </p>
+        <p id="profileStatus">
+            Connecting to your account...
+        </p>
 
- </section>
+    </section>
 
- <!-- WELCOME -->
+    <!-- WELCOME -->
 
- <section class="welcome">
+    <section class="welcome">
 
-  <h2>Welcome to Your Account</h2>
+        <h2>Welcome to Your Account</h2>
 
-  <p>
-   Discover products, manage your shopping cart
-   and view your orders.
-  </p>
+        <p>
+            Discover products, manage your shopping cart
+            and view your orders.
+        </p>
 
-  <button onclick="location.href='products.html'">
-   Explore Products
-  </button>
+        <br>
 
- </section>
+        <button onclick="location.href='products.html'">
+            Explore Products
+        </button>
 
- <!-- SEARCH -->
+    </section>
 
- <section class="card">
+    <!-- SEARCH -->
 
-  <h2>Search Products</h2>
+    <section class="card">
 
-  <input class="search"
-         type="search"
-         id="searchInput"
-         placeholder="Search products...">
+        <h2>Search Products</h2>
 
-  <br><br>
+        <input
+            class="search"
+            type="search"
+            id="searchInput"
+            placeholder="Search products..."
+        >
 
-  <button onclick="searchProducts()">
-   Search
-  </button>
+        <br><br>
 
- </section>
+        <button onclick="searchProducts()">
+            Search
+        </button>
 
- <!-- MY ORDERS -->
+    </section>
 
- <section class="card" id="ordersSection">
+    <!-- MY ORDERS -->
 
-  <div class="order-top">
+    <section class="card" id="ordersSection">
 
-   <h2>My Orders</h2>
+        <div class="order-top">
 
-   <button id="refreshOrdersBtn"
-           onclick="loadOrders()">
-    Refresh Orders
-   </button>
+            <h2>My Orders</h2>
 
-  </div>
+            <button
+                id="refreshOrdersBtn"
+                onclick="loadOrders()"
+            >
+                Refresh Orders
+            </button>
 
-  <p class="note">
-   View your purchases, order IDs and delivery status.
-  </p>
+        </div>
 
-  <div id="ordersMessage" class="message">
-   Loading your orders...
-  </div>
+        <p class="note">
+            View your purchases, order IDs and delivery status.
+        </p>
 
-  <div id="ordersList"></div>
+        <div id="ordersMessage" class="message">
+            Loading your orders...
+        </div>
 
- </section>
+        <div id="ordersList"></div>
 
- <!-- MY SHOPPING -->
+    </section>
 
- <section class="card">
+    <!-- MY SHOPPING -->
 
-  <h2>My Shopping</h2>
+    <section class="card">
 
-  <div class="grid">
+        <h2>My Shopping</h2>
 
-   <div class="item">
-    <h3>My Orders</h3>
-    <p>View your purchases</p>
-    <br>
-    <button onclick="goToOrders()">
-     View Orders
-    </button>
-   </div>
+        <div class="grid">
 
-   <div class="item">
-    <h3>Wishlist</h3>
-    <p>Saved products</p>
-    <br>
-    <button onclick="alert('Wishlist feature is coming soon.')">
-     Wishlist
-    </button>
-   </div>
+            <div class="item">
+                <h3>My Orders</h3>
+                <p>View your purchases</p>
+                <br>
+                <button onclick="goToOrders()">
+                    View Orders
+                </button>
+            </div>
 
-   <div class="item">
-    <h3>Shopping Cart</h3>
-    <p>Manage your cart</p>
-    <br>
-    <button onclick="location.href='cart.html'">
-     Open Cart
-    </button>
-   </div>
+            <div class="item">
+                <h3>Wishlist</h3>
+                <p>Saved products</p>
+                <br>
+                <button onclick="alert('Wishlist feature is coming soon.')">
+                    Wishlist
+                </button>
+            </div>
 
-   <div class="item">
-    <h3>Order Tracking</h3>
-    <p>Track your orders</p>
-    <br>
-    <button onclick="goToOrders()">
-     Track Orders
-    </button>
-   </div>
+            <div class="item">
+                <h3>Shopping Cart</h3>
+                <p>Manage your cart</p>
+                <br>
+                <button onclick="location.href='cart.html'">
+                    Open Cart
+                </button>
+            </div>
 
-  </div>
+            <div class="item">
+                <h3>Order Tracking</h3>
+                <p>Track your orders</p>
+                <br>
+                <button onclick="goToOrders()">
+                    Track Orders
+                </button>
+            </div>
 
- </section>
+        </div>
 
- <!-- QUICK LINKS -->
+    </section>
 
- <section class="card">
+    <!-- QUICK LINKS -->
 
-  <h2>Quick Links</h2>
+    <section class="card">
 
-  <div class="actions">
+        <h2>Quick Links</h2>
 
-   <button onclick="location.href='products.html'">
-    Products
-   </button>
+        <div class="actions">
 
-   <button onclick="location.href='seller.html'">
-    Become a Seller
-   </button>
+            <button onclick="location.href='products.html'">
+                Products
+            </button>
 
-   <button onclick="location.href='settings.html'">
-    Settings
-   </button>
+            <button onclick="location.href='seller.html'">
+                Become a Seller
+            </button>
 
-  </div>
+            <button onclick="location.href='settings.html'">
+                Settings
+            </button>
 
- </section>
+        </div>
 
- <p class="note">
-  Your order information is loaded from your marketplace account.
- </p>
+    </section>
+
+    <p class="note">
+        Your order information is loaded from your marketplace account.
+    </p>
 
 </div>
 
-<nav>
- <a href="index.html">Home</a>
- <a href="products.html">Products</a>
- <a href="customer.html">Customer</a>
- <a href="cart.html">Cart</a>
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <a href="index.html">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5.5 9.5V21h13V9.5"></path>
+            <path d="M9 21v-7h6v7"></path>
+        </svg>
+
+        <span>Home</span>
+
+    </a>
+
+    <a href="products.html">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+
+        <span>Products</span>
+
+    </a>
+
+    <a href="seller.html">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10l2-6h14l2 6"></path>
+            <path d="M4 10v10h16V10"></path>
+            <path d="M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"></path>
+            <path d="M9 20v-6h6v6"></path>
+        </svg>
+
+        <span>Seller</span>
+
+    </a>
+
+    <a href="cart.html">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h2l2.2 12.2a2 2 0 002 1.6h9.5a2 2 0 002-1.6L22 8H6"></path>
+            <circle cx="10" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+        </svg>
+
+        <span>Cart</span>
+
+    </a>
+
+    <a href="settings.html">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.1h-2.6v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6v-2.6h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1L9 6.6l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.1h2.6v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.1V14h-.1a1.7 1.7 0 00-1.5 1z"></path>
+        </svg>
+
+        <span>Settings</span>
+
+    </a>
+
 </nav>
 
+<!-- GENERAL JAVASCRIPT -->
+
 <script>
-function searchProducts(){
 
- const value =
-  document.getElementById("searchInput").value.trim();
+function searchProducts() {
 
- if(value){
+    const value =
+        document.getElementById("searchInput").value.trim();
 
-  location.href =
-   "products.html?search=" + encodeURIComponent(value);
+    if (value) {
 
- }else{
+        location.href =
+            "products.html?search=" + encodeURIComponent(value);
 
-  alert("Please enter a product name.");
+    } else {
 
- }
+        alert("Please enter a product name.");
+
+    }
+
+}
+
+function goToOrders() {
+
+    document.getElementById("ordersSection")
+        .scrollIntoView({ behavior: "smooth" });
 
 }
 
-function goToOrders(){
-
- document.getElementById("ordersSection")
-  .scrollIntoView({behavior:"smooth"});
-
-}
 </script>
+
+<!-- SUPABASE -->
 
 <script type="module">
 
 import { createClient } from
- "https://esm.sh/@supabase/supabase-js@2";
+"https://esm.sh/@supabase/supabase-js@2";
 
 const SUPABASE_URL =
- "https://idbhxadgsqcjhiiuduli.supabase.co";
+"https://idbhxadgsqcjhiiuduli.supabase.co";
 
 const SUPABASE_KEY =
- "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
 const supabase = createClient(
- SUPABASE_URL,
- SUPABASE_KEY
+    SUPABASE_URL,
+    SUPABASE_KEY
 );
 
+/* HAMBURGER MENU */
+
+const menuButton =
+document.getElementById("menuButton");
+
+const dropdownMenu =
+document.getElementById("dropdownMenu");
+
+menuButton.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    dropdownMenu.classList.toggle("show");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        dropdownMenu.classList.contains("show")
+    );
+
+});
+
+document.addEventListener("click", function(event) {
+
+    if (
+        !dropdownMenu.contains(event.target) &&
+        !menuButton.contains(event.target)
+    ) {
+
+        dropdownMenu.classList.remove("show");
+
+        menuButton.setAttribute("aria-expanded", "false");
+
+    }
+
+});
+
+/* ELEMENTS */
+
 const profilePreview =
- document.getElementById("profilePreview");
+document.getElementById("profilePreview");
 
 const coverPreview =
- document.getElementById("coverPreview");
+document.getElementById("coverPreview");
 
 const profileStatus =
- document.getElementById("profileStatus");
+document.getElementById("profileStatus");
 
 const ordersList =
- document.getElementById("ordersList");
+document.getElementById("ordersList");
 
 const ordersMessage =
- document.getElementById("ordersMessage");
+document.getElementById("ordersMessage");
 
 let currentUser = null;
 
-
 /* PROFILE STATUS */
 
-function showStatus(message){
+function showStatus(message) {
 
- profileStatus.textContent = message;
+    profileStatus.textContent = message;
 
 }
-
 
 /* LOAD PROFILE IMAGE */
 
-async function displayStoredImage(path, element){
+async function displayStoredImage(path, element) {
 
- if(!path){
+    if (!path) {
 
-  element.removeAttribute("src");
-  return;
+        element.removeAttribute("src");
+        return;
 
- }
+    }
 
- const {data,error} = await supabase.storage
-  .from("profile-pictures")
-  .createSignedUrl(path,3600);
+    const { data, error } = await supabase.storage
+        .from("profile-pictures")
+        .createSignedUrl(path, 3600);
 
- if(error){
+    if (error) {
 
-  console.error(error);
-  element.removeAttribute("src");
-  return;
+        console.error(error);
+        element.removeAttribute("src");
+        return;
 
- }
+    }
 
- element.src = data.signedUrl;
+    element.src = data.signedUrl;
 
 }
-
 
 /* LOAD PROFILE */
 
-async function loadProfile(){
+async function loadProfile() {
 
- showStatus("Loading your profile...");
+    showStatus("Loading your profile...");
 
- const {data:authData,error:authError} =
-  await supabase.auth.getUser();
+    const { data: authData, error: authError } =
+        await supabase.auth.getUser();
 
- if(authError || !authData.user){
+    if (authError || !authData.user) {
 
-  document.getElementById("profileName")
-   .textContent = "Please log in first.";
+        document.getElementById("profileName")
+            .textContent = "Please log in first.";
 
-  showStatus("You must log in to use your profile.");
+        showStatus("You must log in to use your profile.");
 
-  return;
+        return;
 
- }
+    }
 
- currentUser = authData.user;
+    currentUser = authData.user;
 
- document.getElementById("profileEmail")
-  .textContent = currentUser.email || "";
+    document.getElementById("profileEmail")
+        .textContent = currentUser.email || "";
 
- const {data:profile,error} = await supabase
-  .from("profiles")
-  .select("*")
-  .eq("id",currentUser.id)
-  .maybeSingle();
+    const { data: profile, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", currentUser.id)
+        .maybeSingle();
 
- if(error){
+    if (error) {
 
-  console.error(error);
-  showStatus("Could not load profile: " + error.message);
-  return;
+        console.error(error);
 
- }
+        showStatus("Could not load profile: " + error.message);
 
- let currentProfile = profile;
+        return;
 
- if(!currentProfile){
+    }
 
-  const {data:newProfile,error:insertError} =
-   await supabase
-    .from("profiles")
-    .upsert({
-     id:currentUser.id,
-     full_name:
-      currentUser.user_metadata?.full_name || "",
-     account_type:
-      currentUser.user_metadata?.account_type || "customer"
-    })
-    .select()
-    .single();
+    let currentProfile = profile;
 
-  if(insertError){
+    if (!currentProfile) {
 
-   console.error(insertError);
-   showStatus("Could not create your profile.");
-   return;
+        const { data: newProfile, error: insertError } =
+            await supabase
+                .from("profiles")
+                .upsert({
+                    id: currentUser.id,
+                    full_name:
+                        currentUser.user_metadata?.full_name || "",
+                    account_type:
+                        currentUser.user_metadata?.account_type || "customer"
+                })
+                .select()
+                .single();
 
-  }
+        if (insertError) {
 
-  currentProfile = newProfile;
+            console.error(insertError);
 
- }
+            showStatus("Could not create your profile.");
 
- document.getElementById("profileName")
-  .textContent = currentProfile.full_name || "Customer";
+            return;
 
- await displayStoredImage(
-  currentProfile.profile_picture,
-  profilePreview
- );
+        }
 
- await displayStoredImage(
-  currentProfile.cover_photo,
-  coverPreview
- );
+        currentProfile = newProfile;
 
- showStatus("Your profile is ready.");
+    }
+
+    document.getElementById("profileName")
+        .textContent = currentProfile.full_name || "Customer";
+
+    await displayStoredImage(
+        currentProfile.profile_picture,
+        profilePreview
+    );
+
+    await displayStoredImage(
+        currentProfile.cover_photo,
+        coverPreview
+    );
+
+    showStatus("Your profile is ready.");
 
 }
-
 
 /* UPLOAD PROFILE OR COVER IMAGE */
 
-async function uploadImage(file,type){
+async function uploadImage(file, type) {
 
- if(!currentUser){
+    if (!currentUser) {
 
-  showStatus("Please log in first.");
-  return;
+        showStatus("Please log in first.");
+        return;
 
- }
+    }
 
- if(!file) return;
+    if (!file) return;
 
- const allowedTypes = [
-  "image/jpeg",
-  "image/png",
-  "image/webp"
- ];
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
 
- if(!allowedTypes.includes(file.type)){
+    if (!allowedTypes.includes(file.type)) {
 
-  showStatus("Please select JPG, PNG or WEBP image.");
-  return;
+        showStatus("Please select JPG, PNG or WEBP image.");
+        return;
 
- }
+    }
 
- if(file.size > 5 * 1024 * 1024){
+    if (file.size > 5 * 1024 * 1024) {
 
-  showStatus("Image size must be 5 MB or less.");
-  return;
+        showStatus("Image size must be 5 MB or less.");
+        return;
 
- }
+    }
 
- showStatus("Uploading image... Please wait.");
+    showStatus("Uploading image... Please wait.");
 
- const extension =
-  file.name.split(".").pop().toLowerCase();
+    const extension =
+        file.name.split(".").pop().toLowerCase();
 
- const filePath =
-  currentUser.id + "/" +
-  type + "-" + crypto.randomUUID() + "." + extension;
+    const filePath =
+        currentUser.id + "/" +
+        type + "-" + crypto.randomUUID() + "." + extension;
 
- const {data:uploadData,error:uploadError} =
-  await supabase.storage
-   .from("profile-pictures")
-   .upload(filePath,file,{
-    contentType:file.type,
-    upsert:false
-   });
+    const { data: uploadData, error: uploadError } =
+        await supabase.storage
+            .from("profile-pictures")
+            .upload(filePath, file, {
+                contentType: file.type,
+                upsert: false
+            });
 
- if(uploadError){
+    if (uploadError) {
 
-  console.error(uploadError);
-  showStatus("Upload failed: " + uploadError.message);
-  return;
+        console.error(uploadError);
 
- }
+        showStatus("Upload failed: " + uploadError.message);
 
- const columnName =
-  type === "avatar"
-   ? "profile_picture"
-   : "cover_photo";
+        return;
 
- const updateData = {};
- updateData[columnName] = uploadData.path;
+    }
 
- const {data:updateResult,error:updateError} =
-  await supabase
-   .from("profiles")
-   .update(updateData)
-   .eq("id",currentUser.id)
-   .select("id");
+    const columnName =
+        type === "avatar"
+            ? "profile_picture"
+            : "cover_photo";
 
- if(updateError || !updateResult || !updateResult.length){
+    const updateData = {};
 
-  console.error(updateError);
-  showStatus(
-   "Profile update failed. Please check your profile permissions."
-  );
-  return;
+    updateData[columnName] = uploadData.path;
 
- }
+    const { data: updateResult, error: updateError } =
+        await supabase
+            .from("profiles")
+            .update(updateData)
+            .eq("id", currentUser.id)
+            .select("id");
 
- const target =
-  type === "avatar"
-   ? profilePreview
-   : coverPreview;
+    if (updateError || !updateResult || !updateResult.length) {
 
- await displayStoredImage(uploadData.path,target);
+        console.error(updateError);
 
- showStatus(
-  type === "avatar"
-   ? "Profile picture saved successfully!"
-   : "Cover photo saved successfully!"
- );
+        showStatus(
+            "Profile update failed. Please check your profile permissions."
+        );
+
+        return;
+
+    }
+
+    const target =
+        type === "avatar"
+            ? profilePreview
+            : coverPreview;
+
+    await displayStoredImage(uploadData.path, target);
+
+    showStatus(
+        type === "avatar"
+            ? "Profile picture saved successfully!"
+            : "Cover photo saved successfully!"
+    );
 
 }
-
 
 /* PROFILE FILE EVENTS */
 
 document.getElementById("profileFile")
- .addEventListener("change",async function(){
+    .addEventListener("change", async function() {
 
-  const file = this.files[0];
+        const file = this.files[0];
 
-  if(file){
-   await uploadImage(file,"avatar");
-  }
+        if (file) {
+            await uploadImage(file, "avatar");
+        }
 
-  this.value = "";
+        this.value = "";
 
- });
+    });
 
 document.getElementById("coverFile")
- .addEventListener("change",async function(){
+    .addEventListener("change", async function() {
 
-  const file = this.files[0];
+        const file = this.files[0];
 
-  if(file){
-   await uploadImage(file,"cover");
-  }
+        if (file) {
+            await uploadImage(file, "cover");
+        }
 
-  this.value = "";
+        this.value = "";
 
- });
-
+    });
 
 /* ORDER STATUS */
 
-function getStatus(status){
+function getStatus(status) {
 
- const value = String(status || "pending")
-  .toLowerCase();
+    const value = String(status || "pending")
+        .toLowerCase()
+        .replaceAll(" ", "_");
 
- const labels = {
-  pending:"Pending",
-  confirmed:"Confirmed",
-  processing:"Processing",
-  shipped:"Shipped",
-  out_for_delivery:"Out for Delivery",
-  delivered:"Delivered",
-  cancelled:"Cancelled",
-  rejected:"Cancelled"
- };
+    const labels = {
+        pending: "Pending",
+        confirmed: "Confirmed",
+        processing: "Processing",
+        shipped: "Shipped",
+        out_for_delivery: "Out for Delivery",
+        delivered: "Delivered",
+        cancelled: "Cancelled",
+        rejected: "Cancelled",
+        order_placed: "Order Placed",
+        order_confirmed: "Order Confirmed"
+    };
 
- const classes = {
-  pending:"status-pending",
-  confirmed:"status-confirmed",
-  processing:"status-confirmed",
-  shipped:"status-shipped",
-  out_for_delivery:"status-shipped",
-  delivered:"status-delivered",
-  cancelled:"status-cancelled",
-  rejected:"status-cancelled"
- };
+    const classes = {
+        pending: "status-pending",
+        confirmed: "status-confirmed",
+        processing: "status-confirmed",
+        shipped: "status-shipped",
+        out_for_delivery: "status-shipped",
+        delivered: "status-delivered",
+        cancelled: "status-cancelled",
+        rejected: "status-cancelled",
+        order_placed: "status-pending",
+        order_confirmed: "status-confirmed"
+    };
 
- return {
-  label:labels[value] || value.replaceAll("_"," "),
-  className:classes[value] || ""
- };
+    return {
+        label: labels[value] || value.replaceAll("_", " "),
+        className: classes[value] || ""
+    };
 
 }
-
 
 /* FORMAT DATE */
 
-function formatDate(value){
+function formatDate(value) {
 
- if(!value) return "Date not available";
+    if (!value) return "Date not available";
 
- const date = new Date(value);
+    const date = new Date(value);
 
- if(Number.isNaN(date.getTime())){
-  return "Date not available";
- }
+    if (Number.isNaN(date.getTime())) {
+        return "Date not available";
+    }
 
- return date.toLocaleString("en-IN",{
-  day:"2-digit",
-  month:"short",
-  year:"numeric",
-  hour:"2-digit",
-  minute:"2-digit"
- });
+    return date.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
 
 }
-
 
 /* SAFE TEXT */
 
-function safeText(value){
+function safeText(value) {
 
- return String(value ?? "")
-  .replace(/[&<>"']/g,function(character){
+    return String(value ?? "")
+        .replace(/[&<>"']/g, function(character) {
 
-   return {
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-   }[character];
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
 
-  });
+        });
 
 }
-
 
 /* LOAD ORDER ITEMS */
 
-async function loadOrderItems(orderId){
+async function loadOrderItems(orderId) {
 
- const {data,error} = await supabase
-  .from("order_items")
-  .select("*")
-  .eq("order_id",orderId);
+    const { data, error } = await supabase
+        .from("order_items")
+        .select("*")
+        .eq("order_id", orderId);
 
- if(error){
+    if (error) {
 
-  console.error("Order items error:",error);
-  return null;
+        console.error("Order items error:", error);
 
- }
+        return null;
 
- return data || [];
+    }
+
+    return data || [];
 
 }
-
 
 /* DISPLAY ORDER ITEMS */
 
-function renderOrderItems(items){
+function renderOrderItems(items) {
 
- if(!items || !items.length){
+    if (!items || !items.length) {
 
-  return `
-   <div class="order-items">
-    Product details are not available.
-   </div>
-  `;
+        return `
+            <div class="order-items">
+                Product details are not available.
+            </div>
+        `;
 
- }
-
- return `
-  <div class="order-items">
-   <strong>Products:</strong>
-   ${items.map(function(item){
-
-    const name =
-     item.product_name ||
-     item.name ||
-     item.title ||
-     "Product";
-
-    const quantity =
-     item.quantity ?? 1;
-
-    const price =
-     item.price ??
-     item.unit_price ??
-     item.product_price;
+    }
 
     return `
-     <div>
-      ${safeText(name)}
-      — Qty: ${safeText(quantity)}
-      ${price !== undefined && price !== null
-       ? " — ₹" + safeText(price)
-       : ""}
-     </div>
+        <div class="order-items">
+            <strong>Products:</strong>
+
+            ${items.map(function(item) {
+
+                const name =
+                    item.product_name ||
+                    item.name ||
+                    item.title ||
+                    "Product";
+
+                const quantity =
+                    item.quantity ?? 1;
+
+                const price =
+                    item.unit_price ??
+                    item.price ??
+                    item.product_price;
+
+                return `
+                    <div>
+                        ${safeText(name)}
+                        — Qty: ${safeText(quantity)}
+                        ${price !== undefined && price !== null
+                            ? " — ₹" + safeText(price)
+                            : ""}
+                    </div>
+                `;
+
+            }).join("")}
+
+        </div>
     `;
 
-   }).join("")}
-  </div>
- `;
-
 }
-
 
 /* LOAD CUSTOMER ORDERS */
 
-async function loadOrders(){
+async function loadOrders() {
 
- const button =
-  document.getElementById("refreshOrdersBtn");
+    const button =
+        document.getElementById("refreshOrdersBtn");
 
- button.disabled = true;
- button.textContent = "Loading...";
+    button.disabled = true;
+    button.textContent = "Loading...";
 
- ordersList.innerHTML = "";
+    ordersList.innerHTML = "";
 
- ordersMessage.style.display = "block";
- ordersMessage.textContent = "Loading your orders...";
+    ordersMessage.style.display = "block";
+    ordersMessage.textContent = "Loading your orders...";
 
- try{
+    try {
 
-  const {data:authData,error:authError} =
-   await supabase.auth.getUser();
+        const { data: authData, error: authError } =
+            await supabase.auth.getUser();
 
-  if(authError || !authData.user){
+        if (authError || !authData.user) {
 
-   ordersMessage.textContent =
-    "Please log in to view your orders.";
+            ordersMessage.textContent =
+                "Please log in to view your orders.";
 
-   return;
+            return;
 
-  }
+        }
 
-  /*
-   RLS must restrict customers to their own orders.
-   No customer ID column is assumed in this query.
-  */
+        const { data: orders, error } = await supabase
+            .from("orders")
+            .select("*")
+            .order("created_at", { ascending: false });
 
-  const {data:orders,error} = await supabase
-   .from("orders")
-   .select("*")
-   .order("created_at",{ascending:false});
+        if (error) {
 
-  if(error){
+            console.error("Orders loading error:", error);
 
-   console.error("Orders loading error:",error);
+            ordersMessage.textContent =
+                "Could not load orders: " + error.message;
 
-   ordersMessage.textContent =
-    "Could not load orders: " + error.message;
+            return;
 
-   return;
+        }
 
-  }
+        if (!orders || orders.length === 0) {
 
-  if(!orders || orders.length === 0){
+            ordersMessage.textContent =
+                "You have not placed any orders yet.";
 
-   ordersMessage.textContent =
-    "You have not placed any orders yet.";
+            return;
 
-   return;
+        }
 
-  }
+        ordersMessage.style.display = "none";
 
-  ordersMessage.style.display = "none";
+        for (const order of orders) {
 
-  for(const order of orders){
+            const orderId = order.id;
 
-   const orderId =
-    order.id ??
-    order.order_id ??
-    "Not available";
+            const status = getStatus(
+                order.order_status || order.status
+            );
 
-   const status =
-    getStatus(order.status);
+            const orderDate =
+                order.created_at ||
+                order.order_date;
 
-   const orderDate =
-    order.created_at ||
-    order.order_date;
+            const total =
+                order.total_amount ??
+                order.total ??
+                order.grand_total ??
+                order.amount;
 
-   const total =
-    order.total_amount ??
-    order.total ??
-    order.grand_total ??
-    order.amount;
+            const payment =
+                order.payment_method ||
+                order.payment_status ||
+                "Not available";
 
-   const payment =
-    order.payment_method ||
-    order.payment_status ||
-    "Not available";
+            const addressParts = [
+                order.address,
+                order.city,
+                order.state,
+                order.pincode
+            ].filter(Boolean);
 
-   const address =
-    order.delivery_address ||
-    order.address ||
-    "";
+            const address =
+                addressParts.join(", ") ||
+                order.delivery_address ||
+                "";
 
-   const items =
-    await loadOrderItems(orderId);
+            const items =
+                await loadOrderItems(orderId);
 
-   const card =
-    document.createElement("div");
+            const card =
+                document.createElement("div");
 
-   card.className = "order-card";
+            card.className = "order-card";
 
-   card.innerHTML = `
+            card.innerHTML = `
 
-    <div class="order-top">
+                <div class="order-top">
 
-     <div class="order-id">
-      Order #${safeText(orderId)}
-     </div>
+                    <div class="order-id">
+                        Order #${safeText(orderId)}
+                    </div>
 
-     <span class="order-status ${status.className}">
-      ${safeText(status.label)}
-     </span>
+                    <span class="order-status ${status.className}">
+                        ${safeText(status.label)}
+                    </span>
 
-    </div>
+                </div>
 
-    <div class="order-date">
-     Ordered: ${safeText(formatDate(orderDate))}
-    </div>
+                <div class="order-date">
+                    Ordered: ${safeText(formatDate(orderDate))}
+                </div>
 
-    <div class="order-detail">
+                <div class="order-detail">
 
-     <div>
-      <strong>Payment:</strong>
-      ${safeText(payment)}
-     </div>
+                    <div>
+                        <strong>Payment Method:</strong>
+                        ${safeText(payment)}
+                    </div>
 
-     ${address ? `
-      <div>
-       <strong>Delivery Address:</strong>
-       ${safeText(address)}
-      </div>
-     ` : ""}
+                    <div>
+                        <strong>Payment Status:</strong>
+                        ${safeText(order.payment_status || "Not available")}
+                    </div>
 
-     ${renderOrderItems(items)}
+                    ${address ? `
+                        <div>
+                            <strong>Delivery Address:</strong>
+                            ${safeText(address)}
+                        </div>
+                    ` : ""}
 
-     ${total !== undefined && total !== null ? `
-      <div class="order-total">
-       Total: ₹${safeText(total)}
-      </div>
-     ` : ""}
+                    ${renderOrderItems(items)}
 
-    </div>
-   `;
+                    ${total !== undefined && total !== null ? `
+                        <div class="order-total">
+                            Total: ₹${safeText(total)}
+                        </div>
+                    ` : ""}
 
-   ordersList.appendChild(card);
+                </div>
 
-  }
+            `;
 
- }catch(error){
+            ordersList.appendChild(card);
 
-  console.error(error);
+        }
 
-  ordersMessage.style.display = "block";
+    } catch (error) {
 
-  ordersMessage.textContent =
-   "Something went wrong while loading orders.";
+        console.error(error);
 
- }finally{
+        ordersMessage.style.display = "block";
 
-  button.disabled = false;
-  button.textContent = "Refresh Orders";
+        ordersMessage.textContent =
+            "Something went wrong while loading orders.";
 
- }
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Refresh Orders";
+
+    }
 
 }
-
 
 /* START DASHBOARD */
 
