@@ -12,7 +12,7 @@ header{background:#193b68;color:white;padding:22px}
 header h1{margin:0 0 8px}
 header p{margin:0;color:#dce7f5}
 .container{max-width:700px;margin:25px auto;padding:20px}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 12px #00000010}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 12px #00000010;margin-bottom:20px}
 h2{margin-top:0}
 label{display:block;margin:18px 0 8px;font-weight:bold}
 input,select,textarea{width:100%;padding:13px;border:1px solid #ccd3dd;border-radius:7px;font-size:16px;background:white}
@@ -34,7 +34,28 @@ button:disabled{opacity:.6;cursor:not-allowed}
 nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;padding:17px 5px;background:white;border-top:1px solid #ddd;z-index:1000}
 nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 .hidden-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
-@media(max-width:480px){.container{padding:14px}.card{padding:17px}}
+
+.product-item{border:1px solid #e1e5eb;border-radius:10px;padding:12px;margin-top:14px;display:flex;gap:12px;align-items:center}
+.product-item img{width:90px;height:90px;object-fit:cover;border-radius:8px;background:#eee;flex-shrink:0}
+.product-info{min-width:0;flex:1}
+.product-info h3{margin:0 0 7px;font-size:16px;overflow-wrap:anywhere}
+.product-info p{margin:5px 0;font-size:14px;color:#667085}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:5px}
+.status-pending{background:#fff2cc;color:#8a6100}
+.status-active{background:#dff5e7;color:#176b3a}
+.status-rejected{background:#fde5e5;color:#a32121}
+.refresh{background:#216da5;width:100%;margin-top:10px}
+.empty{text-align:center;padding:25px 10px;color:#667085}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stat{flex:1;min-width:90px;background:#f4f6fa;border-radius:8px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:22px;color:#193b68}
+.stat span{font-size:12px;color:#667085}
+@media(max-width:480px){
+.container{padding:14px}
+.card{padding:17px}
+.product-item{align-items:flex-start}
+.product-item img{width:75px;height:75px}
+}
 </style>
 </head>
 
@@ -42,10 +63,44 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 
 <header>
 <h1>Seller Dashboard</h1>
-<p>List your products for customers</p>
+<p>Manage your products and sales</p>
 </header>
 
 <div class="container">
+
+<!-- MY PRODUCTS -->
+<div class="card">
+<h2>My Products</h2>
+<p class="note">View your uploaded products and approval status.</p>
+
+<div class="stats">
+<div class="stat">
+<strong id="totalCount">0</strong>
+<span>Total</span>
+</div>
+<div class="stat">
+<strong id="pendingCount">0</strong>
+<span>Pending</span>
+</div>
+<div class="stat">
+<strong id="approvedCount">0</strong>
+<span>Approved</span>
+</div>
+<div class="stat">
+<strong id="rejectedCount">0</strong>
+<span>Rejected</span>
+</div>
+</div>
+
+<div id="productsList">
+<div class="empty">Login to view your products.</div>
+</div>
+
+<button type="button" class="refresh" id="refreshButton">Refresh Products</button>
+<div id="productsMessage" class="message" role="status"></div>
+</div>
+
+<!-- ADD PRODUCT -->
 <div class="card">
 <h2>Add New Product</h2>
 
@@ -144,7 +199,7 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden-file">
 
 <p class="note">
-Select up to 6 product photos. Photos will be automatically compressed before upload.
+Select up to 6 product photos. Photos will be converted to JPEG and compressed before upload.
 </p>
 
 <div class="preview" id="preview"></div>
@@ -186,6 +241,10 @@ const preview = document.getElementById("preview");
 const message = document.getElementById("message");
 const submitButton = document.getElementById("submitButton");
 
+const productsList = document.getElementById("productsList");
+const productsMessage = document.getElementById("productsMessage");
+const refreshButton = document.getElementById("refreshButton");
+
 const categorySelect = document.getElementById("productCategory");
 const subcategorySelect = document.getElementById("productSubcategory");
 
@@ -210,6 +269,11 @@ const subcategories = {
 function showMessage(text, type) {
     message.textContent = text;
     message.className = "message " + type;
+}
+
+function showProductsMessage(text, type) {
+    productsMessage.textContent = text;
+    productsMessage.className = "message " + type;
 }
 
 categorySelect.addEventListener("change", function() {
@@ -247,18 +311,17 @@ function loadImage(file) {
     });
 }
 
+/* Convert images to JPEG and compress them */
 async function compressImage(file) {
-    if (file.size <= MAX_FILE_SIZE) {
-        return file;
-    }
 
     const img = await loadImage(file);
 
     const canvas = document.createElement("canvas");
-    const maxDimension = 2000;
 
     let width = img.naturalWidth;
     let height = img.naturalHeight;
+
+    const maxDimension = 2000;
 
     if (width > maxDimension || height > maxDimension) {
         const scale = Math.min(maxDimension / width, maxDimension / height);
@@ -266,49 +329,57 @@ async function compressImage(file) {
         height = Math.round(height * scale);
     }
 
-    canvas.width = width;
-    canvas.height = height;
-
     const ctx = canvas.getContext("2d");
 
     if (!ctx) {
         throw new Error("Image compression is not supported by this browser.");
     }
 
-    ctx.drawImage(img, 0, 0, width, height);
-
-    let quality = 0.85;
     let blob = null;
 
-    while (quality >= 0.35) {
-        blob = await new Promise(resolve =>
-            canvas.toBlob(resolve, "image/jpeg", quality)
-        );
+    for (let attempt = 0; attempt < 8; attempt++) {
 
-        if (blob && blob.size <= MAX_FILE_SIZE) break;
+        canvas.width = width;
+        canvas.height = height;
 
-        quality -= 0.10;
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        let quality = 0.85;
+
+        while (quality >= 0.30) {
+
+            blob = await new Promise(resolve =>
+                canvas.toBlob(resolve, "image/jpeg", quality)
+            );
+
+            if (blob && blob.size <= MAX_FILE_SIZE) {
+                return new File(
+                    [blob],
+                    "product-" + Date.now() + ".jpg",
+                    { type: "image/jpeg" }
+                );
+            }
+
+            quality -= 0.10;
+        }
+
+        width = Math.round(width * 0.75);
+        height = Math.round(height * 0.75);
     }
 
-    if (!blob || blob.size > MAX_FILE_SIZE) {
-        throw new Error("Could not reduce this photo below 5 MB.");
-    }
-
-    return new File(
-        [blob],
-        "product-" + Date.now() + ".jpg",
-        { type: "image/jpeg" }
-    );
+    throw new Error("Could not compress this photo below 5 MB.");
 }
 
 async function addPhotos(files) {
+
     const incoming = Array.from(files);
     const rejected = [];
 
     for (const originalFile of incoming) {
 
-        if (!originalFile.type.startsWith("image/")) {
-            rejected.push(originalFile.name + ": Not a supported image.");
+        if (!originalFile.type || !originalFile.type.startsWith("image/")) {
+            rejected.push(originalFile.name + ": Not an image.");
             continue;
         }
 
@@ -357,9 +428,11 @@ cameraInput.addEventListener("change", function() {
 });
 
 function showPreview() {
+
     preview.innerHTML = "";
 
     selectedFiles.forEach((file, index) => {
+
         const box = document.createElement("div");
         box.className = "photo-box";
 
@@ -388,7 +461,9 @@ function showPreview() {
     });
 }
 
+/* Upload photos */
 async function uploadPhotos(userId) {
+
     const urls = [];
     const paths = [];
 
@@ -426,6 +501,7 @@ async function uploadPhotos(userId) {
 }
 
 async function deleteUploadedPhotos(paths) {
+
     if (!paths.length) return;
 
     const { error } = await supabase.storage
@@ -435,7 +511,155 @@ async function deleteUploadedPhotos(paths) {
     if (error) console.error("Photo cleanup failed:", error);
 }
 
+/* MY PRODUCTS DASHBOARD */
+function getStatusInfo(status) {
+
+    if (status === "active") {
+        return {
+            label: "Approved",
+            className: "status-active"
+        };
+    }
+
+    if (status === "rejected") {
+        return {
+            label: "Rejected",
+            className: "status-rejected"
+        };
+    }
+
+    return {
+        label: "Pending Approval",
+        className: "status-pending"
+    };
+}
+
+async function loadMyProducts() {
+
+    refreshButton.disabled = true;
+    refreshButton.textContent = "Loading...";
+
+    productsList.innerHTML =
+        '<div class="empty">Loading your products...</div>';
+
+    try {
+
+        const { data: userData, error: userError } =
+            await supabase.auth.getUser();
+
+        if (userError || !userData.user) {
+            productsList.innerHTML =
+                '<div class="empty">Please login to view your products.</div>';
+
+            showProductsMessage("Please login first.", "error");
+            return;
+        }
+
+        const { data: products, error } = await supabase
+            .from("products")
+            .select("*")
+            .eq("seller_id", userData.user.id)
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            throw error;
+        }
+
+        const allProducts = products || [];
+
+        const pending = allProducts.filter(p => !p.status || p.status === "pending").length;
+        const approved = allProducts.filter(p => p.status === "active").length;
+        const rejected = allProducts.filter(p => p.status === "rejected").length;
+
+        document.getElementById("totalCount").textContent = allProducts.length;
+        document.getElementById("pendingCount").textContent = pending;
+        document.getElementById("approvedCount").textContent = approved;
+        document.getElementById("rejectedCount").textContent = rejected;
+
+        productsList.innerHTML = "";
+
+        if (allProducts.length === 0) {
+            productsList.innerHTML =
+                '<div class="empty">You have not uploaded any products yet.</div>';
+            return;
+        }
+
+        allProducts.forEach(product => {
+
+            const item = document.createElement("div");
+            item.className = "product-item";
+
+            const img = document.createElement("img");
+
+            const imageUrl =
+                Array.isArray(product.image_urls) && product.image_urls.length
+                    ? product.image_urls[0]
+                    : product.image_url;
+
+            img.src = imageUrl || "";
+            img.alt = product.name || "Product image";
+
+            img.onerror = () => {
+                img.style.display = "none";
+            };
+
+            const info = document.createElement("div");
+            info.className = "product-info";
+
+            const title = document.createElement("h3");
+            title.textContent = product.name || "Untitled Product";
+
+            const price = document.createElement("p");
+            price.textContent = "Price: ₹" + Number(product.price || 0).toLocaleString("en-IN");
+
+            const date = document.createElement("p");
+            date.textContent = product.created_at
+                ? "Uploaded: " + new Date(product.created_at).toLocaleDateString("en-IN")
+                : "Upload date unavailable";
+
+            const status = getStatusInfo(product.status);
+
+            const badge = document.createElement("span");
+            badge.className = "status " + status.className;
+            badge.textContent = status.label;
+
+            info.appendChild(title);
+            info.appendChild(price);
+            info.appendChild(date);
+            info.appendChild(badge);
+
+            item.appendChild(img);
+            item.appendChild(info);
+
+            productsList.appendChild(item);
+        });
+
+        showProductsMessage("Your product list is up to date.", "success");
+
+    } catch (error) {
+
+        console.error("My Products Error:", error);
+
+        productsList.innerHTML =
+            '<div class="empty">Could not load products. Please try again.</div>';
+
+        showProductsMessage(
+            error.message || "Unable to load products.",
+            "error"
+        );
+
+    } finally {
+
+        refreshButton.disabled = false;
+        refreshButton.textContent = "Refresh Products";
+    }
+}
+
+refreshButton.addEventListener("click", loadMyProducts);
+
+/* SUBMIT PRODUCT */
 form.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     if (selectedFiles.length === 0) {
@@ -458,6 +682,7 @@ form.addEventListener("submit", async function(event) {
 
     if (!name || !Number.isFinite(price) || price <= 0 ||
         !category || !condition) {
+
         showMessage("Please enter valid product information.", "error");
         return;
     }
@@ -470,12 +695,14 @@ form.addEventListener("submit", async function(event) {
     let uploadedPaths = [];
 
     try {
+
         showMessage("Checking your login...", "info");
 
         const { data: userData, error: userError } =
             await supabase.auth.getUser();
 
         if (userError || !userData.user) {
+
             showMessage("Please login before submitting a product.", "error");
 
             setTimeout(() => {
@@ -514,8 +741,10 @@ form.addEventListener("submit", async function(event) {
             });
 
         if (insertError) {
+
             await deleteUploadedPhotos(uploadedPaths);
             uploadedPaths = [];
+
             throw new Error("Product save failed: " + insertError.message);
         }
 
@@ -531,17 +760,28 @@ form.addEventListener("submit", async function(event) {
             "success"
         );
 
+        await loadMyProducts();
+
     } catch (error) {
+
         console.error("Product submission error:", error);
-        showMessage(error.message || "Something went wrong. Please try again.", "error");
+
+        showMessage(
+            error.message || "Something went wrong. Please try again.",
+            "error"
+        );
 
     } finally {
+
         submitButton.disabled = false;
         submitButton.textContent = "Submit Product";
         galleryButton.disabled = false;
         cameraButton.disabled = false;
     }
 });
+
+/* Load products when page opens */
+loadMyProducts();
 
 </script>
 
