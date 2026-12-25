@@ -114,10 +114,16 @@ input,select{
 </select>
 
 <label>Password</label>
-<input id="signupPassword" type="password" minlength="8" required>
+<div style="display:flex; gap:8px; align-items:center;">
+    <input id="signupPassword" type="password" minlength="8" required style="flex:1;">
+    <button type="button" onclick="togglePassword('signupPassword')" style="padding:12px;">👁️</button>
+</div>
 
 <label>Confirm Password</label>
-<input id="confirmPassword" type="password" minlength="8" required>
+    <div style="display:flex; gap:8px; align-items:center;">
+    <input id="confirmPassword" type="password" minlength="8" required style="flex:1;">
+    <button type="button" onclick="togglePassword('confirmPassword')" style="padding:12px;">👁️</button>
+    </div>
 
 <button class="submit" type="submit">Create Account</button>
 </form>
