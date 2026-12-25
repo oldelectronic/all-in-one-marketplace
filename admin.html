@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6fa;
+    color:#17243b;
+}
+header{
+    background:#101f38;
+    color:white;
+    padding:20px;
+}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;color:#d7deea}
+nav{
+    background:white;
+    padding:14px;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    border-bottom:1px solid #ddd;
+}
+nav a{
+    color:#17243b;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:14px;
+}
+.container{padding:20px;max-width:1100px;margin:auto}
+h2{font-size:20px}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+    gap:14px;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px #0000000d;
+}
+.card p{color:#657187;margin:0 0 12px}
+.card h3{font-size:25px;margin:0;color:#b18a42}
+.section{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:22px;
+}
+button{
+    background:#172b4d;
+    color:white;
+    border:0;
+    padding:11px 16px;
+    border-radius:6px;
+    margin:5px 5px 5px 0;
+}
+.note{
+    background:#fff6df;
+    padding:13px;
+    border-radius:7px;
+    color:#684e17;
+    line-height:1.5;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Marketplace Admin</h1>
+    <p>Administration Dashboard</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="customer.html">Customers</a>
+    <a href="seller.html">Seller</a>
+    <a href="cart.html">Cart</a>
+    <a href="settings.html">Settings</a>
+</nav>
+
+<div class="container">
+
+<h2>Dashboard Overview</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <p>Total Products</p>
+        <h3>06</h3>
+    </div>
+
+    <div class="card">
+        <p>Total Sellers</p>
+        <h3>00</h3>
+    </div>
+
+    <div class="card">
+        <p>Total Customers</p>
+        <h3>00</h3>
+    </div>
+
+    <div class="card">
+        <p>Total Orders</p>
+        <h3>00</h3>
+    </div>
+
+</div>
+
+<div class="section">
+    <h2>Product Management</h2>
+    <p>Manage marketplace products.</p>
+    <button onclick="location.href='products.html'">
+        View Products
+    </button>
+</div>
+
+<div class="section">
+    <h2>Seller Management</h2>
+    <p>Open the seller registration and listing page.</p>
+    <button onclick="location.href='seller.html'">
+        View Seller Page
+    </button>
+</div>
+
+<div class="section">
+    <h2>Customer Management</h2>
+    <p>Open the customer dashboard.</p>
+    <button onclick="location.href='customer.html'">
+        View Customers
+    </button>
+</div>
+
+<div class="section">
+    <h2>Order Management</h2>
+    <p>Shopping cart and order features.</p>
+    <button onclick="location.href='cart.html'">
+        View Cart
+    </button>
+</div>
+
+<div class="section">
+    <h2>Admin Settings</h2>
+    <button onclick="location.href='settings.html'">
+        Open Settings
+    </button>
+</div>
+
+<div class="section">
+    <h2>Important Notice</h2>
+    <div class="note">
+        This is currently a demo dashboard. The displayed numbers are sample values.
+        Real product, seller, customer and order management will require a secure backend.
+        This page does not provide real admin authentication or permissions.
+    </div>
+</div>
+
+</div>
+
+</body>
+</html>
