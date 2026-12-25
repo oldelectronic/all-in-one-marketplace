@@ -76,6 +76,11 @@ input,select{
     color:white;
 }
 
+.submit:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
 .hidden{display:none}
 
 #message{
@@ -147,6 +152,7 @@ Sign Up
 <input
  id="loginEmail"
  type="email"
+ autocomplete="email"
  required
 >
 
@@ -156,6 +162,7 @@ Sign Up
 <input
  id="loginPassword"
  type="password"
+ autocomplete="current-password"
  required
 >
 
@@ -182,6 +189,7 @@ Login
  id="fullName"
  type="text"
  placeholder="Enter your full name"
+ autocomplete="name"
  required
 >
 
@@ -205,6 +213,7 @@ Profile Picture
 <input
  id="signupEmail"
  type="email"
+ autocomplete="email"
  required
 >
 
@@ -222,6 +231,7 @@ Profile Picture
  id="signupPassword"
  type="password"
  minlength="8"
+ autocomplete="new-password"
  required
 >
 
@@ -238,6 +248,7 @@ Profile Picture
  id="confirmPassword"
  type="password"
  minlength="8"
+ autocomplete="new-password"
  required
 >
 
@@ -253,7 +264,7 @@ Create Account
 
 </form>
 
-<p id="message" role="status"></p>
+<p id="message" role="status" aria-live="polite"></p>
 
 </div>
 </div>
@@ -332,7 +343,8 @@ photoInput.addEventListener('change', function(){
 
     if(!allowedTypes.includes(file.type)){
 
-        alert('Please select JPG, PNG or WEBP image.');
+        message.textContent =
+        'Please select JPG, PNG or WEBP image.';
 
         this.value = '';
 
@@ -343,7 +355,8 @@ photoInput.addEventListener('change', function(){
 
     if(file.size > 5 * 1024 * 1024){
 
-        alert('Image must be 5 MB or less.');
+        message.textContent =
+        'Image must be 5 MB or less.';
 
         this.value = '';
 
@@ -404,38 +417,44 @@ loginForm.addEventListener('submit', async (e) => {
 
     e.preventDefault();
 
+    const submitButton =
+    loginForm.querySelector('.submit');
+
+    submitButton.disabled = true;
+
     message.textContent = 'Please wait...';
 
-    const { data, error } =
-    await supabase.auth.signInWithPassword({
+    try {
 
-        email:
-        document.getElementById('loginEmail').value,
+        const { data, error } =
+        await supabase.auth.signInWithPassword({
 
-        password:
-        document.getElementById('loginPassword').value
+            email:
+            document.getElementById('loginEmail').value.trim(),
 
-    });
+            password:
+            document.getElementById('loginPassword').value
 
-    if(error){
+        });
+
+        if(error){
+            throw error;
+        }
+
+        if(!data.user){
+            throw new Error('Login failed. Please try again.');
+        }
+
+        message.textContent = 'Login successful! Opening Home Page...';
+
+        // Customer और Seller दोनों सीधे Home Page पर जाएँगे।
+        window.location.replace('index.html');
+
+    } catch(error) {
 
         message.textContent = error.message;
 
-        return;
-    }
-
-    const role =
-    data.user.user_metadata.account_type;
-
-    message.textContent = 'Login successful!';
-
-    if(role === 'seller'){
-
-        window.location.href = 'seller.html';
-
-    }else{
-
-        window.location.href = 'customer.html';
+        submitButton.disabled = false;
 
     }
 
@@ -446,6 +465,9 @@ loginForm.addEventListener('submit', async (e) => {
 signupForm.addEventListener('submit', async (e) => {
 
     e.preventDefault();
+
+    const submitButton =
+    signupForm.querySelector('.submit');
 
     const password =
     document.getElementById('signupPassword').value;
@@ -473,6 +495,14 @@ signupForm.addEventListener('submit', async (e) => {
         return;
     }
 
+    if(password.length < 8){
+
+        message.textContent =
+        'Password must be at least 8 characters.';
+
+        return;
+    }
+
     if(profilePhoto){
 
         if(profilePhoto.size > 5 * 1024 * 1024){
@@ -485,49 +515,53 @@ signupForm.addEventListener('submit', async (e) => {
 
     }
 
+    submitButton.disabled = true;
+
     message.textContent = 'Creating account...';
 
-    const { data, error } =
-    await supabase.auth.signUp({
+    try {
 
-        email: email,
+        const { data, error } =
+        await supabase.auth.signUp({
 
-        password: password,
+            email: email,
 
-        options: {
+            password: password,
 
-            emailRedirectTo:
-            window.location.origin +
-            '/all-in-one-marketplace/login.html',
+            options: {
 
-            data: {
+                emailRedirectTo:
+                window.location.origin +
+                '/all-in-one-marketplace/login.html',
 
-                full_name: fullName,
+                data: {
 
-                account_type: accountType
+                    full_name: fullName,
+
+                    account_type: accountType
+
+                }
 
             }
 
+        });
+
+        if(error){
+            throw error;
         }
 
-    });
+        message.textContent =
+        'Account created successfully! Please confirm your email. After confirmation, login and upload your profile picture from your dashboard.';
 
-    if(error){
+    } catch(error) {
 
         message.textContent = error.message;
 
-        return;
+    } finally {
+
+        submitButton.disabled = false;
+
     }
-
-    /*
-      Email confirmation is enabled.
-      The selected photo is previewed here,
-      but is not uploaded yet.
-      Upload will be done after first login.
-    */
-
-    message.textContent =
-    'Account created successfully! Please confirm your email. After confirmation, login and upload your profile picture from your dashboard.';
 
 });
 
