@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102a56">
-
 <title>Customer Dashboard | All In One Market</title>
 
 <style>
@@ -93,10 +92,6 @@ header {
     font-size: 14px;
 }
 
-.dropdown-menu a:hover {
-    background: #f3f6fb;
-}
-
 .container {
     max-width: 950px;
     margin: 24px auto;
@@ -157,7 +152,6 @@ button:disabled {
 }
 
 .cover-area {
-    position: relative;
     margin-bottom: 65px;
 }
 
@@ -170,14 +164,7 @@ button:disabled {
     display: block;
 }
 
-.cover-edit {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-}
-
 .avatar-area {
-    position: relative;
     width: 125px;
     margin: -115px auto 12px;
 }
@@ -191,10 +178,6 @@ button:disabled {
     border: 5px solid white;
     display: block;
     box-shadow: 0 2px 12px #0002;
-}
-
-.avatar-edit {
-    margin-top: 8px;
 }
 
 .profile-name {
@@ -211,10 +194,135 @@ button:disabled {
     overflow-wrap: anywhere;
 }
 
+.profile-details {
+    margin: 20px 0;
+    text-align: left;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 14px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: #667085;
+    font-weight: 600;
+}
+
+.detail-value {
+    color: #102a56;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.profile-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.success-box {
+    display: none;
+    background: #e5f7eb;
+    color: #16733b;
+    border: 1px solid #a8dfb8;
+    padding: 14px;
+    border-radius: 9px;
+    margin-bottom: 16px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.success-box.show {
+    display: block;
+}
+
 .profile-status {
     margin-top: 13px;
     font-size: 13px;
-    color: #193b68;
+    color: #667085;
+}
+
+/* EDIT PROFILE */
+
+.edit-panel {
+    display: none;
+}
+
+.edit-panel.show {
+    display: block;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    color: #344054;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd3dd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #193b68;
+}
+
+.form-group input[readonly] {
+    background: #f2f4f7;
+    color: #667085;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.form-actions button {
+    flex: 1;
+    min-width: 110px;
+}
+
+.cancel-button {
+    background: #e9edf3;
+    color: #344054;
+}
+
+.photo-edit-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.photo-edit-actions button {
+    flex: 1;
+    min-width: 120px;
 }
 
 /* WELCOME */
@@ -407,7 +515,7 @@ button:disabled {
     line-height: 1.5;
 }
 
-/* MODAL */
+/* PHOTO MODAL */
 
 .modal {
     display: none;
@@ -519,6 +627,15 @@ button:disabled {
     .avatar-area {
         margin-top: -105px;
     }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .detail-value {
+        text-align: left;
+    }
 }
 
 @media(max-width:360px) {
@@ -533,7 +650,6 @@ button:disabled {
 
 <header>
     <div class="header-top">
-
         <div class="logo">ALL IN ONE MARKET</div>
 
         <button class="menu-button"
@@ -556,26 +672,25 @@ button:disabled {
             <a href="cart.html">My Cart</a>
             <a href="settings.html">Settings</a>
         </div>
-
     </div>
 </header>
 
 <main class="container">
 
-    <section class="card profile-box">
+    <!-- PROFILE VIEW -->
+
+    <section class="card profile-box" id="profileView">
 
         <h2>My Profile</h2>
+
+        <div class="success-box" id="successBox">
+            ✓ Profile updated successfully!
+        </div>
 
         <div class="cover-area">
             <img id="coverPreview"
                  class="cover-preview"
                  alt="Cover Photo">
-
-            <button class="edit-button cover-edit"
-                    type="button"
-                    onclick="openPhotoEditor('cover')">
-                Edit Cover Photo
-            </button>
         </div>
 
         <div class="avatar-area">
@@ -584,23 +699,124 @@ button:disabled {
                  alt="Profile Picture">
         </div>
 
-        <button class="edit-button avatar-edit"
-                type="button"
-                onclick="openPhotoEditor('avatar')">
-            Edit Profile Picture
-        </button>
-
         <div class="profile-name" id="profileName">
             Loading profile...
         </div>
 
         <div class="profile-email" id="profileEmail"></div>
 
+        <div class="profile-details">
+
+            <div class="detail-row">
+                <span class="detail-label">Full Name</span>
+                <span class="detail-value" id="viewFullName">Loading...</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Email Address</span>
+                <span class="detail-value" id="viewEmail">Loading...</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Mobile Number</span>
+                <span class="detail-value" id="viewMobile">Not added</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Account Type</span>
+                <span class="detail-value" id="viewAccountType">Customer</span>
+            </div>
+
+        </div>
+
+        <div class="profile-buttons">
+            <button class="edit-button"
+                    type="button"
+                    onclick="openEditProfile()">
+                ✎ Edit Profile
+            </button>
+        </div>
+
         <p id="profileStatus" class="profile-status">
             Connecting to your account...
         </p>
 
     </section>
+
+    <!-- EDIT PROFILE PANEL -->
+
+    <section class="card edit-panel" id="editPanel">
+
+        <h2>Edit Profile</h2>
+
+        <p class="note" style="margin-bottom:18px;">
+            Update your personal information and profile photos.
+        </p>
+
+        <div class="form-group">
+            <label for="editFullName">Username / Full Name</label>
+            <input type="text"
+                   id="editFullName"
+                   maxlength="100"
+                   placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+            <label for="editEmail">Email Address</label>
+            <input type="email"
+                   id="editEmail"
+                   readonly>
+            <p class="note" style="margin-top:6px;">
+                Email is connected to your login account.
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="editMobile">Mobile Number</label>
+            <input type="tel"
+                   id="editMobile"
+                   maxlength="20"
+                   inputmode="tel"
+                   placeholder="Enter mobile number">
+        </div>
+
+        <h2 style="font-size:17px;margin-top:22px;">
+            Profile Photos
+        </h2>
+
+        <div class="photo-edit-actions">
+            <button class="edit-button"
+                    type="button"
+                    onclick="openPhotoEditor('avatar')">
+                Edit Profile Picture
+            </button>
+
+            <button class="edit-button"
+                    type="button"
+                    onclick="openPhotoEditor('cover')">
+                Edit Cover Photo
+            </button>
+        </div>
+
+        <div class="message" id="editMessage" style="display:none;"></div>
+
+        <div class="form-actions">
+            <button type="button"
+                    id="saveProfileBtn"
+                    onclick="saveProfile()">
+                Save Changes
+            </button>
+
+            <button type="button"
+                    class="cancel-button"
+                    onclick="cancelEditProfile()">
+                Cancel
+            </button>
+        </div>
+
+    </section>
+
+    <!-- WELCOME -->
 
     <section class="welcome">
 
@@ -616,6 +832,8 @@ button:disabled {
         </button>
 
     </section>
+
+    <!-- SEARCH -->
 
     <section class="card">
 
@@ -635,10 +853,11 @@ button:disabled {
 
     </section>
 
+    <!-- ORDERS -->
+
     <section class="card" id="ordersSection">
 
         <div class="order-top">
-
             <h2>My Orders</h2>
 
             <button id="refreshOrdersBtn"
@@ -646,7 +865,6 @@ button:disabled {
                     onclick="loadOrders()">
                 Refresh Orders
             </button>
-
         </div>
 
         <p class="note">
@@ -660,6 +878,8 @@ button:disabled {
         <div id="ordersList"></div>
 
     </section>
+
+    <!-- SHOPPING -->
 
     <section class="card">
 
@@ -698,6 +918,8 @@ button:disabled {
         </div>
 
     </section>
+
+    <!-- QUICK LINKS -->
 
     <section class="card">
 
@@ -766,7 +988,7 @@ button:disabled {
 
 <input type="file"
        id="cameraInput"
-       accept="image/*"
+       accept="image/jpeg,image/png,image/webp"
        capture="environment"
        hidden>
 
@@ -856,14 +1078,15 @@ const supabase = createClient(
     SUPABASE_KEY
 );
 
+const $ = id => document.getElementById(id);
+
 /* MENU */
 
-const menuButton = document.getElementById("menuButton");
-const dropdownMenu = document.getElementById("dropdownMenu");
+const menuButton = $("menuButton");
+const dropdownMenu = $("dropdownMenu");
 
 menuButton.addEventListener("click", function(event) {
     event.stopPropagation();
-
     dropdownMenu.classList.toggle("show");
 
     menuButton.setAttribute(
@@ -884,20 +1107,76 @@ document.addEventListener("click", function(event) {
 
 /* ELEMENTS */
 
-const profilePreview = document.getElementById("profilePreview");
-const coverPreview = document.getElementById("coverPreview");
-const profileStatus = document.getElementById("profileStatus");
-const ordersList = document.getElementById("ordersList");
-const ordersMessage = document.getElementById("ordersMessage");
-const photoModal = document.getElementById("photoModal");
-const galleryInput = document.getElementById("galleryInput");
-const cameraInput = document.getElementById("cameraInput");
+const profilePreview = $("profilePreview");
+const coverPreview = $("coverPreview");
+const profileStatus = $("profileStatus");
+const ordersList = $("ordersList");
+const ordersMessage = $("ordersMessage");
+const photoModal = $("photoModal");
+const galleryInput = $("galleryInput");
+const cameraInput = $("cameraInput");
 
 let currentUser = null;
+let currentProfile = null;
 let selectedPhotoType = "avatar";
 
 function showStatus(message) {
     profileStatus.textContent = message;
+}
+
+/* PROFILE VIEW / EDIT */
+
+window.openEditProfile = function() {
+    if (!currentUser || !currentProfile) {
+        showStatus("Please wait for your profile to load.");
+        return;
+    }
+
+    $("editFullName").value = currentProfile.full_name || "";
+    $("editEmail").value = currentUser.email || "";
+    $("editMobile").value = currentProfile.mobile_number || "";
+
+    $("editMessage").style.display = "none";
+    $("profileView").style.display = "none";
+    $("editPanel").classList.add("show");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.cancelEditProfile = function() {
+    $("editPanel").classList.remove("show");
+    $("profileView").style.display = "block";
+    $("editMessage").style.display = "none";
+};
+
+function showSuccess(message) {
+    const box = $("successBox");
+    box.textContent = "✓ " + message;
+    box.classList.add("show");
+
+    setTimeout(function() {
+        box.classList.remove("show");
+    }, 6000);
+}
+
+/* DISPLAY PROFILE */
+
+function renderProfile(profile) {
+    currentProfile = profile;
+
+    const fullName = profile.full_name || "Customer";
+    const email = currentUser?.email || "Not available";
+    const mobile = profile.mobile_number || "Not added";
+    const accountType = profile.account_type || "Customer";
+
+    $("profileName").textContent = fullName;
+    $("profileEmail").textContent = email;
+
+    $("viewFullName").textContent = fullName;
+    $("viewEmail").textContent = email;
+    $("viewMobile").textContent = mobile;
+    $("viewAccountType").textContent = accountType;
+
 }
 
 /* PHOTO EDITOR */
@@ -905,7 +1184,7 @@ function showStatus(message) {
 window.openPhotoEditor = function(type) {
     selectedPhotoType = type;
 
-    document.getElementById("modalTitle").textContent =
+    $("modalTitle").textContent =
         type === "avatar"
             ? "Edit Profile Picture"
             : "Edit Cover Photo";
@@ -964,17 +1243,12 @@ async function loadProfile() {
             await supabase.auth.getUser();
 
         if (authError || !authData.user) {
-            document.getElementById("profileName").textContent =
-                "Please log in first.";
-
+            $("profileName").textContent = "Please log in first.";
             showStatus("You must log in to use your profile.");
             return;
         }
 
         currentUser = authData.user;
-
-        document.getElementById("profileEmail").textContent =
-            currentUser.email || "";
 
         const { data: profile, error } = await supabase
             .from("profiles")
@@ -988,9 +1262,7 @@ async function loadProfile() {
             return;
         }
 
-        let currentProfile = profile;
-
-        if (!currentProfile) {
+        if (!profile) {
             const { data: newProfile, error: insertError } =
                 await supabase
                     .from("profiles")
@@ -999,22 +1271,26 @@ async function loadProfile() {
                         full_name:
                             currentUser.user_metadata?.full_name || "",
                         account_type:
-                            currentUser.user_metadata?.account_type || "customer"
+                            currentUser.user_metadata?.account_type || "customer",
+                        mobile_number: ""
                     })
                     .select()
                     .single();
 
             if (insertError) {
                 console.error(insertError);
-                showStatus("Could not create your profile.");
+                showStatus("Could not create your profile: " + insertError.message);
                 return;
             }
 
             currentProfile = newProfile;
+        } else {
+            currentProfile = profile;
         }
 
-        document.getElementById("profileName").textContent =
-            currentProfile.full_name || "Customer";
+        renderProfile(currentProfile);
+
+        $("editEmail").value = currentUser.email || "";
 
         await displayStoredImage(
             currentProfile.profile_picture,
@@ -1033,6 +1309,80 @@ async function loadProfile() {
         showStatus("Something went wrong while loading your profile.");
     }
 }
+
+/* SAVE PROFILE */
+
+window.saveProfile = async function() {
+    const button = $("saveProfileBtn");
+    const fullName = $("editFullName").value.trim();
+    const mobile = $("editMobile").value.trim();
+
+    if (!currentUser) {
+        $("editMessage").textContent = "Please log in first.";
+        $("editMessage").style.display = "block";
+        return;
+    }
+
+    if (!fullName) {
+        $("editMessage").textContent = "Please enter your full name.";
+        $("editMessage").style.display = "block";
+        $("editFullName").focus();
+        return;
+    }
+
+    if (mobile && !/^[0-9+\-\s()]{7,20}$/.test(mobile)) {
+        $("editMessage").textContent =
+            "Please enter a valid mobile number.";
+        $("editMessage").style.display = "block";
+        $("editMobile").focus();
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    $("editMessage").style.display = "none";
+
+    try {
+        const { data, error } = await supabase
+            .from("profiles")
+            .update({
+                full_name: fullName,
+                mobile_number: mobile
+            })
+            .eq("id", currentUser.id)
+            .select()
+            .single();
+
+        if (error) {
+            throw error;
+        }
+
+        currentProfile = data;
+        renderProfile(currentProfile);
+
+        $("editPanel").classList.remove("show");
+        $("profileView").style.display = "block";
+
+        showSuccess("Profile updated successfully!");
+
+        showStatus("Your profile is up to date.");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+    } catch (error) {
+        console.error("Profile save error:", error);
+
+        $("editMessage").textContent =
+            "Could not save profile: " + error.message;
+
+        $("editMessage").style.display = "block";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Save Changes";
+    }
+};
 
 /* UPLOAD IMAGE */
 
@@ -1065,9 +1415,13 @@ async function uploadImage(file, type) {
     try {
         const extension = file.name.split(".").pop().toLowerCase();
 
+        const uniqueId = crypto.randomUUID
+            ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(16).slice(2);
+
         const filePath =
             currentUser.id + "/" +
-            type + "-" + crypto.randomUUID() + "." + extension;
+            type + "-" + uniqueId + "." + extension;
 
         const { data: uploadData, error: uploadError } =
             await supabase.storage
@@ -1078,9 +1432,7 @@ async function uploadImage(file, type) {
                 });
 
         if (uploadError) {
-            console.error(uploadError);
-            showStatus("Upload failed: " + uploadError.message);
-            return;
+            throw uploadError;
         }
 
         const columnName =
@@ -1091,18 +1443,18 @@ async function uploadImage(file, type) {
         const updateData = {};
         updateData[columnName] = uploadData.path;
 
-        const { data: updateResult, error: updateError } =
-            await supabase
-                .from("profiles")
-                .update(updateData)
-                .eq("id", currentUser.id)
-                .select("id");
+        const { data, error } = await supabase
+            .from("profiles")
+            .update(updateData)
+            .eq("id", currentUser.id)
+            .select()
+            .single();
 
-        if (updateError || !updateResult || !updateResult.length) {
-            console.error(updateError);
-            showStatus("Profile update failed. Check profile permissions.");
-            return;
+        if (error) {
+            throw error;
         }
+
+        currentProfile = data;
 
         const target =
             type === "avatar"
@@ -1117,9 +1469,15 @@ async function uploadImage(file, type) {
                 : "Cover photo saved successfully!"
         );
 
+        showSuccess(
+            type === "avatar"
+                ? "Profile picture updated successfully!"
+                : "Cover photo updated successfully!"
+        );
+
     } catch (error) {
-        console.error(error);
-        showStatus("Image upload failed. Please try again.");
+        console.error("Image upload error:", error);
+        showStatus("Image upload failed: " + error.message);
     }
 }
 
@@ -1283,7 +1641,7 @@ function renderOrderItems(items) {
 /* LOAD CUSTOMER ORDERS */
 
 window.loadOrders = async function() {
-    const button = document.getElementById("refreshOrdersBtn");
+    const button = $("refreshOrdersBtn");
 
     button.disabled = true;
     button.textContent = "Loading...";
