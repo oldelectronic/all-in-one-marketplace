@@ -34,7 +34,7 @@ header {
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 50px;
+    min-height: 55px;
 }
 
 /* CENTER TITLE */
@@ -45,7 +45,7 @@ header {
     transform: translateX(-50%);
     text-align: center;
     white-space: nowrap;
-    font-size: 25px;
+    font-size: clamp(18px, 5vw, 30px);
     font-weight: bold;
 }
 
@@ -128,29 +128,6 @@ header {
 .settings-menu .logout-link {
     color: #c0392b;
     border-bottom: none;
-}
-
-/* HEADER NAVIGATION LINKS */
-
-.header-links {
-    background: #102a56;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 18px;
-    width: 100%;
-    padding: 12px 5%;
-}
-
-.header-links a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.header-links a:hover {
-    color: #f5b544;
 }
 
 /* SEARCH */
@@ -349,22 +326,9 @@ footer {
 
 @media(max-width: 700px) {
 
-    .logo {
-        font-size: 20px;
-    }
-
     .settings-button {
         width: 40px;
         height: 40px;
-    }
-
-    .header-links {
-        gap: 12px;
-        padding: 12px 8px;
-    }
-
-    .header-links a {
-        font-size: 13px;
     }
 
     .categories {
@@ -387,21 +351,14 @@ footer {
 
 @media(max-width: 360px) {
 
-    .logo {
-        font-size: 17px;
-    }
-
     .settings-button {
         width: 36px;
         height: 36px;
     }
 
-    .header-links {
-        gap: 9px;
-    }
-
-    .header-links a {
-        font-size: 12px;
+    .bottom-nav a {
+        font-size: 11px;
+        padding: 10px 5px;
     }
 }
 
@@ -489,19 +446,6 @@ footer {
     </div>
 
 </header>
-
-<!-- NAVIGATION LINKS -->
-
-<nav class="header-links">
-
-    <a href="index.html">Home</a>
-    <a href="products.html">Products</a>
-    <a href="customer.html">Customer</a>
-    <a href="seller.html">Seller</a>
-    <a href="login.html">Login</a>
-    <a href="cart.html">Cart</a>
-
-</nav>
 
 <!-- SEARCH AREA -->
 
