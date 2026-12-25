@@ -168,15 +168,32 @@ button{
 
 button:disabled{opacity:.6;cursor:not-allowed}
 
+/* All six account buttons in one horizontal line */
+
 .menu{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
+ display:flex;
+ flex-wrap:nowrap;
+ gap:10px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:5px 2px 12px;
+ -webkit-overflow-scrolling:touch;
 }
 
 .menu button{
- width:100%;
+ flex:0 0 125px;
+ width:125px;
  min-height:65px;
+ white-space:normal;
+}
+
+.menu::-webkit-scrollbar{
+ height:6px;
+}
+
+.menu::-webkit-scrollbar-thumb{
+ background:#aab6c7;
+ border-radius:10px;
 }
 
 .logout{
@@ -188,10 +205,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
  color:#193b68;
  font-size:14px;
  line-height:1.5;
-}
-
-@media(max-width:450px){
- .menu{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -231,7 +244,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     id="editCoverBtn" aria-label="Edit cover photo">✎</button>
 
    <input type="file" id="coverFile" class="hidden-file"
-    accept="image/*" capture="environment">
+    accept="image/*">
   </div>
 
   <div class="avatar-wrap">
@@ -241,7 +254,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     id="editAvatarBtn" aria-label="Edit profile picture">✎</button>
 
    <input type="file" id="avatarFile" class="hidden-file"
-    accept="image/*" capture="user">
+    accept="image/*">
   </div>
 
   <h2 id="profileName">Loading...</h2>
@@ -575,7 +588,7 @@ async function uploadImage(file,type){
  message("Image saved successfully!");
 }
 
-/* Photo Selection */
+/* Photo Selection: Camera or Gallery */
 
 $("editAvatarBtn").addEventListener("click",()=>{
  $("avatarFile").click();
