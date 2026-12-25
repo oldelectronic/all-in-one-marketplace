@@ -124,7 +124,7 @@ header {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
 }
 
 .filters select {
@@ -133,6 +133,13 @@ header {
     border-radius: 5px;
     background: white;
     max-width: 100%;
+    font-size: 14px;
+}
+
+.result-count {
+    color: #667085;
+    font-size: 14px;
+    margin-bottom: 20px;
 }
 
 .products {
@@ -176,6 +183,12 @@ header {
     font-size: 13px;
 }
 
+.category-label {
+    color: #667085;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
 .price {
     color: #16804a;
     font-weight: bold;
@@ -193,10 +206,18 @@ header {
     border-radius: 5px;
 }
 
+.product a:hover {
+    background: #102a56;
+}
+
 #statusMessage,
 #noProducts {
     padding: 20px 0;
     color: #667085;
+}
+
+#noProducts {
+    display: none;
 }
 
 footer {
@@ -225,6 +246,10 @@ footer {
     text-decoration: none;
     font-size: 13px;
     font-weight: bold;
+}
+
+.bottom-nav a.active {
+    color: #b58b35;
 }
 
 @media(max-width:700px) {
@@ -295,6 +320,7 @@ footer {
         type="search"
         id="searchInput"
         placeholder="Search products..."
+        aria-label="Search products"
     >
 </div>
 
@@ -307,7 +333,7 @@ footer {
 
     <div class="filters">
 
-        <select id="categoryFilter">
+        <select id="categoryFilter" aria-label="Filter by category">
             <option value="all">All Categories</option>
             <option value="mobiles">Mobiles</option>
             <option value="electronics">Electronics</option>
@@ -321,7 +347,7 @@ footer {
             <option value="other">Other</option>
         </select>
 
-        <select id="conditionFilter">
+        <select id="conditionFilter" aria-label="Filter by condition">
             <option value="all">All Conditions</option>
             <option value="new">Brand New</option>
             <option value="used">Second Hand</option>
@@ -329,12 +355,14 @@ footer {
 
     </div>
 
+    <p class="result-count" id="resultCount"></p>
+
     <p id="statusMessage">Loading products...</p>
 
     <div class="products" id="productList"></div>
 
-    <p id="noProducts" style="display:none;">
-        No products found.
+    <p id="noProducts">
+        No products found. Try changing your search or filters.
     </p>
 
 </main>
@@ -347,7 +375,7 @@ footer {
 
 <nav class="bottom-nav">
     <a href="index.html">Home</a>
-    <a href="products.html">Products</a>
+    <a href="products.html" class="active">Products</a>
     <a href="seller.html">Seller</a>
     <a href="cart.html">Cart</a>
     <a href="settings.html">Settings</a>
@@ -401,10 +429,7 @@ document.addEventListener("click", function(event) {
 
         dropdownMenu.classList.remove("show");
 
-        menuButton.setAttribute(
-            "aria-expanded",
-            "false"
-        );
+        menuButton.setAttribute("aria-expanded", "false");
 
     }
 
@@ -430,6 +455,9 @@ document.getElementById("noProducts");
 const statusMessage =
 document.getElementById("statusMessage");
 
+const resultCount =
+document.getElementById("resultCount");
+
 let allProducts = [];
 
 /* CATEGORY NORMALIZATION */
@@ -439,6 +467,61 @@ function normalizeCategory(value) {
     return String(value || "")
         .toLowerCase()
         .replace(/[^a-z0-9]/g, "");
+
+}
+
+/* CONDITION GROUPS */
+
+function isNewCondition(value) {
+
+    return [
+        "new",
+        "brand_new",
+        "open_box"
+    ].includes(String(value || "").toLowerCase());
+
+}
+
+function isUsedCondition(value) {
+
+    return [
+        "used",
+        "like_new",
+        "excellent",
+        "good",
+        "fair",
+        "refurbished",
+        "damaged",
+        "for_parts",
+        "non_working"
+    ].includes(String(value || "").toLowerCase());
+
+}
+
+/* CONDITION LABEL */
+
+function getConditionLabel(value) {
+
+    const labels = {
+
+        new: "Brand New",
+        brand_new: "Brand New",
+        open_box: "Open Box",
+
+        used: "Second Hand",
+        like_new: "Like New",
+        excellent: "Excellent",
+        good: "Good",
+        fair: "Fair",
+        refurbished: "Refurbished",
+        damaged: "Damaged",
+        for_parts: "For Parts",
+        non_working: "Non Working"
+
+    };
+
+    return labels[String(value || "").toLowerCase()]
+        || "Not Specified";
 
 }
 
@@ -461,7 +544,9 @@ async function loadProducts() {
             price,
             condition,
             image_url,
-            category
+            image_urls,
+            category,
+            created_at
         `)
         .eq("status", "active")
         .order("created_at", {
@@ -473,7 +558,7 @@ async function loadProducts() {
         console.error("Supabase error:", error);
 
         statusMessage.textContent =
-        "Unable to load products. Please try again.";
+            "Unable to load products. Please refresh and try again.";
 
         return;
 
@@ -492,6 +577,9 @@ async function loadProducts() {
 function displayProducts(products) {
 
     productList.innerHTML = "";
+
+    resultCount.textContent =
+        "Showing " + products.length + " products";
 
     if (products.length === 0) {
 
@@ -513,16 +601,28 @@ function displayProducts(products) {
         const imageBox = document.createElement("div");
         imageBox.className = "product-image";
 
-        if (product.image_url) {
+        let imageUrl = product.image_url || "";
+
+        if (
+            !imageUrl &&
+            Array.isArray(product.image_urls) &&
+            product.image_urls.length > 0
+        ) {
+            imageUrl = product.image_urls[0];
+        }
+
+        if (imageUrl) {
 
             const img = document.createElement("img");
 
-            img.src = product.image_url;
+            img.src = imageUrl;
             img.alt = product.name || "Product";
             img.loading = "lazy";
 
             img.onerror = function() {
+
                 imageBox.innerHTML = "📦";
+
             };
 
             imageBox.appendChild(img);
@@ -538,7 +638,7 @@ function displayProducts(products) {
         const title = document.createElement("h3");
 
         title.textContent =
-        product.name || "Unnamed Product";
+            product.name || "Unnamed Product";
 
         /* PRODUCT CONDITION */
 
@@ -547,11 +647,16 @@ function displayProducts(products) {
         condition.className = "condition";
 
         condition.textContent =
-        product.condition === "used"
-            ? "Second Hand"
-            : product.condition === "new"
-            ? "Brand New"
-            : "Not Specified";
+            getConditionLabel(product.condition);
+
+        /* PRODUCT CATEGORY */
+
+        const category = document.createElement("p");
+
+        category.className = "category-label";
+
+        category.textContent =
+            product.category || "Other";
 
         /* PRODUCT PRICE */
 
@@ -560,8 +665,8 @@ function displayProducts(products) {
         price.className = "price";
 
         price.textContent =
-        "₹" + Number(product.price || 0)
-            .toLocaleString("en-IN");
+            "₹" + Number(product.price || 0)
+                .toLocaleString("en-IN");
 
         /* VIEW PRODUCT BUTTON */
 
@@ -579,6 +684,7 @@ function displayProducts(products) {
             imageBox,
             title,
             condition,
+            category,
             price,
             link
         );
@@ -621,9 +727,19 @@ function filterProducts() {
             category === "all" ||
             productCategory === category;
 
-        const matchesCondition =
-            condition === "all" ||
-            product.condition === condition;
+        let matchesCondition = true;
+
+        if (condition === "new") {
+
+            matchesCondition =
+                isNewCondition(product.condition);
+
+        } else if (condition === "used") {
+
+            matchesCondition =
+                isUsedCondition(product.condition);
+
+        }
 
         return (
             matchesSearch &&
@@ -654,13 +770,31 @@ conditionFilter.addEventListener(
     filterProducts
 );
 
-/* URL SEARCH PARAMETER */
+/* READ URL PARAMETERS */
 
 const params =
 new URLSearchParams(window.location.search);
 
-searchInput.value =
+const urlSearch =
 params.get("search") || "";
+
+const urlCategory =
+params.get("category") || "";
+
+searchInput.value = urlSearch;
+
+const normalizedUrlCategory =
+normalizeCategory(urlCategory);
+
+if (
+    Array.from(categoryFilter.options).some(
+        option => option.value === normalizedUrlCategory
+    )
+) {
+
+    categoryFilter.value = normalizedUrlCategory;
+
+}
 
 /* START */
 
