@@ -38,15 +38,93 @@ header {
     font-weight: bold;
 }
 
+.header-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
 .header-links a {
     color: white;
     text-decoration: none;
-    margin-left: 18px;
     font-size: 14px;
 }
 
 .header-links a:hover {
     color: #f5b544;
+}
+
+/* Professional Settings Icon */
+
+.settings-wrapper {
+    position: relative;
+}
+
+.settings-button {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 7px;
+    cursor: pointer;
+    color: white;
+}
+
+.settings-button:hover {
+    background: #173d70;
+    border-color: #f5b544;
+}
+
+.settings-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+.settings-menu {
+    display: none;
+    position: absolute;
+    top: 48px;
+    right: 0;
+    width: 245px;
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    z-index: 2000;
+    overflow: hidden;
+}
+
+.settings-menu.show {
+    display: block;
+}
+
+.settings-menu a {
+    display: block;
+    padding: 12px 16px;
+    color: #202b3c;
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.settings-menu a:hover {
+    background: #f0f4fa;
+    color: #1769aa;
+}
+
+.settings-menu .menu-heading {
+    background: #102a56;
+    color: white;
+    padding: 14px 16px;
+    font-weight: bold;
+}
+
+.settings-menu .logout-link {
+    color: #c0392b;
+    border-bottom: none;
 }
 
 .search-area {
@@ -70,6 +148,7 @@ header {
     border: none;
     padding: 13px 22px;
     border-radius: 5px;
+    cursor: pointer;
 }
 
 .hero {
@@ -206,7 +285,8 @@ footer {
     border-top: 1px solid #ddd;
     display: flex;
     justify-content: space-around;
-    padding: 16px 5px;
+    align-items: center;
+    padding: 12px 5px;
     z-index: 1000;
 }
 
@@ -215,6 +295,24 @@ footer {
     color: #102a56;
     font-size: 13px;
     font-weight: bold;
+}
+
+.bottom-settings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border: none;
+    background: transparent;
+    color: #102a56;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.bottom-settings svg {
+    width: 21px;
+    height: 21px;
 }
 
 @media(max-width: 700px) {
@@ -237,8 +335,8 @@ footer {
         gap: 12px;
     }
 
-    .header-links a {
-        margin-left: 0;
+    .settings-menu {
+        right: 0;
     }
 }
 </style>
@@ -248,6 +346,7 @@ footer {
 
 <header>
     <div class="header-top">
+
         <div class="logo">ALL IN ONE MARKET</div>
 
         <nav class="header-links">
@@ -256,15 +355,78 @@ footer {
             <a href="customer.html">Customer</a>
             <a href="seller.html">Seller</a>
             <a href="login.html">Login</a>
-            <a href="settings.html">Settings</a>
             <a href="cart.html">Cart</a>
+
+            <!-- Settings Icon -->
+            <div class="settings-wrapper">
+
+                <button class="settings-button"
+                        id="settingsButton"
+                        aria-label="Settings"
+                        aria-expanded="false"
+                        onclick="toggleSettingsMenu()">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.7-1.7.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.4 1z">
+                        </path>
+                    </svg>
+                </button>
+
+                <div class="settings-menu" id="settingsMenu">
+
+                    <div class="menu-heading">
+                        Account & Settings
+                    </div>
+
+                    <a href="customer.html">My Profile</a>
+                    <a href="customer.html">Edit Profile</a>
+
+                    <a href="settings.html?section=purchase-history">
+                        My Purchase History
+                    </a>
+
+                    <a href="settings.html?section=selling-history">
+                        My Selling History
+                    </a>
+
+                    <a href="customer.html">My Orders</a>
+                    <a href="customer.html">My Wishlist</a>
+                    <a href="cart.html">My Cart</a>
+
+                    <a href="settings.html?section=addresses">
+                        Saved Addresses
+                    </a>
+
+                    <a href="settings.html">Account Settings</a>
+
+                    <a href="settings.html?section=privacy">
+                        Privacy & Security
+                    </a>
+
+                    <a href="#" class="logout-link"
+                       onclick="logoutUser(event)">
+                        Logout
+                    </a>
+
+                </div>
+            </div>
         </nav>
     </div>
 </header>
 
 <div class="search-area">
-    <input type="search" placeholder="Search products...">
-    <button type="button">Search</button>
+    <input type="search" id="homeSearch"
+           placeholder="Search products...">
+
+    <button type="button" onclick="searchProducts()">
+        Search
+    </button>
 </div>
 
 <section class="hero">
@@ -341,13 +503,93 @@ footer {
 </footer>
 
 <nav class="bottom-nav">
+
     <a href="admin.html">Admin</a>
     <a href="index.html">Home</a>
     <a href="products.html">Products</a>
     <a href="seller.html">Seller</a>
     <a href="cart.html">Cart</a>
-    <a href="settings.html">Settings</a>
+
+    <button class="bottom-settings"
+            onclick="toggleSettingsMenu()"
+            aria-label="Open Settings">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.7-1.7.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.4 1z">
+            </path>
+        </svg>
+
+        Settings
+    </button>
+
 </nav>
+
+<script>
+
+function toggleSettingsMenu() {
+
+    const menu = document.getElementById("settingsMenu");
+    const button = document.getElementById("settingsButton");
+
+    menu.classList.toggle("show");
+
+    if (button) {
+        button.setAttribute(
+            "aria-expanded",
+            menu.classList.contains("show")
+        );
+    }
+}
+
+document.addEventListener("click", function(event) {
+
+    const menu = document.getElementById("settingsMenu");
+
+    const settingsArea = document.querySelector(".settings-wrapper");
+
+    const bottomButton = document.querySelector(".bottom-settings");
+
+    if (
+        !settingsArea.contains(event.target) &&
+        !bottomButton.contains(event.target)
+    ) {
+        menu.classList.remove("show");
+
+        document.getElementById("settingsButton")
+            .setAttribute("aria-expanded", "false");
+    }
+});
+
+function searchProducts() {
+
+    const search = document.getElementById("homeSearch").value.trim();
+
+    if (search) {
+        window.location.href =
+            "products.html?search=" + encodeURIComponent(search);
+    } else {
+        window.location.href = "products.html";
+    }
+}
+
+function logoutUser(event) {
+
+    event.preventDefault();
+
+    if (confirm("Are you sure you want to logout?")) {
+
+        localStorage.removeItem("shoppingCart");
+
+        window.location.href = "login.html";
+    }
+}
+
+</script>
 
 </body>
 </html>
