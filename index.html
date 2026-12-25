@@ -3,581 +3,634 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>All In One Market | Online Marketplace</title>
+<meta name="theme-color" content="#102a56">
+
+<title>ALL IN ONE MARKET | Online Marketplace</title>
 
 <style>
 *{
- margin:0;
- padding:0;
- box-sizing:border-box;
- font-family:Arial,sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
 }
 
 body{
- background:#f5f7fb;
- color:#202b3c;
- padding-bottom:65px;
+    background:#f5f7fb;
+    color:#202b3c;
 }
 
+/* HEADER */
+
 header{
- background:#102a56;
- color:white;
- padding:12px 5%;
+    background:#102a56;
+    color:white;
+    padding:10px 5%;
+    position:sticky;
+    top:0;
+    z-index:1000;
 }
 
 .header-top{
- position:relative;
- display:flex;
- align-items:center;
- justify-content:center;
- min-height:55px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:55px;
 }
 
 .logo{
- position:absolute;
- left:50%;
- transform:translateX(-50%);
- white-space:nowrap;
- font-size:clamp(19px,5vw,36px);
- font-weight:900;
- letter-spacing:1px;
+    font-size:clamp(17px,4.5vw,32px);
+    font-weight:900;
+    letter-spacing:1px;
+    white-space:nowrap;
+    text-align:center;
 }
 
+/* MENU BUTTON */
+
 .settings-wrapper{
- position:absolute;
- right:0;
- top:50%;
- transform:translateY(-50%);
- z-index:2001;
+    position:absolute;
+    right:0;
+    top:50%;
+    transform:translateY(-50%);
 }
 
 .settings-button{
- width:42px;
- height:42px;
- display:flex;
- justify-content:center;
- align-items:center;
- background:rgba(255,255,255,.08);
- border:1px solid rgba(255,255,255,.35);
- border-radius:10px;
- cursor:pointer;
- color:white;
+    width:42px;
+    height:42px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:9px;
+    cursor:pointer;
+    color:white;
 }
 
 .settings-button svg{
- width:24px;
- height:24px;
+    width:24px;
+    height:24px;
 }
 
+/* DROPDOWN MENU */
+
 .settings-menu{
- display:none;
- position:absolute;
- top:50px;
- right:0;
- width:260px;
- max-height:75vh;
- overflow-y:auto;
- background:white;
- border:1px solid #e5eaf2;
- border-radius:9px;
- box-shadow:0 8px 25px #00000025;
- z-index:2000;
+    display:none;
+    position:absolute;
+    top:51px;
+    right:0;
+    width:min(300px,90vw);
+    max-height:80vh;
+    overflow-y:auto;
+    background:white;
+    border:1px solid #e5eaf2;
+    border-radius:9px;
+    box-shadow:0 8px 25px #00000030;
+    z-index:2000;
 }
 
 .settings-menu.show{
- display:block;
-}
-
-.settings-menu a{
- display:block;
- padding:12px 16px;
- color:#202b3c;
- text-decoration:none;
- font-size:14px;
- border-bottom:1px solid #edf0f5;
-}
-
-.settings-menu a:hover{
- background:#f0f4fa;
- color:#1769aa;
+    display:block;
 }
 
 .menu-heading{
- background:#102a56;
- color:white;
- padding:14px 16px;
- font-weight:bold;
+    background:#102a56;
+    color:white;
+    padding:15px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.menu-subheading{
+    background:#edf2f8;
+    color:#102a56;
+    padding:12px 15px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.settings-menu a{
+    display:block;
+    padding:12px 15px;
+    color:#202b3c;
+    text-decoration:none;
+    font-size:14px;
+    border-bottom:1px solid #edf0f5;
+}
+
+.settings-menu a:hover{
+    background:#f0f4fa;
+    color:#1769aa;
 }
 
 .language-menu{
- padding:12px 15px;
- border-bottom:1px solid #edf0f5;
+    padding:12px 15px;
+    border-bottom:1px solid #edf0f5;
 }
 
 .language-menu label{
- display:block;
- font-size:13px;
- font-weight:bold;
- margin-bottom:8px;
- color:#102a56;
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:8px;
+    color:#102a56;
 }
 
 .language-menu select{
- width:100%;
- padding:10px;
- border:1px solid #ccd3dd;
- border-radius:7px;
- background:white;
+    width:100%;
+    padding:10px;
+    border:1px solid #ccd3dd;
+    border-radius:7px;
+    background:white;
 }
 
 .logout-link{
- color:#c0392b!important;
+    color:#c0392b!important;
 }
 
+/* SEARCH */
+
 .search-area{
- background:white;
- padding:15px 5%;
- display:flex;
- gap:10px;
+    background:white;
+    padding:14px 5%;
+    display:flex;
+    gap:9px;
+    border-bottom:1px solid #e5eaf2;
 }
 
 .search-area input{
- flex:1;
- padding:13px;
- border:1px solid #ddd;
- border-radius:5px;
- min-width:0;
+    flex:1;
+    min-width:0;
+    padding:13px;
+    border:1px solid #ccd3dd;
+    border-radius:6px;
+    font-size:15px;
+    outline:none;
+}
+
+.search-area input:focus{
+    border-color:#1769aa;
 }
 
 .search-area button{
- background:#1769aa;
- color:white;
- border:none;
- padding:13px 22px;
- border-radius:5px;
- cursor:pointer;
+    background:#1769aa;
+    color:white;
+    border:none;
+    padding:13px 19px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
 }
 
-.hero{
- background:#173d70;
- color:white;
- padding:65px 20px;
- text-align:center;
-}
-
-.hero h1{
- font-size:36px;
- margin-bottom:15px;
-}
-
-.hero p{
- color:#dbe5f5;
- font-size:17px;
-}
-
-.hero a{
- display:inline-block;
- margin-top:25px;
- padding:13px 25px;
- background:#f5b544;
- color:#102a56;
- text-decoration:none;
- border-radius:5px;
- font-weight:bold;
-}
+/* PRODUCTS */
 
 .section{
- padding:35px 5%;
+    padding:22px 5%;
 }
 
 .section h2{
- margin-bottom:22px;
- font-size:24px;
-}
-
-.categories{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:15px;
-}
-
-.category{
- background:white;
- border:1px solid #e5eaf2;
- padding:22px 10px;
- text-align:center;
- border-radius:6px;
- font-weight:bold;
+    margin-bottom:18px;
+    font-size:22px;
+    color:#102a56;
 }
 
 .products{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:18px;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:17px;
 }
 
 .product{
- background:white;
- border:1px solid #e5eaf2;
- border-radius:7px;
- padding:14px;
- overflow:hidden;
+    background:white;
+    border:1px solid #e5eaf2;
+    border-radius:8px;
+    padding:13px;
+    overflow:hidden;
+    min-width:0;
 }
 
 .product-image{
- width:100%;
- height:170px;
- background:#edf2f8;
- display:flex;
- justify-content:center;
- align-items:center;
- margin-bottom:13px;
- border-radius:5px;
- overflow:hidden;
+    width:100%;
+    height:175px;
+    background:#edf2f8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:12px;
+    border-radius:6px;
+    overflow:hidden;
 }
 
 .product-image img{
- width:100%;
- height:100%;
- object-fit:contain;
+    width:100%;
+    height:100%;
+    object-fit:contain;
 }
 
 .product h3{
- margin-bottom:8px;
- font-size:17px;
- overflow-wrap:anywhere;
+    margin-bottom:8px;
+    font-size:16px;
+    overflow-wrap:anywhere;
 }
 
-.condition{
- color:#667085;
- font-size:13px;
-}
-
+.condition,
 .product-category{
- color:#667085;
- font-size:13px;
- margin-top:5px;
+    color:#667085;
+    font-size:13px;
+    margin-top:5px;
 }
 
 .price{
- color:#16804a;
- font-size:19px;
- font-weight:bold;
- margin:12px 0;
+    color:#16804a;
+    font-size:19px;
+    font-weight:bold;
+    margin:12px 0;
 }
 
 .product a{
- display:block;
- background:#1769aa;
- color:white;
- text-align:center;
- padding:11px;
- text-decoration:none;
- border-radius:5px;
+    display:block;
+    background:#1769aa;
+    color:white;
+    text-align:center;
+    padding:11px;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:14px;
 }
 
+.product a:hover{
+    background:#102a56;
+}
+
+/* LOADING AND EMPTY MESSAGE */
+
 .empty-products{
- grid-column:1/-1;
- background:white;
- padding:30px 15px;
- text-align:center;
- border:1px solid #e5eaf2;
- border-radius:7px;
- color:#667085;
+    grid-column:1/-1;
+    background:white;
+    padding:30px 15px;
+    text-align:center;
+    border:1px solid #e5eaf2;
+    border-radius:7px;
+    color:#667085;
 }
 
 .loading{
- grid-column:1/-1;
- text-align:center;
- padding:25px;
- color:#667085;
+    grid-column:1/-1;
+    text-align:center;
+    padding:30px;
+    color:#667085;
 }
 
-.seller-section{
- background:#e8eef7;
- text-align:center;
- padding:45px 15px;
-}
-
-.seller-section a{
- display:inline-block;
- margin-top:18px;
- background:#102a56;
- color:white;
- padding:12px 25px;
- text-decoration:none;
- border-radius:5px;
-}
-
-footer{
- background:#102a56;
- color:white;
- text-align:center;
- padding:28px 15px;
-}
-
-.bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- background:white;
- border-top:1px solid #ddd;
- display:flex;
- justify-content:space-around;
- align-items:center;
- padding:10px 5px;
- min-height:65px;
- z-index:1000;
-}
-
-.bottom-nav a{
- text-decoration:none;
- color:#102a56;
- font-size:14px;
- font-weight:bold;
- padding:10px 8px;
- min-height:42px;
- display:flex;
- align-items:center;
- justify-content:center;
-}
+/* MOBILE */
 
 @media(max-width:700px){
 
- .categories{
-  grid-template-columns:repeat(2,1fr);
- }
+    .products{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:11px;
+    }
 
- .products{
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
- }
+    .product{
+        padding:9px;
+    }
 
- .product{
-  padding:10px;
- }
+    .product-image{
+        height:130px;
+    }
 
- .product-image{
-  height:125px;
- }
+    .section{
+        padding:18px 3%;
+    }
 
- .hero h1{
-  font-size:27px;
- }
+    .section h2{
+        font-size:20px;
+    }
 
- .bottom-nav a{
-  font-size:12px;
-  padding:10px 5px;
- }
+    .search-area{
+        padding:12px 3%;
+    }
 
+    .search-area button{
+        padding:12px;
+    }
 }
 
 @media(max-width:360px){
 
- .settings-button{
-  width:36px;
-  height:36px;
- }
+    .logo{
+        font-size:16px;
+        letter-spacing:0;
+    }
 
- .bottom-nav a{
-  font-size:11px;
- }
+    .settings-button{
+        width:36px;
+        height:36px;
+    }
 
+    .product-image{
+        height:110px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
- <div class="header-top">
 
-  <div class="logo">ALL IN ONE MARKET</div>
+    <div class="header-top">
 
-  <div class="settings-wrapper">
+        <div class="logo">
+            ALL IN ONE MARKET
+        </div>
 
-   <button class="settings-button"
-           id="settingsButton"
-           aria-label="Account Menu"
-           aria-expanded="false">
+        <div class="settings-wrapper">
 
-    <svg viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="2"
-         stroke-linecap="round">
+            <button
+                class="settings-button"
+                id="settingsButton"
+                aria-label="Open Menu"
+                aria-expanded="false"
+                aria-controls="settingsMenu">
 
-     <line x1="4" y1="6" x2="20" y2="6"></line>
-     <line x1="4" y1="12" x2="20" y2="12"></line>
-     <line x1="4" y1="18" x2="20" y2="18"></line>
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round">
 
-    </svg>
-   </button>
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="18" x2="20" y2="18"></line>
 
-   <div class="settings-menu" id="settingsMenu">
+                </svg>
 
-    <div class="menu-heading">Account & Settings</div>
+            </button>
 
-    <a href="profile.html">My Profile</a>
-    <a href="profile.html">Edit Profile</a>
-    <a href="customer.html#ordersSection">My Orders</a>
-    <a href="settings.html?section=purchase-history">My Purchase History</a>
-    <a href="settings.html?section=selling-history">My Selling History</a>
-    <a href="profile.html">My Wishlist</a>
-    <a href="cart.html">My Cart</a>
-    <a href="settings.html?section=addresses">Saved Addresses</a>
-    <a href="settings.html">Account Settings</a>
-    <a href="settings.html?section=privacy">Privacy & Security</a>
-    <a href="seller.html">Seller Dashboard</a>
+            <!-- MENU -->
 
-    <div class="language-menu">
-     <label for="languageSelect">Select Language</label>
-     <select id="languageSelect">
-      <option value="en">English</option>
-      <option value="hi">हिन्दी</option>
-      <option value="bn">বাংলা</option>
-      <option value="gu">ગુજરાતી</option>
-      <option value="mr">मराठी</option>
-      <option value="ta">தமிழ்</option>
-      <option value="te">తెలుగు</option>
-      <option value="pa">ਪੰਜਾਬੀ</option>
-      <option value="ur">اردو</option>
-      <option value="kn">ಕನ್ನಡ</option>
-      <option value="ml">മലയാളം</option>
-      <option value="ne">नेपाली</option>
-     </select>
+            <div class="settings-menu" id="settingsMenu">
+
+                <div class="menu-heading">
+                    ALL IN ONE MARKET
+                </div>
+
+                <!-- SHOP -->
+
+                <div class="menu-subheading">
+                    SHOP
+                </div>
+
+                <a href="products.html">
+                    Explore Products
+                </a>
+
+                <a href="cart.html">
+                    My Cart
+                </a>
+
+                <a href="profile.html?section=wishlist">
+                    My Wishlist
+                </a>
+
+                <!-- CATEGORIES -->
+
+                <div class="menu-subheading">
+                    Shop By Categories
+                </div>
+
+                <a href="products.html?category=Mobiles">Mobiles</a>
+                <a href="products.html?category=Electronics">Electronics</a>
+                <a href="products.html?category=Laptops">Laptops</a>
+                <a href="products.html?category=Fashion">Fashion</a>
+                <a href="products.html?category=Home%20%26%20Furniture">Home & Furniture</a>
+                <a href="products.html?category=Books">Books</a>
+                <a href="products.html?category=Vehicles">Vehicles</a>
+                <a href="products.html?category=Sports">Sports</a>
+                <a href="products.html?category=Beauty">Beauty</a>
+                <a href="products.html?category=Other">Other</a>
+
+                <!-- SELLER -->
+
+                <div class="menu-subheading">
+                    SELLER
+                </div>
+
+                <a href="seller.html">
+                    Seller Dashboard
+                </a>
+
+                <a href="seller.html">
+                    Become a Seller
+                </a>
+
+                <a href="settings.html?section=selling-history">
+                    My Selling History
+                </a>
+
+                <!-- CUSTOMER -->
+
+                <div class="menu-subheading">
+                    CUSTOMER ACCOUNT
+                </div>
+
+                <a href="profile.html">
+                    My Profile
+                </a>
+
+                <a href="customer.html#ordersSection">
+                    My Orders
+                </a>
+
+                <a href="settings.html?section=purchase-history">
+                    My Purchase History
+                </a>
+
+                <a href="settings.html?section=addresses">
+                    Saved Addresses
+                </a>
+
+                <!-- SETTINGS -->
+
+                <div class="menu-subheading">
+                    ACCOUNT & SETTINGS
+                </div>
+
+                <a href="settings.html">
+                    Account Settings
+                </a>
+
+                <a href="settings.html?section=privacy">
+                    Privacy & Security
+                </a>
+
+                <!-- LANGUAGE -->
+
+                <div class="menu-subheading">
+                    LANGUAGE
+                </div>
+
+                <div class="language-menu">
+
+                    <label for="languageSelect">
+                        Select Language
+                    </label>
+
+                    <select id="languageSelect">
+
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी</option>
+                        <option value="bn">বাংলা</option>
+                        <option value="gu">ગુજરાતી</option>
+                        <option value="mr">मराठी</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="pa">ਪੰਜਾਬੀ</option>
+                        <option value="ur">اردو</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                        <option value="ml">മലയാളം</option>
+                        <option value="ne">नेपाली</option>
+
+                    </select>
+
+                </div>
+
+                <!-- LOGIN LOGOUT -->
+
+                <div class="menu-subheading">
+                    ACCOUNT ACCESS
+                </div>
+
+                <a href="login.html" id="loginLink">
+                    Login / Sign Up
+                </a>
+
+                <a href="#" class="logout-link"
+                   id="logoutLink"
+                   style="display:none">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <a href="login.html" id="loginLink">Login / Sign Up</a>
-
-    <a href="#" class="logout-link"
-       id="logoutLink" style="display:none">
-       Logout
-    </a>
-
-   </div>
-  </div>
- </div>
 </header>
+
+<!-- SEARCH BAR -->
 
 <div class="search-area">
 
- <input type="search"
+    <input
+        type="search"
         id="homeSearch"
-        placeholder="Search products...">
+        placeholder="Search products..."
+        aria-label="Search products">
 
- <button type="button" id="searchButton">Search</button>
+    <button type="button" id="searchButton">
+        Search
+    </button>
 
 </div>
 
-<section class="hero">
-
- <h1>Discover Your Next Favorite Product</h1>
-
- <p>Shop New and Second-Hand Products at Great Prices.</p>
-
- <a href="products.html">Explore Products</a>
-
-</section>
+<!-- SELLER PRODUCTS -->
 
 <section class="section">
 
- <h2>Shop By Categories</h2>
+    <h2>Available Products</h2>
 
- <div class="categories">
-  <div class="category">Mobiles</div>
-  <div class="category">Electronics</div>
-  <div class="category">Fashion</div>
-  <div class="category">Shoes</div>
-  <div class="category">Home & Kitchen</div>
-  <div class="category">Furniture</div>
-  <div class="category">Books</div>
-  <div class="category">Watches</div>
- </div>
+    <div class="products" id="featuredProducts">
+
+        <div class="loading">
+            Loading products...
+        </div>
+
+    </div>
 
 </section>
-
-<section class="section">
-
- <h2>Featured Products</h2>
-
- <div class="products" id="featuredProducts">
-
-  <div class="loading">Loading products...</div>
-
- </div>
-
-</section>
-
-<section class="seller-section">
-
- <h2>Start Selling With Us</h2>
-
- <p>Join our marketplace and list your products.</p>
-
- <a href="seller.html">Become a Seller</a>
-
-</section>
-
-<footer>
-
- <h3>ALL IN ONE MARKET</h3>
- <p>Your One-Stop Online Marketplace</p>
- <p>© 2026 All Rights Reserved</p>
-
-</footer>
-
-<nav class="bottom-nav">
-
- <a href="index.html">Home</a>
- <a href="products.html">Products</a>
- <a href="seller.html">Seller</a>
- <a href="cart.html">Cart</a>
- <a href="profile.html">Profile</a>
-
-</nav>
 
 <script type="module">
 
 import {createClient} from
- "https://esm.sh/@supabase/supabase-js@2";
+"https://esm.sh/@supabase/supabase-js@2";
+
+/* SUPABASE CONNECTION */
 
 const SUPABASE_URL =
- "https://idbhxadgsqcjhiiuduli.supabase.co";
+"https://idbhxadgsqcjhiiuduli.supabase.co";
 
 const SUPABASE_KEY =
- "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
 const supabase = createClient(
- SUPABASE_URL,
- SUPABASE_KEY
+    SUPABASE_URL,
+    SUPABASE_KEY
 );
 
 /* MENU */
 
-const menu = document.getElementById("settingsMenu");
-const menuButton = document.getElementById("settingsButton");
+const menu =
+document.getElementById("settingsMenu");
 
-menuButton.addEventListener("click",function(){
+const menuButton =
+document.getElementById("settingsButton");
 
- menu.classList.toggle("show");
+function closeMenu(){
 
- menuButton.setAttribute(
-  "aria-expanded",
-  menu.classList.contains("show")
- );
+    menu.classList.remove("show");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+}
+
+menuButton.addEventListener("click",function(event){
+
+    event.stopPropagation();
+
+    const isOpen =
+    menu.classList.toggle("show");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
 
 });
 
 document.addEventListener("click",function(event){
 
- if(!document.querySelector(".settings-wrapper").contains(event.target)){
+    if(!document
+        .querySelector(".settings-wrapper")
+        .contains(event.target)){
 
-  menu.classList.remove("show");
-  menuButton.setAttribute("aria-expanded","false");
+        closeMenu();
 
- }
+    }
+
+});
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key === "Escape"){
+        closeMenu();
+    }
+
+});
+
+menu.querySelectorAll("a").forEach(function(link){
+
+    link.addEventListener("click",closeMenu);
 
 });
 
@@ -585,235 +638,410 @@ document.addEventListener("click",function(event){
 
 function searchProducts(){
 
- const search =
-  document.getElementById("homeSearch").value.trim();
+    const search =
+    document.getElementById("homeSearch")
+    .value.trim();
 
- location.href =
-  "products.html?search="+encodeURIComponent(search);
+    location.href =
+    "products.html?search=" +
+    encodeURIComponent(search);
 
 }
 
 document.getElementById("searchButton")
- .addEventListener("click",searchProducts);
+.addEventListener("click",searchProducts);
 
 document.getElementById("homeSearch")
- .addEventListener("keydown",function(event){
+.addEventListener("keydown",function(event){
 
-  if(event.key==="Enter"){
-   searchProducts();
-  }
+    if(event.key === "Enter"){
+        searchProducts();
+    }
 
- });
+});
 
-/* AUTH */
+/* LOGIN STATUS */
 
-const loginLink = document.getElementById("loginLink");
-const logoutLink = document.getElementById("logoutLink");
+const loginLink =
+document.getElementById("loginLink");
+
+const logoutLink =
+document.getElementById("logoutLink");
 
 async function checkLogin(){
 
- const {data:{user},error} = await supabase.auth.getUser();
+    try{
 
- if(error){
-  console.error("Login check:",error.message);
- }
+        const {data,error} =
+        await supabase.auth.getUser();
 
- if(user){
-  loginLink.style.display="none";
-  logoutLink.style.display="block";
- }else{
-  loginLink.style.display="block";
-  logoutLink.style.display="none";
- }
+        if(error){
+            throw error;
+        }
+
+        if(data.user){
+
+            loginLink.style.display = "none";
+            logoutLink.style.display = "block";
+
+        }else{
+
+            loginLink.style.display = "block";
+            logoutLink.style.display = "none";
+
+        }
+
+    }catch(error){
+
+        console.error(
+            "Login check error:",
+            error.message
+        );
+
+    }
 
 }
 
 await checkLogin();
 
-logoutLink.addEventListener("click",async function(event){
+supabase.auth.onAuthStateChange(function(){
 
- event.preventDefault();
-
- if(!confirm("Are you sure you want to logout?")){
-  return;
- }
-
- const {error} = await supabase.auth.signOut();
-
- if(error){
-  alert("Logout failed: "+error.message);
-  return;
- }
-
- location.href="login.html";
+    checkLogin();
 
 });
+
+/* LOGOUT */
+
+logoutLink.addEventListener(
+    "click",
+    async function(event){
+
+        event.preventDefault();
+
+        const confirmLogout =
+        confirm("Are you sure you want to logout?");
+
+        if(!confirmLogout){
+            return;
+        }
+
+        const {error} =
+        await supabase.auth.signOut();
+
+        if(error){
+
+            alert(
+                "Logout failed: " + error.message
+            );
+
+            return;
+
+        }
+
+        location.href = "login.html";
+
+    }
+);
 
 /* LANGUAGE PREFERENCE */
 
 const languageSelect =
- document.getElementById("languageSelect");
+document.getElementById("languageSelect");
 
 languageSelect.value =
- localStorage.getItem("marketplaceLanguage") || "en";
+localStorage.getItem("marketplaceLanguage") || "en";
 
 languageSelect.addEventListener("change",function(){
 
- localStorage.setItem("marketplaceLanguage",this.value);
+    localStorage.setItem(
+        "marketplaceLanguage",
+        this.value
+    );
 
- alert("Language preference saved. Full website translation is not enabled yet.");
+    alert(
+        "Language preference saved. Full website translation is not enabled yet."
+    );
 
 });
 
-/* SAFE HTML */
+/* HTML SAFETY */
 
 function escapeHTML(value){
 
- return String(value ?? "").replace(/[&<>"']/g,function(char){
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        function(char){
 
-  return {
-   "&":"&amp;",
-   "<":"&lt;",
-   ">":"&gt;",
-   '"':"&quot;",
-   "'":"&#039;"
-  }[char];
+            return {
 
- });
+                "&":"&amp;",
+                "<":"&lt;",
+                ">":"&gt;",
+                '"':"&quot;",
+                "'":"&#039;"
+
+            }[char];
+
+        }
+    );
 
 }
 
-/* LOAD REAL APPROVED PRODUCTS */
+/* CONDITION LABELS */
+
+function getCondition(condition){
+
+    const labels = {
+
+        new:"Brand New",
+        brand_new:"Brand New",
+        used:"Second Hand",
+        like_new:"Like New",
+        excellent:"Excellent",
+        good:"Good",
+        fair:"Fair",
+        refurbished:"Refurbished",
+        damaged:"Damaged",
+        for_parts:"For Parts",
+        non_working:"Non Working",
+        open_box:"Open Box"
+
+    };
+
+    return labels[condition] ||
+    condition ||
+    "Not specified";
+
+}
+
+/* LOAD APPROVED PRODUCTS */
+
+let loadingProducts = false;
 
 async function loadFeaturedProducts(){
 
- const container =
-  document.getElementById("featuredProducts");
+    if(loadingProducts){
+        return;
+    }
 
- container.innerHTML =
-  '<div class="loading">Loading products...</div>';
+    loadingProducts = true;
 
- try{
+    const container =
+    document.getElementById("featuredProducts");
 
-  const {data:products,error} = await supabase
-   .from("products")
-   .select("id,name,description,price,condition,image_url,image_urls,category,status,created_at")
-   .eq("status","active")
-   .order("created_at",{ascending:false})
-   .limit(12);
+    container.innerHTML =
+    '<div class="loading">Loading products...</div>';
 
-  if(error){
-   throw error;
-  }
+    try{
 
-  if(!products || products.length===0){
+        const {data:products,error} = await supabase
 
-   container.innerHTML =
-    '<div class="empty-products">No approved products available right now.</div>';
+            .from("products")
 
-   return;
+            .select(
+                "id,name,description,price,condition,image_url,image_urls,category,status,created_at"
+            )
 
-  }
+            .eq("status","active")
 
-  container.innerHTML = "";
+            .order(
+                "created_at",
+                {ascending:false}
+            )
 
-  products.forEach(function(product){
+            .limit(12);
 
-   const card = document.createElement("div");
-   card.className = "product";
+        if(error){
+            throw error;
+        }
 
-   let image = "";
+        if(!products || products.length === 0){
 
-   if(product.image_urls && product.image_urls.length>0){
-    image = product.image_urls[0];
-   }else if(product.image_url){
-    image = product.image_url;
-   }
+            container.innerHTML =
+            '<div class="empty-products">No approved products available right now.</div>';
 
-   const imageHTML = image
-    ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">`
-    : `<span style="font-size:42px">📦</span>`;
+            return;
 
-   const conditionNames = {
-    new:"Brand New",
-    brand_new:"Brand New",
-    used:"Second Hand",
-    like_new:"Like New",
-    excellent:"Excellent",
-    good:"Good",
-    fair:"Fair",
-    refurbished:"Refurbished",
-    damaged:"Damaged",
-    for_parts:"For Parts",
-    non_working:"Non Working",
-    open_box:"Open Box"
-   };
+        }
 
-   const condition =
-    conditionNames[product.condition] ||
-    product.condition ||
-    "Not specified";
+        container.innerHTML = "";
 
-   const price =
-    Number(product.price).toLocaleString("en-IN");
+        products.forEach(function(product){
 
-   card.innerHTML = `
+            const card =
+            document.createElement("div");
 
-    <div class="product-image">
-     ${imageHTML}
-    </div>
+            card.className = "product";
 
-    <h3>${escapeHTML(product.name)}</h3>
+            /* PRODUCT IMAGE */
 
-    <p class="condition">
-     ${escapeHTML(condition)}
-    </p>
+            let image = "";
 
-    <p class="product-category">
-     ${escapeHTML(product.category || "Other")}
-    </p>
+            if(
+                Array.isArray(product.image_urls) &&
+                product.image_urls.length > 0
+            ){
 
-    <p class="price">₹${price}</p>
+                image = product.image_urls[0];
 
-    <a href="product-details.html?id=${encodeURIComponent(product.id)}">
-     View Product
-    </a>
+            }else if(product.image_url){
 
-   `;
+                image = product.image_url;
 
-   container.appendChild(card);
+            }
 
-  });
+            const imageHTML = image
 
- }catch(error){
+                ? `<img
+                    src="${escapeHTML(image)}"
+                    alt="${escapeHTML(product.name)}"
+                    loading="lazy">`
 
-  console.error("Product loading error:",error);
+                : `<span style="font-size:42px">📦</span>`;
 
-  container.innerHTML =
-   '<div class="empty-products">Products could not be loaded. Please refresh the page.</div>';
+            /* PRODUCT PRICE */
 
- }
+            const numericPrice =
+            Number(product.price);
+
+            const price =
+            Number.isFinite(numericPrice)
+            ? numericPrice.toLocaleString("en-IN")
+            : "Price unavailable";
+
+            /* PRODUCT CARD */
+
+            card.innerHTML = `
+
+                <div class="product-image">
+
+                    ${imageHTML}
+
+                </div>
+
+                <h3>
+                    ${escapeHTML(product.name)}
+                </h3>
+
+                <p class="condition">
+
+                    ${escapeHTML(
+                        getCondition(product.condition)
+                    )}
+
+                </p>
+
+                <p class="product-category">
+
+                    ${escapeHTML(
+                        product.category || "Other"
+                    )}
+
+                </p>
+
+                <p class="price">
+
+                    ₹${price}
+
+                </p>
+
+                <a href="product-details.html?id=${encodeURIComponent(product.id)}">
+
+                    View Product
+
+                </a>
+
+            `;
+
+            /* IMAGE ERROR */
+
+            const img =
+            card.querySelector("img");
+
+            if(img){
+
+                img.addEventListener("error",function(){
+
+                    this.style.display = "none";
+
+                    this.parentElement.innerHTML =
+                    '<span style="font-size:42px">📦</span>';
+
+                });
+
+            }
+
+            container.appendChild(card);
+
+        });
+
+    }catch(error){
+
+        console.error(
+            "Product loading error:",
+            error
+        );
+
+        container.innerHTML = `
+
+            <div class="empty-products">
+
+                Products could not be loaded.
+
+                Please refresh the page.
+
+            </div>
+
+        `;
+
+    }finally{
+
+        loadingProducts = false;
+
+    }
 
 }
 
+/* INITIAL PRODUCT LOAD */
+
 loadFeaturedProducts();
 
-/* AUTO REFRESH WHEN PRODUCT STATUS CHANGES */
+/* REALTIME PRODUCT UPDATES */
 
-supabase
- .channel("homepage-products")
- .on(
-  "postgres_changes",
-  {
-   event:"*",
-   schema:"public",
-   table:"products"
-  },
-  function(){
-   loadFeaturedProducts();
-  }
- )
- .subscribe();
+const productChannel = supabase
+
+    .channel("homepage-products-live")
+
+    .on(
+        "postgres_changes",
+        {
+            event:"*",
+            schema:"public",
+            table:"products"
+        },
+        function(){
+
+            loadFeaturedProducts();
+
+        }
+    )
+
+    .subscribe(function(status){
+
+        console.log(
+            "Product realtime status:",
+            status
+        );
+
+    });
+
+/* CLEANUP */
+
+window.addEventListener("beforeunload",function(){
+
+    supabase.removeChannel(productChannel);
+
+});
 
 </script>
 
