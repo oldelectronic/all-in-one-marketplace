@@ -50,6 +50,12 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 .stat{flex:1;min-width:90px;background:#f4f6fa;border-radius:8px;padding:12px;text-align:center}
 .stat strong{display:block;font-size:22px;color:#193b68}
 .stat span{font-size:12px;color:#667085}
+
+.product-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.edit-product{background:#216da5;padding:9px 15px;font-size:13px}
+.delete-product{background:#c62828;padding:9px 15px;font-size:13px}
+.cancel-edit{width:100%;margin-top:10px;background:#667085;display:none}
+
 @media(max-width:480px){
 .container{padding:14px}
 .card{padding:17px}
@@ -68,7 +74,6 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 
 <div class="container">
 
-<!-- MY PRODUCTS -->
 <div class="card">
 <h2>My Products</h2>
 <p class="note">View your uploaded products and approval status.</p>
@@ -100,9 +105,8 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 <div id="productsMessage" class="message" role="status"></div>
 </div>
 
-<!-- ADD PRODUCT -->
 <div class="card">
-<h2>Add New Product</h2>
+<h2 id="formHeading">Add New Product</h2>
 
 <form id="productForm">
 
@@ -198,7 +202,7 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 <input type="file" id="galleryInput" accept="image/*" multiple class="hidden-file">
 <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden-file">
 
-<p class="note">
+<p class="note" id="photoNote">
 Select up to 6 product photos. Photos will be converted to JPEG and compressed before upload.
 </p>
 
@@ -206,6 +210,7 @@ Select up to 6 product photos. Photos will be converted to JPEG and compressed b
 <div id="message" class="message" role="status" aria-live="polite"></div>
 
 <button type="submit" class="submit" id="submitButton">Submit Product</button>
+<button type="button" class="cancel-edit" id="cancelEditButton">Cancel Editing</button>
 
 </form>
 </div>
@@ -230,6 +235,7 @@ const SUPABASE_KEY =
 "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
 const STORAGE_BUCKET = "product-images";
+
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const form = document.getElementById("productForm");
@@ -240,15 +246,18 @@ const cameraButton = document.getElementById("cameraButton");
 const preview = document.getElementById("preview");
 const message = document.getElementById("message");
 const submitButton = document.getElementById("submitButton");
-
+const cancelEditButton = document.getElementById("cancelEditButton");
 const productsList = document.getElementById("productsList");
 const productsMessage = document.getElementById("productsMessage");
 const refreshButton = document.getElementById("refreshButton");
-
 const categorySelect = document.getElementById("productCategory");
 const subcategorySelect = document.getElementById("productSubcategory");
 
 let selectedFiles = [];
+let editingProductId = null;
+let editingProductImages = [];
+let photoProcessing = false;
+let submitting = false;
 
 const MAX_FILES = 6;
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -276,8 +285,15 @@ function showProductsMessage(text, type) {
     productsMessage.className = "message " + type;
 }
 
+function updatePhotoButtons() {
+    const disabled = photoProcessing || submitting;
+    galleryButton.disabled = disabled;
+    cameraButton.disabled = disabled;
+}
+
 categorySelect.addEventListener("change", function() {
     const category = this.value;
+
     subcategorySelect.innerHTML =
         '<option value="">Select Subcategory</option>';
 
@@ -311,11 +327,11 @@ function loadImage(file) {
     });
 }
 
-/* Convert images to JPEG and compress them */
+/* IMAGE COMPRESSION */
+
 async function compressImage(file) {
 
     const img = await loadImage(file);
-
     const canvas = document.createElement("canvas");
 
     let width = img.naturalWidth;
@@ -364,72 +380,121 @@ async function compressImage(file) {
             quality -= 0.10;
         }
 
-        width = Math.round(width * 0.75);
-        height = Math.round(height * 0.75);
+        width = Math.max(1, Math.round(width * 0.75));
+        height = Math.max(1, Math.round(height * 0.75));
     }
 
     throw new Error("Could not compress this photo below 5 MB.");
 }
 
+/* ADD PHOTOS */
+
 async function addPhotos(files) {
+
+    if (photoProcessing || submitting) return;
+
+    photoProcessing = true;
+    submitButton.disabled = true;
+    updatePhotoButtons();
 
     const incoming = Array.from(files);
     const rejected = [];
 
-    for (const originalFile of incoming) {
+    try {
 
-        if (!originalFile.type || !originalFile.type.startsWith("image/")) {
-            rejected.push(originalFile.name + ": Not an image.");
-            continue;
+        for (const originalFile of incoming) {
+
+            if (!originalFile.type ||
+                !originalFile.type.startsWith("image/")) {
+
+                rejected.push(originalFile.name + ": Not an image.");
+                continue;
+            }
+
+            const existingCount =
+                editingProductId && selectedFiles.length === 0
+                    ? editingProductImages.length
+                    : selectedFiles.length;
+
+            if (existingCount >= MAX_FILES) {
+                rejected.push("Maximum 6 photos are allowed.");
+                break;
+            }
+
+            try {
+
+                showMessage(
+                    "Preparing photo: " + originalFile.name,
+                    "info"
+                );
+
+                const file = await compressImage(originalFile);
+
+                selectedFiles.push(file);
+                showPreview();
+
+            } catch (error) {
+
+                rejected.push(
+                    originalFile.name + ": " + error.message
+                );
+            }
         }
 
-        if (selectedFiles.length >= MAX_FILES) {
-            rejected.push("Maximum 6 photos are allowed.");
-            break;
+        if (rejected.length) {
+            showMessage(rejected.join(" | "), "error");
+        } else if (selectedFiles.length) {
+            showMessage(
+                selectedFiles.length + " new photo(s) ready for upload.",
+                "success"
+            );
         }
 
-        try {
-            showMessage("Preparing photo: " + originalFile.name, "info");
+    } finally {
 
-            const file = await compressImage(originalFile);
-
-            selectedFiles.push(file);
-            showPreview();
-
-        } catch (error) {
-            rejected.push(originalFile.name + ": " + error.message);
-        }
-    }
-
-    if (rejected.length) {
-        showMessage(rejected.join(" | "), "error");
-    } else if (selectedFiles.length) {
-        showMessage(
-            selectedFiles.length + " photo(s) ready for upload.",
-            "success"
-        );
+        photoProcessing = false;
+        submitButton.disabled = false;
+        updatePhotoButtons();
     }
 }
 
 galleryInput.addEventListener("change", function() {
+
     if (this.files && this.files.length) {
         addPhotos(this.files);
     }
+
     this.value = "";
 });
 
 cameraInput.addEventListener("change", function() {
+
     if (this.files && this.files.length) {
         addPhotos(this.files);
     } else {
         showMessage("No camera photo was selected.", "error");
     }
+
     this.value = "";
 });
+
+/* PHOTO PREVIEW */
 
 function showPreview() {
 
     preview.innerHTML = "";
+
+    if (editingProductId && selectedFiles.length === 0) {
+
+        const note = document.createElement("p");
+        note.className = "note";
+        note.textContent =
+            editingProductImages.length +
+            " existing photo(s) will be kept unless you select new photos.";
+
+        preview.appendChild(note);
+        return;
+    }
 
     selectedFiles.forEach((file, index) => {
 
@@ -443,6 +508,7 @@ function showPreview() {
         img.alt = "Product photo " + (index + 1);
 
         img.onload = () => URL.revokeObjectURL(url);
+        img.onerror = () => URL.revokeObjectURL(url);
 
         const remove = document.createElement("button");
         remove.type = "button";
@@ -450,8 +516,10 @@ function showPreview() {
         remove.textContent = "X";
 
         remove.onclick = () => {
+
             selectedFiles.splice(index, 1);
             showPreview();
+
             showMessage("Photo removed.", "info");
         };
 
@@ -461,57 +529,108 @@ function showPreview() {
     });
 }
 
-/* Upload photos */
+/* UPLOAD PHOTOS */
+
 async function uploadPhotos(userId) {
 
     const urls = [];
     const paths = [];
 
-    for (const file of selectedFiles) {
+    try {
 
-        if (file.size > MAX_FILE_SIZE) {
-            throw new Error("A photo is still larger than 5 MB.");
+        for (const file of selectedFiles) {
+
+            if (file.size > MAX_FILE_SIZE) {
+                throw new Error("A photo is still larger than 5 MB.");
+            }
+
+            const filePath =
+                userId + "/" + crypto.randomUUID() + ".jpg";
+
+            const { data, error } = await supabase.storage
+                .from(STORAGE_BUCKET)
+                .upload(filePath, file, {
+                    cacheControl: "3600",
+                    upsert: false,
+                    contentType: "image/jpeg"
+                });
+
+            if (error) {
+                throw new Error("Photo upload failed: " + error.message);
+            }
+
+            paths.push(data.path);
+
+            const { data: publicData } = supabase.storage
+                .from(STORAGE_BUCKET)
+                .getPublicUrl(data.path);
+
+            urls.push(publicData.publicUrl);
         }
 
-        const filePath =
-            userId + "/" + crypto.randomUUID() + ".jpg";
+        return { urls, paths };
 
-        const { data, error } = await supabase.storage
-            .from(STORAGE_BUCKET)
-            .upload(filePath, file, {
-                cacheControl: "3600",
-                upsert: false,
-                contentType: "image/jpeg"
-            });
+    } catch (error) {
 
-        if (error) {
-            throw new Error("Photo upload failed: " + error.message);
+        if (paths.length) {
+            await deleteUploadedPhotos(paths);
         }
 
-        paths.push(data.path);
-
-        const { data: publicData } = supabase.storage
-            .from(STORAGE_BUCKET)
-            .getPublicUrl(data.path);
-
-        urls.push(publicData.publicUrl);
+        throw error;
     }
-
-    return { urls, paths };
 }
 
 async function deleteUploadedPhotos(paths) {
 
-    if (!paths.length) return;
+    if (!paths || !paths.length) return;
 
     const { error } = await supabase.storage
         .from(STORAGE_BUCKET)
         .remove(paths);
 
-    if (error) console.error("Photo cleanup failed:", error);
+    if (error) {
+        console.error("Photo cleanup failed:", error);
+    }
 }
 
-/* MY PRODUCTS DASHBOARD */
+/* EXTRACT OWN STORAGE IMAGE PATHS */
+
+function getOwnStoragePaths(imageUrls, userId) {
+
+    const paths = [];
+
+    const prefix =
+        SUPABASE_URL +
+        "/storage/v1/object/public/" +
+        STORAGE_BUCKET +
+        "/";
+
+    for (const imageUrl of imageUrls || []) {
+
+        if (typeof imageUrl !== "string") continue;
+
+        if (!imageUrl.startsWith(prefix)) continue;
+
+        try {
+
+            const path = decodeURIComponent(
+                imageUrl.substring(prefix.length).split("?")[0]
+            );
+
+            if (path.startsWith(userId + "/")) {
+                paths.push(path);
+            }
+
+        } catch (error) {
+            console.error("Could not read image path:", error);
+        }
+    }
+
+    return [...new Set(paths)];
+}
+
+/* PRODUCT STATUS */
+
 function getStatusInfo(status) {
 
     if (status === "active") {
@@ -534,6 +653,8 @@ function getStatusInfo(status) {
     };
 }
 
+/* LOAD MY PRODUCTS */
+
 async function loadMyProducts() {
 
     refreshButton.disabled = true;
@@ -548,8 +669,14 @@ async function loadMyProducts() {
             await supabase.auth.getUser();
 
         if (userError || !userData.user) {
+
             productsList.innerHTML =
                 '<div class="empty">Please login to view your products.</div>';
+
+            document.getElementById("totalCount").textContent = "0";
+            document.getElementById("pendingCount").textContent = "0";
+            document.getElementById("approvedCount").textContent = "0";
+            document.getElementById("rejectedCount").textContent = "0";
 
             showProductsMessage("Please login first.", "error");
             return;
@@ -561,26 +688,41 @@ async function loadMyProducts() {
             .eq("seller_id", userData.user.id)
             .order("created_at", { ascending: false });
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         const allProducts = products || [];
 
-        const pending = allProducts.filter(p => !p.status || p.status === "pending").length;
-        const approved = allProducts.filter(p => p.status === "active").length;
-        const rejected = allProducts.filter(p => p.status === "rejected").length;
+        const pending = allProducts.filter(
+            p => !p.status || p.status === "pending"
+        ).length;
 
-        document.getElementById("totalCount").textContent = allProducts.length;
-        document.getElementById("pendingCount").textContent = pending;
-        document.getElementById("approvedCount").textContent = approved;
-        document.getElementById("rejectedCount").textContent = rejected;
+        const approved = allProducts.filter(
+            p => p.status === "active"
+        ).length;
+
+        const rejected = allProducts.filter(
+            p => p.status === "rejected"
+        ).length;
+
+        document.getElementById("totalCount").textContent =
+            allProducts.length;
+
+        document.getElementById("pendingCount").textContent =
+            pending;
+
+        document.getElementById("approvedCount").textContent =
+            approved;
+
+        document.getElementById("rejectedCount").textContent =
+            rejected;
 
         productsList.innerHTML = "";
 
         if (allProducts.length === 0) {
+
             productsList.innerHTML =
                 '<div class="empty">You have not uploaded any products yet.</div>';
+
             return;
         }
 
@@ -592,7 +734,8 @@ async function loadMyProducts() {
             const img = document.createElement("img");
 
             const imageUrl =
-                Array.isArray(product.image_urls) && product.image_urls.length
+                Array.isArray(product.image_urls) &&
+                product.image_urls.length
                     ? product.image_urls[0]
                     : product.image_url;
 
@@ -607,14 +750,19 @@ async function loadMyProducts() {
             info.className = "product-info";
 
             const title = document.createElement("h3");
-            title.textContent = product.name || "Untitled Product";
+            title.textContent =
+                product.name || "Untitled Product";
 
             const price = document.createElement("p");
-            price.textContent = "Price: ₹" + Number(product.price || 0).toLocaleString("en-IN");
+            price.textContent =
+                "Price: ₹" +
+                Number(product.price || 0).toLocaleString("en-IN");
 
             const date = document.createElement("p");
+
             date.textContent = product.created_at
-                ? "Uploaded: " + new Date(product.created_at).toLocaleDateString("en-IN")
+                ? "Uploaded: " +
+                    new Date(product.created_at).toLocaleDateString("en-IN")
                 : "Upload date unavailable";
 
             const status = getStatusInfo(product.status);
@@ -623,10 +771,40 @@ async function loadMyProducts() {
             badge.className = "status " + status.className;
             badge.textContent = status.label;
 
+            const actions = document.createElement("div");
+            actions.className = "product-actions";
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "edit-product";
+            editButton.textContent = "Edit";
+
+            if (product.status === "active" ||
+                product.status === "rejected") {
+
+                editButton.disabled = true;
+                editButton.title =
+                    "Only pending products can be edited.";
+            } else {
+
+                editButton.onclick = () => editProduct(product);
+            }
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete-product";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.onclick = () => deleteProduct(product);
+
+            actions.appendChild(editButton);
+            actions.appendChild(deleteButton);
+
             info.appendChild(title);
             info.appendChild(price);
             info.appendChild(date);
             info.appendChild(badge);
+            info.appendChild(actions);
 
             item.appendChild(img);
             item.appendChild(info);
@@ -634,7 +812,10 @@ async function loadMyProducts() {
             productsList.appendChild(item);
         });
 
-        showProductsMessage("Your product list is up to date.", "success");
+        showProductsMessage(
+            "Your product list is up to date.",
+            "success"
+        );
 
     } catch (error) {
 
@@ -657,40 +838,279 @@ async function loadMyProducts() {
 
 refreshButton.addEventListener("click", loadMyProducts);
 
-/* SUBMIT PRODUCT */
+/* EDIT PRODUCT */
+
+function editProduct(product) {
+
+    if (product.status === "active" ||
+        product.status === "rejected") {
+
+        showProductsMessage(
+            "Only pending products can currently be edited.",
+            "error"
+        );
+
+        return;
+    }
+
+    editingProductId = product.id;
+
+    editingProductImages =
+        Array.isArray(product.image_urls) &&
+        product.image_urls.length
+            ? [...product.image_urls]
+            : (product.image_url ? [product.image_url] : []);
+
+    document.getElementById("productName").value =
+        product.name || "";
+
+    document.getElementById("productPrice").value =
+        product.price || "";
+
+    categorySelect.value = product.category || "";
+
+    categorySelect.dispatchEvent(
+        new Event("change")
+    );
+
+    subcategorySelect.value =
+        product.subcategory || "";
+
+    document.getElementById("productBrand").value =
+        product.brand || "";
+
+    document.getElementById("productModel").value =
+        product.model || "";
+
+    document.getElementById("productType").value =
+        product.product_type || "";
+
+    document.getElementById("productCondition").value =
+        product.condition || "";
+
+    document.getElementById("warrantyStatus").value =
+        product.warranty_status || "";
+
+    document.getElementById("billAvailable").value =
+        String(product.bill_available === true);
+
+    document.getElementById("accessoriesAvailable").value =
+        String(product.accessories_available === true);
+
+    document.getElementById("productDescription").value =
+        product.description || "";
+
+    selectedFiles = [];
+
+    showPreview();
+
+    document.getElementById("formHeading").textContent =
+        "Edit Product";
+
+    submitButton.textContent = "Update Product";
+
+    cancelEditButton.style.display = "block";
+
+    document.getElementById("photoNote").textContent =
+        "Existing photos will be kept if you do not select new photos. Selecting new photos replaces the existing photos.";
+
+    showMessage(
+        "Editing: " + product.name,
+        "info"
+    );
+
+    form.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+/* CANCEL EDIT */
+
+function cancelEdit() {
+
+    editingProductId = null;
+    editingProductImages = [];
+    selectedFiles = [];
+
+    form.reset();
+
+    preview.innerHTML = "";
+
+    subcategorySelect.innerHTML =
+        '<option value="">Select Subcategory</option>';
+
+    document.getElementById("formHeading").textContent =
+        "Add New Product";
+
+    document.getElementById("photoNote").textContent =
+        "Select up to 6 product photos. Photos will be converted to JPEG and compressed before upload.";
+
+    submitButton.textContent = "Submit Product";
+
+    cancelEditButton.style.display = "none";
+
+    galleryInput.value = "";
+    cameraInput.value = "";
+
+    showMessage("Editing cancelled.", "info");
+}
+
+cancelEditButton.addEventListener("click", cancelEdit);
+
+/* DELETE PRODUCT */
+
+async function deleteProduct(product) {
+
+    const confirmed = confirm(
+        'Are you sure you want to delete "' +
+        product.name +
+        '"? This action cannot be undone.'
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        showProductsMessage("Deleting product...", "info");
+
+        const { data: userData, error: userError } =
+            await supabase.auth.getUser();
+
+        if (userError || !userData.user) {
+            throw new Error("Please login first.");
+        }
+
+        const userId = userData.user.id;
+
+        const imageUrls =
+            Array.isArray(product.image_urls) &&
+            product.image_urls.length
+                ? product.image_urls
+                : (product.image_url ? [product.image_url] : []);
+
+        const storagePaths =
+            getOwnStoragePaths(imageUrls, userId);
+
+        const { data: deletedRows, error } = await supabase
+            .from("products")
+            .delete()
+            .eq("id", product.id)
+            .eq("seller_id", userId)
+            .select("id");
+
+        if (error) throw error;
+
+        if (!deletedRows || deletedRows.length === 0) {
+            throw new Error(
+                "Product was not deleted. Please refresh and try again."
+            );
+        }
+
+        if (storagePaths.length) {
+            await deleteUploadedPhotos(storagePaths);
+        }
+
+        if (editingProductId === product.id) {
+            cancelEdit();
+        }
+
+        showProductsMessage(
+            "Product deleted successfully.",
+            "success"
+        );
+
+        await loadMyProducts();
+
+    } catch (error) {
+
+        console.error("Delete Product Error:", error);
+
+        showProductsMessage(
+            error.message || "Could not delete product.",
+            "error"
+        );
+    }
+}
+
+/* SUBMIT / UPDATE PRODUCT */
+
 form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    if (selectedFiles.length === 0) {
-        showMessage("Please add at least one product photo.", "error");
+    if (submitting) return;
+
+    if (photoProcessing) {
+        showMessage(
+            "Please wait until photo processing finishes.",
+            "info"
+        );
         return;
     }
 
-    const name = document.getElementById("productName").value.trim();
-    const price = Number(document.getElementById("productPrice").value);
+    if (!editingProductId && selectedFiles.length === 0) {
+        showMessage(
+            "Please add at least one product photo.",
+            "error"
+        );
+        return;
+    }
+
+    const name =
+        document.getElementById("productName").value.trim();
+
+    const price =
+        Number(document.getElementById("productPrice").value);
+
     const category = categorySelect.value;
     const subcategory = subcategorySelect.value;
-    const brand = document.getElementById("productBrand").value.trim();
-    const model = document.getElementById("productModel").value.trim();
-    const productType = document.getElementById("productType").value;
-    const condition = document.getElementById("productCondition").value;
-    const warranty = document.getElementById("warrantyStatus").value;
-    const bill = document.getElementById("billAvailable").value === "true";
-    const accessories = document.getElementById("accessoriesAvailable").value === "true";
-    const description = document.getElementById("productDescription").value.trim();
 
-    if (!name || !Number.isFinite(price) || price <= 0 ||
-        !category || !condition) {
+    const brand =
+        document.getElementById("productBrand").value.trim();
 
-        showMessage("Please enter valid product information.", "error");
+    const model =
+        document.getElementById("productModel").value.trim();
+
+    const productType =
+        document.getElementById("productType").value;
+
+    const condition =
+        document.getElementById("productCondition").value;
+
+    const warranty =
+        document.getElementById("warrantyStatus").value;
+
+    const bill =
+        document.getElementById("billAvailable").value === "true";
+
+    const accessories =
+        document.getElementById("accessoriesAvailable").value === "true";
+
+    const description =
+        document.getElementById("productDescription").value.trim();
+
+    if (!name ||
+        !Number.isFinite(price) ||
+        price <= 0 ||
+        !category ||
+        !condition) {
+
+        showMessage(
+            "Please enter valid product information.",
+            "error"
+        );
+
         return;
     }
 
+    submitting = true;
+
     submitButton.disabled = true;
-    submitButton.textContent = "Submitting...";
-    galleryButton.disabled = true;
-    cameraButton.disabled = true;
+    submitButton.textContent =
+        editingProductId ? "Updating..." : "Submitting...";
+
+    updatePhotoButtons();
 
     let uploadedPaths = [];
 
@@ -703,7 +1123,10 @@ form.addEventListener("submit", async function(event) {
 
         if (userError || !userData.user) {
 
-            showMessage("Please login before submitting a product.", "error");
+            showMessage(
+                "Please login before submitting a product.",
+                "error"
+            );
 
             setTimeout(() => {
                 window.location.href = "login.html";
@@ -712,51 +1135,116 @@ form.addEventListener("submit", async function(event) {
             return;
         }
 
-        showMessage("Uploading compressed photos...", "info");
+        let finalImages = editingProductImages;
 
-        const uploadResult = await uploadPhotos(userData.user.id);
-        uploadedPaths = uploadResult.paths;
+        if (selectedFiles.length > 0) {
 
-        showMessage("Saving product information...", "info");
+            showMessage(
+                "Uploading compressed photos...",
+                "info"
+            );
 
-        const { error: insertError } = await supabase
-            .from("products")
-            .insert({
-                seller_id: userData.user.id,
-                name,
-                price,
-                category,
-                subcategory: subcategory || null,
-                brand: brand || null,
-                model: model || null,
-                product_type: productType || null,
-                condition,
-                warranty_status: warranty || null,
-                bill_available: bill,
-                accessories_available: accessories,
-                description,
-                image_url: uploadResult.urls[0],
-                image_urls: uploadResult.urls,
-                status: "pending"
-            });
+            const uploadResult =
+                await uploadPhotos(userData.user.id);
 
-        if (insertError) {
+            finalImages = uploadResult.urls;
+            uploadedPaths = uploadResult.paths;
+        }
+
+        if (!finalImages.length) {
+            throw new Error(
+                "Please add at least one product photo."
+            );
+        }
+
+        showMessage(
+            "Saving product information...",
+            "info"
+        );
+
+        const productData = {
+            name,
+            price,
+            category,
+            subcategory: subcategory || null,
+            brand: brand || null,
+            model: model || null,
+            product_type: productType || null,
+            condition,
+            warranty_status: warranty || null,
+            bill_available: bill,
+            accessories_available: accessories,
+            description,
+            image_url: finalImages[0],
+            image_urls: finalImages
+        };
+
+        let saveError = null;
+
+        if (editingProductId) {
+
+            const { error } = await supabase
+                .from("products")
+                .update(productData)
+                .eq("id", editingProductId)
+                .eq("seller_id", userData.user.id)
+                .eq("status", "pending");
+
+            saveError = error;
+
+        } else {
+
+            const { error } = await supabase
+                .from("products")
+                .insert({
+                    ...productData,
+                    seller_id: userData.user.id,
+                    status: "pending"
+                });
+
+            saveError = error;
+        }
+
+        if (saveError) {
 
             await deleteUploadedPhotos(uploadedPaths);
             uploadedPaths = [];
 
-            throw new Error("Product save failed: " + insertError.message);
+            throw new Error(
+                "Product save failed: " + saveError.message
+            );
         }
 
-        form.reset();
+        const wasEditing = Boolean(editingProductId);
+
+        editingProductId = null;
+        editingProductImages = [];
         selectedFiles = [];
+
+        form.reset();
+
         preview.innerHTML = "";
 
         subcategorySelect.innerHTML =
             '<option value="">Select Subcategory</option>';
 
+        document.getElementById("formHeading").textContent =
+            "Add New Product";
+
+        document.getElementById("photoNote").textContent =
+            "Select up to 6 product photos. Photos will be converted to JPEG and compressed before upload.";
+
+        submitButton.textContent = "Submit Product";
+
+        cancelEditButton.style.display = "none";
+
+        galleryInput.value = "";
+        cameraInput.value = "";
+
         showMessage(
-            "Your product has been submitted successfully! It is waiting for Admin approval.",
+            wasEditing
+                ? "Product updated successfully!"
+                : "Your product has been submitted successfully! It is waiting for Admin approval.",
             "success"
         );
 
@@ -773,14 +1261,19 @@ form.addEventListener("submit", async function(event) {
 
     } finally {
 
+        submitting = false;
+
         submitButton.disabled = false;
-        submitButton.textContent = "Submit Product";
-        galleryButton.disabled = false;
-        cameraButton.disabled = false;
+
+        submitButton.textContent =
+            editingProductId ? "Update Product" : "Submit Product";
+
+        updatePhotoButtons();
     }
 });
 
-/* Load products when page opens */
+/* LOAD PRODUCTS WHEN PAGE OPENS */
+
 loadMyProducts();
 
 </script>
