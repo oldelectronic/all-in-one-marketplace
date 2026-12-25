@@ -7,7 +7,7 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#202b3c;padding-bottom:85px}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#202b3c;padding-bottom:90px}
 
 header{
 background:#193b68;
@@ -32,6 +32,7 @@ color:white;
 font-size:27px;
 padding:5px 10px;
 border:1px solid #ffffff55;
+border-radius:6px;
 }
 
 .menu-panel{
@@ -39,7 +40,6 @@ display:none;
 position:absolute;
 top:70px;
 right:10px;
-left:auto;
 width:230px;
 background:white;
 z-index:2000;
@@ -86,9 +86,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .error{display:block;background:#fdeaea;color:#a32121}
 .info{display:block;background:#eaf2fb;color:#193b68}
 
-nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;padding:17px 5px;background:white;border-top:1px solid #ddd;z-index:1000}
-nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
-
 .product-item{border:1px solid #e1e5eb;border-radius:10px;padding:12px;margin-top:14px;display:flex;gap:12px;align-items:center}
 .product-item img{width:90px;height:90px;object-fit:cover;border-radius:8px;background:#eee;flex-shrink:0}
 .product-info{min-width:0;flex:1}
@@ -112,11 +109,62 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 .stat strong{display:block;font-size:22px;color:#193b68}
 .stat span{font-size:12px;color:#667085}
 
+/* PROFESSIONAL BOTTOM NAVIGATION */
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:68px;
+background:#fff;
+border-top:1px solid #e5eaf2;
+display:flex;
+justify-content:space-around;
+align-items:center;
+padding:5px 2px;
+z-index:1000;
+box-shadow:0 -3px 12px rgba(16,42,86,.06);
+}
+
+.bottom-nav a{
+flex:1;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:4px;
+color:#667085;
+text-decoration:none;
+font-size:11px;
+font-weight:600;
+}
+
+.bottom-nav a svg{
+width:22px;
+height:22px;
+stroke:currentColor;
+fill:none;
+stroke-width:1.8;
+stroke-linecap:round;
+stroke-linejoin:round;
+}
+
+.bottom-nav a.active{
+color:#b58b35;
+}
+
 @media(max-width:480px){
 .container{padding:14px}
 .card{padding:17px}
 .product-item{align-items:flex-start}
 .product-item img{width:75px;height:75px}
+.bottom-nav a{font-size:10px}
+}
+
+@media(max-width:360px){
+.bottom-nav a svg{width:20px;height:20px}
 }
 </style>
 </head>
@@ -276,12 +324,56 @@ nav a{color:#193b68;text-decoration:none;font-weight:bold;font-size:13px}
 </div>
 </div>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="products.html">Products</a>
-<a href="seller.html">Seller</a>
-<a href="cart.html">Cart</a>
-<a href="profile.html">Profile</a>
+<!-- STANDARD BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+<a href="index.html">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 10.5L12 3l9 7.5"></path>
+<path d="M5.5 9.5V21h13V9.5"></path>
+<path d="M9 21v-7h6v7"></path>
+</svg>
+<span>Home</span>
+</a>
+
+<a href="products.html">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="3" width="7" height="7" rx="1"></rect>
+<rect x="14" y="3" width="7" height="7" rx="1"></rect>
+<rect x="3" y="14" width="7" height="7" rx="1"></rect>
+<rect x="14" y="14" width="7" height="7" rx="1"></rect>
+</svg>
+<span>Products</span>
+</a>
+
+<a href="seller.html" class="active">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 10l2-6h14l2 6"></path>
+<path d="M4 10v10h16V10"></path>
+<path d="M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"></path>
+<path d="M9 20v-6h6v6"></path>
+</svg>
+<span>Seller</span>
+</a>
+
+<a href="cart.html">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 3h2l2.2 12.2a2 2 0 002 1.6h9.5a2 2 0 002-1.6L22 8H6"></path>
+<circle cx="10" cy="20" r="1"></circle>
+<circle cx="18" cy="20" r="1"></circle>
+</svg>
+<span>Cart</span>
+</a>
+
+<a href="settings.html">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="3"></circle>
+<path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.1h-2.6v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6v-2.6h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1L9 6.6l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.1h2.6v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.1V14h-.1a1.7 1.7 0 00-1.5 1z"></path>
+</svg>
+<span>Settings</span>
+</a>
+
 </nav>
 
 <script type="module">
@@ -318,7 +410,8 @@ const subcategories={
 "Other":["Other Products","Collectibles","Musical Instruments","Toys"]
 };
 
-/* Right-side Hamburger Menu */
+/* HAMBURGER MENU */
+
 $("menuButton").addEventListener("click",()=>{
 $("menuPanel").classList.toggle("open");
 $("menuOverlay").classList.toggle("open");
@@ -331,6 +424,8 @@ $("menuPanel").classList.remove("open");
 $("menuOverlay").classList.remove("open");
 }
 
+/* MESSAGES */
+
 function showMessage(text,type){
 $("message").textContent=text;
 $("message").className="message "+type;
@@ -340,6 +435,8 @@ function showProductsMessage(text,type){
 $("productsMessage").textContent=text;
 $("productsMessage").className="message "+type;
 }
+
+/* FORM */
 
 function openForm(mode){
 form.style.display="block";
@@ -394,6 +491,8 @@ option.textContent=item;
 select.appendChild(option);
 });
 });
+
+/* PHOTO SELECTION */
 
 $("galleryButton").onclick=()=>$("galleryInput").click();
 $("cameraButton").onclick=()=>$("cameraInput").click();
@@ -500,6 +599,8 @@ if(this.files.length)addPhotos(this.files);
 this.value="";
 };
 
+/* PHOTO PREVIEW */
+
 function showPreview(){
 const area=$("preview");
 area.innerHTML="";
@@ -551,6 +652,8 @@ box.append(img,remove);
 area.appendChild(box);
 });
 }
+
+/* UPLOAD PHOTOS */
 
 async function uploadPhotos(userId){
 const urls=[];
@@ -608,6 +711,8 @@ if(error)console.error("Photo deletion:",error);
 }
 }
 
+/* PRODUCT STATUS */
+
 function getStatusInfo(status){
 if(status==="active")return {label:"Approved",cls:"status-active"};
 if(status==="rejected")return {label:"Rejected",cls:"status-rejected"};
@@ -615,6 +720,8 @@ if(status==="sold")return {label:"Sold",cls:"status-sold"};
 
 return {label:"Pending Approval",cls:"status-pending"};
 }
+
+/* LOAD SELLER PRODUCTS */
 
 async function loadMyProducts(){
 $("refreshButton").disabled=true;
@@ -727,6 +834,8 @@ $("refreshButton").textContent="Refresh Products";
 
 $("refreshButton").onclick=loadMyProducts;
 
+/* EDIT PRODUCT */
+
 function editProduct(product){
 if(product.status&&product.status!=="pending"){
 showProductsMessage("Only pending products can currently be edited.","error");
@@ -768,6 +877,8 @@ $("cancelEditButton").textContent="Cancel Editing";
 showMessage("Edit product details and manage its photos.","info");
 }
 
+/* DELETE PRODUCT */
+
 async function deleteProduct(product){
 if(!confirm('Are you sure you want to delete "'+product.name+'"?'))return;
 
@@ -808,6 +919,8 @@ await loadMyProducts();
 showProductsMessage(error.message||"Could not delete product.","error");
 }
 }
+
+/* SUBMIT AND UPDATE PRODUCT */
 
 form.addEventListener("submit",async event=>{
 event.preventDefault();
