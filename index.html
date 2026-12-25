@@ -23,6 +23,7 @@ header {
     background: #102a56;
     color: white;
     padding: 20px 5%;
+    position: relative;
 }
 
 .header-top {
@@ -39,6 +40,7 @@ header {
 }
 
 .header-links {
+    padding-right: 55px;
     display: flex;
     align-items: center;
     gap: 18px;
@@ -57,8 +59,10 @@ header {
 /* Hamburger Menu - Top Right Corner */
 
 .settings-wrapper {
-    position: relative;
-    margin-left: auto;
+    position: absolute;
+    top: 20px;
+    right: 5%;
+    z-index: 2001;
 }
 
 .settings-button {
