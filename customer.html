@@ -339,8 +339,14 @@ async function loadProfile(){
 
  currentUser = authData.user;
 
- document.getElementById("profileEmail").textContent =
-  currentUser.email || "";
+ document.getElementById("profileEmail").style.display = "none";
+
+const username =
+  currentUser.user_metadata?.full_name ||
+  currentUser.user_metadata?.username ||
+  "Customer";
+
+document.getElementById("profileName").textContent = username;
 
  const { data: profile, error } = await supabase
   .from("profiles")
