@@ -85,6 +85,48 @@ nav a{
  color:#667085;
  line-height:1.5;
 }
+.profile-box{
+ text-align:center;
+}
+.cover-preview{
+ width:100%;
+ height:150px;
+ object-fit:cover;
+ border-radius:10px;
+ background:#e5eaf1;
+ display:block;
+ margin-bottom:15px;
+}
+.avatar-preview{
+ width:110px;
+ height:110px;
+ border-radius:50%;
+ object-fit:cover;
+ background:#e5eaf1;
+ border:4px solid white;
+ margin:0 auto 15px;
+ display:block;
+}
+.upload-label{
+ display:block;
+ margin:15px 0 8px;
+ font-weight:bold;
+ color:#193b68;
+ text-align:left;
+}
+.file-input{
+ width:100%;
+ padding:12px;
+ border:1px solid #ccd3dd;
+ border-radius:8px;
+ background:#fff;
+}
+#profileStatus{
+ font-size:14px;
+ color:#193b68;
+ line-height:1.5;
+ margin-top:12px;
+}
 @media(max-width:450px){
  .grid{grid-template-columns:1fr 1fr}
 }
@@ -99,6 +141,49 @@ nav a{
 </header>
 
 <div class="container">
+
+ <section class="card profile-box">
+  <h2>My Profile</h2>
+
+  <img
+   id="coverPreview"
+   class="cover-preview"
+   alt="Cover Photo"
+  >
+
+  <img
+   id="profilePreview"
+   class="avatar-preview"
+   alt="Profile Picture"
+  >
+
+  <p id="profileName">Loading profile...</p>
+  <p id="profileEmail"></p>
+
+  <label class="upload-label" for="profileFile">
+   Upload Profile Picture
+  </label>
+  <input
+   type="file"
+   id="profileFile"
+   class="file-input"
+   accept="image/jpeg,image/png,image/webp"
+  >
+
+  <br><br>
+
+  <label class="upload-label" for="coverFile">
+   Upload Cover Photo
+  </label>
+  <input
+   type="file"
+   id="coverFile"
+   class="file-input"
+   accept="image/jpeg,image/png,image/webp"
+  >
+
+  <p id="profileStatus">Connecting to your account...</p>
+ </section>
 
  <section class="welcome">
   <h2>Welcome to Your Account</h2>
@@ -158,9 +243,7 @@ nav a{
  </section>
 
  <p class="note">
-  Note: This is currently a demo dashboard. Real accounts,
-  order history, wishlist, cart and order tracking will be
-  connected after backend development.
+  Note: Order history, wishlist and order tracking are currently demo features.
  </p>
 
 </div>
@@ -182,6 +265,241 @@ function searchProducts(){
   alert("Please enter a product name.");
  }
 }
+</script>
+
+<script type="module">
+
+import { createClient } from
+ "https://esm.sh/@supabase/supabase-js@2";
+
+/*
+  IMPORTANT:
+  Replace these two placeholder values with the
+  same Project URL and Publishable Key used in login.html.
+*/
+
+const SUPABASE_URL = "https://idbhxadgsqcjhiiuduli.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+
+const supabase = createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+const profilePreview =
+ document.getElementById("profilePreview");
+
+const coverPreview =
+ document.getElementById("coverPreview");
+
+const profileStatus =
+ document.getElementById("profileStatus");
+
+let currentUser = null;
+
+function showStatus(message){
+ profileStatus.textContent = message;
+}
+
+async function displayStoredImage(path, element){
+
+ if(!path){
+  element.removeAttribute("src");
+  return;
+ }
+
+ const { data, error } = await supabase.storage
+  .from("profile-pictures")
+  .createSignedUrl(path, 3600);
+
+ if(error){
+  console.error(error);
+  element.removeAttribute("src");
+  return;
+ }
+
+ element.src = data.signedUrl;
+}
+
+async function loadProfile(){
+
+ showStatus("Loading your profile...");
+
+ const { data: authData, error: authError } =
+  await supabase.auth.getUser();
+
+ if(authError || !authData.user){
+
+  document.getElementById("profileName").textContent =
+   "Please log in first.";
+
+  showStatus("You must log in to use profile uploads.");
+  return;
+ }
+
+ currentUser = authData.user;
+
+ document.getElementById("profileEmail").textContent =
+  currentUser.email || "";
+
+ const { data: profile, error } = await supabase
+  .from("profiles")
+  .select("*")
+  .eq("id", currentUser.id)
+  .maybeSingle();
+
+ if(error){
+  console.error(error);
+  showStatus("Could not load profile. Please try again.");
+  return;
+ }
+
+ let currentProfile = profile;
+
+ // Create a profile row if this account does not have one yet.
+ if(!currentProfile){
+
+  const { data: newProfile, error: insertError } =
+   await supabase
+    .from("profiles")
+    .upsert({
+     id: currentUser.id,
+     full_name:
+      currentUser.user_metadata?.full_name || "",
+     account_type:
+      currentUser.user_metadata?.account_type || "customer"
+    })
+    .select()
+    .single();
+
+  if(insertError){
+   console.error(insertError);
+   showStatus("Could not create your profile.");
+   return;
+  }
+
+  currentProfile = newProfile;
+ }
+
+ document.getElementById("profileName").textContent =
+  currentProfile.full_name || "Customer";
+
+ await displayStoredImage(
+  currentProfile.profile_picture,
+  profilePreview
+ );
+
+ await displayStoredImage(
+  currentProfile.cover_photo,
+  coverPreview
+ );
+
+ showStatus("Your profile is ready.");
+}
+
+async function uploadImage(file, type){
+
+ if(!currentUser){
+  showStatus("Please log in first.");
+  return;
+ }
+
+ if(!file) return;
+
+ const allowedTypes = [
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+ ];
+
+ if(!allowedTypes.includes(file.type)){
+  showStatus("Please select JPG, PNG or WEBP image.");
+  return;
+ }
+
+ if(file.size > 5 * 1024 * 1024){
+  showStatus("Image size must be 5 MB or less.");
+  return;
+ }
+
+ showStatus("Uploading image... Please wait.");
+
+ const extension =
+  file.name.split(".").pop().toLowerCase();
+
+ const filePath =
+  currentUser.id + "/" +
+  type + "-" + Date.now() + "." + extension;
+
+ const { data: uploadData, error: uploadError } =
+  await supabase.storage
+   .from("profile-pictures")
+   .upload(filePath, file, {
+    contentType: file.type,
+    upsert: false
+   });
+
+ if(uploadError){
+  console.error(uploadError);
+  showStatus("Upload failed: " + uploadError.message);
+  return;
+ }
+
+ const columnName =
+  type === "avatar" ? "profile_picture" : "cover_photo";
+
+ const updateData = {};
+ updateData[columnName] = uploadData.path;
+
+ const { error: updateError } = await supabase
+  .from("profiles")
+  .update(updateData)
+  .eq("id", currentUser.id);
+
+ if(updateError){
+  console.error(updateError);
+  showStatus("Image uploaded, but profile update failed.");
+  return;
+ }
+
+ const target =
+  type === "avatar" ? profilePreview : coverPreview;
+
+ await displayStoredImage(uploadData.path, target);
+
+ showStatus(
+  type === "avatar"
+   ? "Profile picture saved successfully!"
+   : "Cover photo saved successfully!"
+ );
+}
+
+document.getElementById("profileFile")
+ .addEventListener("change", async function(){
+
+  const file = this.files[0];
+
+  if(file){
+   await uploadImage(file, "avatar");
+  }
+
+  this.value = "";
+ });
+
+document.getElementById("coverFile")
+ .addEventListener("change", async function(){
+
+  const file = this.files[0];
+
+  if(file){
+   await uploadImage(file, "cover");
+  }
+
+  this.value = "";
+ });
+
+loadProfile();
+
 </script>
 
 </body>
