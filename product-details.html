@@ -146,23 +146,6 @@ nav a{
     color:#102a56;
 }
 
-.seller-info{
-    background:#f5f7fb;
-    border:1px solid #e5eaf2;
-    padding:16px;
-    margin-top:20px;
-    border-radius:6px;
-    overflow-wrap:anywhere;
-}
-
-.seller-info h3{
-    margin-bottom:12px;
-}
-
-.seller-info p{
-    margin:7px 0;
-}
-
 .back-link{
     display:inline-block;
     margin-top:22px;
@@ -301,11 +284,6 @@ footer p{
 
             </div>
 
-            <div class="seller-info">
-                <h3>Seller Information</h3>
-                <p>Seller ID: <span id="sellerId">Loading...</span></p>
-            </div>
-
             <a href="products.html" class="back-link">
                 Back to Products
             </a>
@@ -362,7 +340,7 @@ async function loadProduct(){
 
     const {data,error} = await db
         .from("products")
-        .select("id,name,description,price,condition,image_url,category,status,seller_id")
+        .select("id,name,description,price,condition,image_url,category,status")
         .eq("id",productId)
         .eq("status","active")
         .maybeSingle();
@@ -395,9 +373,6 @@ async function loadProduct(){
 
     document.getElementById("productDescription").textContent =
         data.description || "No description available.";
-
-    document.getElementById("sellerId").textContent =
-        data.seller_id || "Not Available";
 
     const imageBox = document.getElementById("productImage");
 
