@@ -55,7 +55,6 @@ header {
     font-size: 32px;
     cursor: pointer;
     padding: 5px;
-    line-height: 1;
 }
 
 .dropdown-menu {
@@ -84,62 +83,66 @@ header {
     border-bottom: 1px solid #eee;
 }
 
-.dropdown-menu a:hover {
-    background: #edf2f8;
-}
-
 .search-area {
     background: white;
-    padding: 15px 5%;
+    padding: 16px 5%;
+    border-bottom: 1px solid #e5eaf2;
 }
 
 .search-area input {
     width: 100%;
     padding: 14px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+    border: 1px solid #d5dce8;
+    border-radius: 6px;
     font-size: 15px;
+    outline: none;
 }
 
-.page-title {
-    padding: 35px 5%;
-    background: #173d70;
-    color: white;
+.search-area input:focus {
+    border-color: #1769aa;
 }
 
-.page-title h1 {
-    font-size: 30px;
-    margin-bottom: 10px;
+.page-heading {
+    padding: 22px 5% 10px;
 }
 
-.page-title p {
-    color: #dbe5f5;
+.page-heading h1 {
+    font-size: 24px;
+    color: #102a56;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    font-size: 14px;
+    color: #667085;
 }
 
 .container {
-    padding: 30px 5%;
+    padding: 15px 5% 30px;
 }
 
 .filters {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 .filters select {
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+    flex: 1;
+    min-width: 140px;
+    padding: 13px;
+    border: 1px solid #d5dce8;
+    border-radius: 6px;
     background: white;
-    max-width: 100%;
     font-size: 14px;
+    color: #202b3c;
 }
 
 .result-count {
     color: #667085;
     font-size: 14px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .products {
@@ -151,19 +154,20 @@ header {
 .product {
     background: white;
     border: 1px solid #e5eaf2;
-    border-radius: 7px;
-    padding: 18px;
+    border-radius: 8px;
+    padding: 14px;
+    min-width: 0;
 }
 
 .product-image {
-    height: 150px;
+    height: 155px;
     background: #edf2f8;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 42px;
-    border-radius: 5px;
-    margin-bottom: 15px;
+    border-radius: 6px;
+    margin-bottom: 13px;
     overflow: hidden;
 }
 
@@ -175,18 +179,15 @@ header {
 
 .product h3 {
     margin-bottom: 8px;
+    font-size: 16px;
     overflow-wrap: anywhere;
 }
 
-.condition {
-    color: #667085;
-    font-size: 13px;
-}
-
+.condition,
 .category-label {
     color: #667085;
     font-size: 13px;
-    margin-top: 6px;
+    margin-top: 5px;
 }
 
 .price {
@@ -204,6 +205,7 @@ header {
     text-decoration: none;
     padding: 11px;
     border-radius: 5px;
+    font-size: 14px;
 }
 
 .product a:hover {
@@ -212,8 +214,9 @@ header {
 
 #statusMessage,
 #noProducts {
-    padding: 20px 0;
+    padding: 18px 0;
     color: #667085;
+    font-size: 14px;
 }
 
 #noProducts {
@@ -254,24 +257,28 @@ footer {
 
 @media(max-width:700px) {
     .products {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
 
     .product {
-        padding: 12px;
+        padding: 11px;
     }
 
     .product-image {
-        height: 120px;
+        height: 125px;
+    }
+
+    .filters {
+        flex-direction: column;
     }
 
     .filters select {
         width: 100%;
     }
 
-    .page-title h1 {
-        font-size: 25px;
+    .page-heading h1 {
+        font-size: 22px;
     }
 }
 
@@ -319,18 +326,21 @@ footer {
     <input
         type="search"
         id="searchInput"
-        placeholder="Search products..."
+        placeholder="Search products by name or description..."
         aria-label="Search products"
     >
 </div>
 
-
+<section class="page-heading">
+    <h1>All Products</h1>
+    <p>Find new and second-hand products.</p>
+</section>
 
 <main class="container">
 
     <div class="filters">
 
-        <select id="categoryFilter" aria-label="Filter by category">
+        <select id="categoryFilter">
             <option value="all">All Categories</option>
             <option value="mobiles">Mobiles</option>
             <option value="electronics">Electronics</option>
@@ -344,7 +354,7 @@ footer {
             <option value="other">Other</option>
         </select>
 
-        <select id="conditionFilter" aria-label="Filter by condition">
+        <select id="conditionFilter">
             <option value="all">All Conditions</option>
             <option value="new">Brand New</option>
             <option value="used">Second Hand</option>
@@ -382,8 +392,6 @@ footer {
 
 import { createClient } from
 'https://esm.sh/@supabase/supabase-js@2';
-
-/* SUPABASE CONNECTION */
 
 const SUPABASE_URL =
 "https://idbhxadgsqcjhiiuduli.supabase.co";
@@ -457,7 +465,7 @@ document.getElementById("resultCount");
 
 let allProducts = [];
 
-/* CATEGORY NORMALIZATION */
+/* NORMALIZE CATEGORY */
 
 function normalizeCategory(value) {
 
@@ -522,7 +530,7 @@ function getConditionLabel(value) {
 
 }
 
-/* LOAD PRODUCTS FROM SUPABASE */
+/* LOAD PRODUCTS */
 
 async function loadProducts() {
 
@@ -541,7 +549,6 @@ async function loadProducts() {
             price,
             condition,
             image_url,
-            image_urls,
             category,
             created_at
         `)
@@ -593,33 +600,19 @@ function displayProducts(products) {
         const card = document.createElement("div");
         card.className = "product";
 
-        /* PRODUCT IMAGE */
-
         const imageBox = document.createElement("div");
         imageBox.className = "product-image";
 
-        let imageUrl = product.image_url || "";
-
-        if (
-            !imageUrl &&
-            Array.isArray(product.image_urls) &&
-            product.image_urls.length > 0
-        ) {
-            imageUrl = product.image_urls[0];
-        }
-
-        if (imageUrl) {
+        if (product.image_url) {
 
             const img = document.createElement("img");
 
-            img.src = imageUrl;
+            img.src = product.image_url;
             img.alt = product.name || "Product";
             img.loading = "lazy";
 
             img.onerror = function() {
-
                 imageBox.innerHTML = "📦";
-
             };
 
             imageBox.appendChild(img);
@@ -630,14 +623,10 @@ function displayProducts(products) {
 
         }
 
-        /* PRODUCT NAME */
-
         const title = document.createElement("h3");
 
         title.textContent =
             product.name || "Unnamed Product";
-
-        /* PRODUCT CONDITION */
 
         const condition = document.createElement("p");
 
@@ -646,16 +635,12 @@ function displayProducts(products) {
         condition.textContent =
             getConditionLabel(product.condition);
 
-        /* PRODUCT CATEGORY */
-
         const category = document.createElement("p");
 
         category.className = "category-label";
 
         category.textContent =
             product.category || "Other";
-
-        /* PRODUCT PRICE */
 
         const price = document.createElement("p");
 
@@ -665,8 +650,6 @@ function displayProducts(products) {
             "₹" + Number(product.price || 0)
                 .toLocaleString("en-IN");
 
-        /* VIEW PRODUCT BUTTON */
-
         const link = document.createElement("a");
 
         link.textContent = "View Product";
@@ -674,8 +657,6 @@ function displayProducts(products) {
         link.href =
             "product-details.html?id=" +
             encodeURIComponent(product.id);
-
-        /* ADD ELEMENTS */
 
         card.append(
             imageBox,
@@ -750,7 +731,7 @@ function filterProducts() {
 
 }
 
-/* FILTER EVENTS */
+/* EVENTS */
 
 searchInput.addEventListener(
     "input",
@@ -767,29 +748,24 @@ conditionFilter.addEventListener(
     filterProducts
 );
 
-/* READ URL PARAMETERS */
+/* URL PARAMETERS */
 
 const params =
 new URLSearchParams(window.location.search);
 
-const urlSearch =
+searchInput.value =
 params.get("search") || "";
 
 const urlCategory =
-params.get("category") || "";
-
-searchInput.value = urlSearch;
-
-const normalizedUrlCategory =
-normalizeCategory(urlCategory);
+normalizeCategory(params.get("category") || "");
 
 if (
     Array.from(categoryFilter.options).some(
-        option => option.value === normalizedUrlCategory
+        option => option.value === urlCategory
     )
 ) {
 
-    categoryFilter.value = normalizedUrlCategory;
+    categoryFilter.value = urlCategory;
 
 }
 
