@@ -74,13 +74,14 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .order-actions button{flex:1;min-width:100px}
 .accept-btn{background:#198754}
 .reject-btn{background:#c62828}
+.cancel-order-btn{background:#c62828;width:100%;margin-top:12px}
 .update-btn{background:#216da5;width:100%;margin-top:14px}
 .order-fields{border-top:1px solid #eee;margin-top:15px;padding-top:10px}
 .order-fields label{margin-top:12px}
 .order-status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#eaf2fb;color:#193b68}
 .order-status.pending{background:#fff2cc;color:#8a6100}
 .order-status.accepted,.order-status.delivered{background:#dff5e7;color:#176b3a}
-.order-status.rejected{background:#fde5e5;color:#a32121}
+.order-status.rejected,.order-status.cancelled{background:#fde5e5;color:#a32121}
 .order-status.shipped,.order-status.processing{background:#eaf2fb;color:#193b68}
 
 /* BOTTOM NAVIGATION */
@@ -127,7 +128,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 <div class="container">
 
-<!-- MY PRODUCTS -->
 <div class="card">
 <h2>My Products</h2>
 <p class="note">View your uploaded products and approval status.</p>
@@ -145,7 +145,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div id="productsMessage" class="message" role="status"></div>
 </div>
 
-<!-- MY ORDERS -->
 <div class="card">
 <h2>My Orders</h2>
 <p class="note">View and manage orders for your products. Customer details are shown only for your own products.</p>
@@ -158,7 +157,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div id="ordersMessage" class="message" role="status"></div>
 </div>
 
-<!-- ADD / EDIT PRODUCT -->
 <div class="card">
 <button type="button" id="addProductButton" class="add-button">+ Add New Product</button>
 <h2 id="formHeading" style="display:none">Add New Product</h2>
@@ -268,7 +266,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </div>
 </div>
 
-<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
 <a href="index.html">
 <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9 21v-7h6v7"></path></svg>
@@ -821,10 +818,6 @@ $("submitButton").textContent=editingProductId?"Update Product":"Submit Product"
    SELLER ORDER MANAGEMENT
 =================================== */
 
-const allowedOrderStatuses=[
-"Pending","Accepted","Processing","Shipped","Delivered","Rejected"
-];
-
 function safeText(value){
 return value===null||value===undefined||value===""?"Not provided":String(value);
 }
@@ -846,6 +839,8 @@ function createOrderCard(order){
 const card=document.createElement("div");
 card.className="order-item";
 
+const currentStatus=order.tracking_status||"Pending";
+
 const top=document.createElement("div");
 top.className="order-top";
 
@@ -853,8 +848,8 @@ const heading=document.createElement("h3");
 heading.textContent="Order #"+order.order_id;
 
 const badge=document.createElement("span");
-badge.className="order-status "+statusClass(order.tracking_status);
-badge.textContent=order.tracking_status||"Pending";
+badge.className="order-status "+statusClass(currentStatus);
+badge.textContent=currentStatus;
 
 top.append(heading,badge);
 card.appendChild(top);
@@ -869,6 +864,7 @@ img.onerror=()=>img.style.display="none";
 
 const productInfo=document.createElement("div");
 productInfo.className="order-details";
+
 productInfo.appendChild(createOrderField("Product",order.product_name));
 productInfo.appendChild(createOrderField("Quantity",order.quantity));
 productInfo.appendChild(createOrderField("Unit Price","₹"+Number(order.unit_price||0).toLocaleString("en-IN")));
@@ -880,45 +876,51 @@ card.appendChild(product);
 const details=document.createElement("div");
 details.className="order-details";
 
-details.appendChild(createOrderField("Customer",order.customer_name));
-details.appendChild(createOrderField("Mobile",order.mobile));
-details.appendChild(createOrderField("Email",order.email));
-details.appendChild(createOrderField("Address",order.address));
-details.appendChild(createOrderField("City",order.city));
-details.appendChild(createOrderField("State",order.state));
-details.appendChild(createOrderField("PIN Code",order.pincode));
-details.appendChild(createOrderField("Payment",order.payment_method));
-details.appendChild(createOrderField("Payment Status",order.payment_status));
+[
+["Customer",order.customer_name],
+["Mobile",order.mobile],
+["Email",order.email],
+["Address",order.address],
+["City",order.city],
+["State",order.state],
+["PIN Code",order.pincode],
+["Payment",order.payment_method],
+["Payment Status",order.payment_status]
+].forEach(([label,value])=>{
+details.appendChild(createOrderField(label,value));
+});
 
 const date=document.createElement("div");
 date.textContent="Order Date: "+(order.order_date?new Date(order.order_date).toLocaleString("en-IN"):"Not available");
 details.appendChild(date);
-
 card.appendChild(details);
+
+if(["Rejected","Delivered","Cancelled"].includes(currentStatus)){
+return card;
+}
 
 const actions=document.createElement("div");
 actions.className="order-actions";
-
-const currentStatus=order.tracking_status||"Pending";
 
 if(currentStatus==="Pending"){
 const accept=document.createElement("button");
 accept.className="accept-btn";
 accept.textContent="Accept Order";
-accept.onclick=()=>saveOrderStatus(order,"Accepted");
+accept.onclick=()=>saveOrderStatus(order,"Accepted",accept);
+
 const reject=document.createElement("button");
 reject.className="reject-btn";
 reject.textContent="Reject Order";
 reject.onclick=()=>{
 if(confirm("Are you sure you want to reject this order?")){
-saveOrderStatus(order,"Rejected");
+saveOrderStatus(order,"Rejected",reject);
 }
 };
+
 actions.append(accept,reject);
 card.appendChild(actions);
 }
 
-if(currentStatus!=="Rejected"&&currentStatus!=="Delivered"){
 const fields=document.createElement("div");
 fields.className="order-fields";
 
@@ -928,16 +930,23 @@ statusLabel.textContent="Update Order Status";
 const statusSelect=document.createElement("select");
 statusSelect.id="status-"+order.order_item_id;
 
-allowedOrderStatuses.forEach(status=>{
+let nextStatuses=[];
+
+if(currentStatus==="Accepted")nextStatuses=["Processing"];
+if(currentStatus==="Processing")nextStatuses=["Shipped"];
+if(currentStatus==="Shipped")nextStatuses=["Delivered"];
+
+nextStatuses.forEach(status=>{
 const option=document.createElement("option");
 option.value=status;
 option.textContent=status;
-if(status===currentStatus)option.selected=true;
 statusSelect.appendChild(option);
 });
 
+if(nextStatuses.length){
 statusLabel.appendChild(statusSelect);
 fields.appendChild(statusLabel);
+}
 
 const courierLabel=document.createElement("label");
 courierLabel.textContent="Courier Name";
@@ -975,15 +984,38 @@ note.placeholder="Add an update for the customer";
 noteLabel.appendChild(note);
 fields.appendChild(noteLabel);
 
+if(nextStatuses.length){
 const update=document.createElement("button");
 update.className="update-btn";
 update.textContent="Save Order Update";
-update.onclick=()=>saveOrderStatus(order,statusSelect.value);
+update.onclick=()=>saveOrderStatus(order,statusSelect.value,update);
 fields.appendChild(update);
-
-card.appendChild(fields);
 }
 
+if(currentStatus==="Accepted"||currentStatus==="Processing"){
+const cancel=document.createElement("button");
+cancel.className="cancel-order-btn";
+cancel.textContent="Cancel Order";
+
+cancel.onclick=()=>{
+const reason=prompt("Please enter the reason for cancelling this order:");
+
+if(reason===null)return;
+
+if(!reason.trim()){
+alert("Cancellation reason is required.");
+return;
+}
+
+if(!confirm("Are you sure you want to cancel this order?"))return;
+
+saveOrderStatus(order,"Cancelled",cancel,reason.trim());
+};
+
+fields.appendChild(cancel);
+}
+
+card.appendChild(fields);
 return card;
 }
 
@@ -994,6 +1026,7 @@ $("ordersList").innerHTML='<div class="empty">Loading your orders...</div>';
 
 try{
 const {data:userData,error:userError}=await supabase.auth.getUser();
+
 if(userError||!userData.user){
 $("ordersList").innerHTML='<div class="empty">Please login to view your orders.</div>';
 return;
@@ -1027,13 +1060,16 @@ $("refreshOrdersButton").textContent="Refresh Orders";
 }
 }
 
-async function saveOrderStatus(order,newStatus){
+async function saveOrderStatus(order,newStatus,button,cancellationReason){
+const allowedOrderStatuses=[
+"Accepted","Processing","Shipped","Delivered","Rejected","Cancelled"
+];
+
 if(!allowedOrderStatuses.includes(newStatus)){
 showOrdersMessage("Invalid order status.","error");
 return;
 }
 
-const button=event?.currentTarget;
 if(button){
 button.disabled=true;
 button.textContent="Saving...";
@@ -1043,10 +1079,17 @@ try{
 const courier=$("courier-"+order.order_item_id)?.value.trim()||null;
 const tracking=$("tracking-"+order.order_item_id)?.value.trim()||null;
 const location=$("location-"+order.order_item_id)?.value.trim()||null;
-const note=$("note-"+order.order_item_id)?.value.trim()||null;
+let note=$("note-"+order.order_item_id)?.value.trim()||null;
 
 if(newStatus==="Shipped"&&!tracking){
 throw new Error("Please enter a tracking number before marking the order as Shipped.");
+}
+
+if(newStatus==="Cancelled"){
+if(!cancellationReason||!cancellationReason.trim()){
+throw new Error("Cancellation reason is required.");
+}
+note="Cancellation reason: "+cancellationReason.trim();
 }
 
 const {data,error}=await supabase.rpc("update_seller_order_status",{
@@ -1067,9 +1110,14 @@ await loadSellerOrders();
 }catch(error){
 console.error(error);
 showOrdersMessage(error.message||"Could not update order.","error");
+
 if(button){
 button.disabled=false;
-button.textContent="Save Order Update";
+button.textContent=
+newStatus==="Cancelled"?"Cancel Order":
+newStatus==="Accepted"?"Accept Order":
+newStatus==="Rejected"?"Reject Order":
+"Save Order Update";
 }
 }
 }
