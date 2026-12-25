@@ -16,7 +16,7 @@
 body {
     background: #f5f7fb;
     color: #202b3c;
-    padding-bottom: 75px;
+    padding-bottom: 90px;
 }
 
 header {
@@ -231,28 +231,55 @@ footer {
     line-height: 1.8;
 }
 
+/* PROFESSIONAL BOTTOM NAVIGATION */
+
 .bottom-nav {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
-    background: white;
-    border-top: 1px solid #ddd;
+    height: 68px;
+    background: #ffffff;
+    border-top: 1px solid #e5eaf2;
     display: flex;
     justify-content: space-around;
-    padding: 16px 5px;
+    align-items: center;
+    padding: 5px 2px;
     z-index: 1000;
+    box-shadow: 0 -3px 12px rgba(16,42,86,0.06);
 }
 
 .bottom-nav a {
-    color: #102a56;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    color: #667085;
     text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
+    font-size: 11px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.bottom-nav a svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .bottom-nav a.active {
     color: #b58b35;
+}
+
+.bottom-nav a:active {
+    opacity: 0.7;
 }
 
 @media(max-width:700px) {
@@ -288,7 +315,12 @@ footer {
     }
 
     .bottom-nav a {
-        font-size: 11px;
+        font-size: 10px;
+    }
+
+    .bottom-nav a svg {
+        width: 20px;
+        height: 20px;
     }
 }
 </style>
@@ -314,6 +346,7 @@ footer {
             <a href="products.html">Products</a>
             <a href="customer.html">Customer Dashboard</a>
             <a href="seller.html">Seller Dashboard</a>
+            <a href="profile.html">My Profile</a>
             <a href="login.html">Login / Signup</a>
             <a href="cart.html">My Cart</a>
             <a href="settings.html">Settings</a>
@@ -380,12 +413,56 @@ footer {
     <p>© 2026 All Rights Reserved</p>
 </footer>
 
+<!-- BOTTOM NAVIGATION -->
+
 <nav class="bottom-nav">
-    <a href="index.html">Home</a>
-    <a href="products.html" class="active">Products</a>
-    <a href="seller.html">Seller</a>
-    <a href="cart.html">Cart</a>
-    <a href="settings.html">Settings</a>
+
+    <a href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5.5 9.5V21h13V9.5"></path>
+            <path d="M9 21v-7h6v7"></path>
+        </svg>
+        <span>Home</span>
+    </a>
+
+    <a href="products.html" class="active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Products</span>
+    </a>
+
+    <a href="seller.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10l2-6h14l2 6"></path>
+            <path d="M4 10v10h16V10"></path>
+            <path d="M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"></path>
+            <path d="M9 20v-6h6v6"></path>
+        </svg>
+        <span>Seller</span>
+    </a>
+
+    <a href="cart.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h2l2.2 12.2a2 2 0 002 1.6h9.5a2 2 0 002-1.6L22 8H6"></path>
+            <circle cx="10" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+        </svg>
+        <span>Cart</span>
+    </a>
+
+    <a href="settings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.1h-2.6v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6v-2.6h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1L9 6.6l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.1h2.6v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.1V14h-.1a1.7 1.7 0 00-1.5 1z"></path>
+        </svg>
+        <span>Settings</span>
+    </a>
+
 </nav>
 
 <script type="module">
@@ -612,7 +689,7 @@ function displayProducts(products) {
             img.loading = "lazy";
 
             img.onerror = function() {
-                imageBox.innerHTML = "📦";
+                imageBox.textContent = "📦";
             };
 
             imageBox.appendChild(img);
