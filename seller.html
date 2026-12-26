@@ -86,6 +86,17 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .cancellation-box{margin-top:14px;padding:13px;background:#fff0f0;border:1px solid #f2cccc;border-radius:8px;color:#8f2525;font-size:14px;line-height:1.6}
 .cancellation-box strong{color:#8f2525}
 
+/* RETURN MANAGEMENT */
+.return-item{border:1px solid #e1e5eb;border-radius:10px;padding:15px;margin-top:14px}
+.return-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.return-top h3{margin:0;font-size:16px}
+.return-status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#eaf2fb;color:#193b68}
+.return-status.approved,.return-status.received{background:#dff5e7;color:#176b3a}
+.return-status.rejected{background:#fde5e5;color:#a32121}
+.return-status.review{background:#fff2cc;color:#8a6100}
+.return-actions{margin-top:12px}
+.return-actions button{width:100%;background:#216da5;margin-top:12px}
+
 /* CANCELLATION DIALOG */
 .cancel-dialog-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:5000;align-items:center;justify-content:center;padding:15px}
 .cancel-dialog-overlay.open{display:flex}
@@ -167,6 +178,19 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 <button type="button" class="refresh" id="refreshOrdersButton">Refresh Orders</button>
 <div id="ordersMessage" class="message" role="status"></div>
+</div>
+
+<!-- SELLER RETURN REQUESTS -->
+<div class="card">
+<h2>My Return Requests</h2>
+<p class="note">View and manage return requests for your products.</p>
+
+<div id="returnsList">
+<div class="empty">Login to view return requests.</div>
+</div>
+
+<button type="button" class="refresh" id="refreshReturnsButton">Refresh Return Requests</button>
+<div id="returnsMessage" class="message" role="status"></div>
 </div>
 
 <div class="card">
@@ -393,6 +417,11 @@ $("productsMessage").className="message "+type;
 function showOrdersMessage(text,type){
 $("ordersMessage").textContent=text;
 $("ordersMessage").className="message "+type;
+}
+
+function showReturnsMessage(text,type){
+$("returnsMessage").textContent=text;
+$("returnsMessage").className="message "+type;
 }
 
 /* PRODUCT FORM */
@@ -1247,11 +1276,202 @@ newStatus==="Rejected"?"Reject Order":
 }
 }
 
-$("refreshOrdersButton").onclick=loadSellerOrders;
+/* ===================================
+   SELLER RETURN MANAGEMENT
+=================================== */
+
+function getReturnStatusClass(status){
+if(status==="Return Approved")return "approved";
+if(status==="Return Rejected")return "rejected";
+if(status==="Product Received"||status==="Refund Completed")return "received";
+if(status==="Under Review"||status==="Return Requested")return "review";
+return "";
+}
+
+function createReturnCard(item){
+const card=document.createElement("div");
+card.className="return-item";
+
+const top=document.createElement("div");
+top.className="return-top";
+
+const heading=document.createElement("h3");
+heading.textContent="Return Request #"+item.id;
+
+const badge=document.createElement("span");
+badge.className="return-status "+getReturnStatusClass(item.status);
+badge.textContent=item.status;
+
+top.append(heading,badge);
+card.appendChild(top);
+
+const details=document.createElement("div");
+details.className="order-details";
+
+[
+["Order Item ID",item.order_item_id],
+["Reason",item.reason],
+["Description",item.description],
+["Request Date",item.created_at?new Date(item.created_at).toLocaleString("en-IN"):"Not available"]
+].forEach(([label,value])=>{
+details.appendChild(createOrderField(label,value));
+});
+
+card.appendChild(details);
+
+const terminalStatuses=[
+"Return Rejected",
+"Product Received",
+"Refund Processing",
+"Refund Completed"
+];
+
+if(terminalStatuses.includes(item.status)){
+return card;
+}
+
+const allowedStatuses=[
+"Under Review",
+"Return Approved",
+"Return Rejected",
+"Pickup Scheduled",
+"Product Received"
+];
+
+const label=document.createElement("label");
+label.textContent="Update Return Status";
+
+const select=document.createElement("select");
+
+allowedStatuses.forEach(status=>{
+const option=document.createElement("option");
+option.value=status;
+option.textContent=status;
+option.selected=status===item.status;
+select.appendChild(option);
+});
+
+label.appendChild(select);
+card.appendChild(label);
+
+const actions=document.createElement("div");
+actions.className="return-actions";
+
+const update=document.createElement("button");
+update.type="button";
+update.textContent="Save Return Update";
+
+update.onclick=async()=>{
+const newStatus=select.value;
+
+if(newStatus===item.status){
+showReturnsMessage("Please select a different return status.","error");
+return;
+}
+
+if(!confirm("Are you sure you want to change this return status to "+newStatus+"?")){
+return;
+}
+
+update.disabled=true;
+update.textContent="Updating...";
+
+try{
+const {data,error}=await supabase.rpc("update_seller_return_status",{
+p_return_id:item.id,
+p_status:newStatus
+});
+
+if(error)throw error;
+if(!data)throw new Error("Return status update was not confirmed.");
+
+showReturnsMessage(
+"Return Request #"+item.id+" updated to "+newStatus+".",
+"success"
+);
+
+await loadSellerReturns();
+
+}catch(error){
+console.error("Return update:",error);
+showReturnsMessage(error.message||"Could not update return status.","error");
+update.disabled=false;
+update.textContent="Save Return Update";
+}
+};
+
+actions.appendChild(update);
+card.appendChild(actions);
+
+return card;
+}
+
+/* LOAD SELLER RETURNS */
+async function loadSellerReturns(){
+const refresh=$("refreshReturnsButton");
+refresh.disabled=true;
+refresh.textContent="Loading...";
+
+$("returnsList").innerHTML=
+'<div class="empty">Loading return requests...</div>';
+
+try{
+const {data:userData,error:userError}=await supabase.auth.getUser();
+
+if(userError||!userData.user){
+$("returnsList").innerHTML=
+'<div class="empty">Please login to view return requests.</div>';
+return;
+}
+
+const {data,error}=await supabase
+.from("returns")
+.select("id,order_item_id,reason,description,status,created_at,updated_at")
+.eq("seller_id",userData.user.id)
+.order("created_at",{ascending:false});
+
+if(error)throw error;
+
+const returns=data||[];
+$("returnsList").innerHTML="";
+
+if(!returns.length){
+$("returnsList").innerHTML=
+'<div class="empty">No return requests found for your products.</div>';
+
+showReturnsMessage("No return requests found.","info");
+return;
+}
+
+returns.forEach(item=>{
+$("returnsList").appendChild(createReturnCard(item));
+});
+
+showReturnsMessage(
+returns.length+" return request(s) loaded successfully.",
+"success"
+);
+
+}catch(error){
+console.error("Seller returns:",error);
+
+$("returnsList").innerHTML=
+'<div class="empty">Could not load return requests. Please refresh and try again.</div>';
+
+showReturnsMessage(error.message||"Unable to load return requests.","error");
+
+}finally{
+refresh.disabled=false;
+refresh.textContent="Refresh Return Requests";
+}
+}
+
+$("refreshReturnsButton").onclick=loadSellerReturns;
 
 /* INITIAL LOAD */
 loadMyProducts();
 loadSellerOrders();
+loadSellerReturns();
 
 </script>
 </body>
