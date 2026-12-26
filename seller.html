@@ -2,926 +2,1011 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seller Dashboard | All In One Market</title>
 <style>
+:root{--navy:#193b68;--blue:#24558d;--bg:#f4f6fa;--text:#172334;--muted:#68778a;--border:#e2e7ef;--danger:#c62828;--green:#16834a}
 *{box-sizing:border-box}
-html{min-height:100%;scroll-padding-bottom:100px}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c;padding-bottom:calc(78px + env(safe-area-inset-bottom));overflow-x:hidden}
-header{background:#102a56;color:white;padding:15px 18px;display:flex;align-items:center;gap:15px;position:relative;z-index:10}
-header h1{margin:0 0 5px;font-size:22px}
-header p{margin:0;color:#dce7f5;font-size:13px}
-.header-title{flex:1;text-align:center}
-.menu-button{margin-left:auto;background:transparent;color:white;font-size:27px;padding:5px 10px;border:0;border-radius:0;cursor:pointer;line-height:1}
-
-.menu-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:6000}
-.menu-overlay.open{display:block}
-.menu-panel{
-position:fixed;
-top:0;
-right:0;
-bottom:0;
-height:100vh;
-height:100dvh;
-width:min(82vw,320px);
-background:#102a56;
-z-index:6001;
-padding:18px 18px calc(25px + env(safe-area-inset-bottom));
-transform:translateX(105%);
-transition:transform .25s ease;
-overflow-y:auto;
-overflow-x:hidden;
--webkit-overflow-scrolling:touch;
-overscroll-behavior:contain;
-box-shadow:-5px 0 20px #0003;
-visibility:hidden;
-}
-.menu-panel.open{transform:translateX(0);visibility:visible}
-.menu-header{display:flex;align-items:center;justify-content:space-between;color:white;font-size:19px;font-weight:bold;padding-bottom:15px;border-bottom:1px solid #ffffff33;margin-bottom:10px}
-.menu-close{background:transparent;color:white;font-size:28px;padding:2px 9px;flex-shrink:0}
-.menu-panel a{display:block;flex-shrink:0;padding:14px 10px;color:white;text-decoration:none;border-bottom:1px solid #ffffff22;font-weight:bold}
-.menu-panel a:hover{background:#193b68}
-
-/* LANGUAGE SELECTOR */
-.language-dropdown{padding:14px 10px;border-bottom:1px solid #ffffff22;flex-shrink:0}
-.language-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:white;color:#102a56;border:1px solid #ccd3dd;border-radius:7px;padding:12px;font-size:15px;font-weight:bold;text-align:left}
-.language-toggle span{pointer-events:none}
-.language-arrow{font-size:13px}
-.language-options{display:none;flex-direction:column;max-height:260px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:white;border:1px solid #ccd3dd;border-radius:7px;margin-top:7px}
-.language-options.show{display:flex}
-.language-options button{width:100%;flex-shrink:0;background:white;color:#202b3c;border-radius:0;text-align:left;padding:11px 13px;border-bottom:1px solid #e5eaf2;font-size:14px}
-.language-options button:last-child{border-bottom:0}
-.language-options button:hover{background:#f5f7fb}
-
-.container{max-width:700px;margin:25px auto;padding:20px}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 12px #00000010;margin-bottom:20px}
-h2{margin-top:0}
-label{display:block;margin:18px 0 8px;font-weight:bold}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ccd3dd;border-radius:7px;font-size:16px;background:white}
+body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif;padding-bottom:76px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:#fff}
+header{height:62px;background:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;box-shadow:0 2px 8px #152b4512;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;color:var(--navy);font-size:18px;flex:1}
+.hamb{width:40px;height:40px;background:#eef2f8;color:var(--navy);display:grid;place-items:center;font-size:22px;padding:0}
+main{max-width:1100px;margin:20px auto;padding:0 14px}
+.page-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:23px;margin:5px 0 18px}
+h2{font-size:18px;margin:0 0 15px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.card,.panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 2px 9px #152b4508}
+.stat strong{font-size:25px;display:block;margin-top:8px;color:var(--navy)}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}
+.tabs button{white-space:nowrap;background:#e8edf5;color:var(--navy)}
+.tabs button.active{background:var(--navy);color:white}
+.panel{margin:14px 0}
+.hidden{display:none!important}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;color:#435267;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd5e1;border-radius:8px;background:#fff;color:var(--text)}
 textarea{min-height:90px;resize:vertical}
-button{border:0;border-radius:7px;padding:12px;color:white;font-size:15px;cursor:pointer}
-button:disabled{opacity:.6;cursor:not-allowed}
-.hidden-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-#productForm{display:none}
-.add-button{width:100%;background:#198754;margin-bottom:15px}
-.photo-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.photo-buttons button{flex:1;min-width:140px;background:#1769aa}
-.preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.photo-box{width:100px;position:relative}
-.photo-box img{width:100px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #ddd}
-.remove{position:absolute;top:4px;right:4px;background:#c62828;padding:5px 9px;font-size:12px}
-.submit{width:100%;margin-top:24px;background:#198754}
-.cancel-edit{width:100%;margin-top:10px;background:#667085}
-.note{color:#667085;font-size:13px;line-height:1.5}
-.message{display:none;padding:12px;margin-top:15px;border-radius:7px;line-height:1.5;overflow-wrap:anywhere}
-.success{display:block;background:#e6f5ec;color:#176b3a}
-.error{display:block;background:#fdeaea;color:#a32121}
-.info{display:block;background:#eaf2fb;color:#193b68}
-.product-item{border:1px solid #e1e5eb;border-radius:10px;padding:12px;margin-top:14px;display:flex;gap:12px;align-items:center}
-.product-item img{width:90px;height:90px;object-fit:cover;border-radius:8px;background:#eee;flex-shrink:0}
-.product-info{min-width:0;flex:1}
-.product-info h3{margin:0 0 7px;font-size:16px;overflow-wrap:anywhere}
-.product-info p{margin:5px 0;font-size:14px;color:#667085}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:5px}
-.status-pending{background:#fff2cc;color:#8a6100}
-.status-active{background:#dff5e7;color:#176b3a}
-.status-rejected{background:#fde5e5;color:#a32121}
-.status-sold{background:#e6e9ef;color:#344054}
-.product-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.edit-product{background:#1769aa;padding:9px 15px;font-size:13px}
-.delete-product{background:#c62828;padding:9px 15px;font-size:13px}
-.refresh{background:#1769aa;width:100%;margin-top:10px}
-.empty{text-align:center;padding:25px 10px;color:#667085}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.stat{flex:1;min-width:75px;background:#f4f6fa;border-radius:8px;padding:12px;text-align:center}
-.stat strong{display:block;font-size:22px;color:#102a56}
-.stat span{font-size:12px;color:#667085}
-.order-item,.return-item{border:1px solid #e1e5eb;border-radius:10px;padding:15px;margin-top:14px}
-.order-top,.return-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.order-top h3,.return-top h3{margin:0;font-size:16px}
-.order-product{display:flex;gap:12px;margin:14px 0;align-items:center}
-.order-product img{width:75px;height:75px;object-fit:cover;border-radius:8px;background:#eee}
-.order-details{font-size:14px;line-height:1.7;color:#475467;overflow-wrap:anywhere}
-.order-details strong{color:#202b3c}
-.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.order-actions button{flex:1;min-width:100px}
-.accept-btn{background:#198754}
-.reject-btn{background:#c62828}
-.cancel-order-btn{background:#c62828;width:100%;margin-top:12px}
-.update-btn{background:#1769aa;width:100%;margin-top:14px}
-.order-fields{border-top:1px solid #eee;margin-top:15px;padding-top:10px}
-.order-fields label{margin-top:12px}
-.order-status,.return-status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#eaf2fb;color:#193b68}
-.order-status.pending,.return-status.review{background:#fff2cc;color:#8a6100}
-.order-status.accepted,.order-status.delivered,.return-status.approved,.return-status.received{background:#dff5e7;color:#176b3a}
-.order-status.rejected,.order-status.cancelled,.return-status.rejected{background:#fde5e5;color:#a32121}
-.order-status.shipped,.order-status.processing{background:#eaf2fb;color:#193b68}
-.cancellation-box{margin-top:14px;padding:13px;background:#fff0f0;border:1px solid #f2cccc;border-radius:8px;color:#8f2525;font-size:14px;line-height:1.6}
-.return-actions{margin-top:12px}
-.return-actions button{width:100%;background:#1769aa;margin-top:12px}
-.cancel-dialog-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:7000;align-items:center;justify-content:center;padding:15px}
-.cancel-dialog-overlay.open{display:flex}
-.cancel-dialog{background:white;width:100%;max-width:440px;border-radius:13px;padding:20px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 30px #0004}
-.cancel-dialog h3{margin:0 0 8px;color:#b42318}
-.cancel-dialog p{font-size:14px;color:#667085;line-height:1.5}
-.cancel-dialog-actions{display:flex;gap:10px;margin-top:18px}
-.cancel-dialog-actions button{flex:1}
-.confirm-cancel-btn{background:#c62828}
-.close-cancel-btn{background:#667085}
-
-/* FIXED BOTTOM NAVIGATION */
-.bottom-nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-width:100%;
-height:calc(68px + env(safe-area-inset-bottom));
-padding:5px 2px calc(5px + env(safe-area-inset-bottom));
-background:#fff;
-border-top:1px solid #e5eaf2;
-display:flex;
-justify-content:space-around;
-align-items:center;
-z-index:5500;
-box-shadow:0 -3px 12px rgba(16,42,86,.06);
-}
-.bottom-nav a{
-flex:1;
-min-width:0;
-height:100%;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-gap:4px;
-color:#667085;
-text-decoration:none;
-font-size:11px;
-font-weight:600;
--webkit-tap-highlight-color:transparent;
-}
-.bottom-nav a svg{width:22px;height:22px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.bottom-nav a.active{color:#b58b35}
-
-@media(max-width:480px){
-.container{padding:14px}
-.card{padding:17px}
-.product-item{align-items:flex-start}
-.product-item img{width:75px;height:75px}
-.bottom-nav a{font-size:10px}
-.order-product img{width:65px;height:65px}
-}
-@media(max-width:360px){
-.bottom-nav a svg{width:20px;height:20px}
-.bottom-nav a{font-size:9px}
+.field.full{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.secondary{background:#e9eef5;color:var(--navy)}
+.danger{background:var(--danger)}
+.success{background:var(--green)}
+.list{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:10px;padding:12px;background:#fff}
+.row img{width:66px;height:66px;object-fit:cover;border-radius:8px;background:#eef1f5}
+.row .grow{flex:1;min-width:0}
+.row strong{display:block;margin-bottom:5px}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf2f8;color:var(--navy);font-size:12px}
+#photoPreview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#photoPreview img{width:75px;height:75px;object-fit:cover;border-radius:8px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;z-index:6}
+.bottom-nav a{color:#718096;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:20px;flex:1}
+.bottom-nav small{font-size:11px}
+.bottom-nav a.active{color:var(--navy);font-weight:bold}
+.menu-overlay{position:fixed;inset:0;background:#101c2c77;z-index:10;display:none}
+.menu-overlay.show{display:block}
+.settings-menu{position:fixed;z-index:11;top:0;bottom:0;left:0;width:min(360px,88vw);background:white;overflow:auto;padding:18px;transform:translateX(-105%);transition:.25s}
+.settings-menu.show{transform:translateX(0)}
+.menu-head{display:flex;align-items:center;justify-content:space-between;color:var(--navy);font-weight:800;font-size:17px;padding-bottom:15px;border-bottom:1px solid var(--border)}
+.menu-close{background:#edf1f6;color:var(--navy);font-size:20px;padding:5px 11px}
+.menu-group{padding:14px 0 8px;border-bottom:1px solid var(--border)}
+.menu-group h3{font-size:12px;color:#8290a2;letter-spacing:.8px;margin:0 0 8px}
+.menu-group a,.menu-group button{display:block;width:100%;text-align:left;text-decoration:none;color:#26384d;background:none;padding:9px 5px;border-radius:6px;font-size:14px}
+.menu-group a:hover,.menu-group button:hover{background:#f0f4f9}
+#languageOptions{max-height:190px;overflow:auto}
+#languageOptions button.selected{color:var(--green);font-weight:bold}
+.dialog{position:fixed;inset:0;background:#101c2c88;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}
+.dialog.show{display:flex}
+.dialog-box{background:white;border-radius:14px;padding:20px;width:min(440px,100%)}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.notice{padding:10px 12px;background:#fff8df;border-radius:8px;color:#755c12;margin:10px 0}
+@media(max-width:700px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.form-grid{grid-template-columns:1fr}
+.row{align-items:flex-start}
+.row-actions{flex-direction:column}
+.row-actions button{padding:8px}
+.page-title h1{font-size:21px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="header-title">
-<h1>Seller Dashboard</h1>
-<p>Manage your products and sales</p>
-</div>
-<button type="button" class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button>
+<button class="hamb" id="settingsButton" aria-label="Open menu">☰</button>
+<div class="brand">ALL IN ONE MARKET</div>
+<span id="sellerEmail" class="muted" style="font-size:12px"></span>
 </header>
 
 <div class="menu-overlay" id="menuOverlay"></div>
-<div class="menu-panel" id="menuPanel">
-<div class="menu-header">Menu <button type="button" class="menu-close" id="menuClose" aria-label="Close menu">×</button></div>
 
-<div class="language-dropdown">
-<button type="button" class="language-toggle" id="languageToggle" aria-expanded="false">
-<span id="selectedLanguage">🌐 English</span>
-<span class="language-arrow" id="languageArrow">▼</span>
-</button>
-<div class="language-options" id="languageOptions">
-<button type="button" data-language="English">English</button>
-<button type="button" data-language="Hindi">Hindi</button>
-<button type="button" data-language="Bengali">Bengali</button>
-<button type="button" data-language="Gujarati">Gujarati</button>
-<button type="button" data-language="Marathi">Marathi</button>
-<button type="button" data-language="Tamil">Tamil</button>
-<button type="button" data-language="Telugu">Telugu</button>
-<button type="button" data-language="Punjabi">Punjabi</button>
-<button type="button" data-language="Urdu">Urdu</button>
-<button type="button" data-language="Kannada">Kannada</button>
-<button type="button" data-language="Malayalam">Malayalam</button>
-<button type="button" data-language="Nepali">Nepali</button>
-<button type="button" data-language="Assamese">Assamese</button>
-<button type="button" data-language="Odia">Odia</button>
-<button type="button" data-language="Sanskrit">Sanskrit</button>
-<button type="button" data-language="Kashmiri">Kashmiri</button>
-<button type="button" data-language="Sindhi">Sindhi</button>
-<button type="button" data-language="Konkani">Konkani</button>
-<button type="button" data-language="Dogri">Dogri</button>
-<button type="button" data-language="Maithili">Maithili</button>
-<button type="button" data-language="Santali">Santali</button>
-<button type="button" data-language="Bodo">Bodo</button>
-<button type="button" data-language="Manipuri">Manipuri</button>
-<button type="button" data-language="Arabic">Arabic</button>
-<button type="button" data-language="Chinese">Chinese</button>
-<button type="button" data-language="Japanese">Japanese</button>
-<button type="button" data-language="Korean">Korean</button>
-<button type="button" data-language="Thai">Thai</button>
-<button type="button" data-language="Vietnamese">Vietnamese</button>
-<button type="button" data-language="Indonesian">Indonesian</button>
-<button type="button" data-language="Malay">Malay</button>
-<button type="button" data-language="Filipino">Filipino</button>
-<button type="button" data-language="Burmese">Burmese</button>
-<button type="button" data-language="Khmer">Khmer</button>
-<button type="button" data-language="Lao">Lao</button>
-<button type="button" data-language="Sinhala">Sinhala</button>
-<button type="button" data-language="Persian">Persian</button>
-<button type="button" data-language="Hebrew">Hebrew</button>
-<button type="button" data-language="Turkish">Turkish</button>
-<button type="button" data-language="Russian">Russian</button>
-<button type="button" data-language="Ukrainian">Ukrainian</button>
-<button type="button" data-language="Polish">Polish</button>
-<button type="button" data-language="Czech">Czech</button>
-<button type="button" data-language="Slovak">Slovak</button>
-<button type="button" data-language="Hungarian">Hungarian</button>
-<button type="button" data-language="Romanian">Romanian</button>
-<button type="button" data-language="Bulgarian">Bulgarian</button>
-<button type="button" data-language="Greek">Greek</button>
-<button type="button" data-language="Albanian">Albanian</button>
-<button type="button" data-language="Serbian">Serbian</button>
-<button type="button" data-language="Croatian">Croatian</button>
-<button type="button" data-language="Bosnian">Bosnian</button>
-<button type="button" data-language="Slovenian">Slovenian</button>
-<button type="button" data-language="Macedonian">Macedonian</button>
-<button type="button" data-language="German">German</button>
-<button type="button" data-language="French">French</button>
-<button type="button" data-language="Spanish">Spanish</button>
-<button type="button" data-language="Portuguese">Portuguese</button>
-<button type="button" data-language="Italian">Italian</button>
-<button type="button" data-language="Dutch">Dutch</button>
-<button type="button" data-language="Swedish">Swedish</button>
-<button type="button" data-language="Norwegian">Norwegian</button>
-<button type="button" data-language="Danish">Danish</button>
-<button type="button" data-language="Finnish">Finnish</button>
-<button type="button" data-language="Icelandic">Icelandic</button>
-<button type="button" data-language="Irish">Irish</button>
-<button type="button" data-language="Welsh">Welsh</button>
-<button type="button" data-language="Swahili">Swahili</button>
-<button type="button" data-language="Amharic">Amharic</button>
-</div>
+<aside class="settings-menu" id="settingsMenu">
+<div class="menu-head">
+<span>ALL IN ONE MARKET</span>
+<button class="menu-close" id="menuClose">×</button>
 </div>
 
+<div class="menu-group">
+<h3>SHOPPING</h3>
 <a href="index.html">Home</a>
-<a href="products.html">All Products</a>
+<a href="products.html">Explore All Products</a>
+<a href="cart.html">My Cart</a>
+<a href="wishlist.html">My Wishlist</a>
+<a href="orders.html">My Orders</a>
+<a href="purchase-history.html">Purchase History</a>
+</div>
+
+<div class="menu-group">
+<h3>SHOP BY CATEGORIES</h3>
+<a href="products.html?category=Mobiles">Mobiles</a>
+<a href="products.html?category=Electronics">Electronics</a>
+<a href="products.html?category=Fashion">Fashion</a>
+<a href="products.html?category=Kids">Kids Products</a>
+<a href="products.html?category=Footwear">Footwear</a>
+<a href="products.html?category=Home">Home & Kitchen</a>
+<a href="products.html?category=Furniture">Furniture</a>
+<a href="products.html?category=Grocery">Grocery</a>
+<a href="products.html?category=Beauty">Beauty</a>
+<a href="products.html?category=Health">Health</a>
+<a href="products.html?category=Sports">Sports</a>
+<a href="products.html?category=Toys">Toys</a>
+<a href="products.html?category=Books">Books</a>
+<a href="products.html?category=Automobiles">Automobiles</a>
+<a href="products.html?category=Computers">Computers</a>
+<a href="products.html?category=Watches">Watches</a>
+<a href="products.html?category=Jewellery">Jewellery</a>
+<a href="products.html?category=Gifts">Gifts</a>
+<a href="products.html?category=Other">Other Products</a>
+</div>
+
+<div class="menu-group">
+<h3>SELLER CENTER</h3>
 <a href="seller.html">Seller Dashboard</a>
+<a href="become-seller.html">Become a Seller</a>
+<a href="selling-history.html">My Selling History</a>
+</div>
+
+<div class="menu-group">
+<h3>CUSTOMER ACCOUNT</h3>
 <a href="customer.html">Customer Dashboard</a>
-<a href="cart.html">Shopping Cart</a>
 <a href="profile.html">My Profile</a>
-<a href="settings.html">Settings</a>
-<a href="login.html">Login / Sign Up</a>
+<a href="wishlist.html">My Wishlist</a>
+<a href="orders.html">My Orders</a>
+<a href="addresses.html">Saved Addresses</a>
 </div>
 
-<div class="container">
-<div class="card">
+<div class="menu-group">
+<h3>ACCOUNT & SETTINGS</h3>
+<a href="account-settings.html">Account Settings</a>
+<a href="privacy.html">Privacy & Security</a>
+</div>
+
+<div class="menu-group hidden" id="adminMenu">
+<h3>ADMINISTRATION</h3>
+<a href="admin.html">Admin Dashboard</a>
+</div>
+
+<div class="menu-group">
+<h3>LANGUAGE</h3>
+<button id="languageToggle">Select Language　⌄</button>
+<div id="languageOptions" class="hidden"></div>
+<div id="selectedLanguage" class="muted" style="padding:5px;font-size:12px">English</div>
+</div>
+
+<div class="menu-group">
+<h3>ACCOUNT ACCESS</h3>
+<a href="login.html" id="loginLink">Login / Sign Up</a>
+<button id="logoutButton" class="hidden">Logout</button>
+</div>
+</aside>
+
+<main>
+<div class="page-title">
+<h1>Seller Dashboard</h1>
+<button id="addProductTop">＋ Add Product</button>
+</div>
+
+<div class="grid">
+<div class="card stat"><span class="muted">Total Products</span><strong id="statProducts">0</strong></div>
+<div class="card stat"><span class="muted">Active Products</span><strong id="statActive">0</strong></div>
+<div class="card stat"><span class="muted">Orders</span><strong id="statOrders">0</strong></div>
+<div class="card stat"><span class="muted">Return Requests</span><strong id="statReturns">0</strong></div>
+</div>
+
+<div class="tabs">
+<button class="active" data-tab="productsPanel">My Products</button>
+<button data-tab="productFormPanel">Add / Edit Product</button>
+<button data-tab="ordersPanel">Orders</button>
+<button data-tab="returnsPanel">Returns</button>
+</div>
+
+<section class="panel" id="productsPanel">
 <h2>My Products</h2>
-<p class="note">View your uploaded products and approval status.</p>
-<div class="stats">
-<div class="stat"><strong id="totalCount">0</strong><span>Total</span></div>
-<div class="stat"><strong id="pendingCount">0</strong><span>Pending</span></div>
-<div class="stat"><strong id="approvedCount">0</strong><span>Approved</span></div>
-<div class="stat"><strong id="rejectedCount">0</strong><span>Rejected</span></div>
-<div class="stat"><strong id="soldCount">0</strong><span>Sold</span></div>
+<div id="productsList" class="list">
+<div class="empty">Loading products…</div>
 </div>
-<div id="productsList"><div class="empty">Login to view your products.</div></div>
-<button type="button" class="refresh" id="refreshButton">Refresh Products</button>
-<div id="productsMessage" class="message" role="status"></div>
-</div>
+</section>
 
-<div class="card">
-<h2>My Orders</h2>
-<p class="note">View and manage orders for your products. Customer details are shown only for your own products.</p>
-<div id="ordersList"><div class="empty">Login to view your orders.</div></div>
-<button type="button" class="refresh" id="refreshOrdersButton">Refresh Orders</button>
-<div id="ordersMessage" class="message" role="status"></div>
-</div>
+<section class="panel hidden" id="productFormPanel">
+<h2 id="formTitle">Add New Product</h2>
 
-<div class="card">
-<h2>My Return Requests</h2>
-<p class="note">View and manage return requests for your products.</p>
-<div id="returnsList"><div class="empty">Login to view return requests.</div></div>
-<button type="button" class="refresh" id="refreshReturnsButton">Refresh Return Requests</button>
-<div id="returnsMessage" class="message" role="status"></div>
-</div>
-
-<div class="card">
-<button type="button" id="addProductButton" class="add-button">+ Add New Product</button>
-<h2 id="formHeading" style="display:none">Add New Product</h2>
 <form id="productForm">
-<label>Product Name</label>
-<input type="text" id="productName" maxlength="150" required>
-<label>Product Price (₹)</label>
-<input type="number" id="productPrice" min="1" step="0.01" required>
-<label>Category</label>
-<select id="productCategory" required>
-<option value="">Select Category</option>
-<option>Mobiles</option><option>Electronics</option><option>Laptops</option><option>Fashion</option><option>Home & Furniture</option><option>Books</option><option>Vehicles</option><option>Sports</option><option>Beauty</option><option>Other</option>
-</select>
-<label>Subcategory</label>
-<select id="productSubcategory"><option value="">Select Subcategory</option></select>
-<label>Brand</label><input type="text" id="productBrand">
-<label>Model</label><input type="text" id="productModel">
-<label>Product Type</label>
-<select id="productType">
-<option value="">Select Product Type</option><option>New Product</option><option>Second Hand Product</option><option>Refurbished Product</option><option>Open Box Product</option><option>Other</option>
-</select>
-<label>Product Condition</label>
-<select id="productCondition" required>
-<option value="">Select Condition</option>
-<option value="new">Brand New</option><option value="like_new">Like New</option><option value="excellent">Excellent</option><option value="good">Good</option><option value="fair">Fair</option><option value="refurbished">Refurbished</option><option value="damaged">Damaged</option><option value="for_parts">For Parts</option><option value="non_working">Non-Working</option><option value="open_box">Open Box</option>
-</select>
-<label>Warranty Status</label>
-<select id="warrantyStatus">
-<option value="">Select Warranty Status</option><option value="manufacturer">Manufacturer Warranty</option><option value="seller">Seller Warranty</option><option value="expired">Warranty Expired</option><option value="none">No Warranty</option><option value="unknown">Unknown</option>
-</select>
-<label>Bill Available?</label>
-<select id="billAvailable"><option value="false">No</option><option value="true">Yes</option></select>
-<label>Accessories Available?</label>
-<select id="accessoriesAvailable"><option value="false">No</option><option value="true">Yes</option></select>
-<label>Product Description</label>
-<textarea id="productDescription" maxlength="5000"></textarea>
-<label>Product Photos (Maximum 6)</label>
-<div class="photo-buttons">
-<button type="button" id="galleryButton">Choose from Gallery</button>
-<button type="button" id="cameraButton">Take Photo with Camera</button>
+<input type="hidden" id="productId">
+
+<div class="form-grid">
+<div class="field">
+<label for="productName">Product Name *</label>
+<input id="productName" required maxlength="150">
 </div>
-<input type="file" id="galleryInput" accept="image/*" multiple class="hidden-file">
-<input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden-file">
-<p class="note" id="photoNote">Select up to 6 product photos. You can remove old photos and add new ones while editing.</p>
-<div class="preview" id="preview"></div>
-<div id="message" class="message" role="status" aria-live="polite"></div>
-<button type="submit" class="submit" id="submitButton">Submit Product</button>
-<button type="button" class="cancel-edit" id="cancelEditButton">Cancel</button>
-</form>
+
+<div class="field">
+<label for="price">Price (₹) *</label>
+<input id="price" type="number" min="0" step="0.01" required>
+</div>
+
+<div class="field">
+<label for="category">Category *</label>
+<select id="category" required>
+<option value="">Select category</option>
+<option>Mobiles</option>
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Kids Products</option>
+<option>Footwear</option>
+<option>Home & Kitchen</option>
+<option>Furniture</option>
+<option>Grocery</option>
+<option>Beauty</option>
+<option>Health</option>
+<option>Sports</option>
+<option>Toys</option>
+<option>Books</option>
+<option>Automobiles</option>
+<option>Computers</option>
+<option>Watches</option>
+<option>Jewellery</option>
+<option>Gifts</option>
+<option>Other Products</option>
+</select>
+</div>
+
+<div class="field">
+<label for="subcategory">Subcategory</label>
+<input id="subcategory">
+</div>
+
+<div class="field">
+<label for="brand">Brand</label>
+<input id="brand">
+</div>
+
+<div class="field">
+<label for="model">Model</label>
+<input id="model">
+</div>
+
+<div class="field">
+<label for="productType">Product Type</label>
+<select id="productType">
+<option value="">Select</option>
+<option>New</option>
+<option>Used</option>
+<option>Refurbished</option>
+</select>
+</div>
+
+<div class="field">
+<label for="condition">Condition</label>
+<select id="condition">
+<option value="">Select</option>
+<option>Excellent</option>
+<option>Good</option>
+<option>Fair</option>
+<option>Needs Repair</option>
+</select>
+</div>
+
+<div class="field">
+<label for="warranty">Warranty</label>
+<input id="warranty" placeholder="e.g. 6 months / No warranty">
+</div>
+
+<div class="field">
+<label for="bill">Bill Available?</label>
+<select id="bill">
+<option value="">Select</option>
+<option>Yes</option>
+<option>No</option>
+</select>
+</div>
+
+<div class="field">
+<label for="accessories">Accessories</label>
+<input id="accessories" placeholder="Included accessories">
+</div>
+
+<div class="field">
+<label for="stock">Stock Quantity</label>
+<input id="stock" type="number" min="0" value="1">
+</div>
+
+<div class="field full">
+<label for="description">Description *</label>
+<textarea id="description" required></textarea>
+</div>
+
+<div class="field full">
+<label for="productPhotos">Product Photos (up to 6)</label>
+<input id="productPhotos" type="file" accept="image/*" multiple>
+<div id="photoPreview"></div>
+<div class="muted" style="font-size:12px;margin-top:6px">
+Images are compressed before upload. Maximum 6 photos.
+</div>
 </div>
 </div>
 
-<div class="cancel-dialog-overlay" id="cancelDialogOverlay">
-<div class="cancel-dialog">
-<h3>Cancel Order</h3>
-<p>Please select a reason for cancelling this order. This information will be saved with the order update.</p>
-<label for="cancellationReasonSelect">Cancellation Reason</label>
-<select id="cancellationReasonSelect">
-<option value="">Select a reason</option><option value="Product Out of Stock">Product Out of Stock</option><option value="Incorrect Product Details">Incorrect Product Details</option><option value="Product Damaged">Product Damaged</option><option value="Delivery Not Possible">Delivery Not Possible</option><option value="Customer Request">Customer Request</option><option value="Pricing Error">Pricing Error</option><option value="Other">Other</option>
-</select>
-<div id="otherReasonArea" style="display:none">
-<label for="otherCancellationReason">Please explain the reason</label>
-<textarea id="otherCancellationReason" maxlength="500" placeholder="Write your cancellation reason"></textarea>
+<div class="actions">
+<button type="submit" id="saveProductButton">Save Product</button>
+<button type="button" class="secondary" id="resetForm">Clear</button>
+<button type="button" class="secondary" id="cancelEdit">Cancel</button>
 </div>
-<div class="cancel-dialog-actions">
-<button type="button" class="close-cancel-btn" id="closeCancelDialog">Go Back</button>
-<button type="button" class="confirm-cancel-btn" id="confirmCancelOrder">Confirm Cancellation</button>
+
+<p id="formMessage" class="muted"></p>
+</form>
+</section>
+
+<section class="panel hidden" id="ordersPanel">
+<h2>My Orders</h2>
+<div id="ordersList" class="list">
+<div class="empty">Loading orders…</div>
 </div>
+</section>
+
+<section class="panel hidden" id="returnsPanel">
+<h2>Return Requests</h2>
+<div id="returnsList" class="list">
+<div class="empty">Loading returns…</div>
 </div>
-</div>
+</section>
+</main>
 
 <nav class="bottom-nav">
-<a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9 21v-7h6v7"></path></svg><span>Home</span></a>
-<a href="products.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Products</span></a>
-<a href="seller.html" class="active"><svg viewBox="0 0 24 24"><path d="M3 10l2-6h14l2 6"></path><path d="M4 10v10h16V10"></path><path d="M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"></path><path d="M9 20v-6h6v6"></path></svg><span>Seller</span></a>
-<a href="cart.html"><svg viewBox="0 0 24 24"><path d="M3 3h2l2.2 12.2a2 2 0 002 1.6h9.5a2 2 0 002-1.6L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span>Cart</span></a>
-<a href="settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.1h-2.6v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6v-2.6h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1L9 6.6l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.1h2.6v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.1V14h-.1a1.7 1.7 0 00-1.5 1z"></path></svg><span>Settings</span></a>
+<a href="index.html"><span>⌂</span><small>Home</small></a>
+<a href="products.html"><span>▦</span><small>Products</small></a>
+<a href="seller.html" class="active"><span>♙</span><small>Seller</small></a>
+<a href="cart.html"><span>🛒</span><small>Cart</small></a>
+<a href="account-settings.html"><span>⚙</span><small>Settings</small></a>
 </nav>
 
+<div class="dialog" id="cancelDialog">
+<div class="dialog-box">
+<h2>Cancel Order</h2>
+<label for="cancelReason">Cancellation reason</label>
+<select id="cancelReason">
+<option value="">Select reason</option>
+<option>Out of stock</option>
+<option>Unable to deliver</option>
+<option>Customer requested cancellation</option>
+<option>Other</option>
+</select>
+<textarea id="cancelNote" placeholder="Additional details (optional)" style="margin-top:10px"></textarea>
+<div class="actions">
+<button class="danger" id="confirmCancel">Confirm Cancellation</button>
+<button class="secondary" id="closeCancel">Close</button>
+</div>
+</div>
+</div>
+
 <script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const SUPABASE_URL="https://idbhxadgsqcjhiiuduli.supabase.co";
-const SUPABASE_KEY="sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
-const STORAGE_BUCKET="product-images";
-const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id);
-const form=$("productForm");
+const SUPABASE_URL = "https://idbhxadgsqcjhiiuduli.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+const STORAGE_BUCKET = "product-images";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let selectedFiles=[],editingProductId=null,editingProductImages=[],removedImageUrls=[];
-let photoProcessing=false,submitting=false,pendingCancellationOrder=null;
-const MAX_FILES=6,MAX_FILE_SIZE=5*1024*1024;
+const $ = id => document.getElementById(id);
 
-const subcategories={
-"Mobiles":["Smartphones","Feature Phones","Mobile Accessories","Tablets","Smartwatches"],
-"Electronics":["Televisions","Cameras","Headphones","Speakers","Gaming","Accessories"],
-"Laptops":["Windows Laptops","MacBooks","Chromebooks","Laptop Accessories","Desktop Computers"],
-"Fashion":["Men Clothing","Women Clothing","Kids Clothing","Footwear","Bags","Watches"],
-"Home & Furniture":["Furniture","Kitchen Appliances","Home Decor","Lighting","Bedding"],
-"Books":["Academic Books","Fiction","Non-Fiction","Children Books","Comics"],
-"Vehicles":["Cars","Motorcycles","Scooters","Bicycles","Vehicle Accessories"],
-"Sports":["Fitness Equipment","Outdoor Sports","Indoor Games","Sports Accessories"],
-"Beauty":["Skincare","Haircare","Makeup","Personal Care"],
-"Other":["Other Products","Collectibles","Musical Instruments","Toys"]
+let currentUser = null;
+let products = [];
+let orders = [];
+let returns = [];
+let editingPhotos = [];
+let cancelOrderId = null;
+
+const languages = [
+"English","हिन्दी","বাংলা","తెలుగు","मराठी","தமிழ்","ગુજરાતી",
+"ಕನ್ನಡ","മലയാളം","ਪੰਜਾਬੀ","اردو","অসমীয়া","ଓଡ଼ିଆ","नेपाली",
+"संस्कृत","ಕೋಂಕಣಿ","سنڌي","العربية","中文","日本語","한국어",
+"Español","Français","Deutsch","Português","Русский","Italiano",
+"Nederlands","Türkçe","فارسی","עברית","ไทย","Tiếng Việt",
+"Bahasa Indonesia","Bahasa Melayu","Filipino","Kiswahili",
+"Afrikaans","Albanian","Amharic","Armenian","Azerbaijani",
+"Basque","Belarusian","Bosnian","Bulgarian","Catalan","Croatian",
+"Czech","Danish","Estonian","Finnish","Galician","Georgian",
+"Greek","Haitian Creole","Hausa","Hungarian","Icelandic","Irish",
+"Javanese","Kazakh","Khmer","Kurdish","Lao","Latvian",
+"Lithuanian","Macedonian","Mongolian","Norwegian","Polish",
+"Romanian","Serbian","Slovak","Slovenian","Somali","Swahili",
+"Swedish","Ukrainian","Uzbek","Yoruba","Zulu"
+];
+
+const languageOptions = $("languageOptions");
+
+languages.forEach(lang => {
+const b = document.createElement("button");
+b.textContent = lang;
+b.type = "button";
+b.addEventListener("click", () => {
+localStorage.setItem("marketplaceLanguage", lang);
+$("selectedLanguage").textContent = lang;
+languageOptions.classList.add("hidden");
+});
+languageOptions.appendChild(b);
+});
+
+$("selectedLanguage").textContent =
+localStorage.getItem("marketplaceLanguage") || "English";
+
+$("languageToggle").onclick = () =>
+languageOptions.classList.toggle("hidden");
+
+function openMenu() {
+$("settingsMenu").classList.add("show");
+$("menuOverlay").classList.add("show");
+}
+
+function closeMenu() {
+$("settingsMenu").classList.remove("show");
+$("menuOverlay").classList.remove("show");
+}
+
+$("settingsButton").onclick = openMenu;
+$("menuClose").onclick = closeMenu;
+$("menuOverlay").onclick = closeMenu;
+
+document.querySelectorAll(".tabs button").forEach(btn => {
+btn.addEventListener("click", () => {
+document.querySelectorAll(".tabs button").forEach(b =>
+b.classList.remove("active")
+);
+
+btn.classList.add("active");
+
+[
+"productsPanel",
+"productFormPanel",
+"ordersPanel",
+"returnsPanel"
+].forEach(id => {
+$(id).classList.toggle("hidden", id !== btn.dataset.tab);
+});
+});
+});
+
+function showTab(id) {
+document.querySelector(
+`.tabs button[data-tab="${id}"]`
+).click();
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("addProductTop").onclick = () => {
+resetProductForm();
+showTab("productFormPanel");
 };
 
-/* MENU */
-function closeMenu(){
-$("menuPanel").classList.remove("open");
-$("menuOverlay").classList.remove("open");
-$("menuButton").setAttribute("aria-expanded","false");
-document.body.style.overflow="";
-}
-function openMenu(){
-$("menuPanel").scrollTop=0;
-$("menuPanel").classList.add("open");
-$("menuOverlay").classList.add("open");
-$("menuButton").setAttribute("aria-expanded","true");
-document.body.style.overflow="hidden";
-}
-$("menuButton").addEventListener("click",()=>{
-if($("menuPanel").classList.contains("open"))closeMenu();
-else openMenu();
-});
-$("menuClose").addEventListener("click",closeMenu);
-$("menuOverlay").addEventListener("click",closeMenu);
-$("menuPanel").querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
-document.addEventListener("keydown",e=>{
-if(e.key==="Escape"){
-closeMenu();
-closeCancellationDialog();
-}
-});
+$("cancelEdit").onclick = () =>
+showTab("productsPanel");
 
-/* LANGUAGE SELECTOR */
-const languageOptions=$("languageOptions");
-const languageToggle=$("languageToggle");
-const languageArrow=$("languageArrow");
-const selectedLanguage=$("selectedLanguage");
+$("resetForm").onclick = resetProductForm;
 
-function setLanguage(language){
-selectedLanguage.textContent="🌐 "+language;
-localStorage.setItem("marketplaceLanguage",language);
-languageOptions.classList.remove("show");
-languageToggle.setAttribute("aria-expanded","false");
-languageArrow.textContent="▼";
+function escapeHtml(value) {
+return String(value ?? "").replace(/[&<>"']/g, c => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
 }
-const savedLanguage=localStorage.getItem("marketplaceLanguage")||"English";
-const validLanguage=[...languageOptions.querySelectorAll("[data-language]")].some(button=>button.dataset.language===savedLanguage);
-setLanguage(validLanguage?savedLanguage:"English");
 
-languageToggle.addEventListener("click",()=>{
-const isOpen=languageOptions.classList.toggle("show");
-languageToggle.setAttribute("aria-expanded",String(isOpen));
-languageArrow.textContent=isOpen?"▲":"▼";
-});
-languageOptions.querySelectorAll("[data-language]").forEach(button=>{
-button.addEventListener("click",()=>setLanguage(button.dataset.language));
-});
-
-/* MESSAGES */
-function showMessage(text,type){$("message").textContent=text;$("message").className="message "+type;}
-function showProductsMessage(text,type){$("productsMessage").textContent=text;$("productsMessage").className="message "+type;}
-function showOrdersMessage(text,type){$("ordersMessage").textContent=text;$("ordersMessage").className="message "+type;}
-function showReturnsMessage(text,type){$("returnsMessage").textContent=text;$("returnsMessage").className="message "+type;}
-
-/* PRODUCT FORM */
-function openForm(mode){
-form.style.display="block";
-$("addProductButton").style.display="none";
-$("formHeading").style.display="block";
-$("formHeading").textContent=mode==="edit"?"Edit Product":"Add New Product";
-form.scrollIntoView({behavior:"smooth",block:"start"});
+function money(v) {
+return "₹" + Number(v || 0).toLocaleString("en-IN");
 }
-function closeForm(){form.style.display="none";$("addProductButton").style.display="block";$("formHeading").style.display="none";}
-function resetForm(){
-editingProductId=null;editingProductImages=[];removedImageUrls=[];selectedFiles=[];
-form.reset();$("preview").innerHTML="";
-$("productSubcategory").innerHTML='<option value="">Select Subcategory</option>';
-$("submitButton").textContent="Submit Product";$("cancelEditButton").textContent="Cancel";
-$("galleryInput").value="";$("cameraInput").value="";
-$("message").textContent="";$("message").className="message";
-$("photoNote").textContent="Select up to 6 product photos.";
-}
-$("addProductButton").onclick=()=>{resetForm();openForm("add");};
-$("cancelEditButton").onclick=()=>{resetForm();closeForm();};
 
-$("productCategory").addEventListener("change",function(){
-const select=$("productSubcategory");
-select.innerHTML='<option value="">Select Subcategory</option>';
-(subcategories[this.value]||[]).forEach(item=>{
-const option=document.createElement("option");option.value=item;option.textContent=item;select.appendChild(option);
-});
+function setMessage(msg, error = false) {
+$("formMessage").textContent = msg;
+$("formMessage").style.color =
+error ? "#c62828" : "#16834a";
+}
+
+async function loadMyProducts() {
+$("productsList").innerHTML =
+'<div class="empty">Loading products…</div>';
+
+const {data,error} = await supabase
+.from("products")
+.select("*")
+.eq("seller_id",currentUser.id)
+.order("created_at",{ascending:false});
+
+if(error) {
+$("productsList").innerHTML =
+`<div class="empty">Could not load products: ${escapeHtml(error.message)}</div>`;
+return;
+}
+
+products = data || [];
+
+$("statProducts").textContent = products.length;
+
+$("statActive").textContent =
+products.filter(p => p.status === "active" || !p.status).length;
+
+renderProducts();
+}
+
+function renderProducts() {
+if(!products.length) {
+$("productsList").innerHTML =
+'<div class="empty">You have not added any products yet.</div>';
+return;
+}
+
+$("productsList").innerHTML = products.map(p => {
+const pics = Array.isArray(p.images)
+? p.images
+: (p.image_url ? [p.image_url] : []);
+
+return `
+<div class="row">
+<img src="${escapeHtml(pics[0] || "")}" alt="">
+<div class="grow">
+<strong>${escapeHtml(p.name || p.product_name || "Unnamed product")}</strong>
+<span>${money(p.price)} · <span class="badge">${escapeHtml(p.status || "active")}</span></span>
+<div class="muted">${escapeHtml(p.category || "")} ${p.stock != null ? "· Stock: " + escapeHtml(p.stock) : ""}</div>
+</div>
+<div class="row-actions">
+<button class="secondary" data-edit="${escapeHtml(p.id)}">Edit</button>
+<button class="danger" data-delete="${escapeHtml(p.id)}">Delete</button>
+</div>
+</div>`;
+}).join("");
+
+$("productsList").querySelectorAll("[data-edit]").forEach(b => {
+b.onclick = () => editProduct(b.dataset.edit);
 });
 
-/* PHOTOS */
-$("galleryButton").onclick=()=>$("galleryInput").click();
-$("cameraButton").onclick=()=>$("cameraInput").click();
-
-function loadImage(file){
-return new Promise((resolve,reject)=>{
-const url=URL.createObjectURL(file),img=new Image();
-img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
-img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Image could not be opened."));};
-img.src=url;
+$("productsList").querySelectorAll("[data-delete]").forEach(b => {
+b.onclick = () => deleteProduct(b.dataset.delete);
 });
 }
-async function compressImage(file){
-const img=await loadImage(file),canvas=document.createElement("canvas");
-let w=img.naturalWidth,h=img.naturalHeight;
-const scale=Math.min(1,2000/Math.max(w,h));w=Math.round(w*scale);h=Math.round(h*scale);
-const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Image processing unavailable.");
-for(let attempt=0;attempt<8;attempt++){
-canvas.width=w;canvas.height=h;ctx.drawImage(img,0,0,w,h);
-for(let quality=.85;quality>=.3;quality-=.1){
-const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",quality));
-if(blob&&blob.size<=MAX_FILE_SIZE)return new File([blob],"product-"+Date.now()+"-"+Math.random().toString(36).slice(2)+".jpg",{type:"image/jpeg"});
-}
-w=Math.max(1,Math.round(w*.75));h=Math.max(1,Math.round(h*.75));
-}
-throw new Error("Could not compress photo below 5 MB.");
-}
-async function addPhotos(files){
-if(photoProcessing||submitting)return;
-photoProcessing=true;$("submitButton").disabled=true;
-try{
-for(const original of Array.from(files)){
-if(!original.type.startsWith("image/"))continue;
-if(editingProductImages.length+selectedFiles.length>=MAX_FILES){showMessage("Maximum 6 photos allowed.","error");break;}
-selectedFiles.push(await compressImage(original));showPreview();
-}
-if(selectedFiles.length)showMessage("New photos ready.","success");
-}catch(error){showMessage(error.message,"error");}
-finally{photoProcessing=false;$("submitButton").disabled=false;}
-}
-$("galleryInput").onchange=function(){if(this.files.length)addPhotos(this.files);this.value="";};
-$("cameraInput").onchange=function(){if(this.files.length)addPhotos(this.files);this.value="";};
 
-function showPreview(){
-const area=$("preview");area.innerHTML="";
-editingProductImages.forEach((url,index)=>{
-const box=document.createElement("div");box.className="photo-box";
-const img=document.createElement("img");img.src=url;img.alt="Existing product photo";
-const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="X";
-remove.onclick=()=>{removedImageUrls.push(url);editingProductImages.splice(index,1);showPreview();};
-box.append(img,remove);area.appendChild(box);
-});
-selectedFiles.forEach((file,index)=>{
-const box=document.createElement("div");box.className="photo-box";
-const img=document.createElement("img"),objectUrl=URL.createObjectURL(file);
-img.src=objectUrl;img.onload=()=>URL.revokeObjectURL(objectUrl);
-const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="X";
-remove.onclick=()=>{selectedFiles.splice(index,1);showPreview();};
-box.append(img,remove);area.appendChild(box);
-});
-}
-async function uploadPhotos(userId){
-const urls=[],paths=[];
-try{
-for(const file of selectedFiles){
-const path=userId+"/"+crypto.randomUUID()+".jpg";
-const {data,error}=await supabase.storage.from(STORAGE_BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:"image/jpeg"});
-if(error)throw error;
-paths.push(data.path);
-const {data:publicData}=supabase.storage.from(STORAGE_BUCKET).getPublicUrl(data.path);
-urls.push(publicData.publicUrl);
-}
-return {urls,paths};
-}catch(error){if(paths.length)await supabase.storage.from(STORAGE_BUCKET).remove(paths);throw error;}
-}
-function getOwnStoragePaths(urls,userId){
-const prefix=SUPABASE_URL+"/storage/v1/object/public/"+STORAGE_BUCKET+"/";
-return (urls||[]).filter(url=>typeof url==="string"&&url.startsWith(prefix))
-.map(url=>decodeURIComponent(url.substring(prefix.length).split("?")[0])).filter(path=>path.startsWith(userId+"/"));
-}
-async function deletePhotosByUrl(urls,userId){
-const paths=getOwnStoragePaths(urls,userId);
-if(paths.length){const {error}=await supabase.storage.from(STORAGE_BUCKET).remove(paths);if(error)console.error("Photo deletion:",error);}
+async function editProduct(id) {
+const p = products.find(x => String(x.id) === String(id));
+if(!p) return;
+
+$("productId").value = p.id;
+$("productName").value = p.name || p.product_name || "";
+$("price").value = p.price ?? "";
+$("category").value = p.category || "";
+$("subcategory").value = p.subcategory || "";
+$("brand").value = p.brand || "";
+$("model").value = p.model || "";
+$("productType").value = p.product_type || "";
+$("condition").value = p.condition || "";
+$("warranty").value = p.warranty || "";
+$("bill").value = p.bill_available || "";
+$("accessories").value = p.accessories || "";
+$("stock").value = p.stock ?? 1;
+$("description").value = p.description || "";
+
+editingPhotos = Array.isArray(p.images)
+? [...p.images]
+: (p.image_url ? [p.image_url] : []);
+
+renderPhotoPreview();
+
+$("formTitle").textContent = "Edit Product";
+$("saveProductButton").textContent = "Update Product";
+
+setMessage("");
+showTab("productFormPanel");
 }
 
-/* PRODUCTS */
-function getStatusInfo(status){
-if(status==="active")return {label:"Approved",cls:"status-active"};
-if(status==="rejected")return {label:"Rejected",cls:"status-rejected"};
-if(status==="sold")return {label:"Sold",cls:"status-sold"};
-return {label:"Pending Approval",cls:"status-pending"};
-}
-async function loadMyProducts(){
-$("refreshButton").disabled=true;$("refreshButton").textContent="Loading...";
-$("productsList").innerHTML='<div class="empty">Loading your products...</div>';
-try{
-const {data:userData,error:userError}=await supabase.auth.getUser();
-if(userError||!userData.user){
-$("productsList").innerHTML='<div class="empty">Please login to view your products.</div>';
-["totalCount","pendingCount","approvedCount","rejectedCount","soldCount"].forEach(id=>$(id).textContent="0");return;
-}
-const {data,error}=await supabase.from("products").select("*").eq("seller_id",userData.user.id).order("created_at",{ascending:false});
-if(error)throw error;
-const products=data||[];
-$("totalCount").textContent=products.length;
-$("pendingCount").textContent=products.filter(p=>!p.status||p.status==="pending").length;
-$("approvedCount").textContent=products.filter(p=>p.status==="active").length;
-$("rejectedCount").textContent=products.filter(p=>p.status==="rejected").length;
-$("soldCount").textContent=products.filter(p=>p.status==="sold").length;
-$("productsList").innerHTML="";
-if(!products.length){$("productsList").innerHTML='<div class="empty">You have not uploaded any products yet.</div>';return;}
-products.forEach(product=>{
-const item=document.createElement("div");item.className="product-item";
-const img=document.createElement("img");
-const urls=Array.isArray(product.image_urls)&&product.image_urls.length?product.image_urls:(product.image_url?[product.image_url]:[]);
-img.src=urls[0]||"";img.alt=product.name||"Product";img.onerror=()=>img.style.display="none";
-const info=document.createElement("div");info.className="product-info";
-const title=document.createElement("h3");title.textContent=product.name||"Untitled";
-const price=document.createElement("p");price.textContent="Price: ₹"+Number(product.price||0).toLocaleString("en-IN");
-const status=getStatusInfo(product.status),badge=document.createElement("span");
-badge.className="status "+status.cls;badge.textContent=status.label;
-const actions=document.createElement("div");actions.className="product-actions";
-const edit=document.createElement("button");edit.className="edit-product";edit.textContent="Edit";
-if(product.status==="active"||product.status==="rejected"||product.status==="sold"){edit.disabled=true;edit.title="Only pending products can be edited.";}
-else edit.onclick=()=>editProduct(product);
-const del=document.createElement("button");del.className="delete-product";del.textContent="Delete";del.onclick=()=>deleteProduct(product);
-actions.append(edit,del);info.append(title,price,badge,actions);item.append(img,info);$("productsList").appendChild(item);
-});
-showProductsMessage("Your product list is up to date.","success");
-}catch(error){
-console.error(error);$("productsList").innerHTML='<div class="empty">Could not load products. Please try again.</div>';
-showProductsMessage(error.message||"Unable to load products.","error");
-}finally{$("refreshButton").disabled=false;$("refreshButton").textContent="Refresh Products";}
-}
-$("refreshButton").onclick=loadMyProducts;
+async function deleteProduct(id) {
+if(!confirm("Are you sure you want to delete this product?"))
+return;
 
-function editProduct(product){
-if(product.status&&product.status!=="pending"){showProductsMessage("Only pending products can currently be edited.","error");return;}
-editingProductId=product.id;
-editingProductImages=Array.isArray(product.image_urls)&&product.image_urls.length?[...product.image_urls]:(product.image_url?[product.image_url]:[]);
-removedImageUrls=[];
-$("productName").value=product.name||"";$("productPrice").value=product.price||"";
-$("productCategory").value=product.category||"";$("productCategory").dispatchEvent(new Event("change"));
-$("productSubcategory").value=product.subcategory||"";
-$("productBrand").value=product.brand||"";$("productModel").value=product.model||"";
-$("productType").value=product.product_type||"";$("productCondition").value=product.condition||"";
-$("warrantyStatus").value=product.warranty_status||"";
-$("billAvailable").value=String(product.bill_available===true);
-$("accessoriesAvailable").value=String(product.accessories_available===true);
-$("productDescription").value=product.description||"";
-selectedFiles=[];showPreview();openForm("edit");
-$("submitButton").textContent="Update Product";$("cancelEditButton").textContent="Cancel Editing";
-showMessage("Edit product details and manage its photos.","info");
-}
-async function deleteProduct(product){
-if(!confirm('Are you sure you want to delete "'+product.name+'"?'))return;
-try{
-showProductsMessage("Deleting product...","info");
-const {data:userData,error:userError}=await supabase.auth.getUser();
-if(userError||!userData.user)throw new Error("Please login first.");
-const userId=userData.user.id;
-const {data,error}=await supabase.from("products").delete().eq("id",product.id).eq("seller_id",userId).select("id");
-if(error)throw error;if(!data||!data.length)throw new Error("Product was not deleted.");
-const urls=Array.isArray(product.image_urls)&&product.image_urls.length?product.image_urls:(product.image_url?[product.image_url]:[]);
-await deletePhotosByUrl(urls,userId);
-showProductsMessage("Product deleted successfully.","success");await loadMyProducts();
-}catch(error){showProductsMessage(error.message||"Could not delete product.","error");}
+const {error} = await supabase
+.from("products")
+.delete()
+.eq("id",id)
+.eq("seller_id",currentUser.id);
+
+if(error) {
+alert("Delete failed: " + error.message);
+return;
 }
 
-/* SAVE PRODUCT */
-form.addEventListener("submit",async event=>{
-event.preventDefault();if(submitting||photoProcessing)return;
-const name=$("productName").value.trim(),price=Number($("productPrice").value);
-const category=$("productCategory").value,condition=$("productCondition").value;
-if(!name||!Number.isFinite(price)||price<=0||!category||!condition){showMessage("Please enter valid product information.","error");return;}
-if(!editingProductId&&!selectedFiles.length){showMessage("Please add at least one product photo.","error");return;}
-submitting=true;$("submitButton").disabled=true;$("submitButton").textContent=editingProductId?"Updating...":"Submitting...";
-let uploadedPaths=[];
-try{
-const {data:userData,error:userError}=await supabase.auth.getUser();
-if(userError||!userData.user)throw new Error("Please login first.");
-const userId=userData.user.id;let finalImages=[...editingProductImages];
-if(selectedFiles.length){showMessage("Uploading photos...","info");const uploaded=await uploadPhotos(userId);uploadedPaths=uploaded.paths;finalImages=finalImages.concat(uploaded.urls);}
-if(!finalImages.length)throw new Error("Please add at least one product photo.");
-const productData={
-name,price,category,subcategory:$("productSubcategory").value||null,
-brand:$("productBrand").value.trim()||null,model:$("productModel").value.trim()||null,
-product_type:$("productType").value||null,condition,
-warranty_status:$("warrantyStatus").value||null,
-bill_available:$("billAvailable").value==="true",
-accessories_available:$("accessoriesAvailable").value==="true",
-description:$("productDescription").value.trim(),
-image_url:finalImages[0],image_urls:finalImages
-};
-if(editingProductId){
-const {data,error}=await supabase.from("products").update(productData).eq("id",editingProductId).eq("seller_id",userId).eq("status","pending").select("id");
-if(error)throw error;if(!data||!data.length)throw new Error("Product was not updated. It may no longer be pending.");
-if(removedImageUrls.length)await deletePhotosByUrl(removedImageUrls,userId);
-}else{
-const {data,error}=await supabase.from("products").insert({...productData,seller_id:userId,status:"pending"}).select("id");
-if(error)throw error;if(!data||!data.length)throw new Error("Product could not be saved.");
-}
-uploadedPaths=[];
-const wasEditing=Boolean(editingProductId);resetForm();closeForm();
-showProductsMessage(wasEditing?"Product updated successfully.":"Product submitted. Waiting for Admin approval.","success");
 await loadMyProducts();
-}catch(error){
-console.error(error);if(uploadedPaths.length)await supabase.storage.from(STORAGE_BUCKET).remove(uploadedPaths);
-showMessage(error.message||"Something went wrong.","error");
-}finally{submitting=false;$("submitButton").disabled=false;$("submitButton").textContent=editingProductId?"Update Product":"Submit Product";}
-});
-
-/* ORDER MANAGEMENT */
-function safeText(value){return value===null||value===undefined||value===""?"Not provided":String(value);}
-function statusClass(status){return String(status||"Pending").toLowerCase();}
-function createOrderField(label,value){
-const div=document.createElement("div");div.textContent=label+": ";
-const strong=document.createElement("strong");strong.textContent=safeText(value);div.appendChild(strong);return div;
-}
-function getCancellationReason(order){
-const note=order.tracking_note||"",match=note.match(/Cancellation reason:\s*([^|]+)/i);
-return match?match[1].trim():null;
-}
-function createOrderCard(order){
-const card=document.createElement("div");card.className="order-item";
-const currentStatus=order.tracking_status||"Pending";
-const top=document.createElement("div");top.className="order-top";
-const heading=document.createElement("h3");heading.textContent="Order #"+order.order_id;
-const badge=document.createElement("span");badge.className="order-status "+statusClass(currentStatus);badge.textContent=currentStatus;
-top.append(heading,badge);card.appendChild(top);
-
-const product=document.createElement("div");product.className="order-product";
-const img=document.createElement("img");img.src=order.image_url||"";img.alt=order.product_name||"Product";img.onerror=()=>img.style.display="none";
-const productInfo=document.createElement("div");productInfo.className="order-details";
-productInfo.appendChild(createOrderField("Product",order.product_name));
-productInfo.appendChild(createOrderField("Quantity",order.quantity));
-productInfo.appendChild(createOrderField("Unit Price","₹"+Number(order.unit_price||0).toLocaleString("en-IN")));
-productInfo.appendChild(createOrderField("Item Total","₹"+Number(order.line_total||0).toLocaleString("en-IN")));
-product.append(img,productInfo);card.appendChild(product);
-
-const details=document.createElement("div");details.className="order-details";
-[["Customer",order.customer_name],["Mobile",order.mobile],["Email",order.email],["Address",order.address],["City",order.city],["State",order.state],["PIN Code",order.pincode],["Payment",order.payment_method],["Payment Status",order.payment_status]].forEach(([label,value])=>details.appendChild(createOrderField(label,value)));
-const date=document.createElement("div");date.textContent="Order Date: "+(order.order_date?new Date(order.order_date).toLocaleString("en-IN"):"Not available");
-details.appendChild(date);card.appendChild(details);
-
-if(currentStatus==="Cancelled"){
-const reason=getCancellationReason(order),box=document.createElement("div");box.className="cancellation-box";
-const title=document.createElement("strong");title.textContent="Cancellation Details";box.appendChild(title);
-const line=document.createElement("div");line.textContent="Reason: "+(reason||"Reason recorded in order notes.");box.appendChild(line);
-if(order.tracking_updated_at){const d=document.createElement("div");d.textContent="Cancellation Date: "+new Date(order.tracking_updated_at).toLocaleString("en-IN");box.appendChild(d);}
-card.appendChild(box);return card;
-}
-if(["Rejected","Delivered"].includes(currentStatus))return card;
-
-const actions=document.createElement("div");actions.className="order-actions";
-if(currentStatus==="Pending"){
-const accept=document.createElement("button");accept.className="accept-btn";accept.textContent="Accept Order";accept.onclick=()=>saveOrderStatus(order,"Accepted",accept);
-const reject=document.createElement("button");reject.className="reject-btn";reject.textContent="Reject Order";
-reject.onclick=()=>{if(confirm("Are you sure you want to reject this order?"))saveOrderStatus(order,"Rejected",reject);};
-actions.append(accept,reject);card.appendChild(actions);
-}
-const fields=document.createElement("div");fields.className="order-fields";
-const nextStatuses=[];if(currentStatus==="Accepted")nextStatuses.push("Processing");if(currentStatus==="Processing")nextStatuses.push("Shipped");if(currentStatus==="Shipped")nextStatuses.push("Delivered");
-let statusSelect=null;
-if(nextStatuses.length){
-const label=document.createElement("label");label.textContent="Update Order Status";
-statusSelect=document.createElement("select");statusSelect.id="status-"+order.order_item_id;
-nextStatuses.forEach(status=>{const option=document.createElement("option");option.value=status;option.textContent=status;statusSelect.appendChild(option);});
-label.appendChild(statusSelect);fields.appendChild(label);
-}
-const courierLabel=document.createElement("label");courierLabel.textContent="Courier Name";
-const courier=document.createElement("input");courier.id="courier-"+order.order_item_id;courier.value=order.courier_name||"";courier.placeholder="Enter courier name";courierLabel.appendChild(courier);fields.appendChild(courierLabel);
-const trackingLabel=document.createElement("label");trackingLabel.textContent="Tracking Number";
-const tracking=document.createElement("input");tracking.id="tracking-"+order.order_item_id;tracking.value=order.tracking_number||"";tracking.placeholder="Enter tracking number";trackingLabel.appendChild(tracking);fields.appendChild(trackingLabel);
-const locationLabel=document.createElement("label");locationLabel.textContent="Current Location";
-const location=document.createElement("input");location.id="location-"+order.order_item_id;location.value=order.location||"";location.placeholder="Enter delivery location";locationLabel.appendChild(location);fields.appendChild(locationLabel);
-const noteLabel=document.createElement("label");noteLabel.textContent="Order Note";
-const note=document.createElement("textarea");note.id="note-"+order.order_item_id;note.value=order.tracking_note||"";note.placeholder="Add an update for the customer";noteLabel.appendChild(note);fields.appendChild(noteLabel);
-if(nextStatuses.length){
-const update=document.createElement("button");update.className="update-btn";update.textContent="Save Order Update";
-update.onclick=()=>saveOrderStatus(order,statusSelect.value,update);fields.appendChild(update);
-}
-if(currentStatus==="Accepted"||currentStatus==="Processing"){
-const cancel=document.createElement("button");cancel.className="cancel-order-btn";cancel.textContent="Cancel Order";
-cancel.onclick=()=>openCancellationDialog(order,cancel);fields.appendChild(cancel);
-}
-card.appendChild(fields);return card;
 }
 
-/* CANCELLATION DIALOG */
-function openCancellationDialog(order,button){
-pendingCancellationOrder={order,button};
-$("cancellationReasonSelect").value="";$("otherCancellationReason").value="";
-$("otherReasonArea").style.display="none";$("cancelDialogOverlay").classList.add("open");
+function resetProductForm() {
+$("productForm").reset();
+$("productId").value = "";
+$("stock").value = 1;
+editingPhotos = [];
+$("productPhotos").value = "";
+
+$("formTitle").textContent = "Add New Product";
+$("saveProductButton").textContent = "Save Product";
+$("photoPreview").innerHTML = "";
+
+setMessage("");
 }
-function closeCancellationDialog(){$("cancelDialogOverlay").classList.remove("open");pendingCancellationOrder=null;}
-$("cancellationReasonSelect").addEventListener("change",()=>{$("otherReasonArea").style.display=$("cancellationReasonSelect").value==="Other"?"block":"none";});
-$("closeCancelDialog").onclick=closeCancellationDialog;
-$("cancelDialogOverlay").addEventListener("click",event=>{if(event.target===$("cancelDialogOverlay"))closeCancellationDialog();});
-$("confirmCancelOrder").onclick=async()=>{
-if(!pendingCancellationOrder)return;
-const selectedReason=$("cancellationReasonSelect").value;let finalReason=selectedReason;
-if(!selectedReason){alert("Please select a cancellation reason.");return;}
-if(selectedReason==="Other"){finalReason=$("otherCancellationReason").value.trim();if(!finalReason){alert("Please explain the cancellation reason.");return;}}
-if(!confirm("Are you sure you want to cancel this order?\n\nReason: "+finalReason))return;
-const pending=pendingCancellationOrder;
-$("confirmCancelOrder").disabled=true;$("confirmCancelOrder").textContent="Cancelling...";
-closeCancellationDialog();
-try{await saveOrderStatus(pending.order,"Cancelled",pending.button,finalReason);}
-finally{$("confirmCancelOrder").disabled=false;$("confirmCancelOrder").textContent="Confirm Cancellation";}
+
+async function compressImage(file) {
+return new Promise((resolve,reject) => {
+const img = new Image();
+const url = URL.createObjectURL(file);
+
+img.onload = () => {
+const max = 1600;
+const scale = Math.min(1,max/Math.max(img.width,img.height));
+
+const canvas = document.createElement("canvas");
+canvas.width = Math.round(img.width * scale);
+canvas.height = Math.round(img.height * scale);
+
+canvas.getContext("2d").drawImage(
+img,0,0,canvas.width,canvas.height
+);
+
+canvas.toBlob(blob => {
+URL.revokeObjectURL(url);
+
+if(blob) {
+resolve(new File(
+[blob],
+file.name.replace(/\.[^.]+$/,"") + ".jpg",
+{type:"image/jpeg"}
+));
+} else {
+reject(new Error("Image compression failed"));
+}
+},"image/jpeg",.82);
 };
 
-async function loadSellerOrders(){
-$("refreshOrdersButton").disabled=true;$("refreshOrdersButton").textContent="Loading...";
-$("ordersList").innerHTML='<div class="empty">Loading your orders...</div>';
-try{
-const {data:userData,error:userError}=await supabase.auth.getUser();
-if(userError||!userData.user){$("ordersList").innerHTML='<div class="empty">Please login to view your orders.</div>';return;}
-const {data,error}=await supabase.rpc("get_seller_orders");if(error)throw error;
-const orders=data||[];$("ordersList").innerHTML="";
-if(!orders.length){$("ordersList").innerHTML='<div class="empty">You have no orders yet.</div>';showOrdersMessage("No orders found for your products.","info");return;}
-orders.forEach(order=>$("ordersList").appendChild(createOrderCard(order)));
-showOrdersMessage("Your orders are up to date.","success");
-}catch(error){
-console.error("Seller orders:",error);$("ordersList").innerHTML='<div class="empty">Could not load orders. Please refresh and try again.</div>';
-showOrdersMessage(error.message||"Unable to load seller orders.","error");
-}finally{$("refreshOrdersButton").disabled=false;$("refreshOrdersButton").textContent="Refresh Orders";}
-}
-$("refreshOrdersButton").onclick=loadSellerOrders;
-
-async function saveOrderStatus(order,newStatus,button,cancellationReason){
-const allowed=["Accepted","Processing","Shipped","Delivered","Rejected","Cancelled"];
-if(!allowed.includes(newStatus)){showOrdersMessage("Invalid order status.","error");return;}
-if(button){button.disabled=true;button.textContent="Saving...";}
-try{
-const courier=$("courier-"+order.order_item_id)?.value.trim()||null;
-const tracking=$("tracking-"+order.order_item_id)?.value.trim()||null;
-const location=$("location-"+order.order_item_id)?.value.trim()||null;
-let note=$("note-"+order.order_item_id)?.value.trim()||null;
-if(newStatus==="Shipped"&&!tracking)throw new Error("Please enter a tracking number before marking the order as Shipped.");
-if(newStatus==="Cancelled"){if(!cancellationReason||!cancellationReason.trim())throw new Error("Cancellation reason is required.");note="Cancellation reason: "+cancellationReason.trim();}
-const {data,error}=await supabase.rpc("update_seller_order_status",{
-p_order_item_id:order.order_item_id,p_status:newStatus,p_tracking_number:tracking,
-p_courier_name:courier,p_location:location,p_note:note
-});
-if(error)throw error;if(data!==true)throw new Error("Order update was not confirmed.");
-showOrdersMessage("Order #"+order.order_id+" updated to "+newStatus+".","success");await loadSellerOrders();
-}catch(error){
-console.error(error);showOrdersMessage(error.message||"Could not update order.","error");
-if(button){button.disabled=false;button.textContent=newStatus==="Cancelled"?"Cancel Order":newStatus==="Accepted"?"Accept Order":newStatus==="Rejected"?"Reject Order":"Save Order Update";}
-}
-}
-
-/* RETURN MANAGEMENT */
-function getReturnStatusClass(status){
-if(status==="Return Approved")return "approved";
-if(status==="Return Rejected")return "rejected";
-if(status==="Product Received"||status==="Refund Completed")return "received";
-if(status==="Under Review"||status==="Return Requested")return "review";
-return "";
-}
-function createReturnCard(item){
-const card=document.createElement("div");card.className="return-item";
-const top=document.createElement("div");top.className="return-top";
-const heading=document.createElement("h3");heading.textContent="Return Request #"+item.id;
-const badge=document.createElement("span");badge.className="return-status "+getReturnStatusClass(item.status);badge.textContent=item.status;
-top.append(heading,badge);card.appendChild(top);
-const details=document.createElement("div");details.className="order-details";
-[["Order Item ID",item.order_item_id],["Reason",item.reason],["Description",item.description],["Request Date",item.created_at?new Date(item.created_at).toLocaleString("en-IN"):"Not available"]].forEach(([label,value])=>details.appendChild(createOrderField(label,value)));
-card.appendChild(details);
-const terminal=["Return Rejected","Product Received","Refund Processing","Refund Completed"];
-if(terminal.includes(item.status))return card;
-const allowed=["Under Review","Return Approved","Return Rejected","Pickup Scheduled","Product Received"];
-const label=document.createElement("label");label.textContent="Update Return Status";
-const select=document.createElement("select");
-allowed.forEach(status=>{const option=document.createElement("option");option.value=status;option.textContent=status;option.selected=status===item.status;select.appendChild(option);});
-label.appendChild(select);card.appendChild(label);
-const actions=document.createElement("div");actions.className="return-actions";
-const update=document.createElement("button");update.type="button";update.textContent="Save Return Update";
-update.onclick=async()=>{
-const newStatus=select.value;
-if(newStatus===item.status){showReturnsMessage("Please select a different return status.","error");return;}
-if(!confirm("Are you sure you want to change this return status to "+newStatus+"?"))return;
-update.disabled=true;update.textContent="Updating...";
-try{
-const {data,error}=await supabase.rpc("update_seller_return_status",{p_return_id:item.id,p_status:newStatus});
-if(error)throw error;if(!data)throw new Error("Return status update was not confirmed.");
-showReturnsMessage("Return Request #"+item.id+" updated to "+newStatus+".","success");await loadSellerReturns();
-}catch(error){console.error("Return update:",error);showReturnsMessage(error.message||"Could not update return status.","error");update.disabled=false;update.textContent="Save Return Update";}
+img.onerror = () => {
+URL.revokeObjectURL(url);
+reject(new Error("Invalid image"));
 };
-actions.appendChild(update);card.appendChild(actions);return card;
-}
-async function loadSellerReturns(){
-const refresh=$("refreshReturnsButton");refresh.disabled=true;refresh.textContent="Loading...";
-$("returnsList").innerHTML='<div class="empty">Loading return requests...</div>';
-try{
-const {data:userData,error:userError}=await supabase.auth.getUser();
-if(userError||!userData.user){$("returnsList").innerHTML='<div class="empty">Please login to view return requests.</div>';return;}
-const {data,error}=await supabase.from("returns").select("id,order_item_id,reason,description,status,created_at,updated_at").eq("seller_id",userData.user.id).order("created_at",{ascending:false});
-if(error)throw error;
-const returns=data||[];$("returnsList").innerHTML="";
-if(!returns.length){$("returnsList").innerHTML='<div class="empty">No return requests found for your products.</div>';showReturnsMessage("No return requests found.","info");return;}
-returns.forEach(item=>$("returnsList").appendChild(createReturnCard(item)));
-showReturnsMessage(returns.length+" return request(s) loaded successfully.","success");
-}catch(error){
-console.error("Seller returns:",error);$("returnsList").innerHTML='<div class="empty">Could not load return requests. Please refresh and try again.</div>';
-showReturnsMessage(error.message||"Unable to load return requests.","error");
-}finally{refresh.disabled=false;refresh.textContent="Refresh Return Requests";}
-}
-$("refreshReturnsButton").onclick=loadSellerReturns;
 
-/* INITIAL LOAD */
-loadMyProducts();
-loadSellerOrders();
-loadSellerReturns();
+img.src = url;
+});
+}
+
+async function uploadPhotos(files) {
+const urls = [...editingPhotos];
+
+for(const file of files) {
+if(urls.length >= 6) break;
+
+const compressed = await compressImage(file);
+
+const path =
+`${currentUser.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
+
+const {error} = await supabase.storage
+.from(STORAGE_BUCKET)
+.upload(path,compressed,{
+contentType:"image/jpeg",
+upsert:false
+});
+
+if(error) throw error;
+
+const {data} = supabase.storage
+.from(STORAGE_BUCKET)
+.getPublicUrl(path);
+
+urls.push(data.publicUrl);
+}
+
+return urls;
+}
+
+function renderPhotoPreview() {
+$("photoPreview").innerHTML = editingPhotos.map(url =>
+`<img src="${escapeHtml(url)}" alt="Product photo">`
+).join("");
+}
+
+$("productPhotos").addEventListener("change",async e => {
+const files = [...e.target.files];
+
+if(files.length + editingPhotos.length > 6) {
+alert("Maximum 6 photos allowed.");
+e.target.value = "";
+return;
+}
+
+try {
+for(const f of files) {
+const blob = await compressImage(f);
+const url = URL.createObjectURL(blob);
+
+const img = document.createElement("img");
+img.src = url;
+
+$("photoPreview").appendChild(img);
+}
+} catch(err) {
+alert(err.message);
+}
+});
+
+$("productForm").addEventListener("submit",async e => {
+e.preventDefault();
+
+if(!currentUser) return;
+
+const btn = $("saveProductButton");
+btn.disabled = true;
+
+setMessage("Saving product…");
+
+try {
+const files = [...$("productPhotos").files];
+const images = await uploadPhotos(files);
+
+const payload = {
+seller_id:currentUser.id,
+name:$("productName").value.trim(),
+product_name:$("productName").value.trim(),
+price:Number($("price").value),
+category:$("category").value,
+subcategory:$("subcategory").value.trim(),
+brand:$("brand").value.trim(),
+model:$("model").value.trim(),
+product_type:$("productType").value,
+condition:$("condition").value,
+warranty:$("warranty").value.trim(),
+bill_available:$("bill").value,
+accessories:$("accessories").value.trim(),
+stock:Number($("stock").value || 0),
+description:$("description").value.trim(),
+images,
+image_url:images[0] || null
+};
+
+const id = $("productId").value;
+
+const result = id
+? await supabase.from("products")
+.update(payload)
+.eq("id",id)
+.eq("seller_id",currentUser.id)
+: await supabase.from("products").insert(payload);
+
+if(result.error) throw result.error;
+
+setMessage("Product saved successfully.");
+
+resetProductForm();
+
+await loadMyProducts();
+
+showTab("productsPanel");
+
+} catch(err) {
+setMessage("Error: " + err.message,true);
+} finally {
+btn.disabled = false;
+}
+});
+
+async function loadOrders() {
+$("ordersList").innerHTML =
+'<div class="empty">Loading orders…</div>';
+
+const {data,error} = await supabase.rpc("get_seller_orders");
+
+if(error) {
+$("ordersList").innerHTML =
+`<div class="empty">Could not load orders: ${escapeHtml(error.message)}</div>`;
+return;
+}
+
+orders = data || [];
+
+$("statOrders").textContent = orders.length;
+
+renderOrders();
+}
+
+function renderOrders() {
+if(!orders.length) {
+$("ordersList").innerHTML =
+'<div class="empty">No orders found.</div>';
+return;
+}
+
+$("ordersList").innerHTML = orders.map(o => `
+<div class="row">
+<div class="grow">
+<strong>Order #${escapeHtml(o.order_id || o.id || "")}</strong>
+<div>${escapeHtml(o.product_name || o.name || "Product")} · ${money(o.amount || o.total_amount || o.price)}</div>
+<div class="muted">Status: ${escapeHtml(o.status || "pending")}</div>
+</div>
+
+<div class="row-actions">
+<select data-status="${escapeHtml(o.id || o.order_id)}">
+<option value="">Update status</option>
+<option value="processing">Processing</option>
+<option value="shipped">Shipped</option>
+<option value="delivered">Delivered</option>
+<option value="cancelled">Cancelled</option>
+</select>
+
+<button class="danger" data-cancel="${escapeHtml(o.id || o.order_id)}">Cancel</button>
+</div>
+</div>
+`).join("");
+
+$("ordersList").querySelectorAll("[data-status]").forEach(s => {
+s.onchange = async () => {
+if(s.value)
+await updateOrderStatus(s.dataset.status,s.value);
+};
+});
+
+$("ordersList").querySelectorAll("[data-cancel]").forEach(b => {
+b.onclick = () => {
+cancelOrderId = b.dataset.cancel;
+$("cancelDialog").classList.add("show");
+};
+});
+}
+
+async function updateOrderStatus(id,status) {
+const {error} = await supabase.rpc(
+"update_seller_order_status",
+{
+p_order_id:id,
+p_status:status
+}
+);
+
+if(error) {
+alert("Status update failed: " + error.message);
+return;
+}
+
+await loadOrders();
+}
+
+$("closeCancel").onclick = () =>
+$("cancelDialog").classList.remove("show");
+
+$("confirmCancel").onclick = async () => {
+const reason = $("cancelReason").value;
+
+if(!reason) {
+alert("Please select a reason.");
+return;
+}
+
+const {error} = await supabase.rpc(
+"update_seller_order_status",
+{
+p_order_id:cancelOrderId,
+p_status:"cancelled",
+p_reason:reason + (
+$("cancelNote").value
+? " - " + $("cancelNote").value
+: ""
+)
+}
+);
+
+if(error) {
+alert("Cancellation failed: " + error.message);
+return;
+}
+
+$("cancelDialog").classList.remove("show");
+$("cancelReason").value = "";
+$("cancelNote").value = "";
+
+await loadOrders();
+};
+
+async function loadReturns() {
+$("returnsList").innerHTML =
+'<div class="empty">Loading returns…</div>';
+
+const {data,error} = await supabase
+.from("returns")
+.select("*")
+.eq("seller_id",currentUser.id)
+.order("created_at",{ascending:false});
+
+if(error) {
+$("returnsList").innerHTML =
+`<div class="empty">Could not load returns: ${escapeHtml(error.message)}</div>`;
+return;
+}
+
+returns = data || [];
+
+$("statReturns").textContent = returns.length;
+
+renderReturns();
+}
+
+function renderReturns() {
+if(!returns.length) {
+$("returnsList").innerHTML =
+'<div class="empty">No return requests.</div>';
+return;
+}
+
+$("returnsList").innerHTML = returns.map(r => `
+<div class="row">
+<div class="grow">
+<strong>Return #${escapeHtml(r.id)}</strong>
+<div>${escapeHtml(r.product_name || "Product")} · ${escapeHtml(r.reason || "No reason provided")}</div>
+<div class="muted">Status: ${escapeHtml(r.status || "pending")}</div>
+</div>
+
+<div class="row-actions">
+<select data-return="${escapeHtml(r.id)}">
+<option value="">Update</option>
+<option value="approved">Approve</option>
+<option value="rejected">Reject</option>
+<option value="completed">Completed</option>
+</select>
+</div>
+</div>
+`).join("");
+
+$("returnsList").querySelectorAll("[data-return]").forEach(s => {
+s.onchange = async () => {
+if(!s.value) return;
+
+const {error} = await supabase.rpc(
+"update_seller_return_status",
+{
+p_return_id:s.dataset.return,
+p_status:s.value
+}
+);
+
+if(error) alert(error.message);
+
+await loadReturns();
+};
+});
+}
+
+async function init() {
+const {
+data:{session},
+error
+} = await supabase.auth.getSession();
+
+if(error) console.error(error);
+
+if(!session) {
+$("productsList").innerHTML =
+'<div class="empty">Please <a href="login.html">login</a> to access your seller dashboard.</div>';
+return;
+}
+
+currentUser = session.user;
+
+$("sellerEmail").textContent = currentUser.email || "";
+
+$("loginLink").classList.add("hidden");
+$("logoutButton").classList.remove("hidden");
+
+const {data:admin} = await supabase
+.from("admin_users")
+.select("id")
+.eq("user_id",currentUser.id)
+.maybeSingle();
+
+if(admin)
+$("adminMenu").classList.remove("hidden");
+
+await Promise.all([
+loadMyProducts(),
+loadOrders(),
+loadReturns()
+]);
+}
+
+$("logoutButton").onclick = async () => {
+await supabase.auth.signOut();
+location.href = "login.html";
+};
+
+supabase.auth.onAuthStateChange((_event,session) => {
+if(!session && currentUser)
+location.href = "login.html";
+});
+
+init();
 </script>
+
 </body>
 </html>
