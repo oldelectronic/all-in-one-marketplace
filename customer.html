@@ -15,7 +15,7 @@
 }
 
 body {
-    background: #f3f6fb;
+    background: #f5f7fb;
     color: #202b3c;
     padding-bottom: 85px;
 }
@@ -27,10 +27,11 @@ header {
     color: white;
     padding: 12px 3%;
     box-shadow: 0 3px 12px #0002;
+    position: relative;
+    z-index: 2000;
 }
 
 .header-top {
-    position: relative;
     width: 100%;
 }
 
@@ -74,7 +75,6 @@ header {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    transform: translateY(10px);
 }
 
 /* CENTER TITLE */
@@ -90,7 +90,7 @@ header {
     letter-spacing: .5px;
     line-height: 1.2;
     white-space: nowrap;
-    color: #ffffff;
+    color: white;
     text-shadow: 0 2px 5px #0003;
 }
 
@@ -102,7 +102,7 @@ header {
     white-space: nowrap;
 }
 
-/* MENU */
+/* MENU BUTTON */
 
 .menu-button {
     justify-self: end;
@@ -117,7 +117,6 @@ header {
     align-items: center;
     gap: 5px;
     cursor: pointer;
-    box-shadow: 0 2px 7px #0002;
 }
 
 .menu-button span {
@@ -127,40 +126,81 @@ header {
     border-radius: 5px;
 }
 
-.menu-button:hover {
-    background: #244b7e;
+/* MENU OVERLAY */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 3000;
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
 }
 
-/* DROPDOWN */
+.menu-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* RIGHT SLIDE MENU */
 
 .dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 95px;
+    position: fixed;
+    top: 0;
     right: 0;
-    width: 220px;
-    background: white;
-    border-radius: 9px;
-    box-shadow: 0 5px 20px #0003;
-    z-index: 2000;
-    overflow: hidden;
+    width: min(300px, 82vw);
+    height: 100vh;
+    height: 100dvh;
+    background: #102a56;
+    z-index: 3001;
+    transform: translateX(105%);
+    transition: transform .28s ease;
+    overflow-y: auto;
+    padding: 20px 0 30px;
+    box-shadow: -5px 0 20px #0003;
+    visibility: hidden;
 }
 
 .dropdown-menu.show {
-    display: block;
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.menu-heading {
+    color: #f5d58a;
+    font-size: 19px;
+    font-weight: bold;
+    padding: 12px 20px 18px;
+    border-bottom: 1px solid #ffffff25;
+    margin-bottom: 8px;
 }
 
 .dropdown-menu a {
     display: block;
-    padding: 13px 16px;
-    color: #102a56;
+    padding: 14px 20px;
+    color: white;
     text-decoration: none;
-    border-bottom: 1px solid #eee;
-    font-size: 14px;
+    border-bottom: 1px solid #ffffff18;
+    font-size: 15px;
 }
 
 .dropdown-menu a:hover {
-    background: #f0f4fa;
+    background: #193b68;
+}
+
+.menu-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    border: 0;
+    background: #193b68;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
 }
 
 /* MAIN */
@@ -188,9 +228,9 @@ h2 {
 /* BUTTONS */
 
 button {
-    background: #193b68;
+    background: #1769aa;
     color: white;
-    border: 1px solid #193b68;
+    border: 1px solid #1769aa;
     border-radius: 8px;
     padding: 11px 15px;
     font-size: 14px;
@@ -522,7 +562,6 @@ button:disabled {
 
     .user-name {
         font-size: 14px;
-        transform: translateY(10px);
     }
 
     .logo {
@@ -540,10 +579,6 @@ button:disabled {
         height: 40px;
     }
 
-    .dropdown-menu {
-        top: 90px;
-    }
-
     .card {
         padding: 16px;
     }
@@ -555,14 +590,13 @@ button:disabled {
     }
 
     .profile-picture {
-        width: 54px;
-        height: 54px;
-        min-width: 54px;
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
     }
 
     .user-name {
-        font-size: 12px;
-        transform: translateY(10px);
+        font-size: 11px;
     }
 
     .logo {
@@ -622,20 +656,30 @@ button:disabled {
             </button>
 
         </div>
-
-        <div class="dropdown-menu" id="dropdownMenu">
-            <a href="index.html">Home</a>
-            <a href="products.html">Products</a>
-            <a href="customer.html">Customer Dashboard</a>
-            <a href="seller.html">Seller Dashboard</a>
-            <a href="profile.html">My Profile</a>
-            <a href="login.html">Login / Signup</a>
-            <a href="cart.html">My Cart</a>
-            <a href="settings.html">Settings</a>
-        </div>
-
     </div>
 </header>
+
+<!-- MENU OVERLAY -->
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- RIGHT SIDE MENU -->
+
+<nav class="dropdown-menu" id="dropdownMenu" aria-label="Main menu">
+    <div class="menu-heading">ALL IN ONE MARKET</div>
+
+    <button class="menu-close" id="menuClose" type="button"
+            aria-label="Close menu">×</button>
+
+    <a href="index.html">🏠 Home</a>
+    <a href="products.html">🛍️ Products</a>
+    <a href="customer.html">📦 Customer Dashboard</a>
+    <a href="seller.html">🏪 Seller Dashboard</a>
+    <a href="profile.html">👤 My Profile</a>
+    <a href="login.html">🔐 Login / Signup</a>
+    <a href="cart.html">🛒 My Cart</a>
+    <a href="settings.html">⚙️ Settings</a>
+</nav>
 
 <main class="container">
 
@@ -787,29 +831,35 @@ const $ = id => document.getElementById(id);
 let currentUser = null;
 let selectedReturnItem = null;
 
-/* MENU */
+/* RIGHT MENU */
 
 const menuButton = $("menuButton");
 const dropdownMenu = $("dropdownMenu");
+const menuOverlay = $("menuOverlay");
+const menuClose = $("menuClose");
 
-menuButton.addEventListener("click", function(event) {
-    event.stopPropagation();
+function openMenu() {
+    dropdownMenu.classList.add("show");
+    menuOverlay.classList.add("show");
+    menuButton.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+}
 
-    dropdownMenu.classList.toggle("show");
+function closeMenu() {
+    dropdownMenu.classList.remove("show");
+    menuOverlay.classList.remove("show");
+    menuButton.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+}
 
-    menuButton.setAttribute(
-        "aria-expanded",
-        dropdownMenu.classList.contains("show")
-    );
-});
+menuButton.addEventListener("click", openMenu);
+menuClose.addEventListener("click", closeMenu);
+menuOverlay.addEventListener("click", closeMenu);
 
-document.addEventListener("click", function(event) {
-    if (
-        !dropdownMenu.contains(event.target) &&
-        !menuButton.contains(event.target)
-    ) {
-        dropdownMenu.classList.remove("show");
-        menuButton.setAttribute("aria-expanded", "false");
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeMenu();
+        closeReturnForm();
     }
 });
 
@@ -839,6 +889,7 @@ async function loadUsername() {
     const { data, error } = await supabase.auth.getUser();
 
     if (error || !data.user) {
+        currentUser = null;
         $("headerUsername").textContent = "Please Login";
         return;
     }
@@ -876,7 +927,7 @@ async function loadUsername() {
             if (imageError) {
                 console.error("Profile picture error:", imageError);
             } else {
-                pictureUrl = signedImage.signedUrl;
+                pictureUrl = signedImage?.signedUrl;
             }
         }
 
@@ -965,7 +1016,10 @@ function safeText(value) {
 /* RETURN STATUS */
 
 function returnStatusClass(status) {
-    if (status === "Refund Completed") {
+    if (
+        status === "Refund Completed" ||
+        status === "Product Received"
+    ) {
         return "completed";
     }
 
@@ -1099,7 +1153,8 @@ $("returnForm").addEventListener("submit", async function(event) {
             "Return Approved",
             "Pickup Scheduled",
             "Product Received",
-            "Refund Processing"
+            "Refund Processing",
+            "Refund Completed"
         ];
 
         const activeRequest = (existing || []).find(
@@ -1214,8 +1269,18 @@ async function renderOrderItems(items, orderStatus) {
 
         const returnRequests = await loadReturnsForItem(item.id);
 
+        const activeStatuses = [
+            "Return Requested",
+            "Under Review",
+            "Return Approved",
+            "Pickup Scheduled",
+            "Product Received",
+            "Refund Processing",
+            "Refund Completed"
+        ];
+
         const activeRequest = returnRequests.find(
-            request => request.status !== "Return Rejected"
+            request => activeStatuses.includes(request.status)
         );
 
         html += `
