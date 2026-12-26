@@ -41,8 +41,8 @@ header{
 .menu-button{
     width:44px;
     height:42px;
-    border:1px solid rgba(255,255,255,.35);
-    border-radius:7px;
+    border:0;
+    border-radius:0;
     background:transparent;
     display:flex;
     flex-direction:column;
@@ -53,7 +53,7 @@ header{
 }
 
 .menu-button span{
-    width:22px;
+    width:23px;
     height:2px;
     background:white;
     border-radius:3px;
@@ -120,8 +120,8 @@ header{
 
 .side-menu a{
     display:block;
-    padding:14px 12px;
-    margin:4px 0;
+    padding:13px 12px;
+    margin:3px 0;
     color:white;
     text-decoration:none;
     border-radius:6px;
@@ -132,6 +132,15 @@ header{
 .side-menu a:hover,
 .side-menu a:focus{
     background:#193b68;
+}
+
+.menu-section{
+    color:#c49a45;
+    font-size:12px;
+    font-weight:bold;
+    padding:15px 12px 5px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
 }
 
 /* MAIN */
@@ -358,6 +367,7 @@ footer p{
     stroke-width:1.8;
     stroke-linecap:round;
     stroke-linejoin:round;
+    flex-shrink:0;
 }
 
 .bottom-nav a.active{
@@ -416,11 +426,7 @@ footer p{
     </div>
 </header>
 
-<div
-    class="menu-overlay"
-    id="menuOverlay"
-    onclick="closeMenu()">
-</div>
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
 
 <aside class="side-menu" id="sideMenu">
 
@@ -430,13 +436,35 @@ footer p{
     </div>
 
     <a href="index.html">Home</a>
-    <a href="products.html">All Products</a>
+    <a href="products.html">Explore All Products</a>
+    <a href="cart.html">My Cart</a>
+
+    <div class="menu-section">Customer</div>
     <a href="customer.html">Customer Dashboard</a>
-    <a href="seller.html">Seller Dashboard</a>
-    <a href="cart.html">Shopping Cart</a>
     <a href="profile.html">My Profile</a>
-    <a href="settings.html">Settings</a>
-    <a href="login.html">Login / Sign Up</a>
+    <a href="customer.html?section=wishlist">Wishlist</a>
+    <a href="customer.html?section=orders">My Orders</a>
+    <a href="customer.html?section=purchase-history">Purchase History</a>
+
+    <div class="menu-section">Seller</div>
+    <a href="seller.html">Seller Dashboard</a>
+    <a href="seller.html?section=products">My Products</a>
+    <a href="seller.html?section=orders">Selling Orders</a>
+    <a href="seller.html?section=history">Selling History</a>
+
+    <div class="menu-section">Account</div>
+    <a href="settings.html">Account Settings</a>
+    <a href="settings.html?section=privacy">Privacy & Security</a>
+
+    <div class="menu-section" id="adminMenuSection" style="display:none">
+        Administration
+    </div>
+    <a href="admin.html" id="adminMenuLink" style="display:none">
+        Admin Dashboard
+    </a>
+
+    <a href="login.html" id="loginMenuLink">Login / Sign Up</a>
+    <a href="#" id="logoutMenuLink" style="display:none" onclick="logoutUser(event)">Logout</a>
 
 </aside>
 
@@ -449,13 +477,11 @@ footer p{
     <div class="product-details" id="productDetails" style="display:none">
 
         <div class="image-column">
-
             <div class="product-image" id="productImage">
                 <span class="no-image">Product Image</span>
             </div>
 
             <div class="image-thumbnails" id="imageThumbnails"></div>
-
         </div>
 
         <div class="product-info">
@@ -567,17 +593,17 @@ footer p{
 
     <a href="cart.html">
         <svg viewBox="0 0 24 24">
-            <path d="M3 3h2l2.5 12h11L21 7H6"/>
             <circle cx="9" cy="20" r="1.5"/>
             <circle cx="17" cy="20" r="1.5"/>
+            <path d="M3 3h2l2.5 12h11L21 7H6"/>
         </svg>
         <span>Cart</span>
     </a>
 
     <a href="settings.html">
         <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.2h-2.4v-.2a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6.7v-2.4h.2a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.2h2.4v.2a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.2V14h-.2a1.7 1.7 0 00-1.5 1z"/>
+            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.7-1.7.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1z"/>
         </svg>
         <span>Settings</span>
     </a>
@@ -611,17 +637,74 @@ function openMenu(){
     document.getElementById("sideMenu").classList.add("open");
     document.getElementById("menuOverlay").classList.add("show");
     document.getElementById("menuButton").setAttribute("aria-expanded","true");
+    document.body.style.overflow = "hidden";
 }
 
 function closeMenu(){
     document.getElementById("sideMenu").classList.remove("open");
     document.getElementById("menuOverlay").classList.remove("show");
     document.getElementById("menuButton").setAttribute("aria-expanded","false");
+    document.body.style.overflow = "";
 }
 
 document.addEventListener("keydown",function(event){
     if(event.key==="Escape") closeMenu();
 });
+
+/* AUTH MENU */
+
+async function updateAccountMenu(){
+
+    const {data:{user}} = await db.auth.getUser();
+
+    const loginLink = document.getElementById("loginMenuLink");
+    const logoutLink = document.getElementById("logoutMenuLink");
+    const adminLink = document.getElementById("adminMenuLink");
+    const adminSection = document.getElementById("adminMenuSection");
+
+    if(user){
+
+        loginLink.style.display = "none";
+        logoutLink.style.display = "block";
+
+        const {data:adminData,error} = await db
+            .from("admin_users")
+            .select("user_id")
+            .eq("user_id",user.id)
+            .maybeSingle();
+
+        if(!error && adminData){
+            adminLink.style.display = "block";
+            adminSection.style.display = "block";
+        }
+
+    }else{
+
+        loginLink.style.display = "block";
+        logoutLink.style.display = "none";
+        adminLink.style.display = "none";
+        adminSection.style.display = "none";
+    }
+}
+
+async function logoutUser(event){
+    event.preventDefault();
+
+    const {error} = await db.auth.signOut();
+
+    if(error){
+        alert("Unable to logout. Please try again.");
+        return;
+    }
+
+    window.location.href = "login.html";
+}
+
+db.auth.onAuthStateChange(()=>{
+    updateAccountMenu();
+});
+
+updateAccountMenu();
 
 /* HELPERS */
 
