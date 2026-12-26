@@ -164,7 +164,21 @@ header{
 }
 
 .cover-edit{right:10px;bottom:10px}
-.hidden-file{display:none}
+
+/* CAMERA FIX: keep file inputs accessible to mobile browser */
+
+.hidden-file{
+ position:fixed;
+ width:1px;
+ height:1px;
+ padding:0;
+ margin:-1px;
+ overflow:hidden;
+ clip:rect(0,0,0,0);
+ white-space:nowrap;
+ border:0;
+ opacity:0;
+}
 
 .photo-overlay{
  display:none;
@@ -393,9 +407,11 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </div>
 </div>
 
+<!-- CAMERA INPUT: UPDATED -->
 <input type="file" id="cameraFile" class="hidden-file"
- accept="image/jpeg,image/png,image/webp" capture="environment">
+ accept="image/*" capture="environment">
 
+<!-- GALLERY INPUT: ORIGINAL -->
 <input type="file" id="galleryFile" class="hidden-file"
  accept="image/jpeg,image/png,image/webp">
 
@@ -606,14 +622,29 @@ $("photoOverlay").addEventListener("click",event=>{
  }
 });
 
-$("cameraOption").addEventListener("click",()=>{
+/* CAMERA PICKER FIX */
+
+function openNativeFilePicker(input){
+
  closePhotoChooser();
- $("cameraFile").click();
+
+ try{
+  if(typeof input.showPicker==="function"){
+   input.showPicker();
+  }else{
+   input.click();
+  }
+ }catch(error){
+  input.click();
+ }
+}
+
+$("cameraOption").addEventListener("click",()=>{
+ openNativeFilePicker($("cameraFile"));
 });
 
 $("galleryOption").addEventListener("click",()=>{
- closePhotoChooser();
- $("galleryFile").click();
+ openNativeFilePicker($("galleryFile"));
 });
 
 /* LOAD PRIVATE IMAGE */
