@@ -6,424 +6,442 @@
 <title>Products | All In One Market</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
 }
 
-body {
-    background: #f5f7fb;
-    color: #202b3c;
-    padding-bottom: 90px;
+body{
+ background:#f5f7fb;
+ color:#202b3c;
+ padding-bottom:90px;
 }
 
 /* HEADER */
 
-header {
-    background: #102a56;
-    color: white;
-    padding: 15px 5%;
+header{
+ background:#102a56;
+ color:white;
+ padding:15px 5%;
+ position:sticky;
+ top:0;
+ z-index:850;
 }
 
-.header-top {
-    position: relative;
-    min-height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.header-top{
+ position:relative;
+ min-height:50px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
 }
 
-.logo {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    white-space: nowrap;
-    font-size: clamp(19px, 5vw, 30px);
-    font-weight: 900;
-    letter-spacing: 1px;
+.logo{
+ position:absolute;
+ left:50%;
+ transform:translateX(-50%);
+ text-align:center;
+ white-space:nowrap;
+ font-size:clamp(19px,5vw,30px);
+ font-weight:900;
+ letter-spacing:1px;
 }
 
-/* HAMBURGER BUTTON - FIXED */
-
-.menu-button {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-
-    background: #193b68;
-    border: 1px solid #ffffff;
-    border-radius: 9px;
-
-    cursor: pointer;
-    padding: 0;
-
-    -webkit-appearance: none;
-    appearance: none;
-
-    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+.menu-button{
+ position:absolute;
+ right:0;
+ top:50%;
+ transform:translateY(-50%);
+ width:42px;
+ height:42px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:5px;
+ background:#193b68;
+ border:1px solid white;
+ border-radius:9px;
+ cursor:pointer;
+ padding:0;
 }
 
-.menu-button span {
-    display: block;
-    width: 21px;
-    height: 2.5px;
-    background: #ffffff;
-    border-radius: 5px;
-    flex-shrink: 0;
+.menu-button span{
+ display:block;
+ width:21px;
+ height:2.5px;
+ background:white;
+ border-radius:5px;
 }
 
-/* DROPDOWN MENU */
+/* RIGHT SIDE MENU */
 
-.dropdown-menu {
-    display: none;
-    position: absolute;
-    right: 0;
-    top: 60px;
-    width: 210px;
-    background: white;
-    border-radius: 7px;
-    box-shadow: 0 5px 18px rgba(0,0,0,.2);
-    z-index: 2000;
-    overflow: hidden;
+.menu-overlay{
+ position:fixed;
+ inset:0;
+ background:#0007;
+ z-index:1000;
+ opacity:0;
+ visibility:hidden;
+ transition:.25s;
 }
 
-.dropdown-menu.show {
-    display: block;
+.menu-overlay.open{
+ opacity:1;
+ visibility:visible;
 }
 
-.dropdown-menu a {
-    display: block;
-    padding: 13px 16px;
-    color: #102a56;
-    text-decoration: none;
-    font-size: 15px;
-    border-bottom: 1px solid #eee;
+.dropdown-menu{
+ position:fixed;
+ top:0;
+ right:0;
+ width:min(320px,85vw);
+ height:100%;
+ background:white;
+ z-index:1100;
+ overflow-y:auto;
+ transform:translateX(100%);
+ transition:transform .3s ease;
+ box-shadow:-5px 0 20px #0002;
+ padding:20px 0;
 }
 
-.dropdown-menu a:hover {
-    background: #f1f5fa;
+.dropdown-menu.show{
+ transform:translateX(0);
+}
+
+.menu-heading{
+ padding:12px 20px 18px;
+ color:#102a56;
+ font-size:20px;
+ font-weight:bold;
+ border-bottom:1px solid #eee;
+ margin-bottom:8px;
+}
+
+.dropdown-menu a{
+ display:block;
+ padding:15px 20px;
+ color:#102a56;
+ text-decoration:none;
+ font-size:15px;
+ font-weight:bold;
+ border-bottom:1px solid #eee;
+}
+
+.dropdown-menu a:active{
+ background:#f1f5fa;
 }
 
 /* SEARCH */
 
-.search-area {
-    background: white;
-    padding: 16px 5%;
-    border-bottom: 1px solid #e5eaf2;
+.search-area{
+ background:white;
+ padding:16px 5%;
+ border-bottom:1px solid #e5eaf2;
 }
 
-.search-area input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #d5dce8;
-    border-radius: 6px;
-    font-size: 15px;
-    outline: none;
+.search-area input{
+ width:100%;
+ padding:14px;
+ border:1px solid #d5dce8;
+ border-radius:6px;
+ font-size:15px;
+ outline:none;
 }
 
-.search-area input:focus {
-    border-color: #1769aa;
+.search-area input:focus{
+ border-color:#1769aa;
 }
 
 /* PAGE HEADING */
 
-.page-heading {
-    padding: 22px 5% 10px;
+.page-heading{
+ padding:22px 5% 10px;
 }
 
-.page-heading h1 {
-    font-size: 24px;
-    color: #102a56;
-    margin-bottom: 6px;
+.page-heading h1{
+ font-size:24px;
+ color:#102a56;
+ margin-bottom:6px;
 }
 
-.page-heading p {
-    font-size: 14px;
-    color: #667085;
+.page-heading p{
+ font-size:14px;
+ color:#667085;
 }
 
 /* PRODUCTS CONTAINER */
 
-.container {
-    padding: 15px 5% 30px;
+.container{
+ padding:15px 5% 30px;
 }
 
 /* FILTERS */
 
-.filters {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
+.filters{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
 }
 
-.filters select {
-    flex: 1;
-    min-width: 140px;
-    padding: 13px;
-    border: 1px solid #d5dce8;
-    border-radius: 6px;
-    background: white;
-    font-size: 14px;
-    color: #202b3c;
+.filters select{
+ flex:1;
+ min-width:140px;
+ padding:13px;
+ border:1px solid #d5dce8;
+ border-radius:6px;
+ background:white;
+ font-size:14px;
+ color:#202b3c;
 }
 
-.result-count {
-    color: #667085;
-    font-size: 14px;
-    margin-bottom: 15px;
+.result-count{
+ color:#667085;
+ font-size:14px;
+ margin-bottom:15px;
 }
 
 /* PRODUCT GRID */
 
-.products {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+.products{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:18px;
 }
 
-.product {
-    background: white;
-    border: 1px solid #e5eaf2;
-    border-radius: 8px;
-    padding: 14px;
-    min-width: 0;
+.product{
+ background:white;
+ border:1px solid #e5eaf2;
+ border-radius:8px;
+ padding:14px;
+ min-width:0;
 }
 
-.product-image {
-    height: 155px;
-    background: #edf2f8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 42px;
-    border-radius: 6px;
-    margin-bottom: 13px;
-    overflow: hidden;
+.product-image{
+ height:155px;
+ background:#edf2f8;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:42px;
+ border-radius:6px;
+ margin-bottom:13px;
+ overflow:hidden;
 }
 
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.product-image img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
 }
 
-.product h3 {
-    margin-bottom: 8px;
-    font-size: 16px;
-    overflow-wrap: anywhere;
+.product h3{
+ margin-bottom:8px;
+ font-size:16px;
+ overflow-wrap:anywhere;
 }
 
 .condition,
-.category-label {
-    color: #667085;
-    font-size: 13px;
-    margin-top: 5px;
+.category-label{
+ color:#667085;
+ font-size:13px;
+ margin-top:5px;
 }
 
-.price {
-    color: #16804a;
-    font-weight: bold;
-    font-size: 19px;
-    margin: 12px 0;
+.price{
+ color:#16804a;
+ font-weight:bold;
+ font-size:19px;
+ margin:12px 0;
 }
 
-.product a {
-    display: block;
-    text-align: center;
-    background: #1769aa;
-    color: white;
-    text-decoration: none;
-    padding: 11px;
-    border-radius: 5px;
-    font-size: 14px;
+.product a{
+ display:block;
+ text-align:center;
+ background:#1769aa;
+ color:white;
+ text-decoration:none;
+ padding:11px;
+ border-radius:5px;
+ font-size:14px;
 }
 
-.product a:hover {
-    background: #102a56;
+.product a:hover{
+ background:#102a56;
 }
 
 #statusMessage,
-#noProducts {
-    padding: 18px 0;
-    color: #667085;
-    font-size: 14px;
+#noProducts{
+ padding:18px 0;
+ color:#667085;
+ font-size:14px;
 }
 
-#noProducts {
-    display: none;
+#noProducts{
+ display:none;
 }
 
 /* FOOTER */
 
-footer {
-    background: #102a56;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    line-height: 1.8;
+footer{
+ background:#102a56;
+ color:white;
+ text-align:center;
+ padding:25px;
+ line-height:1.8;
 }
 
 /* BOTTOM NAVIGATION */
 
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 68px;
-    background: #ffffff;
-    border-top: 1px solid #e5eaf2;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding: 5px 2px;
-    z-index: 1000;
-    box-shadow: 0 -3px 12px rgba(16,42,86,0.06);
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:68px;
+ background:#fff;
+ border-top:1px solid #e5eaf2;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ padding:5px 2px;
+ z-index:800;
+ box-shadow:0 -3px 12px rgba(16,42,86,.06);
 }
 
-.bottom-nav a {
-    flex: 1;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    color: #667085;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 600;
-    transition: color 0.2s ease;
+.bottom-nav a{
+ flex:1;
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:4px;
+ color:#667085;
+ text-decoration:none;
+ font-size:11px;
+ font-weight:600;
 }
 
-.bottom-nav a svg {
-    width: 22px;
-    height: 22px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+.bottom-nav a svg{
+ width:22px;
+ height:22px;
+ stroke:currentColor;
+ fill:none;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
 
-.bottom-nav a.active {
-    color: #b58b35;
+.bottom-nav a.active{
+ color:#1769aa;
 }
 
-.bottom-nav a:active {
-    opacity: 0.7;
+.bottom-nav a:active{
+ opacity:.7;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
-@media(max-width:700px) {
+@media(max-width:700px){
 
-    .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
+ .products{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+ }
 
-    .product {
-        padding: 11px;
-    }
+ .product{
+  padding:11px;
+ }
 
-    .product-image {
-        height: 125px;
-    }
+ .product-image{
+  height:125px;
+ }
 
-    .filters {
-        flex-direction: column;
-    }
+ .filters{
+  flex-direction:column;
+ }
 
-    .filters select {
-        width: 100%;
-    }
+ .filters select{
+  width:100%;
+ }
 
-    .page-heading h1 {
-        font-size: 22px;
-    }
+ .page-heading h1{
+  font-size:22px;
+ }
 }
 
-@media(max-width:360px) {
+@media(max-width:360px){
 
-    .logo {
-        font-size: 17px;
-    }
+ .logo{
+  font-size:17px;
+ }
 
-    .bottom-nav a {
-        font-size: 10px;
-    }
+ .bottom-nav a{
+  font-size:10px;
+ }
 
-    .bottom-nav a svg {
-        width: 20px;
-        height: 20px;
-    }
+ .bottom-nav a svg{
+  width:20px;
+  height:20px;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
-    <div class="header-top">
+ <div class="header-top">
 
-        <div class="logo">ALL IN ONE MARKET</div>
+  <div class="logo">ALL IN ONE MARKET</div>
 
-        <button
-            class="menu-button"
-            id="menuButton"
-            aria-label="Open menu"
-            aria-expanded="false"
-            aria-controls="dropdownMenu"
-            type="button"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+  <button
+   class="menu-button"
+   id="menuButton"
+   aria-label="Open menu"
+   aria-expanded="false"
+   type="button">
 
-        <div class="dropdown-menu" id="dropdownMenu">
+   <span></span>
+   <span></span>
+   <span></span>
 
-            <a href="index.html">Home</a>
-            <a href="products.html">Products</a>
-            <a href="customer.html">Customer Dashboard</a>
-            <a href="seller.html">Seller Dashboard</a>
-            <a href="profile.html">My Profile</a>
-            <a href="login.html">Login / Signup</a>
-            <a href="cart.html">My Cart</a>
-            <a href="settings.html">Settings</a>
+  </button>
 
-        </div>
-
-    </div>
+ </div>
 </header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<nav class="dropdown-menu" id="dropdownMenu">
+
+ <div class="menu-heading">ALL IN ONE MARKET</div>
+
+ <a href="index.html">Home</a>
+ <a href="products.html">Products</a>
+ <a href="customer.html">Customer Dashboard</a>
+ <a href="seller.html">Seller Dashboard</a>
+ <a href="profile.html">My Profile</a>
+ <a href="login.html">Login / Signup</a>
+ <a href="cart.html">My Cart</a>
+ <a href="settings.html">Settings</a>
+
+</nav>
 
 <!-- SEARCH -->
 
 <div class="search-area">
 
-    <input
-        type="search"
-        id="searchInput"
-        placeholder="Search products by name or description..."
-        aria-label="Search products"
-    >
+ <input
+  type="search"
+  id="searchInput"
+  placeholder="Search products by name or description..."
+  aria-label="Search products">
 
 </div>
 
@@ -431,9 +449,9 @@ footer {
 
 <section class="page-heading">
 
-    <h1>All Products</h1>
+ <h1>All Products</h1>
 
-    <p>Find new and second-hand products.</p>
+ <p>Find new and second-hand products.</p>
 
 </section>
 
@@ -441,55 +459,53 @@ footer {
 
 <main class="container">
 
-    <div class="filters">
+ <div class="filters">
 
-        <select id="categoryFilter">
+  <select id="categoryFilter">
 
-            <option value="all">All Categories</option>
-            <option value="mobiles">Mobiles</option>
-            <option value="electronics">Electronics</option>
-            <option value="laptops">Laptops</option>
-            <option value="fashion">Fashion</option>
-            <option value="homefurniture">Home & Furniture</option>
-            <option value="books">Books</option>
-            <option value="vehicles">Vehicles</option>
-            <option value="sports">Sports</option>
-            <option value="beauty">Beauty</option>
-            <option value="other">Other</option>
+   <option value="all">All Categories</option>
+   <option value="mobiles">Mobiles</option>
+   <option value="electronics">Electronics</option>
+   <option value="laptops">Laptops</option>
+   <option value="fashion">Fashion</option>
+   <option value="homefurniture">Home & Furniture</option>
+   <option value="books">Books</option>
+   <option value="vehicles">Vehicles</option>
+   <option value="sports">Sports</option>
+   <option value="beauty">Beauty</option>
+   <option value="other">Other</option>
 
-        </select>
+  </select>
 
-        <select id="conditionFilter">
+  <select id="conditionFilter">
 
-            <option value="all">All Conditions</option>
-            <option value="new">Brand New</option>
-            <option value="used">Second Hand</option>
+   <option value="all">All Conditions</option>
+   <option value="new">Brand New</option>
+   <option value="used">Second Hand</option>
 
-        </select>
+  </select>
 
-    </div>
+ </div>
 
-    <p class="result-count" id="resultCount"></p>
+ <p class="result-count" id="resultCount"></p>
 
-    <p id="statusMessage">Loading products...</p>
+ <p id="statusMessage">Loading products...</p>
 
-    <div class="products" id="productList"></div>
+ <div class="products" id="productList"></div>
 
-    <p id="noProducts">
-        No products found. Try changing your search or filters.
-    </p>
+ <p id="noProducts">
+  No products found. Try changing your search or filters.
+ </p>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
 
-    <h3>ALL IN ONE MARKET</h3>
+ <h3>ALL IN ONE MARKET</h3>
 
-    <p>Your One-Stop Online Marketplace</p>
+ <p>Your One-Stop Online Marketplace</p>
 
-    <p>© 2026 All Rights Reserved</p>
+ <p>© 2026 All Rights Reserved</p>
 
 </footer>
 
@@ -497,74 +513,72 @@ footer {
 
 <nav class="bottom-nav">
 
-    <a href="index.html">
+ <a href="index.html">
 
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 10.5L12 3l9 7.5"></path>
-            <path d="M5.5 9.5V21h13V9.5"></path>
-            <path d="M9 21v-7h6v7"></path>
-        </svg>
+  <svg viewBox="0 0 24 24">
+   <path d="M3 10.5L12 3l9 7.5"></path>
+   <path d="M5.5 9.5V21h13V9.5"></path>
+   <path d="M9 21v-7h6v7"></path>
+  </svg>
 
-        <span>Home</span>
+  <span>Home</span>
 
-    </a>
+ </a>
 
-    <a href="products.html" class="active">
+ <a href="products.html" class="active">
 
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-        </svg>
+  <svg viewBox="0 0 24 24">
+   <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+   <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+   <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+   <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+  </svg>
 
-        <span>Products</span>
+  <span>Products</span>
 
-    </a>
+ </a>
 
-    <a href="seller.html">
+ <a href="seller.html">
 
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 10l2-6h14l2 6"></path>
-            <path d="M4 10v10h16V10"></path>
-            <path d="M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"></path>
-            <path d="M9 20v-6h6v6"></path>
-        </svg>
+  <svg viewBox="0 0 24 24">
+   <path d="M3 10l2-6h14l2 6"></path>
+   <path d="M4 10v10h16V10"></path>
+   <path d="M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"></path>
+   <path d="M9 20v-6h6v6"></path>
+  </svg>
 
-        <span>Seller</span>
+  <span>Seller</span>
 
-    </a>
+ </a>
 
-    <a href="cart.html">
+ <a href="cart.html">
 
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 3h2l2.2 12.2a2 2 0 002 1.6h9.5a2 2 0 002-1.6L22 8H6"></path>
-            <circle cx="10" cy="20" r="1"></circle>
-            <circle cx="18" cy="20" r="1"></circle>
-        </svg>
+  <svg viewBox="0 0 24 24">
+   <path d="M3 3h2l2.2 12.2a2 2 0 002 1.6h9.5a2 2 0 002-1.6L22 8H6"></path>
+   <circle cx="10" cy="20" r="1"></circle>
+   <circle cx="18" cy="20" r="1"></circle>
+  </svg>
 
-        <span>Cart</span>
+  <span>Cart</span>
 
-    </a>
+ </a>
 
-    <a href="settings.html">
+ <a href="settings.html">
 
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.1h-2.6v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6v-2.6h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1L9 6.6l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.1h2.6v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.1V14h-.1a1.7 1.7 0 00-1.5 1z"></path>
-        </svg>
+  <svg viewBox="0 0 24 24">
+   <circle cx="12" cy="12" r="3"></circle>
+   <path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.1h-2.6v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6v-2.6h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1L9 6.6l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.1h2.6v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.1V14h-.1a1.7 1.7 0 00-1.5 1z"></path>
+  </svg>
 
-        <span>Settings</span>
+  <span>Settings</span>
 
-    </a>
+ </a>
 
 </nav>
 
-<!-- JAVASCRIPT -->
-
 <script type="module">
 
-import { createClient } from
+import {createClient} from
 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL =
@@ -573,373 +587,353 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+const supabase=createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
 
-/* HAMBURGER MENU */
+/* RIGHT SIDE MENU */
 
-const menuButton =
-document.getElementById("menuButton");
+const menuButton=document.getElementById("menuButton");
+const dropdownMenu=document.getElementById("dropdownMenu");
+const menuOverlay=document.getElementById("menuOverlay");
 
-const dropdownMenu =
-document.getElementById("dropdownMenu");
+function openMenu(){
 
-menuButton.addEventListener("click", function(event) {
+ dropdownMenu.classList.add("show");
+ menuOverlay.classList.add("open");
 
-    event.stopPropagation();
+ menuButton.setAttribute("aria-expanded","true");
+}
 
-    dropdownMenu.classList.toggle("show");
+function closeMenu(){
 
-    menuButton.setAttribute(
-        "aria-expanded",
-        dropdownMenu.classList.contains("show")
-    );
+ dropdownMenu.classList.remove("show");
+ menuOverlay.classList.remove("open");
+
+ menuButton.setAttribute("aria-expanded","false");
+}
+
+menuButton.addEventListener("click",()=>{
+
+ if(dropdownMenu.classList.contains("show")){
+  closeMenu();
+ }else{
+  openMenu();
+ }
 
 });
 
-document.addEventListener("click", function(event) {
+menuOverlay.addEventListener("click",closeMenu);
 
-    if (
-        !dropdownMenu.contains(event.target) &&
-        !menuButton.contains(event.target)
-    ) {
+dropdownMenu.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",closeMenu);
+});
 
-        dropdownMenu.classList.remove("show");
-
-        menuButton.setAttribute("aria-expanded", "false");
-
-    }
-
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeMenu();
+ }
 });
 
 /* PAGE ELEMENTS */
 
-const productList =
-document.getElementById("productList");
+const productList=document.getElementById("productList");
+const searchInput=document.getElementById("searchInput");
+const categoryFilter=document.getElementById("categoryFilter");
+const conditionFilter=document.getElementById("conditionFilter");
+const noProducts=document.getElementById("noProducts");
+const statusMessage=document.getElementById("statusMessage");
+const resultCount=document.getElementById("resultCount");
 
-const searchInput =
-document.getElementById("searchInput");
-
-const categoryFilter =
-document.getElementById("categoryFilter");
-
-const conditionFilter =
-document.getElementById("conditionFilter");
-
-const noProducts =
-document.getElementById("noProducts");
-
-const statusMessage =
-document.getElementById("statusMessage");
-
-const resultCount =
-document.getElementById("resultCount");
-
-let allProducts = [];
+let allProducts=[];
 
 /* NORMALIZE CATEGORY */
 
-function normalizeCategory(value) {
+function normalizeCategory(value){
 
-    return String(value || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "");
+ return String(value||"")
+  .toLowerCase()
+  .replace(/[^a-z0-9]/g,"");
 
 }
 
 /* CONDITION GROUPS */
 
-function isNewCondition(value) {
+function isNewCondition(value){
 
-    return [
-        "new",
-        "brand_new",
-        "open_box"
-    ].includes(String(value || "").toLowerCase());
+ return [
+  "new",
+  "brand_new",
+  "open_box"
+ ].includes(String(value||"").toLowerCase());
 
 }
 
-function isUsedCondition(value) {
+function isUsedCondition(value){
 
-    return [
-        "used",
-        "like_new",
-        "excellent",
-        "good",
-        "fair",
-        "refurbished",
-        "damaged",
-        "for_parts",
-        "non_working"
-    ].includes(String(value || "").toLowerCase());
+ return [
+  "used",
+  "like_new",
+  "excellent",
+  "good",
+  "fair",
+  "refurbished",
+  "damaged",
+  "for_parts",
+  "non_working"
+ ].includes(String(value||"").toLowerCase());
 
 }
 
 /* CONDITION LABEL */
 
-function getConditionLabel(value) {
+function getConditionLabel(value){
 
-    const labels = {
+ const labels={
 
-        new: "Brand New",
-        brand_new: "Brand New",
-        open_box: "Open Box",
+  new:"Brand New",
+  brand_new:"Brand New",
+  open_box:"Open Box",
 
-        used: "Second Hand",
-        like_new: "Like New",
-        excellent: "Excellent",
-        good: "Good",
-        fair: "Fair",
-        refurbished: "Refurbished",
-        damaged: "Damaged",
-        for_parts: "For Parts",
-        non_working: "Non Working"
+  used:"Second Hand",
+  like_new:"Like New",
+  excellent:"Excellent",
+  good:"Good",
+  fair:"Fair",
+  refurbished:"Refurbished",
+  damaged:"Damaged",
+  for_parts:"For Parts",
+  non_working:"Non Working"
 
-    };
+ };
 
-    return labels[String(value || "").toLowerCase()]
-        || "Not Specified";
+ return labels[String(value||"").toLowerCase()]
+  ||"Not Specified";
 
 }
 
 /* LOAD PRODUCTS */
 
-async function loadProducts() {
+async function loadProducts(){
 
-    statusMessage.style.display = "block";
-    statusMessage.textContent = "Loading products...";
+ statusMessage.style.display="block";
+ statusMessage.textContent="Loading products...";
 
-    productList.innerHTML = "";
-    noProducts.style.display = "none";
+ productList.innerHTML="";
+ noProducts.style.display="none";
 
-    const { data, error } = await supabase
-        .from("products")
-        .select(`
-            id,
-            name,
-            description,
-            price,
-            condition,
-            image_url,
-            category,
-            created_at
-        `)
-        .eq("status", "active")
-        .order("created_at", {
-            ascending: false
-        });
+ const {data,error}=await supabase
+  .from("products")
+  .select(`
+   id,
+   name,
+   description,
+   price,
+   condition,
+   image_url,
+   category,
+   created_at
+  `)
+  .eq("status","active")
+  .order("created_at",{
+   ascending:false
+  });
 
-    if (error) {
+ if(error){
 
-        console.error("Supabase error:", error);
+  console.error("Supabase error:",error);
 
-        statusMessage.textContent =
-            "Unable to load products. Please refresh and try again.";
+  statusMessage.textContent=
+   "Unable to load products. Please refresh and try again.";
 
-        return;
+  return;
 
-    }
+ }
 
-    allProducts = data || [];
+ allProducts=data||[];
 
-    statusMessage.style.display = "none";
+ statusMessage.style.display="none";
 
-    filterProducts();
+ filterProducts();
 
 }
 
 /* DISPLAY PRODUCTS */
 
-function displayProducts(products) {
+function displayProducts(products){
 
-    productList.innerHTML = "";
+ productList.innerHTML="";
 
-    resultCount.textContent =
-        "Showing " + products.length + " products";
+ resultCount.textContent=
+  "Showing "+products.length+" products";
 
-    if (products.length === 0) {
+ if(products.length===0){
 
-        noProducts.style.display = "block";
+  noProducts.style.display="block";
 
-        return;
+  return;
 
-    }
+ }
 
-    noProducts.style.display = "none";
+ noProducts.style.display="none";
 
-    products.forEach(product => {
+ products.forEach(product=>{
 
-        const card = document.createElement("div");
-        card.className = "product";
+  const card=document.createElement("div");
+  card.className="product";
 
-        const imageBox = document.createElement("div");
-        imageBox.className = "product-image";
+  const imageBox=document.createElement("div");
+  imageBox.className="product-image";
 
-        if (product.image_url) {
+  if(product.image_url){
 
-            const img = document.createElement("img");
+   const img=document.createElement("img");
 
-            img.src = product.image_url;
-            img.alt = product.name || "Product";
-            img.loading = "lazy";
+   img.src=product.image_url;
+   img.alt=product.name||"Product";
+   img.loading="lazy";
 
-            img.onerror = function() {
-                imageBox.textContent = "📦";
-            };
+   img.onerror=function(){
+    imageBox.textContent="📦";
+   };
 
-            imageBox.appendChild(img);
+   imageBox.appendChild(img);
 
-        } else {
+  }else{
 
-            imageBox.textContent = "📦";
+   imageBox.textContent="📦";
 
-        }
+  }
 
-        const title = document.createElement("h3");
+  const title=document.createElement("h3");
 
-        title.textContent =
-            product.name || "Unnamed Product";
+  title.textContent=
+   product.name||"Unnamed Product";
 
-        const condition = document.createElement("p");
+  const condition=document.createElement("p");
 
-        condition.className = "condition";
+  condition.className="condition";
 
-        condition.textContent =
-            getConditionLabel(product.condition);
+  condition.textContent=
+   getConditionLabel(product.condition);
 
-        const category = document.createElement("p");
+  const category=document.createElement("p");
 
-        category.className = "category-label";
+  category.className="category-label";
 
-        category.textContent =
-            product.category || "Other";
+  category.textContent=
+   product.category||"Other";
 
-        const price = document.createElement("p");
+  const price=document.createElement("p");
 
-        price.className = "price";
+  price.className="price";
 
-        price.textContent =
-            "₹" + Number(product.price || 0)
-                .toLocaleString("en-IN");
+  price.textContent=
+   "₹"+Number(product.price||0).toLocaleString("en-IN");
 
-        const link = document.createElement("a");
+  const link=document.createElement("a");
 
-        link.textContent = "View Product";
+  link.textContent="View Product";
 
-        link.href =
-            "product-details.html?id=" +
-            encodeURIComponent(product.id);
+  link.href=
+   "product-details.html?id="+
+   encodeURIComponent(product.id);
 
-        card.append(
-            imageBox,
-            title,
-            condition,
-            category,
-            price,
-            link
-        );
+  card.append(
+   imageBox,
+   title,
+   condition,
+   category,
+   price,
+   link
+  );
 
-        productList.appendChild(card);
+  productList.appendChild(card);
 
-    });
+ });
 
 }
 
 /* SEARCH AND FILTER */
 
-function filterProducts() {
+function filterProducts(){
 
-    const search =
-        searchInput.value.trim().toLowerCase();
+ const search=
+  searchInput.value.trim().toLowerCase();
 
-    const category =
-        categoryFilter.value;
+ const category=categoryFilter.value;
+ const condition=conditionFilter.value;
 
-    const condition =
-        conditionFilter.value;
+ const filtered=allProducts.filter(product=>{
 
-    const filtered = allProducts.filter(product => {
+  const name=
+   String(product.name||"").toLowerCase();
 
-        const name =
-            String(product.name || "").toLowerCase();
+  const description=
+   String(product.description||"").toLowerCase();
 
-        const description =
-            String(product.description || "").toLowerCase();
+  const productCategory=
+   normalizeCategory(product.category);
 
-        const productCategory =
-            normalizeCategory(product.category);
+  const matchesSearch=
+   name.includes(search)||
+   description.includes(search);
 
-        const matchesSearch =
-            name.includes(search) ||
-            description.includes(search);
+  const matchesCategory=
+   category==="all"||
+   productCategory===category;
 
-        const matchesCategory =
-            category === "all" ||
-            productCategory === category;
+  let matchesCondition=true;
 
-        let matchesCondition = true;
+  if(condition==="new"){
 
-        if (condition === "new") {
+   matchesCondition=
+    isNewCondition(product.condition);
 
-            matchesCondition =
-                isNewCondition(product.condition);
+  }else if(condition==="used"){
 
-        } else if (condition === "used") {
+   matchesCondition=
+    isUsedCondition(product.condition);
 
-            matchesCondition =
-                isUsedCondition(product.condition);
+  }
 
-        }
+  return(
+   matchesSearch&&
+   matchesCategory&&
+   matchesCondition
+  );
 
-        return (
-            matchesSearch &&
-            matchesCategory &&
-            matchesCondition
-        );
+ });
 
-    });
-
-    displayProducts(filtered);
+ displayProducts(filtered);
 
 }
 
 /* EVENTS */
 
-searchInput.addEventListener(
-    "input",
-    filterProducts
-);
+searchInput.addEventListener("input",filterProducts);
 
-categoryFilter.addEventListener(
-    "change",
-    filterProducts
-);
+categoryFilter.addEventListener("change",filterProducts);
 
-conditionFilter.addEventListener(
-    "change",
-    filterProducts
-);
+conditionFilter.addEventListener("change",filterProducts);
 
 /* URL PARAMETERS */
 
-const params =
-new URLSearchParams(window.location.search);
+const params=new URLSearchParams(window.location.search);
 
-searchInput.value =
-params.get("search") || "";
+searchInput.value=params.get("search")||"";
 
-const urlCategory =
-normalizeCategory(params.get("category") || "");
+const urlCategory=
+ normalizeCategory(params.get("category")||"");
 
-if (
-    Array.from(categoryFilter.options).some(
-        option => option.value === urlCategory
-    )
-) {
+if(
+ Array.from(categoryFilter.options).some(
+  option=>option.value===urlCategory
+ )
+){
 
-    categoryFilter.value = urlCategory;
+ categoryFilter.value=urlCategory;
 
 }
 
