@@ -4,1225 +4,705 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102a56">
-<title>Checkout | All In One Market</title>
+<title>Shopping Cart | All In One Market</title>
 
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
- font-family:Arial,sans-serif;
-}
+*{box-sizing:border-box}
 
 body{
- background:#f5f7fb;
- color:#202b3c;
- padding-bottom:85px;
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f7fb;
+    color:#202b3c;
+    padding-bottom:90px;
 }
 
-/* HEADER */
-
 header{
- background:#102a56;
- color:white;
- padding:10px 5%;
- position:sticky;
- top:0;
- z-index:1000;
+    background:#102a56;
+    color:white;
+    padding:10px 5%;
+    position:sticky;
+    top:0;
+    z-index:1000;
 }
 
 .header-top{
- position:relative;
- display:flex;
- align-items:center;
- justify-content:center;
- min-height:55px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:55px;
 }
 
-.logo{
- font-size:clamp(17px,4.5vw,32px);
- font-weight:900;
- letter-spacing:1px;
- white-space:nowrap;
- text-align:center;
+.header-text{
+    flex:1;
+    text-align:center;
 }
 
-/* HAMBURGER BUTTON */
+.header-text h1{
+    margin:0 0 5px;
+    font-size:22px;
+}
+
+.header-text p{
+    margin:0;
+    font-size:13px;
+    color:#d7e2f3;
+}
+
+/* HOMEPAGE STYLE HAMBURGER - NO BOX */
 
 .settings-wrapper{
- position:absolute;
- right:0;
- top:50%;
- transform:translateY(-50%);
+    position:absolute;
+    right:0;
+    top:50%;
+    transform:translateY(-50%);
 }
 
 .settings-button{
- width:38px;
- height:42px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- gap:6px;
- background:transparent;
- border:0;
- border-radius:0;
- cursor:pointer;
- padding:0;
+    width:38px;
+    height:42px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:6px;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    padding:0;
+    cursor:pointer;
 }
 
 .settings-button span{
- display:block;
- width:25px;
- height:2.5px;
- background:white;
- border-radius:5px;
- transition:.2s;
+    display:block;
+    width:25px;
+    height:2.5px;
+    background:white;
+    border-radius:5px;
 }
 
 /* SIDE MENU */
 
 .menu-overlay{
- position:fixed;
- inset:0;
- background:rgba(9,22,42,.55);
- z-index:1998;
- opacity:0;
- visibility:hidden;
- transition:.25s;
+    position:fixed;
+    inset:0;
+    background:rgba(9,22,42,.55);
+    z-index:1998;
+    opacity:0;
+    visibility:hidden;
+    transition:.25s;
 }
 
 .menu-overlay.show{
- opacity:1;
- visibility:visible;
+    opacity:1;
+    visibility:visible;
 }
 
 .settings-menu{
- position:fixed;
- top:0;
- right:0;
- width:min(340px,88vw);
- height:100dvh;
- background:white;
- z-index:1999;
- overflow-y:auto;
- transform:translateX(105%);
- transition:transform .28s ease;
- box-shadow:-8px 0 30px #00000025;
- padding-bottom:25px;
+    position:fixed;
+    top:0;
+    right:0;
+    width:min(340px,88vw);
+    height:100vh;
+    height:100dvh;
+    background:white;
+    z-index:1999;
+    overflow-y:auto;
+    transform:translateX(105%);
+    transition:transform .28s ease;
+    box-shadow:-8px 0 30px #00000025;
+    padding-bottom:25px;
 }
 
 .settings-menu.show{
- transform:translateX(0);
+    transform:translateX(0);
 }
 
 .menu-top{
- background:#102a56;
- color:white;
- padding:22px 18px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- position:sticky;
- top:0;
- z-index:2;
+    background:#102a56;
+    color:white;
+    padding:22px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:2;
 }
 
 .menu-brand{
- font-size:17px;
- font-weight:900;
+    font-size:17px;
+    font-weight:900;
 }
 
 .menu-close{
- width:35px;
- height:35px;
- border:1px solid #ffffff55;
- border-radius:8px;
- background:#ffffff12;
- color:white;
- font-size:23px;
- cursor:pointer;
+    width:35px;
+    height:35px;
+    border:1px solid #ffffff55;
+    border-radius:8px;
+    background:#ffffff12;
+    color:white;
+    font-size:23px;
+    cursor:pointer;
+    padding:0;
 }
 
 .menu-section{
- padding:15px 14px 5px;
+    padding:15px 14px 5px;
 }
 
 .menu-title{
- color:#7b8798;
- font-size:11px;
- font-weight:800;
- letter-spacing:1.2px;
- padding:0 10px 8px;
+    color:#7b8798;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    padding:0 10px 8px;
 }
 
 .settings-menu a{
- min-height:43px;
- display:flex;
- align-items:center;
- padding:10px;
- color:#26364d;
- text-decoration:none;
- font-size:14px;
- font-weight:600;
- border-radius:7px;
- margin-bottom:3px;
+    min-height:43px;
+    display:flex;
+    align-items:center;
+    padding:10px;
+    color:#26364d;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    border-radius:7px;
+    margin-bottom:3px;
 }
 
 .settings-menu a:hover{
- background:#edf3fa;
- color:#1769aa;
+    background:#edf3fa;
+    color:#1769aa;
 }
 
 .menu-divider{
- height:1px;
- background:#e9edf3;
- margin:8px 14px;
+    height:1px;
+    background:#e9edf3;
+    margin:8px 14px;
 }
 
-/* LANGUAGE SELECT */
+/* LANGUAGE */
 
 .language-menu{
- padding:12px 10px;
+    padding:12px 10px;
 }
 
 .language-menu label{
- display:block;
- font-size:13px;
- font-weight:700;
- margin-bottom:9px;
- color:#102a56;
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:8px;
+    color:#102a56;
 }
 
-.language-select-wrapper{
- position:relative;
- width:100%;
+.language-toggle{
+    width:100%;
+    padding:12px 14px;
+    background:white;
+    border:1px solid #d5dce8;
+    border-radius:7px;
+    color:#102a56;
+    font-size:15px;
+    font-weight:bold;
+    text-align:left;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
 }
 
-.language-select{
- appearance:none;
- -webkit-appearance:none;
- width:100%;
- min-height:48px;
- padding:12px 42px 12px 14px;
- background:#fff;
- border:1px solid #d5dce8;
- border-radius:8px;
- color:#102a56;
- font-size:15px;
- font-weight:600;
- outline:none;
- cursor:pointer;
- transition:border-color .2s,box-shadow .2s;
+.language-options{
+    display:none;
+    flex-direction:column;
+    padding:5px 12px;
+    margin-top:8px;
+    background:white;
+    border:1px solid #d5dce8;
+    border-radius:7px;
+    max-height:250px;
+    overflow-y:auto;
 }
 
-.language-select:focus{
- border-color:#1769aa;
- box-shadow:0 0 0 3px rgba(23,105,170,.12);
+.language-options.show{
+    display:flex;
 }
 
-.language-select-wrapper::after{
- content:"";
- position:absolute;
- right:16px;
- top:50%;
- width:9px;
- height:9px;
- border-right:2px solid #64748b;
- border-bottom:2px solid #64748b;
- transform:translateY(-70%) rotate(45deg);
- pointer-events:none;
+.language-options button{
+    display:block;
+    width:100%;
+    padding:12px 10px;
+    border:0;
+    border-bottom:1px solid #eee;
+    background:white;
+    color:#102a56;
+    border-radius:0;
+    font-size:14px;
+    text-align:left;
+    cursor:pointer;
 }
 
-.language-select option{
- padding:10px;
- font-size:15px;
- color:#102a56;
- background:white;
+.language-options button:last-child{
+    border-bottom:none;
+}
+
+.language-options button:active{
+    background:#eaf2fc;
 }
 
 .logout-link{
- color:#c0392b!important;
+    color:#c0392b!important;
 }
 
 .admin-link{
- display:none!important;
+    display:none!important;
 }
 
 .admin-link.visible{
- display:flex!important;
+    display:flex!important;
 }
 
-/* CHECKOUT */
+/* CART */
 
 .container{
- max-width:1050px;
- margin:30px auto;
- padding:15px;
-}
-
-.checkout-layout{
- display:grid;
- grid-template-columns:1.5fr 1fr;
- gap:22px;
+    width:100%;
+    max-width:850px;
+    margin:25px auto;
+    padding:0 15px;
 }
 
 .card{
- background:white;
- padding:22px;
- border:1px solid #e5eaf2;
- border-radius:9px;
- margin-bottom:20px;
+    background:white;
+    padding:22px;
+    border-radius:10px;
+    border:1px solid #e5eaf2;
+    box-shadow:0 3px 12px rgba(16,42,86,.04);
 }
 
 .card h2{
- font-size:21px;
- margin-bottom:20px;
- color:#102a56;
+    margin:0 0 15px;
+    color:#102a56;
 }
 
-.form-group{
- margin-bottom:16px;
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    border-bottom:1px solid #e5eaf2;
+    padding:17px 0;
 }
 
-.form-group label{
- display:block;
- font-weight:bold;
- margin-bottom:7px;
- font-size:14px;
+.product-info{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-width:0;
+    flex:1;
 }
 
-.form-group input,
-.form-group textarea,
-.form-group select{
- width:100%;
- padding:13px;
- border:1px solid #d5dce8;
- border-radius:5px;
- font-size:15px;
- outline:none;
- background:white;
- color:#202b3c;
+.product-image{
+    width:85px;
+    height:85px;
+    object-fit:contain;
+    background:#edf2f8;
+    border-radius:7px;
+    flex-shrink:0;
 }
 
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus{
- border-color:#1769aa;
+.product-details{min-width:0}
+
+.cart-item h3{
+    margin:0 0 8px;
+    font-size:16px;
+    overflow-wrap:anywhere;
+    color:#102a56;
 }
 
-.form-group textarea{
- min-height:90px;
- resize:vertical;
+.cart-item p{
+    margin:0;
+    color:#16804a;
+    font-weight:bold;
 }
 
-.form-row{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
+.quantity-controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:11px;
 }
 
-.order-item{
- display:flex;
- align-items:center;
- gap:12px;
- padding:13px 0;
- border-bottom:1px solid #e5eaf2;
+.quantity-controls button{
+    width:32px;
+    height:30px;
+    padding:0;
+    background:#102a56;
+    color:white;
+    font-size:19px;
+    font-weight:bold;
 }
 
-.order-item img{
- width:65px;
- height:65px;
- object-fit:contain;
- background:#edf2f8;
- border-radius:5px;
+.quantity-controls span{
+    min-width:20px;
+    text-align:center;
+    font-weight:bold;
 }
 
-.item-info{
- flex:1;
- min-width:0;
+.remove{
+    background:#102a56;
+    color:white;
+    border:0;
+    padding:9px 12px;
+    border-radius:5px;
+    flex-shrink:0;
 }
 
-.item-info h3{
- font-size:15px;
- margin-bottom:7px;
- overflow-wrap:anywhere;
+button{
+    cursor:pointer;
+    border:0;
+    border-radius:6px;
+    padding:12px 16px;
+    font-size:14px;
 }
 
-.item-info p{
- color:#16804a;
- font-weight:bold;
- font-size:14px;
+.shop{
+    display:inline-block;
+    background:#102a56;
+    color:white;
+    margin-top:18px;
+    padding:13px 18px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:bold;
 }
 
-.summary-row{
- display:flex;
- justify-content:space-between;
- gap:10px;
- margin:14px 0;
- font-size:15px;
+.checkout{
+    background:#102a56;
+    color:white;
+    margin-top:18px;
+    margin-left:8px;
 }
 
-.grand-total{
- border-top:1px solid #e5eaf2;
- padding-top:17px;
- margin-top:17px;
- font-size:21px;
- font-weight:bold;
- color:#16804a;
-}
-
-.free-delivery{
- color:#16804a;
-}
-
-.delivery-note{
- background:#eaf7ef;
- color:#16804a;
- padding:11px;
- border-radius:5px;
- font-size:13px;
- margin-top:12px;
- line-height:1.5;
-}
-
-.payment-option{
- display:flex;
- align-items:center;
- gap:10px;
- padding:14px;
- border:1px solid #e5eaf2;
- border-radius:6px;
- margin-bottom:12px;
- cursor:pointer;
-}
-
-.payment-option input{
- width:17px;
- height:17px;
-}
-
-.payment-option span{
- font-weight:bold;
-}
-
-/* PLACE ORDER BUTTON - SAME HEADER BLUE */
-
-.place-order{
- width:100%;
- background:#102a56;
- color:white;
- padding:15px;
- font-size:16px;
- font-weight:bold;
- border:0;
- border-radius:6px;
- cursor:pointer;
- margin-top:15px;
- transition:background .2s;
-}
-
-.place-order:hover:not(:disabled){
- background:#193b68;
-}
-
-.place-order:disabled{
- background:#999;
- cursor:not-allowed;
-}
-
-.back-link{
- display:inline-block;
- margin-top:18px;
- color:#1769aa;
- text-decoration:none;
+.total{
+    font-size:22px;
+    font-weight:bold;
+    margin-top:22px;
+    color:#102a56;
 }
 
 .empty{
- text-align:center;
- padding:35px 15px;
+    text-align:center;
+    padding:35px 10px;
 }
 
-.empty button,
-.confirmation button{
- background:#102a56;
- color:white;
- border:0;
- padding:13px 18px;
- border-radius:5px;
- margin:8px 5px 0;
- cursor:pointer;
-}
+.empty h3{color:#102a56}
 
-.empty button:hover,
-.confirmation button:hover{
- background:#193b68;
-}
-
-.notice{
- background:#fff8e5;
- border:1px solid #f0d58a;
- color:#755500;
- padding:13px;
- border-radius:6px;
- line-height:1.5;
- font-size:13px;
- margin-top:15px;
-}
-
-/* ORDER CONFIRMATION */
-
-.confirmation{
- display:none;
- background:white;
- border:1px solid #d7eadf;
- border-radius:10px;
- padding:35px 22px;
- text-align:center;
- max-width:650px;
- margin:30px auto;
-}
-
-.success-icon{
- width:75px;
- height:75px;
- background:#e5f6eb;
- color:#16804a;
- border-radius:50%;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:42px;
- font-weight:bold;
- margin:0 auto 20px;
-}
-
-.confirmation h2{
- color:#16804a;
- font-size:25px;
- margin-bottom:12px;
-}
-
-.confirmation p{
- line-height:1.7;
- color:#555;
- margin:10px 0;
-}
-
-.order-id-box{
- background:#f5f7fb;
- padding:17px;
- border-radius:7px;
- margin:22px 0;
- border:1px solid #e5eaf2;
-}
-
-.order-id-box strong{
- display:block;
- color:#102a56;
- font-size:22px;
- margin-top:8px;
-}
-
-.confirmation-details{
- text-align:left;
- background:#f9fafc;
- padding:16px;
- border-radius:7px;
- margin-top:15px;
-}
-
-.confirmation-details p{
- display:flex;
- justify-content:space-between;
- gap:10px;
- border-bottom:1px solid #e5eaf2;
- padding:9px 0;
-}
-
-.confirmation-details p:last-child{
- border-bottom:0;
-}
-
-/* BOTTOM NAVIGATION */
+/* HOMEPAGE MATCHING BOTTOM NAVIGATION */
 
 .bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- height:68px;
- background:white;
- display:flex;
- justify-content:space-around;
- align-items:center;
- border-top:1px solid #dce2eb;
- box-shadow:0 -2px 10px #00000012;
- z-index:1500;
- padding-bottom:env(safe-area-inset-bottom);
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:68px;
+    background:white;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    border-top:1px solid #dce2eb;
+    box-shadow:0 -2px 10px #00000012;
+    z-index:1500;
+    padding-bottom:env(safe-area-inset-bottom);
 }
 
 .bottom-nav a{
- flex:1;
- height:100%;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:4px;
- text-decoration:none;
- color:#64748b;
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    text-decoration:none;
+    color:#64748b;
 }
 
 .bottom-nav a svg{
- width:23px;
- height:23px;
- fill:none;
- stroke:currentColor;
- stroke-width:1.8;
- stroke-linecap:round;
- stroke-linejoin:round;
- flex-shrink:0;
+    width:23px;
+    height:23px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    flex-shrink:0;
 }
 
 .bottom-nav a small{
- font-size:11px;
- font-weight:600;
+    font-size:11px;
+    font-weight:600;
 }
 
 .bottom-nav a.active{
- color:#193b68;
+    color:#193b68;
 }
 
-/* RESPONSIVE */
+/* MOBILE */
 
-@media(max-width:700px){
-
- .checkout-layout{
-  grid-template-columns:1fr;
- }
-
- .form-row{
-  grid-template-columns:1fr;
-  gap:0;
- }
-
- .confirmation{
-  padding:25px 15px;
- }
-
- .card{
-  padding:17px;
- }
-
- .container{
-  padding:10px;
-  margin:18px auto;
- }
-
+@media(max-width:500px){
+    .header-text h1{font-size:19px}
+    .container{margin:18px auto;padding:0 10px}
+    .card{padding:16px}
+    .cart-item{align-items:flex-start}
+    .product-image{width:65px;height:65px}
+    .product-info{gap:10px}
+    .cart-item h3{font-size:14px}
+    .remove{padding:8px;font-size:12px}
+    .checkout{margin-left:0}
+    .total{font-size:19px}
 }
 
 @media(max-width:380px){
+    .settings-button{
+        width:32px;
+        height:36px;
+    }
 
- .logo{
-  font-size:16px;
-  letter-spacing:0;
- }
+    .settings-button span{
+        width:22px;
+    }
 
- .settings-button{
-  width:32px;
-  height:36px;
- }
-
- .settings-button span{
-  width:22px;
- }
-
- .bottom-nav a small{
-  font-size:10px;
- }
-
+    .bottom-nav a small{
+        font-size:10px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
- <div class="header-top">
+    <div class="header-top">
 
-  <div class="logo">Secure Checkout</div>
+        <div class="header-text">
+            <h1>Shopping Cart</h1>
+            <p>Review your selected products</p>
+        </div>
 
-  <div class="settings-wrapper">
-   <button class="settings-button"
-    id="settingsButton"
-    type="button"
-    aria-label="Open Menu"
-    aria-expanded="false"
-    aria-controls="settingsMenu">
+        <div class="settings-wrapper">
+            <button class="settings-button"
+                id="settingsButton"
+                type="button"
+                aria-label="Open Menu"
+                aria-expanded="false"
+                aria-controls="settingsMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
 
-    <span></span>
-    <span></span>
-    <span></span>
-
-   </button>
-  </div>
-
- </div>
+    </div>
 </header>
 
 <div class="menu-overlay" id="menuOverlay"></div>
 
-<!-- SIDE MENU -->
-
 <aside class="settings-menu" id="settingsMenu">
 
- <div class="menu-top">
-  <div class="menu-brand">ALL IN ONE MARKET</div>
+    <div class="menu-top">
+        <div class="menu-brand">ALL IN ONE MARKET</div>
+        <button class="menu-close" id="menuClose"
+            type="button" aria-label="Close Menu">×</button>
+    </div>
 
-  <button class="menu-close"
-   id="menuClose"
-   type="button"
-   aria-label="Close Menu">×</button>
- </div>
+    <div class="menu-section">
+        <div class="menu-title">SHOPPING</div>
+        <a href="index.html">Home</a>
+        <a href="products.html">Explore All Products</a>
+        <a href="cart.html">My Cart</a>
+        <a href="profile.html?section=wishlist">My Wishlist</a>
+        <a href="customer.html#ordersSection">My Orders</a>
+        <a href="settings.html?section=purchase-history">Purchase History</a>
+    </div>
 
- <div class="menu-section">
-  <div class="menu-title">SHOPPING</div>
+    <div class="menu-divider"></div>
 
-  <a href="index.html">Home</a>
-  <a href="products.html">Explore All Products</a>
-  <a href="cart.html">My Cart</a>
-  <a href="profile.html?section=wishlist">My Wishlist</a>
-  <a href="customer.html#ordersSection">My Orders</a>
-  <a href="settings.html?section=purchase-history">Purchase History</a>
- </div>
+    <div class="menu-section">
+        <div class="menu-title">SHOP BY CATEGORIES</div>
+        <a href="products.html?category=Mobiles">Mobiles</a>
+        <a href="products.html?category=Electronics">Electronics</a>
+        <a href="products.html?category=Fashion">Fashion</a>
+        <a href="products.html?category=Kids">Kids Products</a>
+        <a href="products.html?category=Footwear">Footwear</a>
+        <a href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a>
+        <a href="products.html?category=Furniture">Furniture</a>
+        <a href="products.html?category=Grocery">Grocery</a>
+        <a href="products.html?category=Beauty">Beauty</a>
+        <a href="products.html?category=Health">Health</a>
+        <a href="products.html?category=Sports">Sports</a>
+        <a href="products.html?category=Toys">Toys</a>
+        <a href="products.html?category=Books">Books</a>
+        <a href="products.html?category=Automobiles">Automobiles</a>
+        <a href="products.html?category=Computers">Computers</a>
+        <a href="products.html?category=Watches">Watches</a>
+        <a href="products.html?category=Jewellery">Jewellery</a>
+        <a href="products.html?category=Gifts">Gifts</a>
+        <a href="products.html?category=Other">Other Products</a>
+    </div>
 
- <div class="menu-divider"></div>
+    <div class="menu-divider"></div>
 
- <div class="menu-section">
-  <div class="menu-title">SHOP BY CATEGORIES</div>
+    <div class="menu-section">
+        <div class="menu-title">SELLER CENTER</div>
+        <a href="seller.html">Seller Dashboard</a>
+        <a href="seller.html">Become a Seller</a>
+        <a href="settings.html?section=selling-history">My Selling History</a>
+    </div>
 
-  <a href="products.html?category=Mobiles">Mobiles</a>
-  <a href="products.html?category=Electronics">Electronics</a>
-  <a href="products.html?category=Fashion">Fashion</a>
-  <a href="products.html?category=Kids">Kids Products</a>
-  <a href="products.html?category=Footwear">Footwear</a>
-  <a href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a>
-  <a href="products.html?category=Furniture">Furniture</a>
-  <a href="products.html?category=Grocery">Grocery</a>
-  <a href="products.html?category=Beauty">Beauty</a>
-  <a href="products.html?category=Health">Health</a>
-  <a href="products.html?category=Sports">Sports</a>
-  <a href="products.html?category=Toys">Toys</a>
-  <a href="products.html?category=Books">Books</a>
-  <a href="products.html?category=Automobiles">Automobiles</a>
-  <a href="products.html?category=Computers">Computers</a>
-  <a href="products.html?category=Watches">Watches</a>
-  <a href="products.html?category=Jewellery">Jewellery</a>
-  <a href="products.html?category=Gifts">Gifts</a>
-  <a href="products.html?category=Other">Other Products</a>
- </div>
+    <div class="menu-divider"></div>
 
- <div class="menu-divider"></div>
+    <div class="menu-section">
+        <div class="menu-title">CUSTOMER ACCOUNT</div>
+        <a href="customer.html">Customer Dashboard</a>
+        <a href="profile.html">My Profile</a>
+        <a href="profile.html?section=wishlist">My Wishlist</a>
+        <a href="customer.html#ordersSection">My Orders</a>
+        <a href="settings.html?section=addresses">Saved Addresses</a>
+    </div>
 
- <div class="menu-section">
-  <div class="menu-title">SELLER CENTER</div>
+    <div class="menu-divider"></div>
 
-  <a href="seller.html">Seller Dashboard</a>
-  <a href="seller.html">Become a Seller</a>
-  <a href="settings.html?section=selling-history">My Selling History</a>
- </div>
+    <div class="menu-section">
+        <div class="menu-title">ACCOUNT & SETTINGS</div>
+        <a href="settings.html">Account Settings</a>
+        <a href="settings.html?section=privacy">Privacy & Security</a>
+    </div>
 
- <div class="menu-divider"></div>
+    <div class="menu-divider"></div>
 
- <div class="menu-section">
-  <div class="menu-title">CUSTOMER ACCOUNT</div>
+    <div class="menu-section">
+        <div class="menu-title">ADMINISTRATION</div>
+        <a href="admin.html" id="adminLink" class="admin-link">
+            Admin Dashboard
+        </a>
+    </div>
 
-  <a href="customer.html">Customer Dashboard</a>
-  <a href="profile.html">My Profile</a>
-  <a href="profile.html?section=wishlist">My Wishlist</a>
-  <a href="customer.html#ordersSection">My Orders</a>
-  <a href="settings.html?section=addresses">Saved Addresses</a>
- </div>
+    <div class="menu-divider"></div>
 
- <div class="menu-divider"></div>
+    <div class="menu-section">
+        <div class="menu-title">LANGUAGE</div>
 
- <div class="menu-section">
-  <div class="menu-title">ACCOUNT & SETTINGS</div>
+        <div class="language-menu">
+            <label>Select Language</label>
 
-  <a href="settings.html">Account Settings</a>
-  <a href="settings.html?section=privacy">Privacy & Security</a>
- </div>
+            <button type="button"
+                class="language-toggle"
+                id="languageToggle"
+                aria-expanded="false">
+                <span id="selectedLanguage">🌐 English</span>
+                <span id="languageArrow">▼</span>
+            </button>
 
- <div class="menu-divider"></div>
+            <div class="language-options" id="languageOptions"></div>
+        </div>
+    </div>
 
- <div class="menu-section">
-  <div class="menu-title">ADMINISTRATION</div>
+    <div class="menu-divider"></div>
 
-  <a href="admin.html" id="adminLink" class="admin-link">
-   Admin Dashboard
-  </a>
- </div>
-
- <div class="menu-divider"></div>
-
- <div class="menu-section">
-  <div class="menu-title">LANGUAGE</div>
-
-  <div class="language-menu">
-
-   <label for="languageSelect">Select Your Language / भाषा चुनें</label>
-
-   <div class="language-select-wrapper">
-
-    <select id="languageSelect" class="language-select"
-     aria-label="Select Your Language">
-
-     <option value="English">English</option>
-     <option value="Hindi">हिन्दी</option>
-     <option value="Bengali">বাংলা</option>
-     <option value="Gujarati">ગુજરાતી</option>
-     <option value="Marathi">मराठी</option>
-     <option value="Tamil">தமிழ்</option>
-     <option value="Telugu">తెలుగు</option>
-     <option value="Punjabi">ਪੰਜਾਬੀ</option>
-     <option value="Urdu">اردو</option>
-     <option value="Kannada">ಕನ್ನಡ</option>
-     <option value="Malayalam">മലയാളം</option>
-     <option value="Nepali">नेपाली</option>
-     <option value="Assamese">অসমীয়া</option>
-     <option value="Odia">ଓଡ଼ିଆ</option>
-     <option value="Sanskrit">संस्कृतम्</option>
-     <option value="Kashmiri">कॉशुर</option>
-     <option value="Sindhi">سنڌي</option>
-     <option value="Konkani">कोंकणी</option>
-     <option value="Dogri">डोगरी</option>
-     <option value="Maithili">मैथिली</option>
-     <option value="Santali">ᱥᱟᱱᱛᱟᱲᱤ</option>
-     <option value="Bodo">बड़ो</option>
-     <option value="Manipuri">মৈতৈলোন্</option>
-     <option value="Arabic">العربية</option>
-     <option value="Chinese">中文</option>
-     <option value="Japanese">日本語</option>
-     <option value="Korean">한국어</option>
-     <option value="Thai">ภาษาไทย</option>
-     <option value="Vietnamese">Tiếng Việt</option>
-     <option value="Indonesian">Bahasa Indonesia</option>
-     <option value="Malay">Bahasa Melayu</option>
-     <option value="Filipino">Filipino</option>
-     <option value="Burmese">မြန်မာဘာသာ</option>
-     <option value="Khmer">ភាសាខ្មែរ</option>
-     <option value="Lao">ພາສາລາວ</option>
-     <option value="Sinhala">සිංහල</option>
-     <option value="Persian">فارسی</option>
-     <option value="Hebrew">עברית</option>
-     <option value="Turkish">Türkçe</option>
-     <option value="Russian">Русский</option>
-     <option value="Ukrainian">Українська</option>
-     <option value="Polish">Polski</option>
-     <option value="Czech">Čeština</option>
-     <option value="Slovak">Slovenčina</option>
-     <option value="Hungarian">Magyar</option>
-     <option value="Romanian">Română</option>
-     <option value="Bulgarian">Български</option>
-     <option value="Greek">Ελληνικά</option>
-     <option value="Albanian">Shqip</option>
-     <option value="Serbian">Српски</option>
-     <option value="Croatian">Hrvatski</option>
-     <option value="Bosnian">Bosanski</option>
-     <option value="Slovenian">Slovenščina</option>
-     <option value="Macedonian">Македонски</option>
-     <option value="German">Deutsch</option>
-     <option value="French">Français</option>
-     <option value="Spanish">Español</option>
-     <option value="Portuguese">Português</option>
-     <option value="Italian">Italiano</option>
-     <option value="Dutch">Nederlands</option>
-     <option value="Swedish">Svenska</option>
-     <option value="Norwegian">Norsk</option>
-     <option value="Danish">Dansk</option>
-     <option value="Finnish">Suomi</option>
-     <option value="Icelandic">Íslenska</option>
-     <option value="Irish">Gaeilge</option>
-     <option value="Welsh">Cymraeg</option>
-     <option value="Swahili">Kiswahili</option>
-     <option value="Amharic">አማርኛ</option>
-
-    </select>
-
-   </div>
-  </div>
- </div>
-
- <div class="menu-divider"></div>
-
- <div class="menu-section">
-  <div class="menu-title">ACCOUNT ACCESS</div>
-
-  <a href="login.html" id="loginLink">Login / Sign Up</a>
-
-  <a href="#" class="logout-link" id="logoutLink"
-   style="display:none">Logout</a>
- </div>
+    <div class="menu-section">
+        <div class="menu-title">ACCOUNT ACCESS</div>
+        <a href="login.html" id="loginLink">Login / Sign Up</a>
+        <a href="#" class="logout-link" id="logoutLink"
+            style="display:none">Logout</a>
+    </div>
 
 </aside>
 
-<!-- CHECKOUT CONTENT -->
-
 <main class="container">
-
- <div id="emptyCart" class="card empty" style="display:none">
-  <h2>Your Cart is Empty</h2>
-  <p>Please add products before checkout.</p>
-
-  <button type="button"
-   onclick="location.href='products.html'">
-   Continue Shopping
-  </button>
- </div>
-
- <form id="checkoutForm" style="display:none">
-
-  <div class="checkout-layout">
-
-   <div>
-
     <div class="card">
-
-     <h2>Delivery Information</h2>
-
-     <div class="form-group">
-      <label for="fullName">Full Name *</label>
-      <input type="text" id="fullName"
-       required maxlength="100"
-       autocomplete="name"
-       placeholder="Enter your full name">
-     </div>
-
-     <div class="form-row">
-
-      <div class="form-group">
-       <label for="mobile">Mobile Number *</label>
-       <input type="tel" id="mobile"
-        required maxlength="10"
-        pattern="[6-9][0-9]{9}"
-        inputmode="numeric"
-        autocomplete="tel"
-        placeholder="10 digit mobile number">
-      </div>
-
-      <div class="form-group">
-       <label for="email">Email Address</label>
-       <input type="email" id="email"
-        maxlength="150"
-        autocomplete="email"
-        placeholder="Enter email address">
-      </div>
-
-     </div>
-
-     <div class="form-group">
-      <label for="address">Full Address *</label>
-      <textarea id="address"
-       required maxlength="500"
-       autocomplete="street-address"
-       placeholder="House number, street, area"></textarea>
-     </div>
-
-     <div class="form-row">
-
-      <div class="form-group">
-       <label for="city">City *</label>
-       <input type="text" id="city"
-        required maxlength="100"
-        autocomplete="address-level2"
-        placeholder="Enter city">
-      </div>
-
-      <div class="form-group">
-       <label for="state">State / Union Territory *</label>
-
-       <select id="state" required autocomplete="address-level1">
-
-        <option value="">Select State</option>
-
-        <optgroup label="States">
-         <option>Andhra Pradesh</option>
-         <option>Arunachal Pradesh</option>
-         <option>Assam</option>
-         <option>Bihar</option>
-         <option>Chhattisgarh</option>
-         <option>Goa</option>
-         <option>Gujarat</option>
-         <option>Haryana</option>
-         <option>Himachal Pradesh</option>
-         <option>Jharkhand</option>
-         <option>Karnataka</option>
-         <option>Kerala</option>
-         <option>Madhya Pradesh</option>
-         <option>Maharashtra</option>
-         <option>Manipur</option>
-         <option>Meghalaya</option>
-         <option>Mizoram</option>
-         <option>Nagaland</option>
-         <option>Odisha</option>
-         <option>Punjab</option>
-         <option>Rajasthan</option>
-         <option>Sikkim</option>
-         <option>Tamil Nadu</option>
-         <option>Telangana</option>
-         <option>Tripura</option>
-         <option>Uttar Pradesh</option>
-         <option>Uttarakhand</option>
-         <option>West Bengal</option>
-        </optgroup>
-
-        <optgroup label="Union Territories">
-         <option>Andaman and Nicobar Islands</option>
-         <option>Chandigarh</option>
-         <option>Dadra and Nagar Haveli and Daman and Diu</option>
-         <option>Delhi</option>
-         <option>Jammu and Kashmir</option>
-         <option>Ladakh</option>
-         <option>Lakshadweep</option>
-         <option>Puducherry</option>
-        </optgroup>
-
-       </select>
-      </div>
-
-     </div>
-
-     <div class="form-group">
-      <label for="pincode">PIN Code *</label>
-      <input type="text" id="pincode"
-       required maxlength="6"
-       pattern="[1-9][0-9]{5}"
-       inputmode="numeric"
-       autocomplete="postal-code"
-       placeholder="6 digit PIN code">
-     </div>
-
+        <h2>Your Cart</h2>
+        <div id="cartItems"></div>
+        <div id="cartTotal" class="total"></div>
+        <div id="cartActions"></div>
     </div>
-
-    <div class="card">
-
-     <h2>Payment Method</h2>
-
-     <label class="payment-option">
-      <input type="radio" name="payment"
-       value="COD" required>
-      <span>Cash on Delivery (COD)</span>
-     </label>
-
-     <label class="payment-option">
-      <input type="radio" name="payment"
-       value="UPI" disabled>
-      <span>UPI Payment (Coming Soon)</span>
-     </label>
-
-     <label class="payment-option">
-      <input type="radio" name="payment"
-       value="Card" disabled>
-      <span>Debit / Credit Card (Coming Soon)</span>
-     </label>
-
-     <div class="notice">
-      अभी केवल Cash on Delivery उपलब्ध है।
-      Online Payment Gateway अभी connect नहीं है।
-     </div>
-
-    </div>
-
-   </div>
-
-   <div>
-
-    <div class="card">
-
-     <h2>Order Summary</h2>
-
-     <div id="orderItems"></div>
-
-     <div class="summary-row">
-      <span>Subtotal</span>
-      <strong id="subtotal">₹0</strong>
-     </div>
-
-     <div class="summary-row">
-      <span>Delivery Charges</span>
-      <strong id="deliveryCharge">Calculating...</strong>
-     </div>
-
-     <div class="summary-row grand-total">
-      <span>Grand Total</span>
-      <span id="grandTotal">₹0</span>
-     </div>
-
-     <div id="deliveryNote"
-      class="delivery-note"
-      style="display:none"></div>
-
-     <button type="submit"
-      class="place-order"
-      id="placeOrderButton"
-      disabled>
-      Loading Checkout...
-     </button>
-
-     <a href="cart.html" class="back-link">
-      Back to Cart
-     </a>
-
-    </div>
-
-   </div>
-
-  </div>
-
- </form>
-
- <!-- ORDER CONFIRMATION -->
-
- <div id="orderConfirmation" class="confirmation">
-
-  <div class="success-icon">✓</div>
-
-  <h2>Order Placed Successfully!</h2>
-
-  <p>Thank you for shopping with All In One Market.</p>
-
-  <div class="order-id-box">
-   Your Order ID
-   <strong id="confirmedOrderId">#0</strong>
-  </div>
-
-  <div class="confirmation-details">
-
-   <p>
-    <span>Order Status</span>
-    <strong>Pending</strong>
-   </p>
-
-   <p>
-    <span>Payment Method</span>
-    <strong>Cash on Delivery</strong>
-   </p>
-
-   <p>
-    <span>Subtotal</span>
-    <strong id="confirmedSubtotal">₹0</strong>
-   </p>
-
-   <p>
-    <span>Delivery Charge</span>
-    <strong id="confirmedDelivery">₹0</strong>
-   </p>
-
-   <p>
-    <span>Grand Total</span>
-    <strong id="confirmedTotal">₹0</strong>
-   </p>
-
-   <p>
-    <span>Payment Status</span>
-    <strong>Pending</strong>
-   </p>
-
-  </div>
-
-  <p id="confirmationNote">
-   आपका ऑर्डर सफलतापूर्वक दर्ज हो गया है।
-   ऑर्डर की आगे की जानकारी के लिए अपने ऑर्डर विवरण देखें।
-  </p>
-
-  <button type="button"
-   onclick="location.href='customer.html'">
-   My Orders
-  </button>
-
-  <button type="button"
-   onclick="location.href='products.html'">
-   Continue Shopping
-  </button>
-
-  <button type="button"
-   onclick="location.href='index.html'">
-   Go to Home
-  </button>
-
- </div>
-
 </main>
 
-<!-- FOOTER REMOVED -->
-
-<!-- BOTTOM NAVIGATION -->
+<!-- BOTTOM NAVIGATION - SAME AS HOMEPAGE -->
 
 <nav class="bottom-nav">
 
- <a href="index.html">
+    <a href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7"/>
+            <path d="M5 9v12h14V9"/>
+            <path d="M9 21v-7h6v7"/>
+        </svg>
+        <small>Home</small>
+    </a>
 
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-   <path d="m3 10 9-7 9 7"/>
-   <path d="M5 9v12h14V9"/>
-   <path d="M9 21v-7h6v7"/>
-  </svg>
+    <a href="products.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1"/>
+            <rect x="13" y="3" width="8" height="8" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/>
+            <rect x="13" y="13" width="8" height="8" rx="1"/>
+        </svg>
+        <small>Products</small>
+    </a>
 
-  <small>Home</small>
- </a>
+    <a href="seller.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+        <small>Seller</small>
+    </a>
 
- <a href="products.html">
+    <a href="cart.html" class="active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h2l2.5 12h11L21 7H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+        </svg>
+        <small>Cart</small>
+    </a>
 
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-   <rect x="3" y="3" width="8" height="8" rx="1"/>
-   <rect x="13" y="3" width="8" height="8" rx="1"/>
-   <rect x="3" y="13" width="8" height="8" rx="1"/>
-   <rect x="13" y="13" width="8" height="8" rx="1"/>
-  </svg>
-
-  <small>Products</small>
- </a>
-
- <a href="seller.html">
-
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-   <circle cx="12" cy="8" r="4"/>
-   <path d="M4 21a8 8 0 0 1 16 0"/>
-  </svg>
-
-  <small>Seller</small>
- </a>
-
- <a href="cart.html">
-
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-   <path d="M3 3h2l2.5 12h11L21 7H6"/>
-   <circle cx="9" cy="20" r="1"/>
-   <circle cx="18" cy="20" r="1"/>
-  </svg>
-
-  <small>Cart</small>
- </a>
-
- <a href="settings.html">
-
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-   <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-   <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
-  </svg>
-
-  <small>Settings</small>
- </a>
+    <a href="settings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+        </svg>
+        <small>Settings</small>
+    </a>
 
 </nav>
 
-<script>
+<script type="module">
 "use strict";
 
-/* MENU */
+import {createClient} from
+"https://esm.sh/@supabase/supabase-js@2";
+
+const SUPABASE_URL =
+"https://idbhxadgsqcjhiiuduli.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+
+const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
+
+/* WEBSITE PATHS */
+
+const PRODUCTS_PAGE =
+"/all-in-one-marketplace/products.html?from=cart";
+
+const CHECKOUT_PAGE =
+"/all-in-one-marketplace/checkout.html";
+
+/* HAMBURGER MENU */
 
 const menu=document.getElementById("settingsMenu");
 const menuButton=document.getElementById("settingsButton");
@@ -1230,700 +710,356 @@ const menuClose=document.getElementById("menuClose");
 const menuOverlay=document.getElementById("menuOverlay");
 
 function openMenu(){
-
- menu.classList.add("show");
- menuOverlay.classList.add("show");
-
- menuButton.setAttribute("aria-expanded","true");
-
- document.body.style.overflow="hidden";
+    menu.classList.add("show");
+    menuOverlay.classList.add("show");
+    menuButton.setAttribute("aria-expanded","true");
+    document.body.style.overflow="hidden";
 }
 
 function closeMenu(){
-
- menu.classList.remove("show");
- menuOverlay.classList.remove("show");
-
- menuButton.setAttribute("aria-expanded","false");
-
- document.body.style.overflow="";
+    menu.classList.remove("show");
+    menuOverlay.classList.remove("show");
+    menuButton.setAttribute("aria-expanded","false");
+    document.body.style.overflow="";
 }
 
 menuButton.addEventListener("click",()=>{
- if(menu.classList.contains("show")){
-  closeMenu();
- }else{
-  openMenu();
- }
+    if(menu.classList.contains("show")){
+        closeMenu();
+    }else{
+        openMenu();
+    }
 });
 
 menuClose.addEventListener("click",closeMenu);
 menuOverlay.addEventListener("click",closeMenu);
 
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape") closeMenu();
+    if(event.key==="Escape") closeMenu();
 });
 
 menu.querySelectorAll("a").forEach(link=>{
- link.addEventListener("click",closeMenu);
+    link.addEventListener("click",closeMenu);
 });
 
-/* LANGUAGE SELECT */
+/* LANGUAGE MENU */
 
-const languageSelect=document.getElementById("languageSelect");
+const languages=[
+"English","Hindi","Bengali","Gujarati","Marathi","Tamil",
+"Telugu","Punjabi","Urdu","Kannada","Malayalam","Nepali",
+"Assamese","Odia","Sanskrit","Kashmiri","Sindhi","Konkani",
+"Dogri","Maithili","Santali","Bodo","Manipuri","Arabic",
+"Chinese","Japanese","Korean","Thai","Vietnamese",
+"Indonesian","Malay","Filipino","Burmese","Khmer","Lao",
+"Sinhala","Persian","Hebrew","Turkish","Russian","Ukrainian",
+"Polish","Czech","Slovak","Hungarian","Romanian","Bulgarian",
+"Greek","Albanian","Serbian","Croatian","Bosnian",
+"Slovenian","Macedonian","German","French","Spanish",
+"Portuguese","Italian","Dutch","Swedish","Norwegian",
+"Danish","Finnish","Icelandic","Irish","Welsh","Swahili",
+"Amharic"
+];
+
+const languageToggle=document.getElementById("languageToggle");
+const languageOptions=document.getElementById("languageOptions");
+const languageArrow=document.getElementById("languageArrow");
+const selectedLanguage=document.getElementById("selectedLanguage");
+
+languages.forEach(language=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=language;
+    button.dataset.language=language;
+
+    button.addEventListener("click",()=>{
+        localStorage.setItem("marketplaceLanguage",language);
+        selectedLanguage.textContent="🌐 "+language;
+        languageOptions.classList.remove("show");
+        languageToggle.setAttribute("aria-expanded","false");
+        languageArrow.textContent="▼";
+    });
+
+    languageOptions.appendChild(button);
+});
+
+languageToggle.addEventListener("click",()=>{
+    const isOpen=languageOptions.classList.toggle("show");
+    languageToggle.setAttribute("aria-expanded",String(isOpen));
+    languageArrow.textContent=isOpen?"▲":"▼";
+});
 
 const savedLanguage=
- localStorage.getItem("marketplaceLanguage")||"English";
+    localStorage.getItem("marketplaceLanguage")||"English";
 
-if(
- [...languageSelect.options].some(
-  option=>option.value===savedLanguage
- )
-){
- languageSelect.value=savedLanguage;
-}else{
- languageSelect.value="English";
-}
+selectedLanguage.textContent="🌐 "+savedLanguage;
 
-languageSelect.addEventListener("change",()=>{
- localStorage.setItem("marketplaceLanguage",languageSelect.value);
-});
-
-/* SUPABASE */
-
-import("https://esm.sh/@supabase/supabase-js@2")
-.then(({createClient})=>{
-
- const SUPABASE_URL =
- "https://idbhxadgsqcjhiiuduli.supabase.co";
-
- const SUPABASE_KEY =
- "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
-
- const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
- );
-
- startCheckout(supabase);
-
- checkLogin(supabase);
-
-})
-.catch(error=>{
-
- console.error("Supabase loading error:",error);
-
- document.getElementById("placeOrderButton").textContent =
- "Checkout Unavailable";
-
- alert("Checkout service could not be loaded. Please refresh.");
-
-});
-
-/* LOGIN STATUS */
+/* LOGIN STATUS AND ADMIN MENU */
 
 const loginLink=document.getElementById("loginLink");
 const logoutLink=document.getElementById("logoutLink");
 const adminLink=document.getElementById("adminLink");
 
-async function checkLogin(supabase){
+async function checkLogin(){
 
- const {data,error}=await supabase.auth.getSession();
+    const {data,error}=await supabase.auth.getSession();
 
- if(error){
-  console.error("Login check error:",error.message);
-  return;
- }
+    if(error){
+        console.error("Login check error:",error.message);
+        return;
+    }
 
- const user=data.session?.user;
- const loggedIn=!!user;
+    const user=data.session?.user;
+    const loggedIn=!!user;
 
- loginLink.style.display=loggedIn?"none":"flex";
- logoutLink.style.display=loggedIn?"flex":"none";
+    loginLink.style.display=loggedIn?"none":"flex";
+    logoutLink.style.display=loggedIn?"flex":"none";
+    adminLink.classList.remove("visible");
 
- adminLink.classList.remove("visible");
+    if(!user) return;
 
- if(!user) return;
+    try{
+        const {data:adminRecord,error:adminError}=await supabase
+            .from("admin_users")
+            .select("user_id")
+            .eq("user_id",user.id)
+            .maybeSingle();
 
- try{
+        if(!adminError && adminRecord){
+            adminLink.classList.add("visible");
+        }
 
-  const {data:adminRecord,error:adminError}=await supabase
-   .from("admin_users")
-   .select("user_id")
-   .eq("user_id",user.id)
-   .maybeSingle();
-
-  if(!adminError && adminRecord){
-   adminLink.classList.add("visible");
-  }
-
- }catch(error){
-
-  console.error("Admin verification error:",error);
-
- }
-
+    }catch(error){
+        console.error("Admin verification error:",error);
+    }
 }
+
+checkLogin();
+
+supabase.auth.onAuthStateChange((event,session)=>{
+    const loggedIn=!!session;
+
+    loginLink.style.display=loggedIn?"none":"flex";
+    logoutLink.style.display=loggedIn?"flex":"none";
+
+    if(!loggedIn){
+        adminLink.classList.remove("visible");
+    }else{
+        checkLogin();
+    }
+});
+
+/* LOGOUT */
 
 logoutLink.addEventListener("click",async event=>{
 
- event.preventDefault();
+    event.preventDefault();
 
- if(!confirm("Are you sure you want to logout?")) return;
+    if(!confirm("Are you sure you want to logout?")) return;
 
- try{
+    const {error}=await supabase.auth.signOut();
 
-  const {createClient}=await import(
-   "https://esm.sh/@supabase/supabase-js@2"
-  );
+    if(error){
+        alert("Logout failed: "+error.message);
+        return;
+    }
 
-  const supabase=createClient(
-   "https://idbhxadgsqcjhiiuduli.supabase.co",
-   "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq"
-  );
-
-  const {error}=await supabase.auth.signOut();
-
-  if(error){
-   alert("Logout failed: "+error.message);
-   return;
-  }
-
-  location.href="login.html";
-
- }catch(error){
-
-  alert("Logout failed. Please try again.");
-
- }
-
+    location.href="login.html";
 });
 
-/* CHECKOUT VARIABLES */
+/* CONTINUE SHOPPING */
 
-let checkoutReady = false;
-let subtotalAmount = 0;
-let deliveryAmount = 0;
-let baseDeliveryCharge = 0;
-let freeDeliveryLimit = null;
+function continueShopping(){
+    window.location.href=PRODUCTS_PAGE;
+}
 
-/* CART */
+/* CART FUNCTIONS */
 
 function getCart(){
+    try{
+        const data=JSON.parse(
+            localStorage.getItem("shoppingCart")||"[]"
+        );
 
- try{
-
-  const cart=JSON.parse(
-   localStorage.getItem("shoppingCart")||"[]"
-  );
-
-  return Array.isArray(cart)?cart:[];
-
- }catch(error){
-
-  return [];
-
- }
-
+        return Array.isArray(data)?data:[];
+    }catch(error){
+        console.error("Cart loading error:",error);
+        return [];
+    }
 }
 
-function formatPrice(amount){
-
- return "₹"+Number(amount).toLocaleString("en-IN",{
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
- });
-
-}
-
-function showMessage(message){
- alert(message);
-}
-
-/* LOAD DELIVERY SETTINGS */
-
-async function loadDeliverySettings(supabase){
-
- const {data,error}=await supabase
-  .from("delivery_settings")
-  .select("delivery_charge,free_delivery_above")
-  .eq("setting_name","default")
-  .eq("is_active",true)
-  .maybeSingle();
-
- if(error){
-  throw error;
- }
-
- if(!data){
-  throw new Error("Delivery settings are unavailable.");
- }
-
- const charge=Number(data.delivery_charge);
-
- const limit=data.free_delivery_above===null
-  ?null
-  :Number(data.free_delivery_above);
-
- if(!Number.isFinite(charge)||charge<0){
-  throw new Error("Invalid delivery charge settings.");
- }
-
- if(limit!==null&&
-    (!Number.isFinite(limit)||limit<0)){
-  throw new Error("Invalid free delivery settings.");
- }
-
- return {
-  charge:charge,
-  limit:limit
- };
-
+function saveCart(cart){
+    localStorage.setItem("shoppingCart",JSON.stringify(cart));
 }
 
 /* DISPLAY CART */
 
-function renderCart(cart){
+function displayCart(){
 
- const orderItems=document.getElementById("orderItems");
+    const cart=getCart();
 
- orderItems.innerHTML="";
+    const items=document.getElementById("cartItems");
+    const totalBox=document.getElementById("cartTotal");
+    const actions=document.getElementById("cartActions");
 
- subtotalAmount=0;
+    items.innerHTML="";
+    actions.innerHTML="";
 
- cart.forEach(product=>{
+    if(cart.length===0){
 
-  const price=Number(product.price);
-  const quantity=Number(product.quantity);
+        items.innerHTML=`
+            <div class="empty">
+                <h3>Your Cart is Empty</h3>
+                <p>Add products to your shopping cart.</p>
 
-  if(!Number.isFinite(price)||
-     price<0||
-     !Number.isSafeInteger(quantity)||
-     quantity<1||
-     quantity>20){
+                <button type="button" class="shop"
+                    onclick="continueShopping()">
+                    Continue Shopping
+                </button>
+            </div>
+        `;
 
-   throw new Error("Invalid cart product or quantity.");
+        totalBox.textContent="";
+        return;
+    }
 
-  }
+    let total=0;
 
-  subtotalAmount+=price*quantity;
+    cart.forEach((product,index)=>{
 
-  const item=document.createElement("div");
-  item.className="order-item";
+        const price=Math.max(0,Number(product.price)||0);
+        const quantity=Math.max(
+            1,
+            Math.floor(Number(product.quantity)||1)
+        );
 
-  const image=document.createElement("img");
-  image.src=product.image_url||"";
-  image.alt=product.name||"Product";
+        total+=price*quantity;
 
-  image.onerror=function(){
-   image.style.display="none";
-  };
+        const item=document.createElement("div");
+        item.className="cart-item";
 
-  const info=document.createElement("div");
-  info.className="item-info";
+        const info=document.createElement("div");
+        info.className="product-info";
 
-  const name=document.createElement("h3");
-  name.textContent=product.name||"Product";
+        const image=document.createElement("img");
+        image.className="product-image";
+        image.alt=product.name||"Product";
+        image.src=product.image_url||"";
 
-  const priceText=document.createElement("p");
+        image.onerror=function(){
+            image.style.display="none";
+        };
 
-  priceText.textContent=
-   formatPrice(price*quantity)+
-   " | Quantity: "+quantity;
+        const details=document.createElement("div");
+        details.className="product-details";
 
-  info.appendChild(name);
-  info.appendChild(priceText);
+        const title=document.createElement("h3");
+        title.textContent=product.name||"Product";
 
-  item.appendChild(image);
-  item.appendChild(info);
+        const priceText=document.createElement("p");
+        priceText.textContent=
+            "₹"+(price*quantity).toLocaleString("en-IN");
 
-  orderItems.appendChild(item);
+        const controls=document.createElement("div");
+        controls.className="quantity-controls";
 
- });
+        const decrease=document.createElement("button");
+        decrease.type="button";
+        decrease.textContent="−";
+        decrease.setAttribute("aria-label","Decrease quantity");
+        decrease.onclick=()=>updateQuantity(index,-1);
 
+        const quantityText=document.createElement("span");
+        quantityText.textContent=quantity;
+
+        const increase=document.createElement("button");
+        increase.type="button";
+        increase.textContent="+";
+        increase.setAttribute("aria-label","Increase quantity");
+        increase.onclick=()=>updateQuantity(index,1);
+
+        controls.append(decrease,quantityText,increase);
+        details.append(title,priceText,controls);
+        info.append(image,details);
+
+        const remove=document.createElement("button");
+        remove.type="button";
+        remove.className="remove";
+        remove.textContent="Remove";
+        remove.onclick=()=>removeProduct(index);
+
+        item.append(info,remove);
+        items.appendChild(item);
+    });
+
+    totalBox.textContent=
+        "Total Amount: ₹"+total.toLocaleString("en-IN");
+
+    const shopButton=document.createElement("button");
+    shopButton.type="button";
+    shopButton.className="shop";
+    shopButton.textContent="Continue Shopping";
+    shopButton.onclick=continueShopping;
+
+    const checkoutButton=document.createElement("button");
+    checkoutButton.type="button";
+    checkoutButton.className="checkout";
+    checkoutButton.textContent="Proceed to Checkout";
+    checkoutButton.onclick=checkoutDemo;
+
+    actions.append(shopButton,checkoutButton);
 }
 
-/* UPDATE TOTALS */
+/* UPDATE QUANTITY */
 
-function updateTotals(){
+function updateQuantity(index,change){
 
- const isFree=
-  freeDeliveryLimit!==null&&
-  subtotalAmount>=freeDeliveryLimit;
+    const cart=getCart();
 
- deliveryAmount=isFree?0:baseDeliveryCharge;
+    if(!cart[index]) return;
 
- document.getElementById("subtotal").textContent=
-  formatPrice(subtotalAmount);
+    const current=Math.max(
+        1,
+        Math.floor(Number(cart[index].quantity)||1)
+    );
 
- const chargeBox=
-  document.getElementById("deliveryCharge");
+    const next=current+change;
 
- chargeBox.textContent=
-  isFree?"FREE":formatPrice(deliveryAmount);
+    if(next<1) return;
 
- chargeBox.className=
-  isFree?"free-delivery":"";
+    cart[index].quantity=next;
 
- document.getElementById("grandTotal").textContent=
-  formatPrice(subtotalAmount+deliveryAmount);
-
- const note=document.getElementById("deliveryNote");
-
- note.style.display="block";
-
- if(isFree){
-
-  note.textContent=
-   "Congratulations! Your order qualifies for FREE Delivery.";
-
- }else if(freeDeliveryLimit!==null){
-
-  const remaining=
-   Math.max(0,freeDeliveryLimit-subtotalAmount);
-
-  note.textContent=
-   "Add "+formatPrice(remaining)+
-   " more to get FREE Delivery.";
-
- }else{
-
-  note.textContent=
-   "Delivery charge is applied according to current settings.";
-
- }
-
+    saveCart(cart);
+    displayCart();
 }
 
-/* LOAD CHECKOUT */
+/* REMOVE PRODUCT */
 
-async function loadCheckout(supabase){
+function removeProduct(index){
 
- const cart=getCart();
+    const cart=getCart();
 
- const emptyCart=document.getElementById("emptyCart");
- const form=document.getElementById("checkoutForm");
- const button=document.getElementById("placeOrderButton");
+    if(index<0||index>=cart.length) return;
 
- if(cart.length===0){
+    cart.splice(index,1);
 
-  emptyCart.style.display="block";
-  form.style.display="none";
-
-  return;
-
- }
-
- emptyCart.style.display="none";
- form.style.display="block";
-
- try{
-
-  renderCart(cart);
-
-  const settings=await loadDeliverySettings(supabase);
-
-  baseDeliveryCharge=settings.charge;
-  freeDeliveryLimit=settings.limit;
-
-  updateTotals();
-
-  checkoutReady=true;
-
-  button.disabled=false;
-  button.textContent="Place Order";
-
- }catch(error){
-
-  console.error("Checkout loading error:",error);
-
-  button.disabled=true;
-  button.textContent="Checkout Unavailable";
-
-  showMessage(
-   "Checkout settings could not be loaded.\n"+
-   "Please try again later."
-  );
-
- }
-
+    saveCart(cart);
+    displayCart();
 }
 
-/* SHOW SUCCESS */
+/* CHECKOUT */
 
-function showOrderConfirmation(orderId,savedOrder){
-
- const fallbackSubtotal=subtotalAmount;
- const fallbackDelivery=deliveryAmount;
- const fallbackTotal=fallbackSubtotal+fallbackDelivery;
-
- const finalSubtotal=
-  savedOrder&&savedOrder.subtotal!==null
-  ?Number(savedOrder.subtotal)
-  :fallbackSubtotal;
-
- const finalDelivery=
-  savedOrder&&savedOrder.shipping_fee!==null
-  ?Number(savedOrder.shipping_fee)
-  :fallbackDelivery;
-
- const finalTotal=
-  savedOrder&&savedOrder.total_amount!==null
-  ?Number(savedOrder.total_amount)
-  :fallbackTotal;
-
- document.getElementById("checkoutForm").style.display="none";
-
- document.getElementById("emptyCart").style.display="none";
-
- document.getElementById("confirmedOrderId").textContent=
-  "#"+orderId;
-
- document.getElementById("confirmedSubtotal").textContent=
-  formatPrice(finalSubtotal);
-
- document.getElementById("confirmedDelivery").textContent=
-  finalDelivery===0?"FREE":formatPrice(finalDelivery);
-
- document.getElementById("confirmedTotal").textContent=
-  formatPrice(finalTotal);
-
- if(!savedOrder){
-
-  document.getElementById("confirmationNote").textContent=
-   "आपका ऑर्डर दर्ज हो गया है। ऑर्डर की कुल राशि की पुष्टि के लिए My Orders देखें।";
-
- }
-
- document.getElementById("orderConfirmation").style.display=
-  "block";
-
- window.scrollTo({
-  top:0,
-  behavior:"smooth"
- });
-
+function checkoutDemo(){
+    window.location.href=CHECKOUT_PAGE;
 }
 
-/* PLACE ORDER */
+/* INITIAL LOAD */
 
-async function placeOrder(event,supabase){
+displayCart();
 
- event.preventDefault();
+/* MAKE CART FUNCTIONS AVAILABLE TO HTML */
 
- const form=document.getElementById("checkoutForm");
+window.continueShopping=continueShopping;
 
- if(!form.reportValidity()){
-  return;
- }
-
- if(!checkoutReady){
-
-  showMessage(
-   "Checkout is not ready. Please refresh the page."
-  );
-
-  return;
-
- }
-
- const button=
-  document.getElementById("placeOrderButton");
-
- const cart=getCart();
-
- if(cart.length===0){
-
-  showMessage("Your cart is empty.");
-  return;
-
- }
-
- const payment=document.querySelector(
-  'input[name="payment"]:checked'
- );
-
- if(!payment||payment.value!=="COD"){
-
-  showMessage("Please select Cash on Delivery.");
-  return;
-
- }
-
- const productIds=[];
- const quantities=[];
-
- for(const product of cart){
-
-  const id=Number(product.id);
-  const quantity=Number(product.quantity);
-
-  if(!Number.isSafeInteger(id)||
-     id<=0||
-     !Number.isInteger(quantity)||
-     quantity<1||
-     quantity>20){
-
-   showMessage("Invalid product or quantity in cart.");
-   return;
-
-  }
-
-  productIds.push(id);
-  quantities.push(quantity);
-
- }
-
- if(productIds.length>50){
-
-  showMessage("Too many products in cart.");
-  return;
-
- }
-
- button.disabled=true;
- button.textContent="Placing Order...";
-
- let orderWasCreated=false;
- let createdOrderId=null;
-
- try{
-
-  const {data:sessionData,error:sessionError}=
-   await supabase.auth.getSession();
-
-  if(sessionError){
-   throw sessionError;
-  }
-
-  if(!sessionData.session){
-
-   showMessage("Please login before placing your order.");
-
-   window.location.href="login.html";
-   return;
-
-  }
-
-  const orderData={
-
-   p_customer_name:
-    document.getElementById("fullName").value.trim(),
-
-   p_mobile:
-    document.getElementById("mobile").value.trim(),
-
-   p_email:
-    document.getElementById("email").value.trim()||null,
-
-   p_address:
-    document.getElementById("address").value.trim(),
-
-   p_city:
-    document.getElementById("city").value.trim(),
-
-   p_state:
-    document.getElementById("state").value,
-
-   p_pincode:
-    document.getElementById("pincode").value.trim(),
-
-   p_product_ids:productIds,
-
-   p_quantities:quantities
-
-  };
-
-  /* CREATE ORDER IN DATABASE */
-
-  const {data:orderId,error}=
-   await supabase.rpc(
-    "place_marketplace_order",
-    orderData
-   );
-
-  if(error){
-   throw error;
-  }
-
-  if(!orderId){
-   throw new Error("Order ID was not returned.");
-  }
-
-  orderWasCreated=true;
-  createdOrderId=orderId;
-
-  /* FETCH SAVED TOTALS */
-
-  let savedOrder=null;
-
-  const {data:orderDetails,error:orderFetchError}=
-   await supabase
-    .from("orders")
-    .select("subtotal,shipping_fee,total_amount")
-    .eq("id",orderId)
-    .single();
-
-  if(!orderFetchError&&orderDetails){
-
-   savedOrder=orderDetails;
-
-  }else{
-
-   console.warn(
-    "Order created, but saved totals could not be fetched:",
-    orderFetchError
-   );
-
-  }
-
-  /* CLEAR CART AFTER SUCCESS */
-
-  localStorage.removeItem("shoppingCart");
-
-  showOrderConfirmation(orderId,savedOrder);
-
- }catch(error){
-
-  console.error("Order Error:",error);
-
-  if(orderWasCreated){
-
-   localStorage.removeItem("shoppingCart");
-
-   showOrderConfirmation(createdOrderId,null);
-
-  }else{
-
-   showMessage(
-    "Order could not be placed.\n\n"+
-    (error.message||"Please try again.")
-   );
-
-   button.disabled=false;
-   button.textContent="Place Order";
-
-  }
-
- }
-
-}
-
-/* START CHECKOUT */
-
-function startCheckout(supabase){
-
- loadCheckout(supabase);
-
- document.getElementById("checkoutForm")
-  .addEventListener("submit",function(event){
-
-   placeOrder(event,supabase);
-
-  });
-
-}
 </script>
 
 </body>
