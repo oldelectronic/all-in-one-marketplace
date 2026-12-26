@@ -178,6 +178,8 @@ header{
  margin:8px 14px;
 }
 
+/* LANGUAGE DROPDOWN */
+
 .language-menu{
  padding:12px 10px;
 }
@@ -190,13 +192,59 @@ header{
  color:#102a56;
 }
 
-.language-menu select{
+.language-toggle{
  width:100%;
- padding:11px;
- border:1px solid #ccd3dd;
- border-radius:7px;
+ padding:12px 14px;
  background:white;
+ border:1px solid #d5dce8;
+ border-radius:7px;
+ color:#102a56;
+ font-size:15px;
+ font-weight:bold;
+ text-align:left;
+ cursor:pointer;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.language-options{
+ display:none;
+ flex-direction:column;
+ gap:0;
+ padding:5px 12px;
+ margin-top:8px;
+ background:#ffffff;
+ border:1px solid #d5dce8;
+ border-radius:7px;
+ max-height:300px;
+ overflow-y:auto;
+}
+
+.language-options.show{
+ display:flex;
+}
+
+.language-options button{
+ display:block;
+ width:100%;
+ padding:12px 10px;
+ border:none;
+ border-bottom:1px solid #eeeeee;
+ background:white;
+ color:#102a56;
+ border-radius:0;
  font-size:14px;
+ text-align:left;
+ cursor:pointer;
+}
+
+.language-options button:last-child{
+ border-bottom:none;
+}
+
+.language-options button:active{
+ background:#eaf2fc;
 }
 
 .logout-link{
@@ -559,22 +607,92 @@ header{
   <div class="menu-title">LANGUAGE</div>
 
   <div class="language-menu">
-   <label for="languageSelect">Select Language</label>
 
-   <select id="languageSelect">
-    <option value="en">English</option>
-    <option value="hi">हिन्दी</option>
-    <option value="bn">বাংলা</option>
-    <option value="gu">ગુજરાતી</option>
-    <option value="mr">मराठी</option>
-    <option value="ta">தமிழ்</option>
-    <option value="te">తెలుగు</option>
-    <option value="pa">ਪੰਜਾਬੀ</option>
-    <option value="ur">اردو</option>
-    <option value="kn">ಕನ್ನಡ</option>
-    <option value="ml">മലയാളം</option>
-    <option value="ne">नेपाली</option>
-   </select>
+   <label>Select Language</label>
+
+   <button type="button"
+    class="language-toggle"
+    id="languageToggle"
+    aria-expanded="false">
+
+    <span id="selectedLanguage">🌐 English</span>
+    <span id="languageArrow">▼</span>
+
+   </button>
+
+   <div class="language-options" id="languageOptions">
+
+    <button type="button" data-language="English">English</button>
+    <button type="button" data-language="Hindi">Hindi</button>
+    <button type="button" data-language="Bengali">Bengali</button>
+    <button type="button" data-language="Gujarati">Gujarati</button>
+    <button type="button" data-language="Marathi">Marathi</button>
+    <button type="button" data-language="Tamil">Tamil</button>
+    <button type="button" data-language="Telugu">Telugu</button>
+    <button type="button" data-language="Punjabi">Punjabi</button>
+    <button type="button" data-language="Urdu">Urdu</button>
+    <button type="button" data-language="Kannada">Kannada</button>
+    <button type="button" data-language="Malayalam">Malayalam</button>
+    <button type="button" data-language="Nepali">Nepali</button>
+    <button type="button" data-language="Assamese">Assamese</button>
+    <button type="button" data-language="Odia">Odia</button>
+    <button type="button" data-language="Sanskrit">Sanskrit</button>
+    <button type="button" data-language="Kashmiri">Kashmiri</button>
+    <button type="button" data-language="Sindhi">Sindhi</button>
+    <button type="button" data-language="Konkani">Konkani</button>
+    <button type="button" data-language="Dogri">Dogri</button>
+    <button type="button" data-language="Maithili">Maithili</button>
+    <button type="button" data-language="Santali">Santali</button>
+    <button type="button" data-language="Bodo">Bodo</button>
+    <button type="button" data-language="Manipuri">Manipuri</button>
+    <button type="button" data-language="Arabic">Arabic</button>
+    <button type="button" data-language="Chinese">Chinese</button>
+    <button type="button" data-language="Japanese">Japanese</button>
+    <button type="button" data-language="Korean">Korean</button>
+    <button type="button" data-language="Thai">Thai</button>
+    <button type="button" data-language="Vietnamese">Vietnamese</button>
+    <button type="button" data-language="Indonesian">Indonesian</button>
+    <button type="button" data-language="Malay">Malay</button>
+    <button type="button" data-language="Filipino">Filipino</button>
+    <button type="button" data-language="Burmese">Burmese</button>
+    <button type="button" data-language="Khmer">Khmer</button>
+    <button type="button" data-language="Lao">Lao</button>
+    <button type="button" data-language="Sinhala">Sinhala</button>
+    <button type="button" data-language="Persian">Persian</button>
+    <button type="button" data-language="Hebrew">Hebrew</button>
+    <button type="button" data-language="Turkish">Turkish</button>
+    <button type="button" data-language="Russian">Russian</button>
+    <button type="button" data-language="Ukrainian">Ukrainian</button>
+    <button type="button" data-language="Polish">Polish</button>
+    <button type="button" data-language="Czech">Czech</button>
+    <button type="button" data-language="Slovak">Slovak</button>
+    <button type="button" data-language="Hungarian">Hungarian</button>
+    <button type="button" data-language="Romanian">Romanian</button>
+    <button type="button" data-language="Bulgarian">Bulgarian</button>
+    <button type="button" data-language="Greek">Greek</button>
+    <button type="button" data-language="Albanian">Albanian</button>
+    <button type="button" data-language="Serbian">Serbian</button>
+    <button type="button" data-language="Croatian">Croatian</button>
+    <button type="button" data-language="Bosnian">Bosnian</button>
+    <button type="button" data-language="Slovenian">Slovenian</button>
+    <button type="button" data-language="Macedonian">Macedonian</button>
+    <button type="button" data-language="German">German</button>
+    <button type="button" data-language="French">French</button>
+    <button type="button" data-language="Spanish">Spanish</button>
+    <button type="button" data-language="Portuguese">Portuguese</button>
+    <button type="button" data-language="Italian">Italian</button>
+    <button type="button" data-language="Dutch">Dutch</button>
+    <button type="button" data-language="Swedish">Swedish</button>
+    <button type="button" data-language="Norwegian">Norwegian</button>
+    <button type="button" data-language="Danish">Danish</button>
+    <button type="button" data-language="Finnish">Finnish</button>
+    <button type="button" data-language="Icelandic">Icelandic</button>
+    <button type="button" data-language="Irish">Irish</button>
+    <button type="button" data-language="Welsh">Welsh</button>
+    <button type="button" data-language="Swahili">Swahili</button>
+    <button type="button" data-language="Amharic">Amharic</button>
+
+   </div>
   </div>
  </div>
 
@@ -662,8 +780,6 @@ header{
 
  <a href="settings.html">
 
-  <!-- STANDARD SETTINGS GEAR ICON -->
-
   <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
    <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
@@ -730,6 +846,45 @@ menu.querySelectorAll("a").forEach(link=>{
  link.addEventListener("click",closeMenu);
 });
 
+/* LANGUAGE DROPDOWN */
+
+const languageToggle=document.getElementById("languageToggle");
+const languageOptions=document.getElementById("languageOptions");
+const languageArrow=document.getElementById("languageArrow");
+const selectedLanguage=document.getElementById("selectedLanguage");
+
+languageToggle.addEventListener("click",()=>{
+ const isOpen=languageOptions.classList.toggle("show");
+
+ languageToggle.setAttribute("aria-expanded",String(isOpen));
+ languageArrow.textContent=isOpen?"▲":"▼";
+});
+
+document.querySelectorAll("[data-language]").forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  const language=button.dataset.language;
+
+  localStorage.setItem("marketplaceLanguage",language);
+
+  selectedLanguage.textContent="🌐 "+language;
+
+  languageOptions.classList.remove("show");
+
+  languageToggle.setAttribute("aria-expanded","false");
+
+  languageArrow.textContent="▼";
+
+ });
+
+});
+
+const savedLanguage=
+ localStorage.getItem("marketplaceLanguage")||"English";
+
+selectedLanguage.textContent="🌐 "+savedLanguage;
+
 /* SEARCH */
 
 function searchProducts(){
@@ -787,6 +942,7 @@ async function checkLogin(){
 
  }catch(error){
   console.error("Admin verification error:",error);
+
  }
 
 }
@@ -824,21 +980,6 @@ logoutLink.addEventListener("click",async event=>{
  }
 
  location.href="login.html";
-
-});
-
-/* LANGUAGE PREFERENCE */
-
-const languageSelect=document.getElementById("languageSelect");
-
-languageSelect.value=
- localStorage.getItem("marketplaceLanguage")||"en";
-
-languageSelect.addEventListener("change",function(){
-
- localStorage.setItem("marketplaceLanguage",this.value);
-
- alert("Language preference saved. Full website translation is not enabled yet.");
 
 });
 
