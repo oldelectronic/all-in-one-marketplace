@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a56">
 <title>Seller Dashboard | All In One Market</title>
 
 <style>
@@ -39,7 +40,7 @@ header{
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:10px 18px;
+  padding:10px 5%;
   position:sticky;
   top:0;
   z-index:1000;
@@ -53,43 +54,56 @@ header{
   align-items:center;
   justify-content:center;
   position:relative;
-  min-height:48px;
+  min-height:55px;
 }
 
 .brand{
   font-weight:900;
   color:white;
-  font-size:clamp(17px,4vw,29px);
+  font-size:clamp(17px,4.5vw,32px);
   letter-spacing:1px;
   text-align:center;
+  white-space:nowrap;
 }
+
+/* HOMEPAGE STYLE HAMBURGER - NO BOX */
 
 .hamb{
   position:absolute;
   right:0;
   top:50%;
   transform:translateY(-50%);
-  width:46px;
-  height:46px;
-  background:rgba(255,255,255,.10);
-  border:1px solid rgba(255,255,255,.22);
-  border-radius:10px;
+  width:38px;
+  height:42px;
   display:flex;
   flex-direction:column;
-  align-items:center;
   justify-content:center;
-  gap:5px;
+  align-items:center;
+  gap:6px;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
   padding:0;
+  cursor:pointer;
 }
 
-.hamb:hover{background:rgba(255,255,255,.2)}
+.hamb:hover,
+.hamb:focus,
+.hamb:active{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  outline:none;
+}
 
 .hamb span{
   display:block;
-  width:23px;
+  width:25px;
   height:2.5px;
   background:white;
   border-radius:5px;
+  transition:.2s;
 }
 
 main{
@@ -355,32 +369,34 @@ textarea{min-height:100px;resize:vertical}
   border-radius:8px;
 }
 
+/* HOMEPAGE MATCHING BOTTOM NAVIGATION */
+
 .bottom-nav{
   position:fixed;
   bottom:0;
   left:0;
-  right:0;
+  width:100%;
   height:68px;
   background:white;
-  border-top:1px solid var(--border);
-  box-shadow:0 -3px 14px #102a5612;
   display:flex;
   justify-content:space-around;
   align-items:center;
+  border-top:1px solid #dce2eb;
+  box-shadow:0 -2px 10px #00000012;
   z-index:1500;
   padding-bottom:env(safe-area-inset-bottom);
 }
 
 .bottom-nav a{
-  color:#718096;
-  text-decoration:none;
+  flex:1;
+  height:100%;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   gap:4px;
-  flex:1;
-  height:100%;
+  text-decoration:none;
+  color:#64748b;
 }
 
 .bottom-nav a svg{
@@ -391,27 +407,34 @@ textarea{min-height:100px;resize:vertical}
   stroke-width:1.8;
   stroke-linecap:round;
   stroke-linejoin:round;
+  flex-shrink:0;
 }
 
-.bottom-nav small{
+.bottom-nav a small{
   font-size:11px;
   font-weight:600;
 }
 
 .bottom-nav a.active{
-  color:var(--blue);
-  font-weight:bold;
+  color:#193b68;
 }
+
+/* SIDE MENU */
 
 .menu-overlay{
   position:fixed;
   inset:0;
-  background:#101c2c88;
+  background:rgba(9,22,42,.55);
   z-index:1998;
-  display:none;
+  opacity:0;
+  visibility:hidden;
+  transition:.25s;
 }
 
-.menu-overlay.show{display:block}
+.menu-overlay.show{
+  opacity:1;
+  visibility:visible;
+}
 
 .settings-menu{
   position:fixed;
@@ -549,9 +572,10 @@ textarea{min-height:100px;resize:vertical}
 }
 
 @media(max-width:380px){
-  .brand{font-size:15px;letter-spacing:0}
-  .hamb{width:39px;height:39px}
-  .bottom-nav small{font-size:10px}
+  .brand{font-size:16px;letter-spacing:0}
+  .hamb{width:32px;height:36px}
+  .hamb span{width:22px}
+  .bottom-nav a small{font-size:10px}
 }
 </style>
 </head>
@@ -835,27 +859,54 @@ Images are compressed before upload. Maximum 6 photos.
 
 </main>
 
+<!-- BOTTOM NAVIGATION: SAME SVG ICONS AS HOMEPAGE -->
+
 <nav class="bottom-nav">
+
 <a href="index.html">
-<svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m3 10 9-7 9 7"/>
+<path d="M5 9v12h14V9"/>
+<path d="M9 21v-7h6v7"/>
+</svg>
 <small>Home</small>
 </a>
+
 <a href="products.html">
-<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="3" width="8" height="8" rx="1"/>
+<rect x="13" y="3" width="8" height="8" rx="1"/>
+<rect x="3" y="13" width="8" height="8" rx="1"/>
+<rect x="13" y="13" width="8" height="8" rx="1"/>
+</svg>
 <small>Products</small>
 </a>
+
 <a href="seller.html" class="active">
-<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="8" r="4"/>
+<path d="M4 21a8 8 0 0 1 16 0"/>
+</svg>
 <small>Seller</small>
 </a>
+
 <a href="cart.html">
-<svg viewBox="0 0 24 24"><path d="M3 3h2l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 3h2l2.5 12h11L21 7H6"/>
+<circle cx="9" cy="20" r="1"/>
+<circle cx="18" cy="20" r="1"/>
+</svg>
 <small>Cart</small>
 </a>
+
 <a href="settings.html">
-<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 3.1-.2-.1a1.7 1.7 0 0 0-1.8.1 1.7 1.7 0 0 0-.9 1.5v.2h-3.6v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8-.1l-.2.1-1.8-3.1.1-.1A1.7 1.7 0 0 0 7 15a1.7 1.7 0 0 0-1.5-1H5.3v-3.6h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.1-1.8l-.1-.2 1.8-3.1.2.1a1.7 1.7 0 0 0 1.8-.1 1.7 1.7 0 0 0 .9-1.5v-.2h3.6v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8.1l.2-.1 1.8 3.1-.1.2a1.7 1.7 0 0 0-.1 1.8 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+<path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+</svg>
 <small>Settings</small>
 </a>
+
 </nav>
 
 <div class="dialog" id="cancelDialog">
