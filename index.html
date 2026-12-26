@@ -20,8 +20,6 @@ body{
  padding-bottom:85px;
 }
 
-/* HEADER */
-
 header{
  background:#102a56;
  color:white;
@@ -47,8 +45,6 @@ header{
  text-align:center;
 }
 
-/* HAMBURGER BUTTON */
-
 .settings-wrapper{
  position:absolute;
  right:0;
@@ -65,30 +61,19 @@ header{
  align-items:center;
  gap:5px;
  background:#193b68;
- border:1px solid #ffffff;
+ border:1px solid white;
  border-radius:9px;
  cursor:pointer;
- color:#ffffff;
  padding:0;
- -webkit-appearance:none;
- appearance:none;
 }
 
 .settings-button span{
  display:block;
  width:21px;
  height:2.5px;
- background:#ffffff;
+ background:white;
  border-radius:5px;
- flex-shrink:0;
 }
-
-.settings-button:focus-visible{
- outline:3px solid #f5c45e;
- outline-offset:3px;
-}
-
-/* MENU OVERLAY */
 
 .menu-overlay{
  position:fixed;
@@ -105,23 +90,19 @@ header{
  visibility:visible;
 }
 
-/* RIGHT SIDE MENU */
-
 .settings-menu{
  position:fixed;
  top:0;
  right:0;
  width:min(340px,88vw);
- height:100%;
  height:100dvh;
- background:#fff;
+ background:white;
  z-index:1999;
  overflow-y:auto;
  transform:translateX(105%);
  transition:transform .28s ease;
  box-shadow:-8px 0 30px #00000025;
  padding-bottom:25px;
- overscroll-behavior:contain;
 }
 
 .settings-menu.show{
@@ -143,7 +124,6 @@ header{
 .menu-brand{
  font-size:17px;
  font-weight:900;
- letter-spacing:.5px;
 }
 
 .menu-close{
@@ -230,8 +210,6 @@ header{
  color:#c0392b!important;
 }
 
-/* SEARCH */
-
 .search-area{
  background:white;
  padding:14px 5%;
@@ -263,8 +241,6 @@ header{
  cursor:pointer;
  font-weight:bold;
 }
-
-/* PRODUCTS */
 
 .section{
  padding:22px 5%;
@@ -315,8 +291,7 @@ header{
  overflow-wrap:anywhere;
 }
 
-.condition,
-.product-category{
+.condition,.product-category{
  color:#667085;
  font-size:13px;
  margin-top:5px;
@@ -344,8 +319,6 @@ header{
  background:#102a56;
 }
 
-/* LOADING */
-
 .empty-products{
  grid-column:1/-1;
  background:white;
@@ -363,15 +336,13 @@ header{
  color:#667085;
 }
 
-/* BOTTOM NAVIGATION */
-
 .bottom-nav{
  position:fixed;
  bottom:0;
  left:0;
  width:100%;
  height:68px;
- background:#ffffff;
+ background:white;
  display:flex;
  justify-content:space-around;
  align-items:center;
@@ -412,69 +383,25 @@ header{
  color:#193b68;
 }
 
-.bottom-nav a.active small{
- font-weight:bold;
-}
-
-/* MOBILE */
-
 @media(max-width:700px){
-
  .products{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:11px;
  }
-
- .product{
-  padding:9px;
- }
-
- .product-image{
-  height:130px;
- }
-
- .section{
-  padding:18px 3%;
- }
-
- .section h2{
-  font-size:20px;
- }
-
- .search-area{
-  padding:12px 3%;
- }
-
- .search-area button{
-  padding:12px;
- }
-
+ .product{padding:9px}
+ .product-image{height:130px}
+ .section{padding:18px 3%}
+ .section h2{font-size:20px}
+ .search-area{padding:12px 3%}
+ .search-area button{padding:12px}
 }
 
 @media(max-width:380px){
-
- .logo{
-  font-size:16px;
-  letter-spacing:0;
- }
-
- .settings-button{
-  width:36px;
-  height:36px;
- }
-
- .settings-button span{
-  width:19px;
- }
-
- .product-image{
-  height:110px;
- }
-
- .bottom-nav a small{
-  font-size:10px;
- }
-
+ .logo{font-size:16px;letter-spacing:0}
+ .settings-button{width:36px;height:36px}
+ .settings-button span{width:19px}
+ .product-image{height:110px}
+ .bottom-nav a small{font-size:10px}
 }
 </style>
 </head>
@@ -483,76 +410,40 @@ header{
 
 <header>
  <div class="header-top">
-
   <div class="logo">ALL IN ONE MARKET</div>
 
   <div class="settings-wrapper">
-   <button
-    class="settings-button"
+   <button class="settings-button"
     id="settingsButton"
     type="button"
     aria-label="Open Menu"
     aria-expanded="false"
     aria-controls="settingsMenu">
-
-    <span></span>
-    <span></span>
-    <span></span>
-
+    <span></span><span></span><span></span>
    </button>
   </div>
-
  </div>
 </header>
 
-<!-- MENU OVERLAY -->
-
 <div class="menu-overlay" id="menuOverlay"></div>
 
-<!-- RIGHT SIDE MENU -->
-
 <aside class="settings-menu" id="settingsMenu">
-
  <div class="menu-top">
   <div class="menu-brand">ALL IN ONE MARKET</div>
-  <button class="menu-close" id="menuClose" type="button" aria-label="Close Menu">×</button>
+  <button class="menu-close" id="menuClose" type="button">×</button>
  </div>
 
  <div class="menu-section">
   <div class="menu-title">SHOPPING</div>
-
-  <a href="products.html">
-   <svg viewBox="0 0 24 24">
-    <rect x="3" y="3" width="8" height="8"/>
-    <rect x="13" y="3" width="8" height="8"/>
-    <rect x="3" y="13" width="8" height="8"/>
-    <rect x="13" y="13" width="8" height="8"/>
-   </svg>
-   Explore Products
-  </a>
-
-  <a href="cart.html">
-   <svg viewBox="0 0 24 24">
-    <path d="M3 3h2l2.5 12h11L21 7H6"/>
-    <circle cx="9" cy="20" r="1"/>
-    <circle cx="18" cy="20" r="1"/>
-   </svg>
-   My Cart
-  </a>
-
-  <a href="profile.html?section=wishlist">
-   <svg viewBox="0 0 24 24">
-    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
-   </svg>
-   My Wishlist
-  </a>
+  <a href="products.html">▦ Explore Products</a>
+  <a href="cart.html">🛒 My Cart</a>
+  <a href="profile.html?section=wishlist">♡ My Wishlist</a>
  </div>
 
  <div class="menu-divider"></div>
 
  <div class="menu-section">
   <div class="menu-title">SHOP BY CATEGORIES</div>
-
   <a href="products.html?category=Mobiles">Mobiles</a>
   <a href="products.html?category=Electronics">Electronics</a>
   <a href="products.html?category=Laptops">Laptops</a>
@@ -569,16 +460,7 @@ header{
 
  <div class="menu-section">
   <div class="menu-title">SELLER CENTER</div>
-
-  <a href="seller.html">
-   <svg viewBox="0 0 24 24">
-    <path d="M3 10h18l-2-7H5z"/>
-    <path d="M5 10v11h14V10"/>
-    <path d="M9 21v-7h6v7"/>
-   </svg>
-   Seller Dashboard
-  </a>
-
+  <a href="seller.html">Seller Dashboard</a>
   <a href="seller.html">Become a Seller</a>
   <a href="settings.html?section=selling-history">My Selling History</a>
  </div>
@@ -587,7 +469,6 @@ header{
 
  <div class="menu-section">
   <div class="menu-title">CUSTOMER ACCOUNT</div>
-
   <a href="profile.html">My Profile</a>
   <a href="customer.html#ordersSection">My Orders</a>
   <a href="settings.html?section=purchase-history">Purchase History</a>
@@ -598,7 +479,6 @@ header{
 
  <div class="menu-section">
   <div class="menu-title">ACCOUNT & SETTINGS</div>
-
   <a href="settings.html">Account Settings</a>
   <a href="settings.html?section=privacy">Privacy & Security</a>
  </div>
@@ -607,10 +487,8 @@ header{
 
  <div class="menu-section">
   <div class="menu-title">LANGUAGE</div>
-
   <div class="language-menu">
    <label for="languageSelect">Select Language</label>
-
    <select id="languageSelect">
     <option value="en">English</option>
     <option value="hi">हिन्दी</option>
@@ -632,42 +510,26 @@ header{
 
  <div class="menu-section">
   <div class="menu-title">ACCOUNT ACCESS</div>
-
   <a href="login.html" id="loginLink">Login / Sign Up</a>
-
-  <a href="#" class="logout-link" id="logoutLink" style="display:none">
-   Logout
-  </a>
+  <a href="#" class="logout-link" id="logoutLink" style="display:none">Logout</a>
  </div>
-
 </aside>
 
-<!-- SEARCH -->
-
 <div class="search-area">
- <input
-  type="search"
-  id="homeSearch"
+ <input type="search" id="homeSearch"
   placeholder="Search products..."
   aria-label="Search products">
-
  <button type="button" id="searchButton">Search</button>
 </div>
 
-<!-- PRODUCTS -->
-
 <section class="section">
  <h2>Available Products</h2>
-
  <div class="products" id="featuredProducts">
   <div class="loading">Loading products...</div>
  </div>
 </section>
 
-<!-- BOTTOM NAVIGATION -->
-
 <nav class="bottom-nav">
-
  <a href="index.html" class="active">
   <svg viewBox="0 0 24 24">
    <path d="m3 10 9-7 9 7"/>
@@ -711,15 +573,11 @@ header{
   </svg>
   <small>Settings</small>
  </a>
-
 </nav>
 
 <script type="module">
-
 import {createClient} from
 "https://esm.sh/@supabase/supabase-js@2";
-
-/* SUPABASE CONNECTION */
 
 const SUPABASE_URL =
 "https://idbhxadgsqcjhiiuduli.supabase.co";
@@ -732,7 +590,7 @@ const supabase = createClient(
  SUPABASE_KEY
 );
 
-/* RIGHT SIDE MENU */
+/* MENU */
 
 const menu = document.getElementById("settingsMenu");
 const menuButton = document.getElementById("settingsButton");
@@ -740,196 +598,128 @@ const menuClose = document.getElementById("menuClose");
 const menuOverlay = document.getElementById("menuOverlay");
 
 function openMenu(){
-
  menu.classList.add("show");
  menuOverlay.classList.add("show");
-
  menuButton.setAttribute("aria-expanded","true");
-
- document.body.style.overflow = "hidden";
+ document.body.style.overflow="hidden";
 }
 
 function closeMenu(){
-
  menu.classList.remove("show");
  menuOverlay.classList.remove("show");
-
  menuButton.setAttribute("aria-expanded","false");
-
- document.body.style.overflow = "";
+ document.body.style.overflow="";
 }
 
-menuButton.addEventListener("click",function(event){
-
- event.stopPropagation();
-
+menuButton.addEventListener("click",()=>{
  if(menu.classList.contains("show")){
   closeMenu();
  }else{
   openMenu();
  }
-
 });
 
 menuClose.addEventListener("click",closeMenu);
 menuOverlay.addEventListener("click",closeMenu);
 
-document.addEventListener("keydown",function(event){
-
- if(event.key === "Escape"){
-  closeMenu();
- }
-
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape") closeMenu();
 });
 
-menu.querySelectorAll("a").forEach(function(link){
-
+menu.querySelectorAll("a").forEach(link=>{
  link.addEventListener("click",closeMenu);
-
 });
 
 /* SEARCH */
 
 function searchProducts(){
+ const search=document.getElementById("homeSearch").value.trim();
 
- const search =
- document.getElementById("homeSearch").value.trim();
-
- location.href =
- "products.html?search=" +
- encodeURIComponent(search);
-
+ location.href="products.html?search="+encodeURIComponent(search);
 }
 
 document.getElementById("searchButton")
 .addEventListener("click",searchProducts);
 
 document.getElementById("homeSearch")
-.addEventListener("keydown",function(event){
-
- if(event.key === "Enter"){
-  searchProducts();
- }
-
+.addEventListener("keydown",event=>{
+ if(event.key==="Enter") searchProducts();
 });
 
 /* LOGIN STATUS */
 
-const loginLink = document.getElementById("loginLink");
-const logoutLink = document.getElementById("logoutLink");
+const loginLink=document.getElementById("loginLink");
+const logoutLink=document.getElementById("logoutLink");
 
 async function checkLogin(){
+ const {data,error}=await supabase.auth.getSession();
 
- try{
-
-  const {data,error} = await supabase.auth.getUser();
-
-  if(error){
-   throw error;
-  }
-
-  if(data.user){
-
-   loginLink.style.display = "none";
-   logoutLink.style.display = "flex";
-
-  }else{
-
-   loginLink.style.display = "flex";
-   logoutLink.style.display = "none";
-
-  }
-
- }catch(error){
-
+ if(error){
   console.error("Login check error:",error.message);
-
+  return;
  }
 
+ const loggedIn=!!data.session;
+
+ loginLink.style.display=loggedIn?"none":"flex";
+ logoutLink.style.display=loggedIn?"flex":"none";
 }
 
-await checkLogin();
+checkLogin();
 
-supabase.auth.onAuthStateChange(function(){
+supabase.auth.onAuthStateChange((event,session)=>{
+ const loggedIn=!!session;
 
- checkLogin();
-
+ loginLink.style.display=loggedIn?"none":"flex";
+ logoutLink.style.display=loggedIn?"flex":"none";
 });
 
 /* LOGOUT */
 
-logoutLink.addEventListener("click",async function(event){
-
+logoutLink.addEventListener("click",async event=>{
  event.preventDefault();
 
- const confirmLogout =
- confirm("Are you sure you want to logout?");
+ if(!confirm("Are you sure you want to logout?")) return;
 
- if(!confirmLogout){
-  return;
- }
-
- const {error} = await supabase.auth.signOut();
+ const {error}=await supabase.auth.signOut();
 
  if(error){
-
-  alert("Logout failed: " + error.message);
+  alert("Logout failed: "+error.message);
   return;
-
  }
 
- location.href = "login.html";
-
+ location.href="login.html";
 });
 
 /* LANGUAGE PREFERENCE */
 
-const languageSelect =
- document.getElementById("languageSelect");
+const languageSelect=document.getElementById("languageSelect");
 
-languageSelect.value =
- localStorage.getItem("marketplaceLanguage") || "en";
+languageSelect.value=
+ localStorage.getItem("marketplaceLanguage")||"en";
 
 languageSelect.addEventListener("change",function(){
+ localStorage.setItem("marketplaceLanguage",this.value);
 
- localStorage.setItem(
-  "marketplaceLanguage",
-  this.value
- );
-
- alert(
-  "Language preference saved. Full website translation is not enabled yet."
- );
-
+ alert("Language preference saved. Full website translation is not enabled yet.");
 });
 
 /* HTML SAFETY */
 
 function escapeHTML(value){
-
- return String(value ?? "").replace(
-  /[&<>"']/g,
-  function(char){
-
-   return {
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-   }[char];
-
-  }
- );
-
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
 }
 
 /* CONDITION LABELS */
 
 function getCondition(condition){
-
- const labels = {
-
+ const labels={
   new:"Brand New",
   brand_new:"Brand New",
   used:"Second Hand",
@@ -942,158 +732,105 @@ function getCondition(condition){
   for_parts:"For Parts",
   non_working:"Non Working",
   open_box:"Open Box"
-
  };
 
- return labels[condition] || condition || "Not specified";
-
+ return labels[condition]||condition||"Not specified";
 }
 
-/* LOAD APPROVED PRODUCTS */
+/* LOAD PRODUCTS */
 
-let loadingProducts = false;
+let loadingProducts=false;
 
 async function loadFeaturedProducts(){
+ if(loadingProducts) return;
 
- if(loadingProducts){
-  return;
- }
+ loadingProducts=true;
 
- loadingProducts = true;
-
- const container =
- document.getElementById("featuredProducts");
-
- container.innerHTML =
- '<div class="loading">Loading products...</div>';
+ const container=document.getElementById("featuredProducts");
+ container.innerHTML='<div class="loading">Loading products...</div>';
 
  try{
-
-  const {data:products,error} = await supabase
+  const {data:products,error}=await supabase
    .from("products")
-   .select(
-    "id,name,description,price,condition,image_url,image_urls,category,status,created_at"
-   )
+   .select("id,name,description,price,condition,image_url,image_urls,category,status,created_at")
    .eq("status","active")
    .order("created_at",{ascending:false})
    .limit(12);
 
-  if(error){
-   throw error;
-  }
+  if(error) throw error;
 
-  if(!products || products.length === 0){
-
-   container.innerHTML =
-   '<div class="empty-products">No approved products available right now.</div>';
-
+  if(!products||products.length===0){
+   container.innerHTML=
+    '<div class="empty-products">No approved products available right now.</div>';
    return;
-
   }
 
-  container.innerHTML = "";
+  container.innerHTML="";
 
-  products.forEach(function(product){
+  products.forEach(product=>{
+   const card=document.createElement("div");
+   card.className="product";
 
-   const card = document.createElement("div");
-   card.className = "product";
+   let image="";
 
-   let image = "";
-
-   if(
-    Array.isArray(product.image_urls) &&
-    product.image_urls.length > 0
-   ){
-
-    image = product.image_urls[0];
-
+   if(Array.isArray(product.image_urls)&&product.image_urls.length){
+    image=product.image_urls[0];
    }else if(product.image_url){
-
-    image = product.image_url;
-
+    image=product.image_url;
    }
 
-   const imageHTML = image
-    ? `<img src="${escapeHTML(image)}"
-        alt="${escapeHTML(product.name)}"
-        loading="lazy">`
-    : `<span style="font-size:42px">📦</span>`;
+   const imageHTML=image
+    ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">`
+    : '<span style="font-size:42px">📦</span>';
 
-   const numericPrice = Number(product.price);
+   const numericPrice=Number(product.price);
 
-   const price = Number.isFinite(numericPrice)
+   const price=Number.isFinite(numericPrice)
     ? numericPrice.toLocaleString("en-IN")
     : "Price unavailable";
 
-   card.innerHTML = `
-
-    <div class="product-image">
-     ${imageHTML}
-    </div>
-
+   card.innerHTML=`
+    <div class="product-image">${imageHTML}</div>
     <h3>${escapeHTML(product.name)}</h3>
-
-    <p class="condition">
-     ${escapeHTML(getCondition(product.condition))}
-    </p>
-
-    <p class="product-category">
-     ${escapeHTML(product.category || "Other")}
-    </p>
-
+    <p class="condition">${escapeHTML(getCondition(product.condition))}</p>
+    <p class="product-category">${escapeHTML(product.category||"Other")}</p>
     <p class="price">₹${price}</p>
-
-    <a href="product-details.html?id=${encodeURIComponent(product.id)}">
-     View Product
-    </a>
-
+    <a href="product-details.html?id=${encodeURIComponent(product.id)}">View Product</a>
    `;
 
-   const img = card.querySelector("img");
+   const img=card.querySelector("img");
 
    if(img){
-
     img.addEventListener("error",function(){
-
-     this.style.display = "none";
-
-     this.parentElement.innerHTML =
-     '<span style="font-size:42px">📦</span>';
-
+     this.style.display="none";
+     this.parentElement.innerHTML='<span style="font-size:42px">📦</span>';
     });
-
    }
 
    container.appendChild(card);
-
   });
 
  }catch(error){
-
   console.error("Product loading error:",error);
 
-  container.innerHTML = `
+  container.innerHTML=`
    <div class="empty-products">
-    Products could not be loaded.
-    Please refresh the page.
+    Products could not be loaded. Please refresh the page.
    </div>
   `;
 
  }finally{
-
-  loadingProducts = false;
-
+  loadingProducts=false;
  }
-
 }
 
-/* INITIAL PRODUCT LOAD */
+/* INITIAL LOAD */
 
 loadFeaturedProducts();
 
-/* REALTIME PRODUCT UPDATES */
+/* REALTIME UPDATES */
 
-const productChannel = supabase
+const productChannel=supabase
  .channel("homepage-products-live")
  .on(
   "postgres_changes",
@@ -1102,24 +839,17 @@ const productChannel = supabase
    schema:"public",
    table:"products"
   },
-  function(){
+  ()=>{
    loadFeaturedProducts();
   }
  )
- .subscribe(function(status){
-
+ .subscribe(status=>{
   console.log("Product realtime status:",status);
-
  });
 
-/* CLEANUP */
-
-window.addEventListener("beforeunload",function(){
-
+window.addEventListener("beforeunload",()=>{
  supabase.removeChannel(productChannel);
-
 });
-
 </script>
 
 </body>
