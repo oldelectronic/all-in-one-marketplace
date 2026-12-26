@@ -3,121 +3,319 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marketplace Login</title>
+<meta name="theme-color" content="#102a56">
+<title>Login / Sign Up | All In One Market</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
 
 body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#f3f5f8;
-    color:#17243b;
+ margin:0;
+ background:#f5f7fb;
+ color:#17243b;
+ padding-bottom:85px;
 }
 
 header{
-    background:#10213b;
-    color:white;
-    padding:22px;
-    text-align:center;
+ background:#102a56;
+ color:white;
+ padding:12px 5%;
+}
+
+.header-top{
+ min-height:48px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+}
+
+.logo{
+ font-size:clamp(17px,4.5vw,27px);
+ font-weight:900;
+ text-align:center;
+}
+
+.menu-button{
+ position:absolute;
+ right:0;
+ width:40px;
+ height:40px;
+ background:#193b68;
+ border:1px solid white;
+ border-radius:8px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:5px;
+}
+
+.menu-button span{
+ width:20px;
+ height:2px;
+ background:white;
+}
+
+.menu-overlay{
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:1998;
+ display:none;
+}
+
+.menu-overlay.show{
+ display:block;
+}
+
+.settings-menu{
+ position:fixed;
+ top:0;
+ right:0;
+ width:min(330px,88vw);
+ height:100dvh;
+ background:white;
+ z-index:1999;
+ overflow-y:auto;
+ transform:translateX(105%);
+ transition:.25s;
+}
+
+.settings-menu.show{
+ transform:translateX(0);
+}
+
+.menu-top{
+ background:#102a56;
+ color:white;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-weight:bold;
+}
+
+.menu-close{
+ background:#193b68;
+ color:white;
+ border:1px solid white;
+ border-radius:6px;
+ font-size:23px;
+ width:36px;
+ height:36px;
+}
+
+.menu-section{
+ padding:15px;
+}
+
+.menu-title{
+ color:#7b8798;
+ font-size:11px;
+ font-weight:bold;
+ margin-bottom:10px;
+}
+
+.settings-menu a{
+ display:block;
+ padding:12px;
+ color:#26364d;
+ text-decoration:none;
+ border-radius:6px;
+ font-size:14px;
+}
+
+.settings-menu a:hover{
+ background:#edf3fa;
+}
+
+.menu-divider{
+ height:1px;
+ background:#e9edf3;
+ margin:5px 15px;
 }
 
 .container{
-    max-width:430px;
-    margin:35px auto;
-    padding:20px;
+ max-width:430px;
+ margin:25px auto;
+ padding:15px;
 }
 
 .box{
-    background:white;
-    padding:25px;
-    border-radius:12px;
-    box-shadow:0 3px 15px #0001;
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ box-shadow:0 3px 15px #0001;
 }
 
-h2{text-align:center}
+h2{
+ text-align:center;
+ color:#102a56;
+ margin:18px 0;
+}
 
 .tabs{
-    display:flex;
-    gap:10px;
+ display:flex;
+ gap:10px;
 }
 
 .tabs button{
-    flex:1;
-    padding:12px;
-    background:#e8edf4;
-    color:#17243b;
+ flex:1;
+ padding:13px;
+ background:#e8edf4;
+ color:#17243b;
+ border:0;
+ border-radius:6px;
+ font-weight:bold;
 }
 
-button{
-    border:0;
-    border-radius:6px;
-    padding:13px;
-    cursor:pointer;
-    font-weight:bold;
+.tabs button.active{
+ background:#102a56;
+ color:white;
 }
 
-.active{
-    background:#172b4d!important;
-    color:white!important;
+label{
+ display:block;
+ font-size:14px;
+ font-weight:bold;
+ margin-top:12px;
 }
 
 input,select{
-    width:100%;
-    padding:13px;
-    margin:8px 0 15px;
-    border:1px solid #ccd3df;
-    border-radius:6px;
+ width:100%;
+ padding:13px;
+ margin:8px 0 12px;
+ border:1px solid #ccd3df;
+ border-radius:6px;
+ font-size:15px;
+ background:white;
+}
+
+input:focus,select:focus{
+ outline:2px solid #1769aa;
+ border-color:#1769aa;
+}
+
+button{
+ cursor:pointer;
 }
 
 .submit{
-    width:100%;
-    background:#172b4d;
-    color:white;
+ width:100%;
+ background:#1769aa;
+ color:white;
+ border:0;
+ border-radius:6px;
+ padding:14px;
+ font-weight:bold;
+ font-size:15px;
+ margin-top:12px;
 }
 
 .submit:disabled{
-    opacity:0.6;
-    cursor:not-allowed;
+ opacity:.6;
+ cursor:not-allowed;
 }
 
-.hidden{display:none}
+.hidden{
+ display:none!important;
+}
 
 #message{
-    margin-top:15px;
-    line-height:1.5;
-    overflow-wrap:anywhere;
+ margin-top:15px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+ font-size:14px;
 }
 
 .photo-preview{
-    display:none;
-    width:100px;
-    height:100px;
-    border-radius:50%;
-    object-fit:cover;
-    margin:10px auto 18px;
-    border:3px solid #172b4d;
+ display:none;
+ width:105px;
+ height:105px;
+ border-radius:50%;
+ object-fit:cover;
+ margin:12px auto;
+ border:3px solid #102a56;
 }
 
-.photo-label{
-    display:block;
-    font-weight:bold;
-    margin-top:12px;
+.photo-note{
+ font-size:12px;
+ color:#667085;
+ line-height:1.5;
 }
 
 .password-box{
-    display:flex;
-    gap:8px;
-    align-items:center;
+ display:flex;
+ gap:7px;
+ align-items:center;
 }
 
 .password-box input{
-    flex:1;
-    min-width:0;
+ flex:1;
+ min-width:0;
 }
 
 .password-box button{
-    padding:12px;
+ padding:11px;
+ border:1px solid #ccd3df;
+ border-radius:6px;
+ background:#edf2f8;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:68px;
+ background:white;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ border-top:1px solid #dce2eb;
+ box-shadow:0 -2px 10px #00000012;
+ z-index:1500;
+}
+
+.bottom-nav a{
+ flex:1;
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ text-decoration:none;
+ color:#64748b;
+}
+
+.bottom-nav a svg{
+ width:22px;
+ height:22px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.bottom-nav a small{
+ font-size:11px;
+ font-weight:600;
+}
+
+.bottom-nav a.active{
+ color:#193b68;
+}
+
+@media(max-width:380px){
+ .container{padding:10px}
+ .box{padding:17px}
+ .logo{font-size:16px}
 }
 </style>
 </head>
@@ -125,445 +323,639 @@ input,select{
 <body>
 
 <header>
-<h1>All In One Market</h1>
-<p>Customer & Seller Account</p>
+ <div class="header-top">
+  <div class="logo">ALL IN ONE MARKET</div>
+
+  <button class="menu-button" id="menuButton"
+   type="button" aria-label="Open Menu">
+   <span></span>
+   <span></span>
+   <span></span>
+  </button>
+ </div>
 </header>
 
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="settings-menu" id="settingsMenu">
+ <div class="menu-top">
+  <span>ALL IN ONE MARKET</span>
+  <button class="menu-close" id="menuClose" type="button">×</button>
+ </div>
+
+ <div class="menu-section">
+  <div class="menu-title">SHOPPING</div>
+  <a href="index.html">Home</a>
+  <a href="products.html">Explore Products</a>
+  <a href="cart.html">My Cart</a>
+ </div>
+
+ <div class="menu-divider"></div>
+
+ <div class="menu-section">
+  <div class="menu-title">CUSTOMER ACCOUNT</div>
+  <a href="profile.html">My Profile</a>
+  <a href="customer.html">My Orders</a>
+ </div>
+
+ <div class="menu-divider"></div>
+
+ <div class="menu-section">
+  <div class="menu-title">SELLER CENTER</div>
+  <a href="seller.html">Seller Dashboard</a>
+ </div>
+
+ <div class="menu-divider"></div>
+
+ <div class="menu-section">
+  <div class="menu-title">ACCOUNT SETTINGS</div>
+  <a href="settings.html">Settings</a>
+ </div>
+</aside>
+
 <div class="container">
-<div class="box">
+ <div class="box">
 
-<div class="tabs">
-<button id="loginTab" class="active" type="button">
-Login
-</button>
+  <div class="tabs">
+   <button id="loginTab" class="active" type="button">
+    Login
+   </button>
 
-<button id="signupTab" type="button">
-Sign Up
-</button>
+   <button id="signupTab" type="button">
+    Sign Up
+   </button>
+  </div>
+
+  <!-- LOGIN -->
+
+  <form id="loginForm">
+
+   <h2>Welcome Back</h2>
+
+   <label for="loginEmail">Email</label>
+   <input id="loginEmail"
+    type="email"
+    autocomplete="email"
+    required>
+
+   <label for="loginPassword">Password</label>
+
+   <div class="password-box">
+    <input id="loginPassword"
+     type="password"
+     autocomplete="current-password"
+     required>
+
+    <button type="button"
+     data-password="loginPassword">👁️</button>
+   </div>
+
+   <button class="submit" type="submit">
+    Login
+   </button>
+
+  </form>
+
+  <!-- SIGNUP -->
+
+  <form id="signupForm" class="hidden">
+
+   <h2>Create Your Account</h2>
+
+   <label for="fullName">Full Name</label>
+   <input id="fullName"
+    type="text"
+    placeholder="Enter your full name"
+    autocomplete="name"
+    maxlength="100"
+    required>
+
+   <label for="signupProfilePicture">
+    Profile Picture (Optional)
+   </label>
+
+   <input id="signupProfilePicture"
+    type="file"
+    accept="image/jpeg,image/png,image/webp">
+
+   <p class="photo-note">
+    JPG, PNG या WEBP फोटो चुनें। अधिकतम आकार 5 MB।
+   </p>
+
+   <img id="signupPhotoPreview"
+    class="photo-preview"
+    alt="Profile Picture Preview">
+
+   <label for="signupEmail">Email</label>
+   <input id="signupEmail"
+    type="email"
+    autocomplete="email"
+    required>
+
+   <label for="signupPassword">Password</label>
+
+   <div class="password-box">
+    <input id="signupPassword"
+     type="password"
+     minlength="8"
+     autocomplete="new-password"
+     required>
+
+    <button type="button"
+     data-password="signupPassword">👁️</button>
+   </div>
+
+   <label for="confirmPassword">Confirm Password</label>
+
+   <div class="password-box">
+    <input id="confirmPassword"
+     type="password"
+     minlength="8"
+     autocomplete="new-password"
+     required>
+
+    <button type="button"
+     data-password="confirmPassword">👁️</button>
+   </div>
+
+   <button class="submit" type="submit">
+    Create Account
+   </button>
+
+   <p class="photo-note">
+    आपका अकाउंट Customer के रूप में बनेगा।
+    आप इसी अकाउंट से खरीदारी कर सकेंगे और बाद में
+    Settings से Seller सुविधाएँ चालू कर सकेंगे।
+   </p>
+
+  </form>
+
+  <p id="message" role="status" aria-live="polite"></p>
+
+ </div>
 </div>
 
-<!-- LOGIN FORM -->
+<nav class="bottom-nav">
 
-<form id="loginForm">
+ <a href="index.html">
+  <svg viewBox="0 0 24 24">
+   <path d="m3 10 9-7 9 7"/>
+   <path d="M5 9v12h14V9"/>
+  </svg>
+  <small>Home</small>
+ </a>
 
-<h2>Welcome Back</h2>
+ <a href="products.html">
+  <svg viewBox="0 0 24 24">
+   <rect x="3" y="3" width="8" height="8"/>
+   <rect x="13" y="3" width="8" height="8"/>
+   <rect x="3" y="13" width="8" height="8"/>
+   <rect x="13" y="13" width="8" height="8"/>
+  </svg>
+  <small>Products</small>
+ </a>
 
-<label>Email</label>
-<input
- id="loginEmail"
- type="email"
- autocomplete="email"
- required
->
+ <a href="seller.html">
+  <svg viewBox="0 0 24 24">
+   <circle cx="12" cy="8" r="4"/>
+   <path d="M4 21a8 8 0 0 1 16 0"/>
+  </svg>
+  <small>Seller</small>
+ </a>
 
-<label>Password</label>
+ <a href="cart.html">
+  <svg viewBox="0 0 24 24">
+   <path d="M3 3h2l2.5 12h11L21 7H6"/>
+   <circle cx="9" cy="20" r="1"/>
+   <circle cx="18" cy="20" r="1"/>
+  </svg>
+  <small>Cart</small>
+ </a>
 
-<div class="password-box">
-<input
- id="loginPassword"
- type="password"
- autocomplete="current-password"
- required
->
+ <a href="settings.html">
+  <svg viewBox="0 0 24 24">
+   <circle cx="12" cy="12" r="3"/>
+   <path d="M19 12a7 7 0 0 0-.2-1.7l1.2-1-1.5-2.6-1.5.5a7 7 0 0 0-2.9-1.7L13.8 4h-3.1l-.3 1.5a7 7 0 0 0-2.9 1.7L6 6.7 4.5 9.3l1.2 1A7 7 0 0 0 5.5 12c0 .6.1 1.2.2 1.7l-1.2 1L6 17.3l1.5-.5a7 7 0 0 0 2.9 1.7l.3 1.5h3.1l.3-1.5a7 7 0 0 0 2.9-1.7l1.5.5 1.5-2.6-1.2-1A7 7 0 0 0 19 12z"/>
+  </svg>
+  <small>Settings</small>
+ </a>
 
-<button
- type="button"
- onclick="togglePassword('loginPassword')"
->👁️</button>
-</div>
-
-<button class="submit" type="submit">
-Login
-</button>
-
-</form>
-
-<!-- SIGNUP FORM -->
-
-<form id="signupForm" class="hidden">
-
-<h2>Create Account</h2>
-
-<label>Full Name</label>
-<input
- id="fullName"
- type="text"
- placeholder="Enter your full name"
- autocomplete="name"
- required
->
-
-<label class="photo-label">
-Profile Picture
-</label>
-
-<input
- id="signupProfilePicture"
- type="file"
- accept="image/jpeg,image/png,image/webp"
->
-
-<img
- id="signupPhotoPreview"
- class="photo-preview"
- alt="Profile Picture Preview"
->
-
-<label>Email</label>
-<input
- id="signupEmail"
- type="email"
- autocomplete="email"
- required
->
-
-<label>Account Type</label>
-
-<select id="accountType">
-<option value="customer">Customer</option>
-<option value="seller">Seller</option>
-</select>
-
-<label>Password</label>
-
-<div class="password-box">
-<input
- id="signupPassword"
- type="password"
- minlength="8"
- autocomplete="new-password"
- required
->
-
-<button
- type="button"
- onclick="togglePassword('signupPassword')"
->👁️</button>
-</div>
-
-<label>Confirm Password</label>
-
-<div class="password-box">
-<input
- id="confirmPassword"
- type="password"
- minlength="8"
- autocomplete="new-password"
- required
->
-
-<button
- type="button"
- onclick="togglePassword('confirmPassword')"
->👁️</button>
-</div>
-
-<button class="submit" type="submit">
-Create Account
-</button>
-
-</form>
-
-<p id="message" role="status" aria-live="polite"></p>
-
-</div>
-</div>
+</nav>
 
 <script type="module">
 
-import { createClient }
-from 'https://esm.sh/@supabase/supabase-js@2';
+import {createClient}
+from "https://esm.sh/@supabase/supabase-js@2";
 
-/* SUPABASE CONFIGURATION */
+/* SUPABASE */
 
 const SUPABASE_URL =
-'https://idbhxadgsqcjhiiuduli.supabase.co';
+"https://idbhxadgsqcjhiiuduli.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY =
-'sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq';
+const SUPABASE_KEY =
+"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
+const supabase=createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
-
-/* PASSWORD SHOW / HIDE */
-
-window.togglePassword = function(id) {
-
-    const input = document.getElementById(id);
-
-    if(input.type === 'password'){
-        input.type = 'text';
-    }else{
-        input.type = 'password';
-    }
-
-};
 
 /* ELEMENTS */
 
-const loginForm =
-document.getElementById('loginForm');
+const loginForm=document.getElementById("loginForm");
+const signupForm=document.getElementById("signupForm");
+const loginTab=document.getElementById("loginTab");
+const signupTab=document.getElementById("signupTab");
+const message=document.getElementById("message");
 
-const signupForm =
-document.getElementById('signupForm');
+const photoInput=
+document.getElementById("signupProfilePicture");
 
-const loginTab =
-document.getElementById('loginTab');
+const photoPreview=
+document.getElementById("signupPhotoPreview");
 
-const signupTab =
-document.getElementById('signupTab');
+/* MENU */
 
-const message =
-document.getElementById('message');
+const menu=document.getElementById("settingsMenu");
+const menuButton=document.getElementById("menuButton");
+const menuClose=document.getElementById("menuClose");
+const menuOverlay=document.getElementById("menuOverlay");
 
-const photoInput =
-document.getElementById('signupProfilePicture');
+function closeMenu(){
+ menu.classList.remove("show");
+ menuOverlay.classList.remove("show");
+ document.body.style.overflow="";
+}
 
-const photoPreview =
-document.getElementById('signupPhotoPreview');
+function openMenu(){
+ menu.classList.add("show");
+ menuOverlay.classList.add("show");
+ document.body.style.overflow="hidden";
+}
 
-/* PROFILE PHOTO PREVIEW */
+menuButton.addEventListener("click",openMenu);
+menuClose.addEventListener("click",closeMenu);
+menuOverlay.addEventListener("click",closeMenu);
 
-photoInput.addEventListener('change', function(){
-
-    const file = this.files[0];
-
-    if(!file){
-        photoPreview.style.display = 'none';
-        return;
-    }
-
-    const allowedTypes = [
-        'image/jpeg',
-        'image/png',
-        'image/webp'
-    ];
-
-    if(!allowedTypes.includes(file.type)){
-
-        message.textContent =
-        'Please select JPG, PNG or WEBP image.';
-
-        this.value = '';
-
-        photoPreview.style.display = 'none';
-
-        return;
-    }
-
-    if(file.size > 5 * 1024 * 1024){
-
-        message.textContent =
-        'Image must be 5 MB or less.';
-
-        this.value = '';
-
-        photoPreview.style.display = 'none';
-
-        return;
-    }
-
-    if(photoPreview.dataset.objectUrl){
-        URL.revokeObjectURL(photoPreview.dataset.objectUrl);
-    }
-
-    const imageUrl = URL.createObjectURL(file);
-
-    photoPreview.src = imageUrl;
-
-    photoPreview.dataset.objectUrl = imageUrl;
-
-    photoPreview.style.display = 'block';
-
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape") closeMenu();
 });
 
-/* LOGIN TAB */
-
-loginTab.addEventListener('click', () => {
-
-    loginForm.classList.remove('hidden');
-
-    signupForm.classList.add('hidden');
-
-    loginTab.classList.add('active');
-
-    signupTab.classList.remove('active');
-
-    message.textContent = '';
-
+menu.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",closeMenu);
 });
 
-/* SIGNUP TAB */
+/* PASSWORD SHOW/HIDE */
 
-signupTab.addEventListener('click', () => {
+document.querySelectorAll("[data-password]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const input=document.getElementById(
+   button.dataset.password
+  );
 
-    signupForm.classList.remove('hidden');
+  input.type=input.type==="password"?"text":"password";
+ });
+});
 
-    loginForm.classList.add('hidden');
+/* TABS */
 
-    signupTab.classList.add('active');
+loginTab.addEventListener("click",()=>{
+ loginForm.classList.remove("hidden");
+ signupForm.classList.add("hidden");
 
-    loginTab.classList.remove('active');
+ loginTab.classList.add("active");
+ signupTab.classList.remove("active");
 
-    message.textContent = '';
+ message.textContent="";
+});
 
+signupTab.addEventListener("click",()=>{
+ signupForm.classList.remove("hidden");
+ loginForm.classList.add("hidden");
+
+ signupTab.classList.add("active");
+ loginTab.classList.remove("active");
+
+ message.textContent="";
+});
+
+/* PHOTO PREVIEW */
+
+photoInput.addEventListener("change",()=>{
+ const file=photoInput.files[0];
+
+ if(!file){
+  photoPreview.style.display="none";
+  return;
+ }
+
+ const allowed=[
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+ ];
+
+ if(!allowed.includes(file.type)){
+  message.textContent="Please select JPG, PNG or WEBP image.";
+  photoInput.value="";
+  photoPreview.style.display="none";
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  message.textContent="Image must be 5 MB or less.";
+  photoInput.value="";
+  photoPreview.style.display="none";
+  return;
+ }
+
+ photoPreview.src=URL.createObjectURL(file);
+ photoPreview.style.display="block";
 });
 
 /* LOGIN */
 
-loginForm.addEventListener('submit', async (e) => {
+loginForm.addEventListener("submit",async event=>{
+ event.preventDefault();
 
-    e.preventDefault();
+ const button=loginForm.querySelector(".submit");
+ button.disabled=true;
+ message.textContent="Please wait...";
 
-    const submitButton =
-    loginForm.querySelector('.submit');
+ try{
+  const {data,error}=await supabase.auth.signInWithPassword({
+   email:document.getElementById("loginEmail").value.trim(),
+   password:document.getElementById("loginPassword").value
+  });
 
-    submitButton.disabled = true;
+  if(error) throw error;
 
-    message.textContent = 'Please wait...';
+  if(!data.user){
+   throw new Error("Login failed. Please try again.");
+  }
 
-    try {
+  message.textContent="Login successful!";
 
-        const { data, error } =
-        await supabase.auth.signInWithPassword({
+  /*
+   * If a profile photo was selected during signup
+   * on this same browser, upload it after login.
+   */
+  try{
+   await uploadPendingPhoto(data.user);
+  }catch(photoError){
+   console.error("Profile photo upload:",photoError);
+   message.textContent=
+    "Login successful. Profile photo upload could not be completed. You can upload it from My Profile.";
+  }
 
-            email:
-            document.getElementById('loginEmail').value.trim(),
+  setTimeout(()=>{
+   window.location.replace("index.html");
+  },800);
 
-            password:
-            document.getElementById('loginPassword').value
-
-        });
-
-        if(error){
-            throw error;
-        }
-
-        if(!data.user){
-            throw new Error('Login failed. Please try again.');
-        }
-
-        message.textContent = 'Login successful! Opening Home Page...';
-
-        // Customer और Seller दोनों सीधे Home Page पर जाएँगे।
-        window.location.replace('index.html');
-
-    } catch(error) {
-
-        message.textContent = error.message;
-
-        submitButton.disabled = false;
-
-    }
-
+ }catch(error){
+  message.textContent=error.message;
+  button.disabled=false;
+ }
 });
+
+/* PENDING PHOTO STORAGE */
+
+const DB_NAME="AllInOneMarketPending";
+const STORE_NAME="photos";
+
+function openPhotoDB(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(DB_NAME,1);
+
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+
+   if(!db.objectStoreNames.contains(STORE_NAME)){
+    db.createObjectStore(STORE_NAME);
+   }
+  };
+
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+async function savePendingPhoto(file){
+ const db=await openPhotoDB();
+
+ return new Promise((resolve,reject)=>{
+  const transaction=db.transaction(STORE_NAME,"readwrite");
+
+  transaction.objectStore(STORE_NAME).put(file,"pendingProfilePhoto");
+
+  transaction.oncomplete=()=>{
+   db.close();
+   resolve();
+  };
+
+  transaction.onerror=()=>{
+   db.close();
+   reject(transaction.error);
+  };
+}
+
+async function getPendingPhoto(){
+ const db=await openPhotoDB();
+
+ return new Promise((resolve,reject)=>{
+  const transaction=db.transaction(STORE_NAME,"readonly");
+
+  const request=transaction.objectStore(STORE_NAME)
+   .get("pendingProfilePhoto");
+
+  request.onsuccess=()=>{
+   const result=request.result;
+   db.close();
+   resolve(result);
+  };
+
+  request.onerror=()=>{
+   db.close();
+   reject(request.error);
+  };
+ });
+}
+
+async function clearPendingPhoto(){
+ const db=await openPhotoDB();
+
+ return new Promise((resolve,reject)=>{
+  const transaction=db.transaction(STORE_NAME,"readwrite");
+
+  transaction.objectStore(STORE_NAME)
+   .delete("pendingProfilePhoto");
+
+  transaction.oncomplete=()=>{
+   db.close();
+   resolve();
+  };
+
+  transaction.onerror=()=>{
+   db.close();
+   reject(transaction.error);
+  };
+}
+
+/* UPLOAD PHOTO AFTER VERIFIED LOGIN */
+
+async function uploadPendingPhoto(user){
+ const file=await getPendingPhoto();
+
+ if(!file) return;
+
+ const extension=
+ file.type==="image/png"?"png":
+ file.type==="image/webp"?"webp":"jpg";
+
+ const path=
+ user.id+"/avatar-"+crypto.randomUUID()+"."+extension;
+
+ const {error:uploadError}=await supabase.storage
+  .from("profile-pictures")
+  .upload(path,file,{
+   contentType:file.type,
+   upsert:false
+  });
+
+ if(uploadError) throw uploadError;
+
+ const {error:profileError}=await supabase
+  .from("profiles")
+  .upsert({
+   id:user.id,
+   full_name:user.user_metadata?.full_name||"",
+   account_type:"customer",
+   profile_picture:path
+  },{onConflict:"id"});
+
+ if(profileError){
+  await supabase.storage
+   .from("profile-pictures")
+   .remove([path]);
+
+  throw profileError;
+ }
+
+ await clearPendingPhoto();
+}
 
 /* SIGNUP */
 
-signupForm.addEventListener('submit', async (e) => {
+signupForm.addEventListener("submit",async event=>{
+ event.preventDefault();
 
-    e.preventDefault();
+ const button=signupForm.querySelector(".submit");
 
-    const submitButton =
-    signupForm.querySelector('.submit');
+ const fullName=
+ document.getElementById("fullName").value.trim();
 
-    const password =
-    document.getElementById('signupPassword').value;
+ const email=
+ document.getElementById("signupEmail").value.trim();
 
-    const confirm =
-    document.getElementById('confirmPassword').value;
+ const password=
+ document.getElementById("signupPassword").value;
 
-    const fullName =
-    document.getElementById('fullName').value.trim();
+ const confirmPassword=
+ document.getElementById("confirmPassword").value;
 
-    const email =
-    document.getElementById('signupEmail').value.trim();
+ const photo=photoInput.files[0];
 
-    const accountType =
-    document.getElementById('accountType').value;
+ if(password!==confirmPassword){
+  message.textContent="Passwords do not match.";
+  return;
+ }
 
-    const profilePhoto =
-    photoInput.files[0];
+ if(password.length<8){
+  message.textContent="Password must be at least 8 characters.";
+  return;
+ }
 
-    if(password !== confirm){
+ if(photo){
+  if(photo.size>5*1024*1024){
+   message.textContent="Profile picture must be 5 MB or less.";
+   return;
+  }
 
-        message.textContent =
-        'Passwords do not match.';
+  if(!["image/jpeg","image/png","image/webp"].includes(photo.type)){
+   message.textContent="Please select JPG, PNG or WEBP image.";
+   return;
+  }
+ }
 
-        return;
+ button.disabled=true;
+ message.textContent="Creating account...";
+
+ try{
+
+  /*
+   * Store photo locally until email confirmation
+   * and first successful login.
+   */
+  if(photo){
+   await savePendingPhoto(photo);
+  }
+
+  const {data,error}=await supabase.auth.signUp({
+   email:email,
+   password:password,
+
+   options:{
+    emailRedirectTo:
+     window.location.origin+
+     "/all-in-one-marketplace/login.html",
+
+    data:{
+     full_name:fullName,
+     account_type:"customer"
     }
+   }
+  });
 
-    if(password.length < 8){
+  if(error) throw error;
 
-        message.textContent =
-        'Password must be at least 8 characters.';
+  if(data.session&&data.user){
+   try{
+    await uploadPendingPhoto(data.user);
+   }catch(photoError){
+    console.error(photoError);
+   }
 
-        return;
-    }
+   message.textContent=
+    "Account created successfully! Opening Home Page...";
 
-    if(profilePhoto){
+   setTimeout(()=>{
+    window.location.replace("index.html");
+   },1000);
 
-        if(profilePhoto.size > 5 * 1024 * 1024){
+  }else{
+   message.textContent=
+    "Account created successfully! Please confirm your email. After confirmation, log in using this same browser to upload your selected profile picture.";
+  }
 
-            message.textContent =
-            'Profile picture must be 5 MB or less.';
-
-            return;
-        }
-
-    }
-
-    submitButton.disabled = true;
-
-    message.textContent = 'Creating account...';
-
-    try {
-
-        const { data, error } =
-        await supabase.auth.signUp({
-
-            email: email,
-
-            password: password,
-
-            options: {
-
-                emailRedirectTo:
-                window.location.origin +
-                '/all-in-one-marketplace/login.html',
-
-                data: {
-
-                    full_name: fullName,
-
-                    account_type: accountType
-
-                }
-
-            }
-
-        });
-
-        if(error){
-            throw error;
-        }
-
-        message.textContent =
-        'Account created successfully! Please confirm your email. After confirmation, login and upload your profile picture from your dashboard.';
-
-    } catch(error) {
-
-        message.textContent = error.message;
-
-    } finally {
-
-        submitButton.disabled = false;
-
-    }
+ }catch(error){
+  message.textContent=error.message;
+ }finally{
+  button.disabled=false;
+ }
 
 });
+
+/* EXISTING SESSION CHECK */
+
+async function checkExistingSession(){
+ const {data}=await supabase.auth.getSession();
+
+ if(data.session){
+  window.location.replace("index.html");
+ }
+}
+
+checkExistingSession();
 
 </script>
 
