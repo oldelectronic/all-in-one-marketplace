@@ -42,7 +42,6 @@ header{
     width:44px;
     height:42px;
     border:0;
-    border-radius:0;
     background:transparent;
     display:flex;
     flex-direction:column;
@@ -59,7 +58,7 @@ header{
     border-radius:3px;
 }
 
-/* RIGHT SIDE MENU */
+/* SIDE MENU */
 
 .menu-overlay{
     position:fixed;
@@ -80,9 +79,10 @@ header{
     position:fixed;
     top:0;
     right:0;
-    width:min(82vw,320px);
+    width:min(85vw,340px);
     height:100dvh;
-    background:#102a56;
+    background:#fff;
+    color:#202b3c;
     z-index:1600;
     padding:0 16px 25px;
     overflow-y:auto;
@@ -96,17 +96,23 @@ header{
 }
 
 .menu-heading{
+    position:sticky;
+    top:0;
+    z-index:2;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:22px 5px;
+    padding:20px 5px;
+    background:#102a56;
     border-bottom:1px solid rgba(255,255,255,.2);
-    margin-bottom:12px;
+    margin:0 -16px 12px;
+    padding-left:21px;
+    padding-right:16px;
     color:white;
 }
 
 .menu-heading h3{
-    font-size:18px;
+    font-size:17px;
 }
 
 .close-menu{
@@ -120,27 +126,48 @@ header{
 
 .side-menu a{
     display:block;
-    padding:13px 12px;
+    padding:12px;
     margin:3px 0;
-    color:white;
+    color:#24344d;
     text-decoration:none;
     border-radius:6px;
-    font-size:15px;
+    font-size:14px;
     font-weight:600;
 }
 
 .side-menu a:hover,
 .side-menu a:focus{
-    background:#193b68;
+    background:#edf2f8;
 }
 
 .menu-section{
-    color:#c49a45;
+    color:#a77b27;
     font-size:12px;
     font-weight:bold;
-    padding:15px 12px 5px;
+    padding:16px 12px 5px;
     text-transform:uppercase;
     letter-spacing:.5px;
+}
+
+.menu-divider{
+    height:1px;
+    background:#e5eaf2;
+    margin:10px 0;
+}
+
+.language-menu{
+    width:100%;
+    padding:11px;
+    border:1px solid #dce2eb;
+    border-radius:6px;
+    background:#fff;
+    color:#24344d;
+    font-size:14px;
+    margin:5px 0 12px;
+}
+
+.admin-link{
+    color:#a16b12 !important;
 }
 
 /* MAIN */
@@ -332,27 +359,27 @@ footer p{
     bottom:0;
     left:0;
     width:100%;
-    min-height:72px;
+    height:68px;
     background:white;
-    border-top:1px solid #e5eaf2;
+    border-top:1px solid #dce2eb;
     display:flex;
     justify-content:space-around;
     align-items:center;
     padding:5px 3px;
-    padding-bottom:calc(5px + env(safe-area-inset-bottom));
-    z-index:900;
+    padding-bottom:env(safe-area-inset-bottom);
+    z-index:1500;
     box-shadow:0 -3px 12px rgba(0,0,0,.05);
 }
 
 .bottom-nav a{
     flex:1;
     min-width:0;
-    min-height:60px;
+    height:100%;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap:5px;
+    gap:4px;
     color:#68758a;
     text-decoration:none;
     font-size:11px;
@@ -371,7 +398,7 @@ footer p{
 }
 
 .bottom-nav a.active{
-    color:#c49a45;
+    color:#193b68;
 }
 
 /* MOBILE */
@@ -415,9 +442,10 @@ footer p{
 
         <button
             class="menu-button"
-            id="menuButton"
+            id="settingsButton"
             aria-label="Open menu"
             aria-expanded="false"
+            aria-controls="settingsMenu"
             onclick="openMenu()">
             <span></span>
             <span></span>
@@ -428,41 +456,96 @@ footer p{
 
 <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
 
-<aside class="side-menu" id="sideMenu">
+<aside class="side-menu" id="settingsMenu">
 
     <div class="menu-heading">
         <h3>ALL IN ONE MARKET</h3>
-        <button class="close-menu" onclick="closeMenu()" aria-label="Close menu">×</button>
+        <button class="close-menu" id="menuClose" onclick="closeMenu()" aria-label="Close menu">×</button>
     </div>
 
+    <div class="menu-section">Shopping</div>
     <a href="index.html">Home</a>
     <a href="products.html">Explore All Products</a>
     <a href="cart.html">My Cart</a>
-
-    <div class="menu-section">Customer</div>
-    <a href="customer.html">Customer Dashboard</a>
-    <a href="profile.html">My Profile</a>
-    <a href="customer.html?section=wishlist">Wishlist</a>
+    <a href="customer.html?section=wishlist">My Wishlist</a>
     <a href="customer.html?section=orders">My Orders</a>
     <a href="customer.html?section=purchase-history">Purchase History</a>
 
-    <div class="menu-section">Seller</div>
-    <a href="seller.html">Seller Dashboard</a>
-    <a href="seller.html?section=products">My Products</a>
-    <a href="seller.html?section=orders">Selling Orders</a>
-    <a href="seller.html?section=history">Selling History</a>
+    <div class="menu-divider"></div>
 
-    <div class="menu-section">Account</div>
+    <div class="menu-section">Categories</div>
+    <a href="products.html?category=Mobiles">Mobiles</a>
+    <a href="products.html?category=Electronics">Electronics</a>
+    <a href="products.html?category=Fashion">Fashion</a>
+    <a href="products.html?category=Kids%20Products">Kids Products</a>
+    <a href="products.html?category=Footwear">Footwear</a>
+    <a href="products.html?category=Home%20%26%20Kitchen">Home &amp; Kitchen</a>
+    <a href="products.html?category=Furniture">Furniture</a>
+    <a href="products.html?category=Grocery">Grocery</a>
+    <a href="products.html?category=Beauty">Beauty</a>
+    <a href="products.html?category=Health">Health</a>
+    <a href="products.html?category=Sports">Sports</a>
+    <a href="products.html?category=Toys">Toys</a>
+    <a href="products.html?category=Books">Books</a>
+    <a href="products.html?category=Automobiles">Automobiles</a>
+    <a href="products.html?category=Computers">Computers</a>
+    <a href="products.html?category=Watches">Watches</a>
+    <a href="products.html?category=Jewellery">Jewellery</a>
+    <a href="products.html?category=Gifts">Gifts</a>
+    <a href="products.html?category=Other%20Products">Other Products</a>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-section">Seller Center</div>
+    <a href="seller.html">Seller Dashboard</a>
+    <a href="seller.html?section=become-seller">Become a Seller</a>
+    <a href="seller.html?section=history">My Selling History</a>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-section">Customer Account</div>
+    <a href="customer.html">Customer Dashboard</a>
+    <a href="profile.html">My Profile</a>
+    <a href="customer.html?section=wishlist">My Wishlist</a>
+    <a href="customer.html?section=orders">My Orders</a>
+    <a href="customer.html?section=addresses">Saved Addresses</a>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-section">Account &amp; Settings</div>
     <a href="settings.html">Account Settings</a>
-    <a href="settings.html?section=privacy">Privacy & Security</a>
+    <a href="settings.html?section=privacy">Privacy &amp; Security</a>
+
+    <div class="menu-divider"></div>
 
     <div class="menu-section" id="adminMenuSection" style="display:none">
         Administration
     </div>
-    <a href="admin.html" id="adminMenuLink" style="display:none">
+    <a href="admin.html" id="adminLink" class="admin-link" style="display:none">
         Admin Dashboard
     </a>
 
+    <div class="menu-divider"></div>
+
+    <div class="menu-section">Language</div>
+    <select class="language-menu" id="languageSelect" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="bn">Bengali</option>
+        <option value="gu">Gujarati</option>
+        <option value="mr">Marathi</option>
+        <option value="ta">Tamil</option>
+        <option value="te">Telugu</option>
+        <option value="pa">Punjabi</option>
+        <option value="ur">Urdu</option>
+        <option value="kn">Kannada</option>
+        <option value="ml">Malayalam</option>
+        <option value="ne">Nepali</option>
+    </select>
+
+    <div class="menu-divider"></div>
+
+    <div class="menu-section">Account Access</div>
     <a href="login.html" id="loginMenuLink">Login / Sign Up</a>
     <a href="#" id="logoutMenuLink" style="display:none" onclick="logoutUser(event)">Logout</a>
 
@@ -563,49 +646,47 @@ footer p{
 <nav class="bottom-nav">
 
     <a href="index.html">
-        <svg viewBox="0 0 24 24">
-            <path d="M3 10.5L12 3l9 7.5"/>
-            <path d="M5 9.5V21h14V9.5"/>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7"/>
+            <path d="M5 9v12h14V9"/>
             <path d="M9 21v-7h6v7"/>
         </svg>
-        <span>Home</span>
+        <small>Home</small>
     </a>
 
     <a href="products.html" class="active">
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-            <rect x="14" y="14" width="7" height="7" rx="1"/>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1"/>
+            <rect x="13" y="3" width="8" height="8" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/>
+            <rect x="13" y="13" width="8" height="8" rx="1"/>
         </svg>
-        <span>Products</span>
+        <small>Products</small>
     </a>
 
     <a href="seller.html">
-        <svg viewBox="0 0 24 24">
-            <path d="M3 10l2-6h14l2 6"/>
-            <path d="M4 10v10h16V10"/>
-            <path d="M3 10h18"/>
-            <path d="M9 20v-6h6v6"/>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
         </svg>
-        <span>Seller</span>
+        <small>Seller</small>
     </a>
 
     <a href="cart.html">
-        <svg viewBox="0 0 24 24">
-            <circle cx="9" cy="20" r="1.5"/>
-            <circle cx="17" cy="20" r="1.5"/>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 3h2l2.5 12h11L21 7H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
         </svg>
-        <span>Cart</span>
+        <small>Cart</small>
     </a>
 
     <a href="settings.html">
-        <svg viewBox="0 0 24 24">
-            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/>
-            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.7-1.7.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1z"/>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
         </svg>
-        <span>Settings</span>
+        <small>Settings</small>
     </a>
 
 </nav>
@@ -634,60 +715,102 @@ const productId = params.get("id");
 /* MENU */
 
 function openMenu(){
-    document.getElementById("sideMenu").classList.add("open");
+    document.getElementById("settingsMenu").classList.add("open");
     document.getElementById("menuOverlay").classList.add("show");
-    document.getElementById("menuButton").setAttribute("aria-expanded","true");
+    document.getElementById("settingsButton").setAttribute("aria-expanded","true");
     document.body.style.overflow = "hidden";
 }
 
 function closeMenu(){
-    document.getElementById("sideMenu").classList.remove("open");
+    document.getElementById("settingsMenu").classList.remove("open");
     document.getElementById("menuOverlay").classList.remove("show");
-    document.getElementById("menuButton").setAttribute("aria-expanded","false");
+    document.getElementById("settingsButton").setAttribute("aria-expanded","false");
     document.body.style.overflow = "";
 }
 
+/* CLOSE MENU ON ESCAPE */
+
 document.addEventListener("keydown",function(event){
-    if(event.key==="Escape") closeMenu();
+    if(event.key === "Escape"){
+        closeMenu();
+    }
+});
+
+/* CLOSE MENU WHEN A MENU LINK IS CLICKED */
+
+document.querySelectorAll("#settingsMenu a").forEach(link=>{
+    link.addEventListener("click",function(){
+        if(this.getAttribute("href") !== "#"){
+            closeMenu();
+        }
+    });
+});
+
+/* LANGUAGE */
+
+const languageSelect = document.getElementById("languageSelect");
+
+const savedLanguage = localStorage.getItem("marketplaceLanguage");
+
+if(savedLanguage){
+    languageSelect.value = savedLanguage;
+}
+
+languageSelect.addEventListener("change",function(){
+    localStorage.setItem("marketplaceLanguage",this.value);
+
+    alert("Language preference saved. Translation is not enabled yet.");
 });
 
 /* AUTH MENU */
 
 async function updateAccountMenu(){
 
-    const {data:{user}} = await db.auth.getUser();
-
     const loginLink = document.getElementById("loginMenuLink");
     const logoutLink = document.getElementById("logoutMenuLink");
-    const adminLink = document.getElementById("adminMenuLink");
+    const adminLink = document.getElementById("adminLink");
     const adminSection = document.getElementById("adminMenuSection");
 
-    if(user){
+    try{
 
-        loginLink.style.display = "none";
-        logoutLink.style.display = "block";
+        const {data:{user},error:userError} = await db.auth.getUser();
 
-        const {data:adminData,error} = await db
-            .from("admin_users")
-            .select("user_id")
-            .eq("user_id",user.id)
-            .maybeSingle();
+        if(userError) throw userError;
 
-        if(!error && adminData){
-            adminLink.style.display = "block";
-            adminSection.style.display = "block";
+        if(user){
+
+            loginLink.style.display = "none";
+            logoutLink.style.display = "block";
+
+            const {data:adminData,error:adminError} = await db
+                .from("admin_users")
+                .select("user_id")
+                .eq("user_id",user.id)
+                .maybeSingle();
+
+            if(!adminError && adminData){
+                adminLink.style.display = "block";
+                adminSection.style.display = "block";
+            }else{
+                adminLink.style.display = "none";
+                adminSection.style.display = "none";
+            }
+
+        }else{
+
+            loginLink.style.display = "block";
+            logoutLink.style.display = "none";
+            adminLink.style.display = "none";
+            adminSection.style.display = "none";
         }
 
-    }else{
-
-        loginLink.style.display = "block";
-        logoutLink.style.display = "none";
-        adminLink.style.display = "none";
-        adminSection.style.display = "none";
+    }catch(error){
+        console.error("Account menu error:",error);
     }
 }
 
 async function logoutUser(event){
+
     event.preventDefault();
 
     const {error} = await db.auth.signOut();
@@ -700,7 +823,7 @@ async function logoutUser(event){
     window.location.href = "login.html";
 }
 
-db.auth.onAuthStateChange(()=>{
+db.auth.onAuthStateChange(function(){
     updateAccountMenu();
 });
 
@@ -713,13 +836,16 @@ function showError(message){
 }
 
 function setOptional(rowId,valueId,value){
+
     if(value !== null && value !== undefined && String(value).trim() !== ""){
+
         document.getElementById(valueId).textContent = value;
         document.getElementById(rowId).style.display = "block";
     }
 }
 
 function getConditionName(condition){
+
     const conditions = {
         new:"Brand New",
         brand_new:"Brand New",
@@ -739,6 +865,7 @@ function getConditionName(condition){
 }
 
 function formatPrice(amount){
+
     return "₹" + Number(amount).toLocaleString("en-IN",{
         maximumFractionDigits:2
     });
@@ -747,6 +874,7 @@ function formatPrice(amount){
 /* PRODUCT IMAGE GALLERY */
 
 function showMainImage(url){
+
     const imageBox = document.getElementById("productImage");
     imageBox.innerHTML = "";
 
@@ -771,6 +899,7 @@ function showMainImage(url){
 }
 
 function renderImages(product){
+
     const urls = [];
 
     if(product.image_url){
@@ -789,12 +918,15 @@ function renderImages(product){
     thumbnails.innerHTML = "";
 
     if(urls.length === 0){
+
         document.getElementById("productImage").innerHTML =
             '<span class="no-image">Image Not Available</span>';
+
         return;
     }
 
     urls.forEach((url,index)=>{
+
         const button = document.createElement("button");
         button.type = "button";
         button.dataset.url = url;
@@ -879,6 +1011,7 @@ async function loadProduct(){
         setOptional("warrantyRow","productWarranty",data.warranty_status);
 
         if(data.bill_available !== null && data.bill_available !== undefined){
+
             setOptional(
                 "billRow",
                 "productBill",
@@ -888,6 +1021,7 @@ async function loadProduct(){
 
         if(data.accessories_available !== null &&
            data.accessories_available !== undefined){
+
             setOptional(
                 "accessoriesRow",
                 "productAccessories",
@@ -913,10 +1047,15 @@ async function loadProduct(){
 /* CART */
 
 function getCart(){
+
     try{
+
         const cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+
         return Array.isArray(cart) ? cart : [];
+
     }catch(error){
+
         return [];
     }
 }
