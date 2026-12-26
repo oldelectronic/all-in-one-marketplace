@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,8 +40,6 @@ header{
  padding:4px 12px;
  cursor:pointer;
 }
-
-/* RIGHT SIDE SLIDE MENU */
 
 .menu-overlay{
  position:fixed;
@@ -166,12 +163,8 @@ header{
 
 .cover-edit{right:10px;bottom:10px}
 
-/* PHOTO EDIT BUTTONS */
-
 .photo-edit-controls{display:none}
 body.edit-mode .photo-edit-controls{display:flex}
-
-/* FILE INPUTS */
 
 .hidden-file{
  position:fixed;
@@ -302,18 +295,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
  text-transform:capitalize;
 }
 
-.logout{
- background:#b42318;
- color:white;
- width:100%;
- padding:13px;
- border:0;
- border-radius:8px;
- font-weight:bold;
- font-size:15px;
- cursor:pointer;
-}
-
 .profile-detail{
  padding:11px 0;
  border-bottom:1px solid #edf0f5;
@@ -360,20 +341,38 @@ button:disabled{opacity:.6;cursor:not-allowed}
  margin-top:10px;
 }
 
-.password-wrap{position:relative}
+.password-wrap{
+ position:relative;
+}
 
-.password-wrap input{padding-right:55px}
+.password-wrap input{
+ padding-right:55px;
+}
 
 .toggle-password{
  position:absolute;
  right:10px;
- top:15px;
+ top:13px;
+ width:38px;
+ height:38px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
  border:0;
  background:transparent;
  color:#193b68;
- font-size:13px;
- font-weight:bold;
  cursor:pointer;
+ padding:5px;
+}
+
+.toggle-password svg{
+ width:22px;
+ height:22px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
 
 .form-note{
@@ -424,7 +423,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 }
 
 .bottom-nav a small{font-size:11px;font-weight:600}
-
 .bottom-nav a.active{color:#193b68}
 
 @media(max-width:380px){
@@ -534,8 +532,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
  </section>
 
- <!-- PROFILE VIEW -->
-
  <section class="card" id="profileView" style="display:none">
 
   <h2>My Account Details</h2>
@@ -565,8 +561,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </button>
 
  </section>
-
- <!-- EDIT PROFILE FORM: HIDDEN INITIALLY -->
 
  <section class="card" id="editProfileSection" style="display:none">
 
@@ -602,16 +596,48 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <div class="password-wrap">
    <input id="newPassword" type="password"
     placeholder="Enter new password" autocomplete="new-password">
+
    <button type="button" class="toggle-password"
-    data-target="newPassword">Show</button>
+    data-target="newPassword" aria-label="Show password"
+    aria-pressed="false">
+
+    <svg viewBox="0 0 24 24" class="eye-open">
+     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+     <circle cx="12" cy="12" r="3"/>
+    </svg>
+
+    <svg viewBox="0 0 24 24" class="eye-closed" style="display:none">
+     <path d="M3 3l18 18"/>
+     <path d="M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/>
+     <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+     <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+    </svg>
+
+   </button>
   </div>
 
   <label for="confirmPassword">Confirm Password</label>
   <div class="password-wrap">
    <input id="confirmPassword" type="password"
     placeholder="Confirm new password" autocomplete="new-password">
+
    <button type="button" class="toggle-password"
-    data-target="confirmPassword">Show</button>
+    data-target="confirmPassword" aria-label="Show password"
+    aria-pressed="false">
+
+    <svg viewBox="0 0 24 24" class="eye-open">
+     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+     <circle cx="12" cy="12" r="3"/>
+    </svg>
+
+    <svg viewBox="0 0 24 24" class="eye-closed" style="display:none">
+     <path d="M3 3l18 18"/>
+     <path d="M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/>
+     <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+     <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+    </svg>
+
+   </button>
   </div>
 
   <p class="form-note">
@@ -626,18 +652,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
    Cancel
   </button>
 
- </section>
-
- <section class="card">
-  <h2>Account</h2>
-
-  <p class="status">
-   Your Customer or Seller account uses this shared profile.
-  </p>
-
-  <button type="button" class="logout" id="logoutBtn">
-   Logout
-  </button>
  </section>
 
 </div>
@@ -683,7 +697,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  <a href="settings.html">
   <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-   <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+   <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l-2-1.5 2-3.5-2.4-1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4-1 2-3.5-2-1.5Z"/>
   </svg>
   <small>Settings</small>
  </a>
@@ -760,6 +774,7 @@ function showEditForm(){
  $("profileView").style.display="none";
  $("editProfileSection").style.display="block";
  document.body.classList.add("edit-mode");
+
  $("editProfileSection").scrollIntoView({
   behavior:"smooth",
   block:"start"
@@ -772,19 +787,33 @@ $("cancelEditBtn").addEventListener("click",()=>{
  showProfileView();
 });
 
-/* PASSWORD SHOW/HIDE */
+/* PASSWORD SHOW/HIDE EYE ICON */
 
 document.querySelectorAll(".toggle-password").forEach(button=>{
- button.addEventListener("click",()=>{
-  const input=$(button.dataset.target);
 
-  if(input.type==="password"){
-   input.type="text";
-   button.textContent="Hide";
-  }else{
-   input.type="password";
-   button.textContent="Show";
-  }
+ button.addEventListener("click",()=>{
+
+  const input=$(button.dataset.target);
+  const isHidden=input.type==="password";
+
+  input.type=isHidden ? "text" : "password";
+
+  button.querySelector(".eye-open").style.display=
+   isHidden ? "none" : "block";
+
+  button.querySelector(".eye-closed").style.display=
+   isHidden ? "block" : "none";
+
+  button.setAttribute(
+   "aria-label",
+   isHidden ? "Hide password" : "Show password"
+  );
+
+  button.setAttribute(
+   "aria-pressed",
+   isHidden ? "true" : "false"
+  );
+
  });
 });
 
@@ -1018,8 +1047,6 @@ async function saveProfile(){
 
  try{
 
-  /* UPDATE PROFILE TABLE */
-
   const {data,error}=await supabase
    .from("profiles")
    .update({
@@ -1039,8 +1066,6 @@ async function saveProfile(){
    return;
   }
 
-  /* UPDATE USER METADATA */
-
   const {data:metadataData,error:metadataError}=await supabase.auth
    .updateUser({
     data:{
@@ -1059,8 +1084,6 @@ async function saveProfile(){
    currentUser=metadataData.user;
   }
 
-  /* UPDATE EMAIL */
-
   if(email!==currentUser.email){
 
    const {data:emailData,error:emailError}=await supabase.auth
@@ -1075,8 +1098,6 @@ async function saveProfile(){
     currentUser=emailData.user;
    }
   }
-
-  /* UPDATE PASSWORD */
 
   if(newPassword){
 
@@ -1096,7 +1117,6 @@ async function saveProfile(){
   $("confirmPassword").value="";
 
   updateProfileDisplay();
-
   showProfileView();
 
   message("Profile saved successfully!");
@@ -1315,24 +1335,6 @@ $("cameraFile").addEventListener("change",function(){
 $("galleryFile").addEventListener("change",function(){
  handleSelectedFile(this);
 });
-
-/* LOGOUT */
-
-async function logout(){
-
- if(!confirm("Are you sure you want to logout?")) return;
-
- const {error}=await supabase.auth.signOut();
-
- if(error){
-  message("Logout failed: "+error.message);
-  return;
- }
-
- location.href="login.html";
-}
-
-$("logoutBtn").addEventListener("click",logout);
 
 await loadProfile();
 
