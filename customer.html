@@ -20,12 +20,13 @@ body {
     padding-bottom: 85px;
 }
 
-/* HEADER */
+/* PROFESSIONAL HEADER */
 
 header {
     background: #102a56;
     color: white;
     padding: 12px 4%;
+    box-shadow: 0 3px 12px #0002;
 }
 
 .header-top {
@@ -38,26 +39,52 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 65px;
+    min-height: 82px;
     width: 100%;
 }
+
+/* PROFILE LEFT */
 
 .user-area {
     display: flex;
     align-items: center;
+    gap: 9px;
     min-width: 0;
-    max-width: 100px;
-    overflow: hidden;
+    max-width: 30%;
+    z-index: 2;
+    text-decoration: none;
+    color: white;
+}
+
+.profile-picture {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e7edf7;
+    border: 2px solid #f5d58a;
+}
+
+.profile-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #102a56;
+    font-weight: bold;
+    font-size: 18px;
 }
 
 .user-name {
     color: #f5d58a;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: bold;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+/* CENTER TITLE AND TIME */
 
 .brand-clock {
     position: absolute;
@@ -66,25 +93,37 @@ header {
     transform: translate(-50%, -50%);
     text-align: center;
     width: max-content;
-    max-width: calc(100% - 125px);
+    max-width: 60%;
     pointer-events: none;
 }
 
 .logo {
-    font-size: clamp(12px, 3.8vw, 25px);
+    font-size: clamp(17px, 4.5vw, 27px);
     font-weight: 900;
     letter-spacing: 1px;
     line-height: 1.2;
     white-space: nowrap;
+    color: #ffffff;
+    text-shadow: 0 2px 5px #0003;
 }
 
-/* RIGHT MENU */
+.brand-time {
+    margin-top: 6px;
+    color: #f5d58a;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    white-space: nowrap;
+}
+
+/* RIGHT MENU BOX */
 
 .menu-button {
-    width: 40px;
-    height: 40px;
-    background: transparent;
-    border: none;
+    width: 44px;
+    height: 44px;
+    background: #193b68;
+    border: 1px solid #55749e;
+    border-radius: 9px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -93,23 +132,27 @@ header {
     cursor: pointer;
     margin-left: auto;
     flex-shrink: 0;
+    z-index: 3;
+    box-shadow: 0 2px 7px #0002;
 }
 
 .menu-button:hover {
-    background: transparent;
+    background: #244b7e;
 }
 
 .menu-button span {
-    width: 23px;
+    width: 22px;
     height: 2px;
     background: white;
     border-radius: 5px;
 }
 
+/* DROPDOWN */
+
 .dropdown-menu {
     display: none;
     position: absolute;
-    top: 65px;
+    top: 88px;
     right: 0;
     width: 220px;
     background: white;
@@ -130,6 +173,10 @@ header {
     text-decoration: none;
     border-bottom: 1px solid #eee;
     font-size: 14px;
+}
+
+.dropdown-menu a:hover {
+    background: #f0f4fa;
 }
 
 /* MAIN */
@@ -488,17 +535,46 @@ button:disabled {
         padding: 10px 3%;
     }
 
+    .brand-row {
+        min-height: 76px;
+    }
+
+    .user-area {
+        gap: 6px;
+        max-width: 29%;
+    }
+
+    .profile-picture {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
     .user-name {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .logo {
-        font-size: clamp(12px, 3.8vw, 20px);
-        letter-spacing: .3px;
+        font-size: clamp(15px, 4.2vw, 21px);
+        letter-spacing: .2px;
+    }
+
+    .brand-clock {
+        max-width: 60%;
+    }
+
+    .brand-time {
+        font-size: 10px;
+        margin-top: 5px;
     }
 
     .menu-button {
-        width: 36px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .dropdown-menu {
+        top: 82px;
     }
 
     .card {
@@ -507,17 +583,32 @@ button:disabled {
 }
 
 @media(max-width:360px) {
+    .profile-picture {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+    }
+
     .user-area {
-        max-width: 80px;
+        max-width: 27%;
     }
 
     .user-name {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .logo {
-        font-size: 12px;
+        font-size: 14px;
         letter-spacing: 0;
+    }
+
+    .brand-time {
+        font-size: 9px;
+    }
+
+    .menu-button {
+        width: 36px;
+        height: 36px;
     }
 
     .bottom-nav a {
@@ -534,21 +625,30 @@ button:disabled {
 
         <div class="brand-row">
 
-            <div class="user-area">
-                <div class="user-name" id="headerUsername">
-                    Loading...
-                </div>
-            </div>
+            <a href="profile.html" class="user-area">
+                <img
+                    id="headerProfilePicture"
+                    class="profile-picture"
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e7edf7'/%3E%3Ccircle cx='50' cy='37' r='18' fill='%23102a56'/%3E%3Cpath d='M15 95c2-25 17-37 35-37s33 12 35 37' fill='%23102a56'/%3E%3C/svg%3E"
+                    alt="Profile"
+                >
+                <span class="user-name" id="headerUsername">Loading...</span>
+            </a>
 
             <div class="brand-clock">
                 <div class="logo">ALL IN ONE MARKET</div>
+                <div class="brand-time" id="headerTime">
+                    Loading time...
+                </div>
             </div>
 
-            <button class="menu-button"
-                    id="menuButton"
-                    type="button"
-                    aria-label="Open menu"
-                    aria-expanded="false">
+            <button
+                class="menu-button"
+                id="menuButton"
+                type="button"
+                aria-label="Open menu"
+                aria-expanded="false"
+            >
                 <span></span>
                 <span></span>
                 <span></span>
@@ -746,7 +846,27 @@ document.addEventListener("click", function(event) {
     }
 });
 
-/* USERNAME */
+/* LIVE DATE AND TIME */
+
+function updateHeaderTime() {
+    const now = new Date();
+
+    $("headerTime").textContent = now.toLocaleString("en-IN", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    });
+}
+
+updateHeaderTime();
+setInterval(updateHeaderTime, 1000);
+
+/* USERNAME AND PROFILE PICTURE */
 
 async function loadUsername() {
     const { data, error } = await supabase.auth.getUser();
@@ -761,7 +881,7 @@ async function loadUsername() {
     const { data: profile, error: profileError } =
         await supabase
             .from("profiles")
-            .select("full_name")
+            .select("full_name, profile_picture")
             .eq("id", currentUser.id)
             .maybeSingle();
 
@@ -776,6 +896,27 @@ async function loadUsername() {
         "Customer";
 
     $("headerUsername").textContent = username;
+
+    if (profile?.profile_picture) {
+        let pictureUrl = profile.profile_picture;
+
+        if (!/^https?:\/\//i.test(pictureUrl)) {
+            const { data: signedImage, error: imageError } =
+                await supabase.storage
+                    .from("profile-pictures")
+                    .createSignedUrl(pictureUrl, 3600);
+
+            if (imageError) {
+                console.error("Profile picture error:", imageError);
+            } else {
+                pictureUrl = signedImage.signedUrl;
+            }
+        }
+
+        if (pictureUrl) {
+            $("headerProfilePicture").src = pictureUrl;
+        }
+    }
 }
 
 /* STATUS */
