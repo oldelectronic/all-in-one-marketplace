@@ -4,47 +4,419 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Profile | All In One Market</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:0 0 85px;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c}
-header{background:#102a56;color:white;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:850}
+
+body{
+ margin:0;
+ padding:0 0 85px;
+ font-family:Arial,sans-serif;
+ background:#f5f7fb;
+ color:#202b3c;
+}
+
+header{
+ background:#102a56;
+ color:white;
+ padding:15px 18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:850;
+}
+
 .header-title h1{margin:0 0 5px;font-size:23px}
 .header-title p{margin:0;color:#dce7f5;font-size:13px}
-.menu-button{background:transparent;color:white;border:1px solid #ffffff55;border-radius:8px;font-size:25px;padding:4px 12px;cursor:pointer}
-.menu-overlay{position:fixed;inset:0;background:#0007;z-index:1000;opacity:0;visibility:hidden;transition:.25s}
-.menu-overlay.open{opacity:1;visibility:visible}
-.menu-panel{position:fixed;top:0;right:0;width:min(320px,85vw);height:100%;background:white;z-index:1100;overflow-y:auto;transform:translateX(100%);transition:transform .3s ease;box-shadow:-5px 0 20px #0002;padding:20px 0}
-.menu-panel.open{transform:translateX(0)}
-.menu-heading{padding:10px 20px 18px;color:#102a56;font-size:20px;font-weight:bold;border-bottom:1px solid #eee;margin-bottom:8px}
-.menu-panel a{display:block;padding:15px 20px;color:#193b68;text-decoration:none;border-bottom:1px solid #eee;font-weight:bold}
-.menu-panel a:active{background:#edf3fb}
-.container{max-width:750px;margin:22px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 12px #00000010}
+
+/* HOMEPAGE HAMBURGER BUTTON */
+
+.settings-wrapper{
+ position:absolute;
+ right:0;
+ top:50%;
+ transform:translateY(-50%);
+}
+
+.settings-button{
+ width:38px;
+ height:42px;
+ background:transparent;
+ border:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ cursor:pointer;
+ padding:0;
+}
+
+.settings-button span{
+ width:25px;
+ height:2.5px;
+ background:white;
+ border-radius:3px;
+ display:block;
+}
+
+/* HOMEPAGE SLIDE MENU */
+
+.menu-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(9,22,42,.55);
+ z-index:1998;
+ opacity:0;
+ visibility:hidden;
+ transition:opacity .28s ease,visibility .28s ease;
+}
+
+.menu-overlay.show{
+ opacity:1;
+ visibility:visible;
+}
+
+.settings-menu{
+ position:fixed;
+ top:0;
+ right:0;
+ width:min(340px,88vw);
+ height:100dvh;
+ background:white;
+ z-index:1999;
+ overflow-y:auto;
+ transform:translateX(105%);
+ transition:transform .28s ease;
+ padding-bottom:25px;
+ box-shadow:-5px 0 20px #0002;
+}
+
+.settings-menu.show{
+ transform:translateX(0);
+}
+
+.menu-top{
+ background:#102a56;
+ color:white;
+ padding:18px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+
+.menu-top h2{
+ margin:0;
+ font-size:19px;
+}
+
+.menu-close{
+ background:transparent;
+ border:0;
+ color:white;
+ font-size:29px;
+ cursor:pointer;
+ line-height:1;
+ padding:0 4px;
+}
+
+.menu-section{
+ padding:13px 0 5px;
+}
+
+.menu-section-title{
+ padding:8px 18px;
+ color:#64748b;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:.7px;
+}
+
+.settings-menu a{
+ display:flex;
+ align-items:center;
+ padding:12px 20px;
+ color:#193b68;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:600;
+ border-bottom:1px solid #f0f2f5;
+}
+
+.settings-menu a:active{
+ background:#edf3fb;
+}
+
+.admin-link{
+ display:none!important;
+}
+
+.admin-link.visible{
+ display:flex!important;
+}
+
+/* LANGUAGE */
+
+.language-box{
+ padding:10px 18px 15px;
+}
+
+.language-select{
+ width:100%;
+ padding:12px;
+ border:1px solid #dce2eb;
+ border-radius:8px;
+ background:#f8fafc;
+ color:#193b68;
+ font-size:14px;
+ font-weight:600;
+ cursor:pointer;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.language-options{
+ display:none;
+ margin-top:8px;
+ max-height:230px;
+ overflow-y:auto;
+ border:1px solid #dce2eb;
+ border-radius:8px;
+ background:white;
+}
+
+.language-options.show{
+ display:block;
+}
+
+.language-options button{
+ display:block;
+ width:100%;
+ padding:10px 12px;
+ text-align:left;
+ background:white;
+ border:0;
+ border-bottom:1px solid #f0f2f5;
+ color:#193b68;
+ font-size:13px;
+ cursor:pointer;
+}
+
+.language-options button:active{
+ background:#edf3fb;
+}
+
+/* PROFILE */
+
+.container{
+ max-width:750px;
+ margin:22px auto;
+ padding:15px;
+}
+
+.card{
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ margin-bottom:18px;
+ box-shadow:0 2px 12px #00000010;
+}
+
 .cover-wrap{position:relative}
-.cover{width:100%;height:160px;object-fit:cover;background:#e5eaf1;border-radius:10px;display:block}
-.avatar-wrap{position:relative;width:110px;margin-top:-55px}
-.avatar{width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid white;background:#e5eaf1;display:block}
-.edit-photo{position:absolute;right:5px;bottom:5px;background:#1769aa;color:white;border:2px solid white;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 7px #0003}
-.edit-photo svg{width:17px;height:17px;fill:none;stroke:white;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.cover{
+ width:100%;
+ height:160px;
+ object-fit:cover;
+ background:#e5eaf1;
+ border-radius:10px;
+ display:block;
+}
+
+.avatar-wrap{
+ position:relative;
+ width:110px;
+ margin-top:-55px;
+}
+
+.avatar{
+ width:110px;
+ height:110px;
+ object-fit:cover;
+ border-radius:50%;
+ border:4px solid white;
+ background:#e5eaf1;
+ display:block;
+}
+
+.edit-photo{
+ position:absolute;
+ right:5px;
+ bottom:5px;
+ background:#1769aa;
+ color:white;
+ border:2px solid white;
+ border-radius:50%;
+ width:36px;
+ height:36px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ box-shadow:0 2px 7px #0003;
+}
+
+.edit-photo svg{
+ width:17px;
+ height:17px;
+ fill:none;
+ stroke:white;
+ stroke-width:2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
 .cover-edit{right:10px;bottom:10px}
-.hidden-file{position:fixed;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0}
-.photo-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:2000;align-items:center;justify-content:center;padding:20px}
+
+/* FILE INPUT */
+
+.hidden-file{
+ position:fixed;
+ width:1px;
+ height:1px;
+ padding:0;
+ margin:-1px;
+ overflow:hidden;
+ clip:rect(0,0,0,0);
+ white-space:nowrap;
+ border:0;
+ opacity:0;
+}
+
+/* PHOTO POPUP */
+
+.photo-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:2000;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
 .photo-overlay.open{display:flex}
-.photo-box{background:white;width:100%;max-width:340px;border-radius:14px;padding:24px;text-align:center;box-shadow:0 5px 25px #0004}
-.photo-box h3{margin:0 0 20px;color:#102a56;font-size:19px}
-.photo-option{width:100%;margin:7px 0;padding:14px;font-size:15px;background:#f4f6fa;color:#193b68;border:1px solid #dce2eb;border-radius:9px;display:flex;align-items:center;gap:13px;font-weight:bold;cursor:pointer}
-.photo-option svg{width:22px;height:22px;fill:none;stroke:#193b68;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cancel-photo{width:100%;margin-top:12px;padding:13px;background:#e9edf3;color:#344054;border:0;border-radius:8px;cursor:pointer}
-input[type="text"],input[type="tel"],input[type="password"]{width:100%;padding:13px;border:1px solid #ccd3dd;border-radius:8px;margin:7px 0 15px;font-size:15px}
-label{font-weight:bold;color:#193b68}
-.save-button{background:#1769aa;color:white;border:0;border-radius:7px;padding:13px 18px;width:100%;font-size:15px;font-weight:bold;cursor:pointer}
+
+.photo-box{
+ background:white;
+ width:100%;
+ max-width:340px;
+ border-radius:14px;
+ padding:24px;
+ text-align:center;
+ box-shadow:0 5px 25px #0004;
+}
+
+.photo-box h3{
+ margin:0 0 20px;
+ color:#102a56;
+ font-size:19px;
+}
+
+.photo-option{
+ width:100%;
+ margin:7px 0;
+ padding:14px;
+ font-size:15px;
+ background:#f4f6fa;
+ color:#193b68;
+ border:1px solid #dce2eb;
+ border-radius:9px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.photo-option svg{
+ width:22px;
+ height:22px;
+ fill:none;
+ stroke:#193b68;
+ stroke-width:2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.cancel-photo{
+ width:100%;
+ margin-top:12px;
+ padding:13px;
+ background:#e9edf3;
+ color:#344054;
+ border:0;
+ border-radius:8px;
+ cursor:pointer;
+}
+
+/* FORM */
+
+input[type="text"],
+input[type="tel"]{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccd3dd;
+ border-radius:8px;
+ margin:7px 0 15px;
+ font-size:15px;
+}
+
+label{
+ font-weight:bold;
+ color:#193b68;
+}
+
+.save-button{
+ background:#1769aa;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:13px 18px;
+ width:100%;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
 button:disabled{opacity:.6;cursor:not-allowed}
-.status{color:#193b68;font-size:14px;line-height:1.5}
-.account-type{display:inline-block;background:#edf3fb;color:#193b68;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold;text-transform:capitalize}
-.password-wrap{position:relative}
-.password-wrap input{padding-right:52px}
-.eye-button{position:absolute;right:8px;top:13px;width:38px;height:38px;border:0;background:transparent;color:#193b68;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.eye-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.status{
+ color:#193b68;
+ font-size:14px;
+ line-height:1.5;
+}
+
+.account-type{
+ display:inline-block;
+ background:#edf3fb;
+ color:#193b68;
+ padding:6px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+ text-transform:capitalize;
+}
+
+/* EXACT HOMEPAGE BOTTOM NAV */
+
 .bottom-nav{
  position:fixed;
  bottom:0;
@@ -60,249 +432,862 @@ button:disabled{opacity:.6;cursor:not-allowed}
  z-index:1500;
  padding-bottom:env(safe-area-inset-bottom);
 }
-.bottom-nav a{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#64748b}
-.bottom-nav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.bottom-nav a small{font-size:11px;font-weight:600}
+
+.bottom-nav a{
+ flex:1;
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ text-decoration:none;
+ color:#64748b;
+}
+
+.bottom-nav a svg{
+ width:23px;
+ height:23px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ flex-shrink:0;
+}
+
+.bottom-nav a small{
+ font-size:11px;
+ font-weight:600;
+}
+
 .bottom-nav a.active{color:#193b68}
-@media(max-width:380px){.header-title h1{font-size:21px}.card{padding:17px}.bottom-nav a small{font-size:10px}}
+
+/* RESPONSIVE */
+
+@media(max-width:380px){
+ .header-title h1{font-size:21px}
+ .settings-button{width:32px;height:36px}
+ .settings-button span{width:22px}
+ .card{padding:17px}
+ .bottom-nav a small{font-size:10px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="header-title"><h1>My Profile</h1><p>Manage your marketplace account</p></div>
- <button type="button" class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">â˜°</button>
+ <div class="header-title">
+  <h1>My Profile</h1>
+  <p>Manage your marketplace account</p>
+ </div>
+
+ <div class="settings-wrapper">
+  <button type="button" class="settings-button" id="menuButton"
+   aria-label="Open menu" aria-expanded="false">
+   <span></span>
+   <span></span>
+   <span></span>
+  </button>
+ </div>
 </header>
 
+<!-- MENU OVERLAY -->
+
 <div class="menu-overlay" id="menuOverlay"></div>
-<nav class="menu-panel" id="menuPanel">
- <div class="menu-heading">All In One Market</div>
- <a href="index.html">Home</a>
- <a href="products.html">Explore Products</a>
- <a href="customer.html#ordersSection">My Orders</a>
- <a href="seller.html">Seller Dashboard</a>
- <a href="cart.html">Shopping Cart</a>
- <a href="profile.html">My Profile</a>
- <a href="settings.html">Account Settings</a>
+
+<!-- COMPLETE HOMEPAGE MENU -->
+
+<nav class="settings-menu" id="menuPanel">
+
+ <div class="menu-top">
+  <h2>All In One Market</h2>
+  <button type="button" class="menu-close" id="menuClose"
+   aria-label="Close menu">&times;</button>
+ </div>
+
+ <div class="menu-section">
+  <div class="menu-section-title">SHOPPING</div>
+  <a href="index.html">Home</a>
+  <a href="products.html">Explore All Products</a>
+  <a href="cart.html">My Cart</a>
+  <a href="profile.html?section=wishlist">My Wishlist</a>
+  <a href="customer.html#ordersSection">My Orders</a>
+  <a href="settings.html?section=purchase-history">Purchase History</a>
+ </div>
+
+ <div class="menu-section">
+  <div class="menu-section-title">SHOP BY CATEGORIES</div>
+  <a href="products.html?category=Mobiles">Mobiles</a>
+  <a href="products.html?category=Electronics">Electronics</a>
+  <a href="products.html?category=Fashion">Fashion</a>
+  <a href="products.html?category=Kids">Kids Products</a>
+  <a href="products.html?category=Footwear">Footwear</a>
+  <a href="products.html?category=Home%20%26%20Kitchen">Home &amp; Kitchen</a>
+  <a href="products.html?category=Furniture">Furniture</a>
+  <a href="products.html?category=Grocery">Grocery</a>
+  <a href="products.html?category=Beauty">Beauty</a>
+  <a href="products.html?category=Health">Health</a>
+  <a href="products.html?category=Sports">Sports</a>
+  <a href="products.html?category=Toys">Toys</a>
+  <a href="products.html?category=Books">Books</a>
+  <a href="products.html?category=Automobiles">Automobiles</a>
+  <a href="products.html?category=Computers">Computers</a>
+  <a href="products.html?category=Watches">Watches</a>
+  <a href="products.html?category=Jewellery">Jewellery</a>
+  <a href="products.html?category=Gifts">Gifts</a>
+  <a href="products.html?category=Other">Other Products</a>
+ </div>
+
+ <div class="menu-section">
+  <div class="menu-section-title">SELLER CENTER</div>
+  <a href="seller.html">Seller Dashboard</a>
+  <a href="seller.html">Become a Seller</a>
+  <a href="settings.html?section=selling-history">My Selling History</a>
+ </div>
+
+ <div class="menu-section">
+  <div class="menu-section-title">CUSTOMER ACCOUNT</div>
+  <a href="customer.html">Customer Dashboard</a>
+  <a href="profile.html">My Profile</a>
+  <a href="profile.html?section=wishlist">My Wishlist</a>
+  <a href="customer.html#ordersSection">My Orders</a>
+  <a href="settings.html?section=addresses">Saved Addresses</a>
+ </div>
+
+ <div class="menu-section">
+  <div class="menu-section-title">ACCOUNT &amp; SETTINGS</div>
+  <a href="settings.html">Account Settings</a>
+  <a href="settings.html?section=privacy">Privacy &amp; Security</a>
+ </div>
+
+ <div class="menu-section">
+  <div class="menu-section-title">ADMINISTRATION</div>
+  <a href="admin.html" id="adminMenuLink" class="admin-link">
+   Admin Dashboard
+  </a>
+ </div>
+
+ <div class="menu-section">
+  <div class="menu-section-title">LANGUAGE</div>
+
+  <div class="language-box">
+
+   <button type="button" class="language-select" id="languageSelect">
+    <span id="selectedLanguage">🌐 English</span>
+    <span id="languageArrow">▼</span>
+   </button>
+
+   <div class="language-options" id="languageOptions">
+
+    <button type="button">English</button>
+    <button type="button">Hindi</button>
+    <button type="button">Bengali</button>
+    <button type="button">Gujarati</button>
+    <button type="button">Marathi</button>
+    <button type="button">Tamil</button>
+    <button type="button">Telugu</button>
+    <button type="button">Punjabi</button>
+    <button type="button">Urdu</button>
+    <button type="button">Kannada</button>
+    <button type="button">Malayalam</button>
+    <button type="button">Nepali</button>
+    <button type="button">Assamese</button>
+    <button type="button">Odia</button>
+    <button type="button">Sanskrit</button>
+    <button type="button">Kashmiri</button>
+    <button type="button">Sindhi</button>
+    <button type="button">Konkani</button>
+    <button type="button">Dogri</button>
+    <button type="button">Maithili</button>
+    <button type="button">Santali</button>
+    <button type="button">Bodo</button>
+    <button type="button">Manipuri</button>
+    <button type="button">Arabic</button>
+    <button type="button">Chinese</button>
+    <button type="button">Japanese</button>
+    <button type="button">Korean</button>
+    <button type="button">Thai</button>
+    <button type="button">Vietnamese</button>
+    <button type="button">Indonesian</button>
+    <button type="button">Malay</button>
+    <button type="button">Filipino</button>
+    <button type="button">Burmese</button>
+    <button type="button">Khmer</button>
+    <button type="button">Lao</button>
+    <button type="button">Sinhala</button>
+    <button type="button">Persian</button>
+    <button type="button">Hebrew</button>
+    <button type="button">Turkish</button>
+    <button type="button">Russian</button>
+    <button type="button">Ukrainian</button>
+    <button type="button">Polish</button>
+    <button type="button">Czech</button>
+    <button type="button">Slovak</button>
+    <button type="button">Hungarian</button>
+    <button type="button">Romanian</button>
+    <button type="button">Bulgarian</button>
+    <button type="button">Greek</button>
+    <button type="button">Albanian</button>
+    <button type="button">Serbian</button>
+    <button type="button">Croatian</button>
+    <button type="button">Bosnian</button>
+    <button type="button">Slovenian</button>
+    <button type="button">Macedonian</button>
+    <button type="button">German</button>
+    <button type="button">French</button>
+    <button type="button">Spanish</button>
+    <button type="button">Portuguese</button>
+    <button type="button">Italian</button>
+    <button type="button">Dutch</button>
+    <button type="button">Swedish</button>
+    <button type="button">Norwegian</button>
+    <button type="button">Danish</button>
+    <button type="button">Finnish</button>
+    <button type="button">Icelandic</button>
+    <button type="button">Irish</button>
+    <button type="button">Welsh</button>
+    <button type="button">Swahili</button>
+    <button type="button">Amharic</button>
+
+   </div>
+  </div>
+ </div>
+
+ <div class="menu-section">
+  <div class="menu-section-title">ACCOUNT ACCESS</div>
+  <a href="login.html" id="loginMenuLink">Login / Sign Up</a>
+  <a href="#" id="logoutMenuLink" class="logout-link"
+   style="display:none">Logout</a>
+ </div>
+
 </nav>
+
+<!-- PHOTO POPUP -->
 
 <div class="photo-overlay" id="photoOverlay">
  <div class="photo-box">
+
   <h3 id="photoTitle">Edit Photo</h3>
+
   <button type="button" class="photo-option" id="cameraOption">
-   <svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></svg>Take Photo
+   <svg viewBox="0 0 24 24">
+    <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+    <circle cx="12" cy="13" r="4"/>
+   </svg>
+   Take Photo
   </button>
+
   <button type="button" class="photo-option" id="galleryOption">
-   <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Choose from Gallery
+   <svg viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="2"/>
+    <circle cx="8.5" cy="8.5" r="1.5"/>
+    <path d="m21 15-5-5L5 21"/>
+   </svg>
+   Choose from Gallery
   </button>
-  <button type="button" class="cancel-photo" id="cancelPhoto">Cancel</button>
+
+  <button type="button" class="cancel-photo" id="cancelPhoto">
+   Cancel
+  </button>
+
  </div>
 </div>
 
-<input type="file" id="cameraFile" class="hidden-file" accept="image/*" capture="environment">
-<input type="file" id="galleryFile" class="hidden-file" accept="image/jpeg,image/png,image/webp">
+<input type="file" id="cameraFile" class="hidden-file"
+ accept="image/*" capture="environment">
+
+<input type="file" id="galleryFile" class="hidden-file"
+ accept="image/jpeg,image/png,image/webp">
+
+<!-- PROFILE CONTENT -->
 
 <div class="container">
+
  <section class="card">
+
   <div class="cover-wrap">
    <img id="coverPreview" class="cover" alt="Cover Photo">
-   <button type="button" class="edit-photo cover-edit" id="editCoverBtn" aria-label="Edit cover photo">
-    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg>
+
+   <button type="button" class="edit-photo cover-edit"
+    id="editCoverBtn" aria-label="Edit cover photo">
+
+    <svg viewBox="0 0 24 24">
+     <path d="M12 20h9"/>
+     <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
+    </svg>
+
    </button>
   </div>
+
   <div class="avatar-wrap">
    <img id="avatarPreview" class="avatar" alt="Profile Picture">
-   <button type="button" class="edit-photo" id="editAvatarBtn" aria-label="Edit profile picture">
-    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg>
+
+   <button type="button" class="edit-photo"
+    id="editAvatarBtn" aria-label="Edit profile picture">
+
+    <svg viewBox="0 0 24 24">
+     <path d="M12 20h9"/>
+     <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
+    </svg>
+
    </button>
   </div>
+
   <h2 id="profileName">Loading...</h2>
-  <p><span class="account-type" id="accountType">Loading...</span></p>
-  <p class="status" id="status">Connecting to your account...</p>
+
+  <p>
+   <span class="account-type" id="accountType">Loading...</span>
+  </p>
+
+  <p class="status" id="status">
+   Connecting to your account...
+  </p>
+
  </section>
 
  <section class="card">
+
   <h2>Edit Profile</h2>
+
   <label for="fullName">Username / Full Name</label>
-  <input id="fullName" type="text" maxlength="100" placeholder="Enter your full name">
+  <input id="fullName" type="text" maxlength="100"
+   placeholder="Enter your full name">
+
   <label for="mobile">Mobile Number</label>
-  <input id="mobile" type="tel" maxlength="20" placeholder="Enter mobile number">
+  <input id="mobile" type="tel" maxlength="20"
+   placeholder="Enter mobile number">
 
-  <label for="newPassword">New Password (optional)</label>
-  <div class="password-wrap">
-   <input id="newPassword" type="password" autocomplete="new-password" placeholder="Enter new password">
-   <button type="button" class="eye-button" data-toggle="newPassword" aria-label="Show password">
-    <svg viewBox="0 0 24 24" class="eye-icon"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-   </button>
-  </div>
+  <button type="button" id="saveBtn" class="save-button">
+   Save Profile
+  </button>
 
-  <label for="confirmPassword">Confirm New Password</label>
-  <div class="password-wrap">
-   <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm new password">
-   <button type="button" class="eye-button" data-toggle="confirmPassword" aria-label="Show password">
-    <svg viewBox="0 0 24 24" class="eye-icon"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-   </button>
-  </div>
-  <button type="button" id="saveBtn" class="save-button">Save Profile</button>
  </section>
+
 </div>
 
+<!-- EXACT HOMEPAGE BOTTOM NAVIGATION -->
+
 <nav class="bottom-nav">
- <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><small>Home</small></a>
- <a href="products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><small>Products</small></a>
- <a href="seller.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><small>Seller</small></a>
- <a href="cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><small>Cart</small></a>
- <a href="settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4-1 2-3.5-2-1.5Z"/></svg><small>Settings</small></a>
+
+ <a href="index.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="m3 10 9-7 9 7"/>
+   <path d="M5 9v12h14V9"/>
+   <path d="M9 21v-7h6v7"/>
+  </svg>
+  <small>Home</small>
+ </a>
+
+ <a href="products.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <rect x="3" y="3" width="8" height="8" rx="1"/>
+   <rect x="13" y="3" width="8" height="8" rx="1"/>
+   <rect x="3" y="13" width="8" height="8" rx="1"/>
+   <rect x="13" y="13" width="8" height="8" rx="1"/>
+  </svg>
+  <small>Products</small>
+ </a>
+
+ <a href="seller.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <circle cx="12" cy="8" r="4"/>
+   <path d="M4 21a8 8 0 0 1 16 0"/>
+  </svg>
+  <small>Seller</small>
+ </a>
+
+ <a href="cart.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M3 3h2l2.5 12h11L21 7H6"/>
+   <circle cx="9" cy="20" r="1"/>
+   <circle cx="18" cy="20" r="1"/>
+  </svg>
+  <small>Cart</small>
+ </a>
+
+ <a href="settings.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+   <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4-1 2-3.5-2-1.5Z"/>
+  </svg>
+  <small>Settings</small>
+ </a>
+
 </nav>
 
 <script type="module">
-import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-const SUPABASE_URL="https://idbhxadgsqcjhiiuduli.supabase.co";
-const SUPABASE_KEY="sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
-const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null,currentProfile=null,selectedPhotoType="avatar";
+
+import {createClient} from
+ "https://esm.sh/@supabase/supabase-js@2";
+
+const SUPABASE_URL =
+ "https://idbhxadgsqcjhiiuduli.supabase.co";
+
+const SUPABASE_KEY =
+ "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+
+const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser=null;
+let currentProfile=null;
+let selectedPhotoType="avatar";
+
 const $=id=>document.getElementById(id);
-function message(text){$("status").textContent=text}
 
-/* Seven-item slide menu */
-function openMenu(){$("menuPanel").classList.add("open");$("menuOverlay").classList.add("open");$("menuButton").setAttribute("aria-expanded","true")}
-function closeMenu(){$("menuPanel").classList.remove("open");$("menuOverlay").classList.remove("open");$("menuButton").setAttribute("aria-expanded","false")}
-$("menuButton").addEventListener("click",()=> $("menuPanel").classList.contains("open")?closeMenu():openMenu());
-$("menuOverlay").addEventListener("click",closeMenu);
-$("menuPanel").querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
-document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeMenu();closePhotoChooser()}});
-
-/* Password eye rule requested: slashed eye = visible; plain eye = hidden */
-function eyeSvg(visible){
- return visible
- ? '<svg viewBox="0 0 24 24" class="eye-icon"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg>'
- : '<svg viewBox="0 0 24 24" class="eye-icon"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+function message(text){
+ $("status").textContent=text;
 }
-document.querySelectorAll(".eye-button").forEach(button=>{
+
+/* SLIDE MENU */
+
+function openMenu(){
+ $("menuPanel").classList.add("show");
+ $("menuOverlay").classList.add("show");
+ $("menuButton").setAttribute("aria-expanded","true");
+ document.body.style.overflow="hidden";
+}
+
+function closeMenu(){
+ $("menuPanel").classList.remove("show");
+ $("menuOverlay").classList.remove("show");
+ $("menuButton").setAttribute("aria-expanded","false");
+ document.body.style.overflow="";
+}
+
+$("menuButton").addEventListener("click",()=>{
+ if($("menuPanel").classList.contains("show")){
+  closeMenu();
+ }else{
+  openMenu();
+ }
+});
+
+$("menuClose").addEventListener("click",closeMenu);
+$("menuOverlay").addEventListener("click",closeMenu);
+
+$("menuPanel").querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",closeMenu);
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeMenu();
+  closePhotoChooser();
+  $("languageOptions").classList.remove("show");
+  $("languageArrow").textContent="▼";
+ }
+});
+
+/* LANGUAGE DROPDOWN */
+
+const savedLanguage=localStorage.getItem("marketplaceLanguage") || "English";
+
+$("selectedLanguage").textContent="🌐 "+savedLanguage;
+
+$("languageSelect").addEventListener("click",()=>{
+ const options=$("languageOptions");
+ const isOpen=options.classList.toggle("show");
+ $("languageArrow").textContent=isOpen ? "▲" : "▼";
+});
+
+$("languageOptions").querySelectorAll("button").forEach(button=>{
  button.addEventListener("click",()=>{
-  const input=$(button.dataset.toggle);
-  const visible=input.type==="password";
-  input.type=visible?"text":"password";
-  button.innerHTML=eyeSvg(visible);
-  button.setAttribute("aria-label",visible?"Hide password":"Show password");
+  const language=button.textContent.trim();
+
+  localStorage.setItem("marketplaceLanguage",language);
+
+  $("selectedLanguage").textContent="🌐 "+language;
+
+  $("languageOptions").classList.remove("show");
+  $("languageArrow").textContent="▼";
  });
 });
 
-/* Photo popup */
+/* LOGIN / LOGOUT / ADMIN MENU */
+
+async function checkLogin(){
+
+ const {data,error}=await supabase.auth.getSession();
+
+ if(error){
+  console.error("Session error:",error);
+  return;
+ }
+
+ const user=data.session?.user;
+
+ $("adminMenuLink").classList.remove("visible");
+
+ if(user){
+
+  $("loginMenuLink").style.display="none";
+  $("logoutMenuLink").style.display="flex";
+
+  try{
+
+   const {data:admin,error:adminError}=await supabase
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+   if(!adminError && admin){
+    $("adminMenuLink").classList.add("visible");
+   }
+
+  }catch(error){
+   console.error("Admin check error:",error);
+  }
+
+ }else{
+
+  $("loginMenuLink").style.display="flex";
+  $("logoutMenuLink").style.display="none";
+
+ }
+
+}
+
+async function menuLogout(){
+
+ if(!confirm("Are you sure you want to logout?")) return;
+
+ const {error}=await supabase.auth.signOut();
+
+ if(error){
+  message("Logout failed: "+error.message);
+  return;
+ }
+
+ location.href="login.html";
+}
+
+$("logoutMenuLink").addEventListener("click",async event=>{
+ event.preventDefault();
+ closeMenu();
+ await menuLogout();
+});
+
+supabase.auth.onAuthStateChange((event,session)=>{
+ $("loginMenuLink").style.display=session?.user ? "none" : "flex";
+ $("logoutMenuLink").style.display=session?.user ? "flex" : "none";
+
+ if(event==="SIGNED_IN"){
+  checkLogin();
+ }
+
+ if(event==="SIGNED_OUT"){
+  $("adminMenuLink").classList.remove("visible");
+ }
+});
+
+/* PHOTO POPUP */
+
 function openPhotoChooser(type){
+
  selectedPhotoType=type;
- $("photoTitle").textContent=type==="avatar"?"Edit Profile Picture":"Edit Cover Photo";
+
+ $("photoTitle").textContent=
+  type==="avatar" ? "Edit Profile Picture" : "Edit Cover Photo";
+
  $("photoOverlay").classList.add("open");
 }
-function closePhotoChooser(){$("photoOverlay").classList.remove("open")}
-$("editAvatarBtn").addEventListener("click",()=>openPhotoChooser("avatar"));
-$("editCoverBtn").addEventListener("click",()=>openPhotoChooser("cover"));
+
+function closePhotoChooser(){
+ $("photoOverlay").classList.remove("open");
+}
+
+$("editAvatarBtn").addEventListener("click",()=>{
+ openPhotoChooser("avatar");
+});
+
+$("editCoverBtn").addEventListener("click",()=>{
+ openPhotoChooser("cover");
+});
+
 $("cancelPhoto").addEventListener("click",closePhotoChooser);
-$("photoOverlay").addEventListener("click",event=>{if(event.target===$("photoOverlay"))closePhotoChooser()});
+
+$("photoOverlay").addEventListener("click",event=>{
+ if(event.target===$("photoOverlay")){
+  closePhotoChooser();
+ }
+});
+
+/* CAMERA PICKER */
+
 function openNativeFilePicker(input){
+
  closePhotoChooser();
- try{if(typeof input.showPicker==="function")input.showPicker();else input.click()}
- catch(error){input.click()}
-}
-$("cameraOption").addEventListener("click",()=>openNativeFilePicker($("cameraFile")));
-$("galleryOption").addEventListener("click",()=>openNativeFilePicker($("galleryFile")));
 
-/* Load private image */
+ try{
+  if(typeof input.showPicker==="function"){
+   input.showPicker();
+  }else{
+   input.click();
+  }
+ }catch(error){
+  input.click();
+ }
+}
+
+$("cameraOption").addEventListener("click",()=>{
+ openNativeFilePicker($("cameraFile"));
+});
+
+$("galleryOption").addEventListener("click",()=>{
+ openNativeFilePicker($("galleryFile"));
+});
+
+/* LOAD PRIVATE IMAGE */
+
 async function loadImage(path,element,type){
- if(!path){element.removeAttribute("src");return}
- const {data,error}=await supabase.storage.from("profile-pictures").createSignedUrl(path,3600);
- if(error){console.error("Image loading error:",error);element.removeAttribute("src");return}
+
+ if(!path){
+  element.removeAttribute("src");
+  return;
+ }
+
+ const {data,error}=await supabase.storage
+  .from("profile-pictures")
+  .createSignedUrl(path,3600);
+
+ if(error){
+  console.error("Image loading error:",error);
+  element.removeAttribute("src");
+  return;
+ }
+
  element.src=data.signedUrl;
- element.onerror=()=>{console.error("Could not display image:",type);element.removeAttribute("src")};
+
+ element.onerror=()=>{
+  console.error("Could not display image:",type);
+  element.removeAttribute("src");
+ };
 }
 
-/* Load profile */
+/* LOAD PROFILE */
+
 async function loadProfile(){
+
  message("Loading profile...");
+
  const {data,error}=await supabase.auth.getUser();
- if(error||!data.user){message("Please login first.");setTimeout(()=>location.href="login.html",1200);return}
+
+ if(error || !data.user){
+  message("Please login first.");
+  setTimeout(()=>{
+   location.href="login.html";
+  },1200);
+  return;
+ }
+
  currentUser=data.user;
- const {data:profile,error:profileError}=await supabase.from("profiles")
+
+ const {data:profile,error:profileError}=await supabase
+  .from("profiles")
   .select("id,full_name,account_type,profile_picture,cover_photo,mobile_number")
-  .eq("id",currentUser.id).maybeSingle();
- if(profileError){message("Profile loading failed: "+profileError.message);return}
+  .eq("id",currentUser.id)
+  .maybeSingle();
+
+ if(profileError){
+  message("Profile loading failed: "+profileError.message);
+  return;
+ }
+
  currentProfile=profile;
+
  if(!currentProfile){
-  const {data:newProfile,error:insertError}=await supabase.from("profiles").upsert({
-   id:currentUser.id,
-   full_name:currentUser.user_metadata?.full_name||"",
-   account_type:currentUser.user_metadata?.account_type||"customer"
-  }).select("id,full_name,account_type,profile_picture,cover_photo,mobile_number").single();
-  if(insertError){message("Profile creation failed: "+insertError.message);return}
+
+  const {data:newProfile,error:insertError}=await supabase
+   .from("profiles")
+   .upsert({
+    id:currentUser.id,
+    full_name:currentUser.user_metadata?.full_name || "",
+    account_type:currentUser.user_metadata?.account_type || "customer"
+   })
+   .select("id,full_name,account_type,profile_picture,cover_photo,mobile_number")
+   .single();
+
+  if(insertError){
+   message("Profile creation failed: "+insertError.message);
+   return;
+  }
+
   currentProfile=newProfile;
  }
- const name=currentProfile.full_name||"Marketplace User";
- $("fullName").value=currentProfile.full_name||"";
- $("mobile").value=currentProfile.mobile_number||"";
+
+ const name=currentProfile.full_name || "Marketplace User";
+
+ $("fullName").value=currentProfile.full_name || "";
+ $("mobile").value=currentProfile.mobile_number || "";
  $("profileName").textContent=name;
- $("accountType").textContent=currentProfile.account_type||"customer";
- await loadImage(currentProfile.profile_picture,$("avatarPreview"),"avatar");
- await loadImage(currentProfile.cover_photo,$("coverPreview"),"cover");
+ $("accountType").textContent=currentProfile.account_type || "customer";
+
+ await loadImage(
+  currentProfile.profile_picture,
+  $("avatarPreview"),
+  "avatar"
+ );
+
+ await loadImage(
+  currentProfile.cover_photo,
+  $("coverPreview"),
+  "cover"
+ );
+
  message("Your profile is ready.");
 }
 
-/* Save profile and optional password */
+/* SAVE PROFILE */
+
 async function saveProfile(){
- if(!currentUser||!currentProfile)return;
- const name=$("fullName").value.trim(),mobile=$("mobile").value.trim();
- const newPassword=$("newPassword").value,confirmPassword=$("confirmPassword").value;
- if(!name){message("Please enter your full name.");return}
- if(newPassword||confirmPassword){
-  if(newPassword.length<6){message("Password must be at least 6 characters.");return}
-  if(newPassword!==confirmPassword){message("New password and confirmation do not match.");return}
+
+ if(!currentUser || !currentProfile) return;
+
+ const name=$("fullName").value.trim();
+ const mobile=$("mobile").value.trim();
+
+ if(!name){
+  message("Please enter your full name.");
+  return;
  }
+
  $("saveBtn").disabled=true;
  message("Saving profile...");
+
  try{
-  const {data,error}=await supabase.from("profiles").update({full_name:name,mobile_number:mobile})
-   .eq("id",currentUser.id).select("id");
-  if(error){message("Save failed: "+error.message);return}
-  if(!data||!data.length){message("Profile was not updated. Check permissions.");return}
-  if(newPassword){
-   const {error:passwordError}=await supabase.auth.updateUser({password:newPassword});
-   if(passwordError){message("Profile saved, but password update failed: "+passwordError.message);return}
-   $("newPassword").value="";$("confirmPassword").value="";
+
+  const {data,error}=await supabase
+   .from("profiles")
+   .update({
+    full_name:name,
+    mobile_number:mobile
+   })
+   .eq("id",currentUser.id)
+   .select("id");
+
+  if(error){
+   message("Save failed: "+error.message);
+   return;
   }
-  currentProfile.full_name=name;currentProfile.mobile_number=mobile;
+
+  if(!data || !data.length){
+   message("Profile was not updated. Check permissions.");
+   return;
+  }
+
+  currentProfile.full_name=name;
+  currentProfile.mobile_number=mobile;
+
   $("profileName").textContent=name;
-  message(newPassword?"Profile and password updated successfully!":"Profile saved successfully!");
- }catch(error){message("Save failed: "+error.message)}
- finally{$("saveBtn").disabled=false}
+
+  message("Profile saved successfully!");
+
+ }catch(error){
+  message("Save failed: "+error.message);
+ }finally{
+  $("saveBtn").disabled=false;
+ }
 }
+
 $("saveBtn").addEventListener("click",saveProfile);
 
-/* Upload image */
+/* UPLOAD IMAGE */
+
 async function uploadImage(file,type){
- if(!currentUser||!file)return;
+
+ if(!currentUser || !file) return;
+
  const allowed=["image/jpeg","image/png","image/webp"];
- if(!allowed.includes(file.type)){message("Please select JPG, PNG or WEBP image.");return}
- if(file.size>5*1024*1024){message("Image must be 5 MB or less.");return}
+
+ if(!allowed.includes(file.type)){
+  message("Please select JPG, PNG or WEBP image.");
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  message("Image must be 5 MB or less.");
+  return;
+ }
+
  message("Uploading image...");
- const extension={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[file.type];
+
+ const extension={
+  "image/jpeg":"jpg",
+  "image/png":"png",
+  "image/webp":"webp"
+ }[file.type];
+
  const path=currentUser.id+"/"+type+"-"+crypto.randomUUID()+"."+extension;
- const {data:uploaded,error:uploadError}=await supabase.storage.from("profile-pictures")
-  .upload(path,file,{contentType:file.type,upsert:false});
- if(uploadError){message("Upload failed: "+uploadError.message);return}
- const column=type==="avatar"?"profile_picture":"cover_photo";
- const update={};update[column]=uploaded.path;
- const {data,error}=await supabase.from("profiles").update(update).eq("id",currentUser.id).select("id");
- if(error||!data||!data.length){message("Image uploaded, but profile update failed. Please check permissions.");return}
+
+ const {data:uploaded,error:uploadError}=await supabase.storage
+  .from("profile-pictures")
+  .upload(path,file,{
+   contentType:file.type,
+   upsert:false
+  });
+
+ if(uploadError){
+  message("Upload failed: "+uploadError.message);
+  return;
+ }
+
+ const column=type==="avatar" ? "profile_picture" : "cover_photo";
+
+ const update={};
+ update[column]=uploaded.path;
+
+ const {data,error}=await supabase
+  .from("profiles")
+  .update(update)
+  .eq("id",currentUser.id)
+  .select("id");
+
+ if(error || !data || !data.length){
+  message("Image uploaded, but profile update failed. Please check permissions.");
+  return;
+ }
+
  currentProfile[column]=uploaded.path;
- await loadImage(uploaded.path,type==="avatar"?$("avatarPreview"):$("coverPreview"),type);
+
+ await loadImage(
+  uploaded.path,
+  type==="avatar" ? $("avatarPreview") : $("coverPreview"),
+  type
+ );
+
  message("Image saved successfully!");
 }
+
+/* FILE INPUTS */
+
 async function handleSelectedFile(input){
- const file=input.files&&input.files[0];
- if(file)await uploadImage(file,selectedPhotoType);
+
+ const file=input.files && input.files[0];
+
+ if(file){
+  await uploadImage(file,selectedPhotoType);
+ }
+
  input.value="";
 }
-$("cameraFile").addEventListener("change",function(){handleSelectedFile(this)});
-$("galleryFile").addEventListener("change",function(){handleSelectedFile(this)});
+
+$("cameraFile").addEventListener("change",function(){
+ handleSelectedFile(this);
+});
+
+$("galleryFile").addEventListener("change",function(){
+ handleSelectedFile(this);
+});
+
+/* INITIALIZE */
+
+await checkLogin();
 await loadProfile();
+
 </script>
+
 </body>
 </html>
