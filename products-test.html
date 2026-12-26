@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a56">
 <title>All Products | ALL IN ONE MARKET</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22,32 +23,36 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
     background: var(--background);
-    color: var(--text);
-    padding-bottom: 80px;
+    color: #202b3c;
+    padding-bottom: 85px;
 }
 
-/* HEADER */
+/* HEADER - SAME AS HOMEPAGE */
 
 header {
-    height: 60px;
-    background: var(--primary);
+    background: #102a56;
     color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 16px;
+    padding: 10px 5%;
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
+.header-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+}
+
 .header-title {
-    font-size: 23px;
+    font-size: clamp(17px, 4.5vw, 32px);
     font-weight: 900;
     letter-spacing: 1px;
     white-space: nowrap;
@@ -56,7 +61,7 @@ header {
 
 .menu-btn {
     position: absolute;
-    right: 16px;
+    right: 0;
     top: 50%;
     transform: translateY(-50%);
     width: 38px;
@@ -82,7 +87,7 @@ header {
     transition: .2s;
 }
 
-/* SIDE MENU - RIGHT SIDE */
+/* SIDE MENU */
 
 .menu-overlay {
     position: fixed;
@@ -299,28 +304,7 @@ header {
     grid-column: 1 / -1;
 }
 
-/* FOOTER */
-
-footer {
-    background: var(--primary);
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-    margin-top: 35px;
-}
-
-footer h3 {
-    font-size: 19px;
-    margin-bottom: 8px;
-}
-
-footer p {
-    font-size: 13px;
-    color: #d5dfed;
-    margin: 5px 0;
-}
-
-/* BOTTOM NAVIGATION - SAME AS HOMEPAGE */
+/* BOTTOM NAVIGATION - EXACT HOMEPAGE STYLE */
 
 .bottom-nav {
     position: fixed;
@@ -383,19 +367,27 @@ footer p {
     }
 }
 
-/* SAME LABEL SIZE AS HOMEPAGE ON SMALL SCREENS */
-
 @media(max-width: 380px) {
+    .header-title {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .menu-btn {
+        width: 32px;
+        height: 36px;
+    }
+
+    .menu-btn span {
+        width: 22px;
+    }
+
     .bottom-nav a small {
         font-size: 10px;
     }
 }
 
 @media(max-width: 360px) {
-    .header-title {
-        font-size: 19px;
-    }
-
     .filter-row {
         flex-direction: column;
     }
@@ -412,20 +404,26 @@ footer p {
 <!-- HEADER -->
 
 <header>
+    <div class="header-top">
 
-    <div class="header-title">ALL IN ONE MARKET</div>
+        <div class="header-title">ALL IN ONE MARKET</div>
 
-    <button class="menu-btn" onclick="openMenu()" aria-label="Open Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+        <button class="menu-btn"
+                onclick="openMenu()"
+                aria-label="Open Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
+    </div>
 </header>
 
 <!-- MENU OVERLAY -->
 
-<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<div class="menu-overlay"
+     id="menuOverlay"
+     onclick="closeMenu()"></div>
 
 <!-- SIDE MENU -->
 
@@ -448,9 +446,9 @@ footer p {
     <a class="menu-link" href="products.html?category=Mobiles">Mobiles</a>
     <a class="menu-link" href="products.html?category=Electronics">Electronics</a>
     <a class="menu-link" href="products.html?category=Fashion">Fashion</a>
-    <a class="menu-link" href="products.html?category=Kids Products">Kids Products</a>
+    <a class="menu-link" href="products.html?category=Kids%20Products">Kids Products</a>
     <a class="menu-link" href="products.html?category=Footwear">Footwear</a>
-    <a class="menu-link" href="products.html?category=Home & Kitchen">Home & Kitchen</a>
+    <a class="menu-link" href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a>
     <a class="menu-link" href="products.html?category=Furniture">Furniture</a>
     <a class="menu-link" href="products.html?category=Grocery">Grocery</a>
     <a class="menu-link" href="products.html?category=Beauty">Beauty</a>
@@ -463,7 +461,7 @@ footer p {
     <a class="menu-link" href="products.html?category=Watches">Watches</a>
     <a class="menu-link" href="products.html?category=Jewellery">Jewellery</a>
     <a class="menu-link" href="products.html?category=Gifts">Gifts</a>
-    <a class="menu-link" href="products.html?category=Other Products">Other Products</a>
+    <a class="menu-link" href="products.html?category=Other">Other Products</a>
 
     <div class="menu-section">Seller Center</div>
     <a class="menu-link" href="seller.html">Seller Dashboard</a>
@@ -617,59 +615,50 @@ footer p {
 
 </main>
 
-<!-- FOOTER -->
-
-<footer>
-    <h3>ALL IN ONE MARKET</h3>
-    <p>Your One-Stop Online Marketplace</p>
-    <p>© 2026 All Rights Reserved</p>
-</footer>
-
-<!-- BOTTOM NAVIGATION - SAME AS HOMEPAGE -->
+<!-- BOTTOM NAVIGATION - EXACT HOMEPAGE ICONS -->
 
 <nav class="bottom-nav">
 
     <a href="index.html">
-        <svg viewBox="0 0 24 24">
-            <path d="M3 10.5L12 3l9 7.5"></path>
-            <path d="M5 9.5V21h14V9.5"></path>
-            <path d="M9 21v-7h6v7"></path>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7"/>
+            <path d="M5 9v12h14V9"/>
+            <path d="M9 21v-7h6v7"/>
         </svg>
         <small>Home</small>
     </a>
 
     <a href="products.html" class="active">
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1"/>
+            <rect x="13" y="3" width="8" height="8" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/>
+            <rect x="13" y="13" width="8" height="8" rx="1"/>
         </svg>
         <small>Products</small>
     </a>
 
     <a href="seller.html">
-        <svg viewBox="0 0 24 24">
-            <path d="M3 10h18l-2-7H5z"></path>
-            <path d="M5 10v11h14V10"></path>
-            <path d="M9 21v-7h6v7"></path>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
         </svg>
         <small>Seller</small>
     </a>
 
     <a href="cart.html">
-        <svg viewBox="0 0 24 24">
-            <path d="M3 3h2l2.5 12h11L21 7H6"></path>
-            <circle cx="9" cy="20" r="1"></circle>
-            <circle cx="18" cy="20" r="1"></circle>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h2l2.5 12h11L21 7H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
         </svg>
         <small>Cart</small>
     </a>
 
     <a href="settings.html">
-        <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.6v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6.3v-2.6h.2A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2H15v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2v2.6h-.2a1.7 1.7 0 0 0-1.5 1z"></path>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
         </svg>
         <small>Settings</small>
     </a>
