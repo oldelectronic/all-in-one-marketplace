@@ -39,74 +39,84 @@ header {
     color: white;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     padding: 0 16px;
-    gap: 15px;
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
+.header-title {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-align: center;
+}
+
 .menu-btn {
-    width: 28px;
-    height: 30px;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 42px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     gap: 6px;
     background: transparent;
-    border: none;
-    outline: none;
-    box-shadow: none;
+    border: 0;
+    border-radius: 0;
     cursor: pointer;
     padding: 0;
-    order: 2;
-    flex-shrink: 0;
 }
 
 .menu-btn span {
+    display: block;
     width: 25px;
     height: 2.5px;
     background: white;
-    border-radius: 3px;
+    border-radius: 5px;
+    transition: .2s;
 }
 
-.header-title {
-    font-size: 20px;
-    font-weight: bold;
-    order: 1;
-}
-
-/* SIDE MENU */
+/* SIDE MENU - RIGHT SIDE */
 
 .menu-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.5);
+    background: rgba(9,22,42,.55);
     z-index: 1998;
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
 }
 
 .menu-overlay.show {
-    display: block;
+    opacity: 1;
+    visibility: visible;
 }
 
 .side-menu {
     position: fixed;
     top: 0;
-    left: -320px;
-    width: 300px;
-    max-width: 85%;
-    height: 100%;
+    right: 0;
+    left: auto;
+    width: min(340px, 88vw);
+    height: 100dvh;
     overflow-y: auto;
     background: white;
     z-index: 1999;
-    transition: left .25s ease;
+    transform: translateX(105%);
+    transition: transform .28s ease;
+    box-shadow: -8px 0 30px #00000025;
     padding-bottom: 25px;
 }
 
 .side-menu.open {
-    left: 0;
+    transform: translateX(0);
 }
 
 .menu-heading {
@@ -310,7 +320,7 @@ footer p {
     margin: 5px 0;
 }
 
-/* BOTTOM NAVIGATION */
+/* BOTTOM NAVIGATION - HOMEPAGE STYLE */
 
 .bottom-nav {
     position: fixed;
@@ -319,39 +329,45 @@ footer p {
     width: 100%;
     height: 68px;
     background: white;
-    border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-around;
     align-items: center;
+    border-top: 1px solid #dce2eb;
+    box-shadow: 0 -2px 10px #00000012;
     z-index: 1500;
     padding-bottom: env(safe-area-inset-bottom);
 }
 
-.nav-item {
+.bottom-nav a {
     flex: 1;
     height: 100%;
-    text-align: center;
-    text-decoration: none;
-    color: #68768a;
-    font-size: 11px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 4px;
+    text-decoration: none;
+    color: #64748b;
 }
 
-.nav-item svg {
+.bottom-nav a svg {
     width: 23px;
     height: 23px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
 }
 
-.nav-item.active {
-    color: var(--active);
-    font-weight: bold;
+.bottom-nav a small {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bottom-nav a.active {
+    color: #193b68;
 }
 
 /* MOBILE */
@@ -368,6 +384,10 @@ footer p {
 }
 
 @media(max-width: 360px) {
+    .header-title {
+        font-size: 19px;
+    }
+
     .filter-row {
         flex-direction: column;
     }
@@ -601,49 +621,49 @@ footer p {
 
 <nav class="bottom-nav">
 
-    <a href="index.html" class="nav-item">
+    <a href="index.html">
         <svg viewBox="0 0 24 24">
             <path d="M3 10.5L12 3l9 7.5"></path>
             <path d="M5 9.5V21h14V9.5"></path>
             <path d="M9 21v-7h6v7"></path>
         </svg>
-        <span>Home</span>
+        <small>Home</small>
     </a>
 
-    <a href="products.html" class="nav-item active">
+    <a href="products.html" class="active">
         <svg viewBox="0 0 24 24">
             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1"></rect>
             <rect x="3" y="14" width="7" height="7" rx="1"></rect>
             <rect x="14" y="14" width="7" height="7" rx="1"></rect>
         </svg>
-        <span>Products</span>
+        <small>Products</small>
     </a>
 
-    <a href="seller.html" class="nav-item">
+    <a href="seller.html">
         <svg viewBox="0 0 24 24">
             <path d="M3 10h18l-2-7H5z"></path>
             <path d="M5 10v11h14V10"></path>
             <path d="M9 21v-7h6v7"></path>
         </svg>
-        <span>Seller</span>
+        <small>Seller</small>
     </a>
 
-    <a href="cart.html" class="nav-item">
+    <a href="cart.html">
         <svg viewBox="0 0 24 24">
             <path d="M3 3h2l2.5 12h11L21 7H6"></path>
             <circle cx="9" cy="20" r="1"></circle>
             <circle cx="18" cy="20" r="1"></circle>
         </svg>
-        <span>Cart</span>
+        <small>Cart</small>
     </a>
 
-    <a href="settings.html" class="nav-item">
+    <a href="settings.html">
         <svg viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.6v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6.3v-2.6h.2A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2H15v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2v2.6h-.2a1.7 1.7 0 0 0-1.5 1z"></path>
         </svg>
-        <span>Settings</span>
+        <small>Settings</small>
     </a>
 
 </nav>
@@ -672,6 +692,14 @@ function closeMenu() {
     document.getElementById("sideMenu").classList.remove("open");
     document.getElementById("menuOverlay").classList.remove("show");
 }
+
+/* CLOSE MENU WITH ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
 
 /* LANGUAGE SAVE */
 
