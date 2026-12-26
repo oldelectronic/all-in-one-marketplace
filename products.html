@@ -25,11 +25,53 @@ header{background:#102a56;color:white;padding:15px 5%;position:sticky;top:0;z-in
 .close-menu{background:transparent;border:none;color:white;font-size:30px;line-height:1;cursor:pointer;padding:0 5px}
 .menu-section-title{padding:15px 20px 8px;color:#1769aa;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;background:#f5f7fb}
 .dropdown-menu a{display:block;padding:13px 20px;color:#102a56;text-decoration:none;font-size:14px;font-weight:bold;border-bottom:1px solid #eee}
+
+/* LANGUAGE DROPDOWN */
 .language-dropdown{position:relative;padding:12px 20px}
-.language-toggle{width:100%;padding:12px 14px;background:white;border:1px solid #d5dce8;border-radius:7px;color:#102a56;font-size:15px;font-weight:bold;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
-.language-options{display:none;flex-wrap:wrap;gap:8px;padding-top:12px}
+.language-toggle{
+ width:100%;
+ padding:12px 14px;
+ background:white;
+ border:1px solid #d5dce8;
+ border-radius:7px;
+ color:#102a56;
+ font-size:15px;
+ font-weight:bold;
+ text-align:left;
+ cursor:pointer;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.language-options{
+ display:none;
+ flex-direction:column;
+ gap:0;
+ padding:5px 12px;
+ margin-top:8px;
+ background:#ffffff;
+ border:1px solid #d5dce8;
+ border-radius:7px;
+ max-height:300px;
+ overflow-y:auto;
+}
 .language-options.show{display:flex}
-.language-options button{padding:9px 11px;border:1px solid #d5dce8;background:white;color:#102a56;border-radius:5px;font-size:12px;cursor:pointer}
+.language-options button{
+ display:block;
+ width:100%;
+ padding:12px 10px;
+ border:none;
+ border-bottom:1px solid #eeeeee;
+ background:white;
+ color:#102a56;
+ border-radius:0;
+ font-size:14px;
+ text-align:left;
+ cursor:pointer;
+}
+.language-options button:last-child{border-bottom:none}
+.language-options button:active{background:#eaf2fc}
+
 .menu-note{padding:5px 20px 12px;color:#667085;font-size:12px;line-height:1.5}
 .search-area{background:white;padding:16px 5%;border-bottom:1px solid #e5eaf2}
 .search-area input{width:100%;padding:14px;border:1px solid #d5dce8;border-radius:6px;font-size:15px;outline:none}
@@ -56,8 +98,19 @@ footer{background:#102a56;color:white;text-align:center;padding:25px;line-height
 .bottom-nav a{flex:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#667085;text-decoration:none;font-size:11px;font-weight:600}
 .bottom-nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bottom-nav a.active{color:#1769aa}
-@media(max-width:700px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{padding:11px}.product-image{height:125px}.filters{flex-direction:column}.filters select{width:100%}.page-heading h1{font-size:22px}}
-@media(max-width:360px){.logo{font-size:17px}.bottom-nav a{font-size:10px}.bottom-nav a svg{width:20px;height:20px}}
+@media(max-width:700px){
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .product{padding:11px}
+ .product-image{height:125px}
+ .filters{flex-direction:column}
+ .filters select{width:100%}
+ .page-heading h1{font-size:22px}
+}
+@media(max-width:360px){
+ .logo{font-size:17px}
+ .bottom-nav a{font-size:10px}
+ .bottom-nav a svg{width:20px;height:20px}
+}
 </style>
 </head>
 
@@ -129,8 +182,10 @@ footer{background:#102a56;color:white;text-align:center;padding:25px;line-height
 
  <div class="menu-section-title">Language</div>
  <div class="language-dropdown">
+
   <button type="button" class="language-toggle" id="languageToggle" aria-expanded="false">
-   <span>🌐 Language</span><span id="languageArrow">▼</span>
+   <span id="selectedLanguage">🌐 English</span>
+   <span id="languageArrow">▼</span>
   </button>
 
   <div class="language-options" id="languageOptions">
@@ -315,6 +370,7 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();
 const languageToggle=document.getElementById("languageToggle");
 const languageOptions=document.getElementById("languageOptions");
 const languageArrow=document.getElementById("languageArrow");
+const selectedLanguage=document.getElementById("selectedLanguage");
 
 languageToggle.addEventListener("click",()=>{
  const isOpen=languageOptions.classList.toggle("show");
@@ -325,19 +381,18 @@ languageToggle.addEventListener("click",()=>{
 document.querySelectorAll("[data-language]").forEach(button=>{
  button.addEventListener("click",()=>{
   const language=button.dataset.language;
+
   localStorage.setItem("marketplaceLanguage",language);
-  languageToggle.querySelector("span").textContent="🌐 "+language;
+  selectedLanguage.textContent="🌐 "+language;
+
   languageOptions.classList.remove("show");
   languageToggle.setAttribute("aria-expanded","false");
   languageArrow.textContent="▼";
-  alert(language+" selected. Full translation is not enabled yet.");
  });
 });
 
-const savedLanguage=localStorage.getItem("marketplaceLanguage");
-if(savedLanguage){
- languageToggle.querySelector("span").textContent="🌐 "+savedLanguage;
-}
+const savedLanguage=localStorage.getItem("marketplaceLanguage")||"English";
+selectedLanguage.textContent="🌐 "+savedLanguage;
 
 /* LOGIN / LOGOUT AND ADMIN MENU */
 async function updateAccountMenu(){
@@ -350,6 +405,7 @@ async function updateAccountMenu(){
  if(session){
   loginLink.style.display="none";
   logoutLink.style.display="block";
+
   const {data:adminData,error:adminError}=await supabase
    .from("admin_users").select("user_id")
    .eq("user_id",session.user.id).maybeSingle();
@@ -375,6 +431,7 @@ document.getElementById("logoutLink").addEventListener("click",async event=>{
  if(error){alert("Logout failed. Please try again.");return;}
  window.location.href="index.html";
 });
+
 supabase.auth.onAuthStateChange(()=>updateAccountMenu());
 updateAccountMenu();
 
@@ -424,6 +481,7 @@ async function loadProducts(){
   statusMessage.textContent="Unable to load products. Please refresh and try again.";
   return;
  }
+
  allProducts=data||[];
  statusMessage.style.display="none";
  filterProducts();
@@ -432,12 +490,18 @@ async function loadProducts(){
 function displayProducts(products){
  productList.innerHTML="";
  resultCount.textContent="Showing "+products.length+" products";
- if(products.length===0){noProducts.style.display="block";return;}
+
+ if(products.length===0){
+  noProducts.style.display="block";
+  return;
+ }
+
  noProducts.style.display="none";
 
  products.forEach(product=>{
   const card=document.createElement("div");
   card.className="product";
+
   const imageBox=document.createElement("div");
   imageBox.className="product-image";
 
@@ -448,7 +512,9 @@ function displayProducts(products){
    img.loading="lazy";
    img.onerror=()=>{imageBox.innerHTML="📦";};
    imageBox.appendChild(img);
-  }else{imageBox.textContent="📦";}
+  }else{
+   imageBox.textContent="📦";
+  }
 
   const title=document.createElement("h3");
   title.textContent=product.name||"Unnamed Product";
@@ -467,6 +533,7 @@ function displayProducts(products){
 
   const link=document.createElement("a");
   link.textContent="View Product";
+
   const detailsURL=new URL("product-details.html",window.location.href);
   detailsURL.searchParams.set("id",String(product.id));
   detailsURL.searchParams.set("v","20261226");
@@ -486,8 +553,10 @@ function filterProducts(){
   const name=String(product.name||"").toLowerCase();
   const description=String(product.description||"").toLowerCase();
   const productCategory=normalizeCategory(product.category);
+
   const matchesSearch=name.includes(search)||description.includes(search);
   const matchesCategory=category==="all"||productCategory===category;
+
   let matchesCondition=true;
 
   if(condition==="new")matchesCondition=isNewCondition(product.condition);
@@ -495,6 +564,7 @@ function filterProducts(){
 
   return matchesSearch&&matchesCategory&&matchesCondition;
  });
+
  displayProducts(filtered);
 }
 
@@ -504,6 +574,7 @@ conditionFilter.addEventListener("change",filterProducts);
 
 const params=new URLSearchParams(window.location.search);
 searchInput.value=params.get("search")||"";
+
 const urlCategory=normalizeCategory(params.get("category")||"");
 
 if(Array.from(categoryFilter.options).some(option=>option.value===urlCategory)){
