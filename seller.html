@@ -4,20 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seller Dashboard | All In One Market</title>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#202b3c;padding-bottom:90px}
-header{background:#193b68;color:white;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c;padding-bottom:90px}
+header{background:#102a56;color:white;padding:15px 18px;display:flex;align-items:center;gap:15px}
 header h1{margin:0 0 5px;font-size:22px}
 header p{margin:0;color:#dce7f5;font-size:13px}
-.header-title{flex:1}
-.menu-button{order:2;margin-left:auto;background:transparent;color:white;font-size:27px;padding:5px 10px;border:1px solid #ffffff55;border-radius:6px}
-.menu-panel{display:none;position:absolute;top:70px;right:10px;width:230px;background:white;z-index:2000;box-shadow:0 5px 20px #0003;border-radius:10px;padding:10px}
-.menu-panel.open{display:block}
-.menu-panel a{display:block;padding:13px;color:#193b68;text-decoration:none;border-bottom:1px solid #eee;font-weight:bold}
-.menu-overlay{display:none;position:fixed;inset:0;background:#0005;z-index:1500}
+.header-title{flex:1;text-align:center}
+.menu-button{margin-left:auto;background:transparent;color:white;font-size:27px;padding:5px 10px;border:1px solid #ffffff55;border-radius:6px;cursor:pointer}
+.menu-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:1500}
 .menu-overlay.open{display:block}
+.menu-panel{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(82vw,320px);background:#102a56;z-index:1600;padding:18px;transform:translateX(105%);transition:transform .25s ease;overflow-y:auto;box-shadow:-5px 0 20px #0003}
+.menu-panel.open{transform:translateX(0)}
+.menu-header{display:flex;align-items:center;justify-content:space-between;color:white;font-size:19px;font-weight:bold;padding-bottom:15px;border-bottom:1px solid #ffffff33;margin-bottom:10px}
+.menu-close{background:transparent;color:white;font-size:28px;padding:2px 9px}
+.menu-panel a{display:block;padding:14px 10px;color:white;text-decoration:none;border-bottom:1px solid #ffffff22;font-weight:bold}
+.menu-panel a:hover{background:#193b68}
 .container{max-width:700px;margin:25px auto;padding:20px}
 .card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 12px #00000010;margin-bottom:20px}
 h2{margin-top:0}
@@ -30,7 +32,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #productForm{display:none}
 .add-button{width:100%;background:#198754;margin-bottom:15px}
 .photo-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.photo-buttons button{flex:1;min-width:140px;background:#216da5}
+.photo-buttons button{flex:1;min-width:140px;background:#1769aa}
 .preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .photo-box{width:100px;position:relative}
 .photo-box img{width:100px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #ddd}
@@ -53,19 +55,17 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .status-rejected{background:#fde5e5;color:#a32121}
 .status-sold{background:#e6e9ef;color:#344054}
 .product-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.edit-product{background:#216da5;padding:9px 15px;font-size:13px}
+.edit-product{background:#1769aa;padding:9px 15px;font-size:13px}
 .delete-product{background:#c62828;padding:9px 15px;font-size:13px}
-.refresh{background:#216da5;width:100%;margin-top:10px}
+.refresh{background:#1769aa;width:100%;margin-top:10px}
 .empty{text-align:center;padding:25px 10px;color:#667085}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .stat{flex:1;min-width:75px;background:#f4f6fa;border-radius:8px;padding:12px;text-align:center}
-.stat strong{display:block;font-size:22px;color:#193b68}
+.stat strong{display:block;font-size:22px;color:#102a56}
 .stat span{font-size:12px;color:#667085}
-
-/* ORDER MANAGEMENT */
-.order-item{border:1px solid #e1e5eb;border-radius:10px;padding:15px;margin-top:14px}
-.order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.order-top h3{margin:0;font-size:16px}
+.order-item,.return-item{border:1px solid #e1e5eb;border-radius:10px;padding:15px;margin-top:14px}
+.order-top,.return-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.order-top h3,.return-top h3{margin:0;font-size:16px}
 .order-product{display:flex;gap:12px;margin:14px 0;align-items:center}
 .order-product img{width:75px;height:75px;object-fit:cover;border-radius:8px;background:#eee}
 .order-details{font-size:14px;line-height:1.7;color:#475467;overflow-wrap:anywhere}
@@ -75,29 +75,17 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .accept-btn{background:#198754}
 .reject-btn{background:#c62828}
 .cancel-order-btn{background:#c62828;width:100%;margin-top:12px}
-.update-btn{background:#216da5;width:100%;margin-top:14px}
+.update-btn{background:#1769aa;width:100%;margin-top:14px}
 .order-fields{border-top:1px solid #eee;margin-top:15px;padding-top:10px}
 .order-fields label{margin-top:12px}
-.order-status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#eaf2fb;color:#193b68}
-.order-status.pending{background:#fff2cc;color:#8a6100}
-.order-status.accepted,.order-status.delivered{background:#dff5e7;color:#176b3a}
-.order-status.rejected,.order-status.cancelled{background:#fde5e5;color:#a32121}
+.order-status,.return-status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#eaf2fb;color:#193b68}
+.order-status.pending,.return-status.review{background:#fff2cc;color:#8a6100}
+.order-status.accepted,.order-status.delivered,.return-status.approved,.return-status.received{background:#dff5e7;color:#176b3a}
+.order-status.rejected,.order-status.cancelled,.return-status.rejected{background:#fde5e5;color:#a32121}
 .order-status.shipped,.order-status.processing{background:#eaf2fb;color:#193b68}
 .cancellation-box{margin-top:14px;padding:13px;background:#fff0f0;border:1px solid #f2cccc;border-radius:8px;color:#8f2525;font-size:14px;line-height:1.6}
-.cancellation-box strong{color:#8f2525}
-
-/* RETURN MANAGEMENT */
-.return-item{border:1px solid #e1e5eb;border-radius:10px;padding:15px;margin-top:14px}
-.return-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.return-top h3{margin:0;font-size:16px}
-.return-status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#eaf2fb;color:#193b68}
-.return-status.approved,.return-status.received{background:#dff5e7;color:#176b3a}
-.return-status.rejected{background:#fde5e5;color:#a32121}
-.return-status.review{background:#fff2cc;color:#8a6100}
 .return-actions{margin-top:12px}
-.return-actions button{width:100%;background:#216da5;margin-top:12px}
-
-/* CANCELLATION DIALOG */
+.return-actions button{width:100%;background:#1769aa;margin-top:12px}
 .cancel-dialog-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:5000;align-items:center;justify-content:center;padding:15px}
 .cancel-dialog-overlay.open{display:flex}
 .cancel-dialog{background:white;width:100%;max-width:440px;border-radius:13px;padding:20px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 30px #0004}
@@ -107,24 +95,14 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .cancel-dialog-actions button{flex:1}
 .confirm-cancel-btn{background:#c62828}
 .close-cancel-btn{background:#667085}
-
 .bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:68px;background:#fff;border-top:1px solid #e5eaf2;display:flex;justify-content:space-around;align-items:center;padding:5px 2px;z-index:1000;box-shadow:0 -3px 12px rgba(16,42,86,.06)}
 .bottom-nav a{flex:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#667085;text-decoration:none;font-size:11px;font-weight:600}
 .bottom-nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bottom-nav a.active{color:#b58b35}
-
-@media(max-width:480px){
-.container{padding:14px}
-.card{padding:17px}
-.product-item{align-items:flex-start}
-.product-item img{width:75px;height:75px}
-.bottom-nav a{font-size:10px}
-.order-product img{width:65px;height:65px}
-}
+@media(max-width:480px){.container{padding:14px}.card{padding:17px}.product-item{align-items:flex-start}.product-item img{width:75px;height:75px}.bottom-nav a{font-size:10px}.order-product img{width:65px;height:65px}}
 @media(max-width:360px){.bottom-nav a svg{width:20px;height:20px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -136,8 +114,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </header>
 
 <div class="menu-overlay" id="menuOverlay"></div>
-
 <div class="menu-panel" id="menuPanel">
+<div class="menu-header">Menu <button type="button" class="menu-close" id="menuClose" aria-label="Close menu">×</button></div>
 <a href="index.html">Home</a>
 <a href="products.html">All Products</a>
 <a href="seller.html">Seller Dashboard</a>
@@ -145,16 +123,13 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <a href="cart.html">Shopping Cart</a>
 <a href="profile.html">My Profile</a>
 <a href="settings.html">Settings</a>
-<a href="admin.html">Admin Dashboard</a>
 <a href="login.html">Login / Sign Up</a>
 </div>
 
 <div class="container">
-
 <div class="card">
 <h2>My Products</h2>
 <p class="note">View your uploaded products and approval status.</p>
-
 <div class="stats">
 <div class="stat"><strong id="totalCount">0</strong><span>Total</span></div>
 <div class="stat"><strong id="pendingCount">0</strong><span>Pending</span></div>
@@ -162,7 +137,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div class="stat"><strong id="rejectedCount">0</strong><span>Rejected</span></div>
 <div class="stat"><strong id="soldCount">0</strong><span>Sold</span></div>
 </div>
-
 <div id="productsList"><div class="empty">Login to view your products.</div></div>
 <button type="button" class="refresh" id="refreshButton">Refresh Products</button>
 <div id="productsMessage" class="message" role="status"></div>
@@ -171,24 +145,15 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div class="card">
 <h2>My Orders</h2>
 <p class="note">View and manage orders for your products. Customer details are shown only for your own products.</p>
-
-<div id="ordersList">
-<div class="empty">Login to view your orders.</div>
-</div>
-
+<div id="ordersList"><div class="empty">Login to view your orders.</div></div>
 <button type="button" class="refresh" id="refreshOrdersButton">Refresh Orders</button>
 <div id="ordersMessage" class="message" role="status"></div>
 </div>
 
-<!-- SELLER RETURN REQUESTS -->
 <div class="card">
 <h2>My Return Requests</h2>
 <p class="note">View and manage return requests for your products.</p>
-
-<div id="returnsList">
-<div class="empty">Login to view return requests.</div>
-</div>
-
+<div id="returnsList"><div class="empty">Login to view return requests.</div></div>
 <button type="button" class="refresh" id="refreshReturnsButton">Refresh Return Requests</button>
 <div id="returnsMessage" class="message" role="status"></div>
 </div>
@@ -196,135 +161,67 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div class="card">
 <button type="button" id="addProductButton" class="add-button">+ Add New Product</button>
 <h2 id="formHeading" style="display:none">Add New Product</h2>
-
 <form id="productForm">
-
 <label>Product Name</label>
 <input type="text" id="productName" maxlength="150" required>
-
 <label>Product Price (₹)</label>
 <input type="number" id="productPrice" min="1" step="0.01" required>
-
 <label>Category</label>
 <select id="productCategory" required>
 <option value="">Select Category</option>
-<option>Mobiles</option>
-<option>Electronics</option>
-<option>Laptops</option>
-<option>Fashion</option>
-<option>Home & Furniture</option>
-<option>Books</option>
-<option>Vehicles</option>
-<option>Sports</option>
-<option>Beauty</option>
-<option>Other</option>
+<option>Mobiles</option><option>Electronics</option><option>Laptops</option><option>Fashion</option><option>Home & Furniture</option><option>Books</option><option>Vehicles</option><option>Sports</option><option>Beauty</option><option>Other</option>
 </select>
-
 <label>Subcategory</label>
-<select id="productSubcategory">
-<option value="">Select Subcategory</option>
-</select>
-
-<label>Brand</label>
-<input type="text" id="productBrand">
-
-<label>Model</label>
-<input type="text" id="productModel">
-
+<select id="productSubcategory"><option value="">Select Subcategory</option></select>
+<label>Brand</label><input type="text" id="productBrand">
+<label>Model</label><input type="text" id="productModel">
 <label>Product Type</label>
 <select id="productType">
-<option value="">Select Product Type</option>
-<option>New Product</option>
-<option>Second Hand Product</option>
-<option>Refurbished Product</option>
-<option>Open Box Product</option>
-<option>Other</option>
+<option value="">Select Product Type</option><option>New Product</option><option>Second Hand Product</option><option>Refurbished Product</option><option>Open Box Product</option><option>Other</option>
 </select>
-
 <label>Product Condition</label>
 <select id="productCondition" required>
 <option value="">Select Condition</option>
-<option value="new">Brand New</option>
-<option value="like_new">Like New</option>
-<option value="excellent">Excellent</option>
-<option value="good">Good</option>
-<option value="fair">Fair</option>
-<option value="refurbished">Refurbished</option>
-<option value="damaged">Damaged</option>
-<option value="for_parts">For Parts</option>
-<option value="non_working">Non-Working</option>
-<option value="open_box">Open Box</option>
+<option value="new">Brand New</option><option value="like_new">Like New</option><option value="excellent">Excellent</option><option value="good">Good</option><option value="fair">Fair</option><option value="refurbished">Refurbished</option><option value="damaged">Damaged</option><option value="for_parts">For Parts</option><option value="non_working">Non-Working</option><option value="open_box">Open Box</option>
 </select>
-
 <label>Warranty Status</label>
 <select id="warrantyStatus">
-<option value="">Select Warranty Status</option>
-<option value="manufacturer">Manufacturer Warranty</option>
-<option value="seller">Seller Warranty</option>
-<option value="expired">Warranty Expired</option>
-<option value="none">No Warranty</option>
-<option value="unknown">Unknown</option>
+<option value="">Select Warranty Status</option><option value="manufacturer">Manufacturer Warranty</option><option value="seller">Seller Warranty</option><option value="expired">Warranty Expired</option><option value="none">No Warranty</option><option value="unknown">Unknown</option>
 </select>
-
 <label>Bill Available?</label>
-<select id="billAvailable">
-<option value="false">No</option>
-<option value="true">Yes</option>
-</select>
-
+<select id="billAvailable"><option value="false">No</option><option value="true">Yes</option></select>
 <label>Accessories Available?</label>
-<select id="accessoriesAvailable">
-<option value="false">No</option>
-<option value="true">Yes</option>
-</select>
-
+<select id="accessoriesAvailable"><option value="false">No</option><option value="true">Yes</option></select>
 <label>Product Description</label>
 <textarea id="productDescription" maxlength="5000"></textarea>
-
 <label>Product Photos (Maximum 6)</label>
 <div class="photo-buttons">
 <button type="button" id="galleryButton">Choose from Gallery</button>
 <button type="button" id="cameraButton">Take Photo with Camera</button>
 </div>
-
 <input type="file" id="galleryInput" accept="image/*" multiple class="hidden-file">
 <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden-file">
-
 <p class="note" id="photoNote">Select up to 6 product photos. You can remove old photos and add new ones while editing.</p>
-
 <div class="preview" id="preview"></div>
 <div id="message" class="message" role="status" aria-live="polite"></div>
-
 <button type="submit" class="submit" id="submitButton">Submit Product</button>
 <button type="button" class="cancel-edit" id="cancelEditButton">Cancel</button>
-
 </form>
 </div>
 </div>
 
-<!-- CANCELLATION DIALOG -->
 <div class="cancel-dialog-overlay" id="cancelDialogOverlay">
 <div class="cancel-dialog">
 <h3>Cancel Order</h3>
 <p>Please select a reason for cancelling this order. This information will be saved with the order update.</p>
-
 <label for="cancellationReasonSelect">Cancellation Reason</label>
 <select id="cancellationReasonSelect">
-<option value="">Select a reason</option>
-<option value="Product Out of Stock">Product Out of Stock</option>
-<option value="Incorrect Product Details">Incorrect Product Details</option>
-<option value="Product Damaged">Product Damaged</option>
-<option value="Delivery Not Possible">Delivery Not Possible</option>
-<option value="Customer Request">Customer Request</option>
-<option value="Pricing Error">Pricing Error</option>
-<option value="Other">Other</option>
+<option value="">Select a reason</option><option value="Product Out of Stock">Product Out of Stock</option><option value="Incorrect Product Details">Incorrect Product Details</option><option value="Product Damaged">Product Damaged</option><option value="Delivery Not Possible">Delivery Not Possible</option><option value="Customer Request">Customer Request</option><option value="Pricing Error">Pricing Error</option><option value="Other">Other</option>
 </select>
-
 <div id="otherReasonArea" style="display:none">
 <label for="otherCancellationReason">Please explain the reason</label>
 <textarea id="otherCancellationReason" maxlength="500" placeholder="Write your cancellation reason"></textarea>
 </div>
-
 <div class="cancel-dialog-actions">
 <button type="button" class="close-cancel-btn" id="closeCancelDialog">Go Back</button>
 <button type="button" class="confirm-cancel-btn" id="confirmCancelOrder">Confirm Cancellation</button>
@@ -333,49 +230,26 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </div>
 
 <nav class="bottom-nav">
-<a href="index.html">
-<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9 21v-7h6v7"></path></svg>
-<span>Home</span>
-</a>
-<a href="products.html">
-<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-<span>Products</span>
-</a>
-<a href="seller.html" class="active">
-<svg viewBox="0 0 24 24"><path d="M3 10l2-6h14l2 6"></path><path d="M4 10v10h16V10"></path><path d="M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"></path><path d="M9 20v-6h6v6"></path></svg>
-<span>Seller</span>
-</a>
-<a href="cart.html">
-<svg viewBox="0 0 24 24"><path d="M3 3h2l2.2 12.2a2 2 0 002 1.6h9.5a2 2 0 002-1.6L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
-<span>Cart</span>
-</a>
-<a href="settings.html">
-<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.1h-2.6v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6v-2.6h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1L9 6.6l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.1h2.6v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.1V14h-.1a1.7 1.7 0 00-1.5 1z"></path></svg>
-<span>Settings</span>
-</a>
+<a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9 21v-7h6v7"></path></svg><span>Home</span></a>
+<a href="products.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Products</span></a>
+<a href="seller.html" class="active"><svg viewBox="0 0 24 24"><path d="M3 10l2-6h14l2 6"></path><path d="M4 10v10h16V10"></path><path d="M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"></path><path d="M9 20v-6h6v6"></path></svg><span>Seller</span></a>
+<a href="cart.html"><svg viewBox="0 0 24 24"><path d="M3 3h2l2.2 12.2a2 2 0 002 1.6h9.5a2 2 0 002-1.6L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span>Cart</span></a>
+<a href="settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.1h-2.6v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H6v-2.6h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1L9 6.6l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.1h2.6v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.1V14h-.1a1.7 1.7 0 00-1.5 1z"></path></svg><span>Settings</span></a>
 </nav>
 
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL="https://idbhxadgsqcjhiiuduli.supabase.co";
 const SUPABASE_KEY="sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 const STORAGE_BUCKET="product-images";
-
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const form=$("productForm");
 
-let selectedFiles=[];
-let editingProductId=null;
-let editingProductImages=[];
-let removedImageUrls=[];
-let photoProcessing=false;
-let submitting=false;
-let pendingCancellationOrder=null;
-
-const MAX_FILES=6;
-const MAX_FILE_SIZE=5*1024*1024;
+let selectedFiles=[],editingProductId=null,editingProductImages=[],removedImageUrls=[];
+let photoProcessing=false,submitting=false,pendingCancellationOrder=null;
+const MAX_FILES=6,MAX_FILE_SIZE=5*1024*1024;
 
 const subcategories={
 "Mobiles":["Smartphones","Feature Phones","Mobile Accessories","Tablets","Smartwatches"],
@@ -390,39 +264,27 @@ const subcategories={
 "Other":["Other Products","Collectibles","Musical Instruments","Toys"]
 };
 
-/* HAMBURGER */
-$("menuButton").addEventListener("click",()=>{
-$("menuPanel").classList.toggle("open");
-$("menuOverlay").classList.toggle("open");
-});
-
-$("menuOverlay").addEventListener("click",closeMenu);
-
+/* MENU */
 function closeMenu(){
 $("menuPanel").classList.remove("open");
 $("menuOverlay").classList.remove("open");
+$("menuButton").setAttribute("aria-expanded","false");
 }
+function openMenu(){
+$("menuPanel").classList.add("open");
+$("menuOverlay").classList.add("open");
+$("menuButton").setAttribute("aria-expanded","true");
+}
+$("menuButton").addEventListener("click",openMenu);
+$("menuClose").addEventListener("click",closeMenu);
+$("menuOverlay").addEventListener("click",closeMenu);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();closeCancellationDialog();}});
 
 /* MESSAGES */
-function showMessage(text,type){
-$("message").textContent=text;
-$("message").className="message "+type;
-}
-
-function showProductsMessage(text,type){
-$("productsMessage").textContent=text;
-$("productsMessage").className="message "+type;
-}
-
-function showOrdersMessage(text,type){
-$("ordersMessage").textContent=text;
-$("ordersMessage").className="message "+type;
-}
-
-function showReturnsMessage(text,type){
-$("returnsMessage").textContent=text;
-$("returnsMessage").className="message "+type;
-}
+function showMessage(text,type){$("message").textContent=text;$("message").className="message "+type;}
+function showProductsMessage(text,type){$("productsMessage").textContent=text;$("productsMessage").className="message "+type;}
+function showOrdersMessage(text,type){$("ordersMessage").textContent=text;$("ordersMessage").className="message "+type;}
+function showReturnsMessage(text,type){$("returnsMessage").textContent=text;$("returnsMessage").className="message "+type;}
 
 /* PRODUCT FORM */
 function openForm(mode){
@@ -432,244 +294,130 @@ $("formHeading").style.display="block";
 $("formHeading").textContent=mode==="edit"?"Edit Product":"Add New Product";
 form.scrollIntoView({behavior:"smooth",block:"start"});
 }
-
-function closeForm(){
-form.style.display="none";
-$("addProductButton").style.display="block";
-$("formHeading").style.display="none";
-}
-
+function closeForm(){form.style.display="none";$("addProductButton").style.display="block";$("formHeading").style.display="none";}
 function resetForm(){
-editingProductId=null;
-editingProductImages=[];
-removedImageUrls=[];
-selectedFiles=[];
-form.reset();
-$("preview").innerHTML="";
+editingProductId=null;editingProductImages=[];removedImageUrls=[];selectedFiles=[];
+form.reset();$("preview").innerHTML="";
 $("productSubcategory").innerHTML='<option value="">Select Subcategory</option>';
-$("submitButton").textContent="Submit Product";
-$("cancelEditButton").textContent="Cancel";
-$("galleryInput").value="";
-$("cameraInput").value="";
-$("message").textContent="";
-$("message").className="message";
+$("submitButton").textContent="Submit Product";$("cancelEditButton").textContent="Cancel";
+$("galleryInput").value="";$("cameraInput").value="";
+$("message").textContent="";$("message").className="message";
 $("photoNote").textContent="Select up to 6 product photos.";
 }
-
-$("addProductButton").onclick=()=>{
-resetForm();
-openForm("add");
-};
-
-$("cancelEditButton").onclick=()=>{
-resetForm();
-closeForm();
-};
+$("addProductButton").onclick=()=>{resetForm();openForm("add");};
+$("cancelEditButton").onclick=()=>{resetForm();closeForm();};
 
 $("productCategory").addEventListener("change",function(){
 const select=$("productSubcategory");
 select.innerHTML='<option value="">Select Subcategory</option>';
 (subcategories[this.value]||[]).forEach(item=>{
-const option=document.createElement("option");
-option.value=item;
-option.textContent=item;
-select.appendChild(option);
+const option=document.createElement("option");option.value=item;option.textContent=item;select.appendChild(option);
 });
 });
 
-/* PHOTO SELECTION */
+/* PHOTOS */
 $("galleryButton").onclick=()=>$("galleryInput").click();
 $("cameraButton").onclick=()=>$("cameraInput").click();
 
 function loadImage(file){
 return new Promise((resolve,reject)=>{
-const url=URL.createObjectURL(file);
-const img=new Image();
-img.onload=()=>{
-URL.revokeObjectURL(url);
-resolve(img);
-};
-img.onerror=()=>{
-URL.revokeObjectURL(url);
-reject(new Error("Image could not be opened."));
-};
+const url=URL.createObjectURL(file),img=new Image();
+img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
+img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Image could not be opened."));};
 img.src=url;
 });
 }
-
 async function compressImage(file){
-const img=await loadImage(file);
-const canvas=document.createElement("canvas");
-let w=img.naturalWidth;
-let h=img.naturalHeight;
-const scale=Math.min(1,2000/Math.max(w,h));
-w=Math.round(w*scale);
-h=Math.round(h*scale);
-const ctx=canvas.getContext("2d");
-if(!ctx)throw new Error("Image processing unavailable.");
-
+const img=await loadImage(file),canvas=document.createElement("canvas");
+let w=img.naturalWidth,h=img.naturalHeight;
+const scale=Math.min(1,2000/Math.max(w,h));w=Math.round(w*scale);h=Math.round(h*scale);
+const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Image processing unavailable.");
 for(let attempt=0;attempt<8;attempt++){
-canvas.width=w;
-canvas.height=h;
-ctx.drawImage(img,0,0,w,h);
+canvas.width=w;canvas.height=h;ctx.drawImage(img,0,0,w,h);
 for(let quality=.85;quality>=.3;quality-=.1){
-const blob=await new Promise(resolve=>{
-canvas.toBlob(resolve,"image/jpeg",quality);
-});
-if(blob&&blob.size<=MAX_FILE_SIZE){
-return new File([blob],"product-"+Date.now()+"-"+Math.random().toString(36).slice(2)+".jpg",{type:"image/jpeg"});
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",quality));
+if(blob&&blob.size<=MAX_FILE_SIZE)return new File([blob],"product-"+Date.now()+"-"+Math.random().toString(36).slice(2)+".jpg",{type:"image/jpeg"});
 }
-}
-w=Math.max(1,Math.round(w*.75));
-h=Math.max(1,Math.round(h*.75));
+w=Math.max(1,Math.round(w*.75));h=Math.max(1,Math.round(h*.75));
 }
 throw new Error("Could not compress photo below 5 MB.");
 }
-
 async function addPhotos(files){
 if(photoProcessing||submitting)return;
-photoProcessing=true;
-$("submitButton").disabled=true;
-
+photoProcessing=true;$("submitButton").disabled=true;
 try{
 for(const original of Array.from(files)){
 if(!original.type.startsWith("image/"))continue;
-if(editingProductImages.length+selectedFiles.length>=MAX_FILES){
-showMessage("Maximum 6 photos allowed.","error");
-break;
-}
-const file=await compressImage(original);
-selectedFiles.push(file);
-showPreview();
+if(editingProductImages.length+selectedFiles.length>=MAX_FILES){showMessage("Maximum 6 photos allowed.","error");break;}
+selectedFiles.push(await compressImage(original));showPreview();
 }
 if(selectedFiles.length)showMessage("New photos ready.","success");
-}catch(error){
-showMessage(error.message,"error");
-}finally{
-photoProcessing=false;
-$("submitButton").disabled=false;
+}catch(error){showMessage(error.message,"error");}
+finally{photoProcessing=false;$("submitButton").disabled=false;}
 }
-}
+$("galleryInput").onchange=function(){if(this.files.length)addPhotos(this.files);this.value="";};
+$("cameraInput").onchange=function(){if(this.files.length)addPhotos(this.files);this.value="";};
 
-$("galleryInput").onchange=function(){
-if(this.files.length)addPhotos(this.files);
-this.value="";
-};
-
-$("cameraInput").onchange=function(){
-if(this.files.length)addPhotos(this.files);
-this.value="";
-};
-
-/* PHOTO PREVIEW */
 function showPreview(){
-const area=$("preview");
-area.innerHTML="";
-
+const area=$("preview");area.innerHTML="";
 editingProductImages.forEach((url,index)=>{
-const box=document.createElement("div");
-box.className="photo-box";
-const img=document.createElement("img");
-img.src=url;
-img.alt="Existing product photo";
-const remove=document.createElement("button");
-remove.type="button";
-remove.className="remove";
-remove.textContent="X";
-remove.onclick=()=>{
-removedImageUrls.push(url);
-editingProductImages.splice(index,1);
-showPreview();
-};
-box.append(img,remove);
-area.appendChild(box);
+const box=document.createElement("div");box.className="photo-box";
+const img=document.createElement("img");img.src=url;img.alt="Existing product photo";
+const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="X";
+remove.onclick=()=>{removedImageUrls.push(url);editingProductImages.splice(index,1);showPreview();};
+box.append(img,remove);area.appendChild(box);
 });
-
 selectedFiles.forEach((file,index)=>{
-const box=document.createElement("div");
-box.className="photo-box";
-const img=document.createElement("img");
-const objectUrl=URL.createObjectURL(file);
-img.src=objectUrl;
-img.onload=()=>URL.revokeObjectURL(objectUrl);
-const remove=document.createElement("button");
-remove.type="button";
-remove.className="remove";
-remove.textContent="X";
-remove.onclick=()=>{
-selectedFiles.splice(index,1);
-showPreview();
-};
-box.append(img,remove);
-area.appendChild(box);
+const box=document.createElement("div");box.className="photo-box";
+const img=document.createElement("img"),objectUrl=URL.createObjectURL(file);
+img.src=objectUrl;img.onload=()=>URL.revokeObjectURL(objectUrl);
+const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="X";
+remove.onclick=()=>{selectedFiles.splice(index,1);showPreview();};
+box.append(img,remove);area.appendChild(box);
 });
 }
-
-/* UPLOAD PHOTOS */
 async function uploadPhotos(userId){
-const urls=[];
-const paths=[];
+const urls=[],paths=[];
 try{
 for(const file of selectedFiles){
 const path=userId+"/"+crypto.randomUUID()+".jpg";
-const {data,error}=await supabase.storage.from(STORAGE_BUCKET).upload(path,file,{
-cacheControl:"3600",upsert:false,contentType:"image/jpeg"
-});
+const {data,error}=await supabase.storage.from(STORAGE_BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:"image/jpeg"});
 if(error)throw error;
 paths.push(data.path);
 const {data:publicData}=supabase.storage.from(STORAGE_BUCKET).getPublicUrl(data.path);
 urls.push(publicData.publicUrl);
 }
 return {urls,paths};
-}catch(error){
-if(paths.length)await supabase.storage.from(STORAGE_BUCKET).remove(paths);
-throw error;
+}catch(error){if(paths.length)await supabase.storage.from(STORAGE_BUCKET).remove(paths);throw error;}
 }
-}
-
 function getOwnStoragePaths(urls,userId){
 const prefix=SUPABASE_URL+"/storage/v1/object/public/"+STORAGE_BUCKET+"/";
-return (urls||[])
-.filter(url=>typeof url==="string"&&url.startsWith(prefix))
-.map(url=>decodeURIComponent(url.substring(prefix.length).split("?")[0]))
-.filter(path=>path.startsWith(userId+"/"));
+return (urls||[]).filter(url=>typeof url==="string"&&url.startsWith(prefix))
+.map(url=>decodeURIComponent(url.substring(prefix.length).split("?")[0])).filter(path=>path.startsWith(userId+"/"));
 }
-
 async function deletePhotosByUrl(urls,userId){
 const paths=getOwnStoragePaths(urls,userId);
-if(paths.length){
-const {error}=await supabase.storage.from(STORAGE_BUCKET).remove(paths);
-if(error)console.error("Photo deletion:",error);
-}
+if(paths.length){const {error}=await supabase.storage.from(STORAGE_BUCKET).remove(paths);if(error)console.error("Photo deletion:",error);}
 }
 
-/* PRODUCT STATUS */
+/* PRODUCTS */
 function getStatusInfo(status){
 if(status==="active")return {label:"Approved",cls:"status-active"};
 if(status==="rejected")return {label:"Rejected",cls:"status-rejected"};
 if(status==="sold")return {label:"Sold",cls:"status-sold"};
 return {label:"Pending Approval",cls:"status-pending"};
 }
-
-/* LOAD PRODUCTS */
 async function loadMyProducts(){
-$("refreshButton").disabled=true;
-$("refreshButton").textContent="Loading...";
+$("refreshButton").disabled=true;$("refreshButton").textContent="Loading...";
 $("productsList").innerHTML='<div class="empty">Loading your products...</div>';
-
 try{
 const {data:userData,error:userError}=await supabase.auth.getUser();
 if(userError||!userData.user){
 $("productsList").innerHTML='<div class="empty">Please login to view your products.</div>';
-["totalCount","pendingCount","approvedCount","rejectedCount","soldCount"].forEach(id=>$(id).textContent="0");
-return;
+["totalCount","pendingCount","approvedCount","rejectedCount","soldCount"].forEach(id=>$(id).textContent="0");return;
 }
-
-const {data,error}=await supabase.from("products")
-.select("*").eq("seller_id",userData.user.id)
-.order("created_at",{ascending:false});
+const {data,error}=await supabase.from("products").select("*").eq("seller_id",userData.user.id).order("created_at",{ascending:false});
 if(error)throw error;
-
 const products=data||[];
 $("totalCount").textContent=products.length;
 $("pendingCount").textContent=products.filter(p=>!p.status||p.status==="pending").length;
@@ -677,100 +425,50 @@ $("approvedCount").textContent=products.filter(p=>p.status==="active").length;
 $("rejectedCount").textContent=products.filter(p=>p.status==="rejected").length;
 $("soldCount").textContent=products.filter(p=>p.status==="sold").length;
 $("productsList").innerHTML="";
-
-if(!products.length){
-$("productsList").innerHTML='<div class="empty">You have not uploaded any products yet.</div>';
-return;
-}
-
+if(!products.length){$("productsList").innerHTML='<div class="empty">You have not uploaded any products yet.</div>';return;}
 products.forEach(product=>{
-const item=document.createElement("div");
-item.className="product-item";
+const item=document.createElement("div");item.className="product-item";
 const img=document.createElement("img");
 const urls=Array.isArray(product.image_urls)&&product.image_urls.length?product.image_urls:(product.image_url?[product.image_url]:[]);
-img.src=urls[0]||"";
-img.alt=product.name||"Product";
-img.onerror=()=>img.style.display="none";
-
-const info=document.createElement("div");
-info.className="product-info";
-const title=document.createElement("h3");
-title.textContent=product.name||"Untitled";
-const price=document.createElement("p");
-price.textContent="Price: ₹"+Number(product.price||0).toLocaleString("en-IN");
-const status=getStatusInfo(product.status);
-const badge=document.createElement("span");
-badge.className="status "+status.cls;
-badge.textContent=status.label;
-const actions=document.createElement("div");
-actions.className="product-actions";
-
-const edit=document.createElement("button");
-edit.className="edit-product";
-edit.textContent="Edit";
-if(product.status==="active"||product.status==="rejected"||product.status==="sold"){
-edit.disabled=true;
-edit.title="Only pending products can be edited.";
-}else{
-edit.onclick=()=>editProduct(product);
-}
-
-const del=document.createElement("button");
-del.className="delete-product";
-del.textContent="Delete";
-del.onclick=()=>deleteProduct(product);
-
-actions.append(edit,del);
-info.append(title,price,badge,actions);
-item.append(img,info);
-$("productsList").appendChild(item);
+img.src=urls[0]||"";img.alt=product.name||"Product";img.onerror=()=>img.style.display="none";
+const info=document.createElement("div");info.className="product-info";
+const title=document.createElement("h3");title.textContent=product.name||"Untitled";
+const price=document.createElement("p");price.textContent="Price: ₹"+Number(product.price||0).toLocaleString("en-IN");
+const status=getStatusInfo(product.status),badge=document.createElement("span");
+badge.className="status "+status.cls;badge.textContent=status.label;
+const actions=document.createElement("div");actions.className="product-actions";
+const edit=document.createElement("button");edit.className="edit-product";edit.textContent="Edit";
+if(product.status==="active"||product.status==="rejected"||product.status==="sold"){edit.disabled=true;edit.title="Only pending products can be edited.";}
+else edit.onclick=()=>editProduct(product);
+const del=document.createElement("button");del.className="delete-product";del.textContent="Delete";del.onclick=()=>deleteProduct(product);
+actions.append(edit,del);info.append(title,price,badge,actions);item.append(img,info);$("productsList").appendChild(item);
 });
-
 showProductsMessage("Your product list is up to date.","success");
-
 }catch(error){
-console.error(error);
-$("productsList").innerHTML='<div class="empty">Could not load products. Please try again.</div>';
+console.error(error);$("productsList").innerHTML='<div class="empty">Could not load products. Please try again.</div>';
 showProductsMessage(error.message||"Unable to load products.","error");
-}finally{
-$("refreshButton").disabled=false;
-$("refreshButton").textContent="Refresh Products";
+}finally{$("refreshButton").disabled=false;$("refreshButton").textContent="Refresh Products";}
 }
-}
-
 $("refreshButton").onclick=loadMyProducts;
 
-/* EDIT PRODUCT */
 function editProduct(product){
-if(product.status&&product.status!=="pending"){
-showProductsMessage("Only pending products can currently be edited.","error");
-return;
-}
+if(product.status&&product.status!=="pending"){showProductsMessage("Only pending products can currently be edited.","error");return;}
 editingProductId=product.id;
 editingProductImages=Array.isArray(product.image_urls)&&product.image_urls.length?[...product.image_urls]:(product.image_url?[product.image_url]:[]);
 removedImageUrls=[];
-$("productName").value=product.name||"";
-$("productPrice").value=product.price||"";
-$("productCategory").value=product.category||"";
-$("productCategory").dispatchEvent(new Event("change"));
+$("productName").value=product.name||"";$("productPrice").value=product.price||"";
+$("productCategory").value=product.category||"";$("productCategory").dispatchEvent(new Event("change"));
 $("productSubcategory").value=product.subcategory||"";
-$("productBrand").value=product.brand||"";
-$("productModel").value=product.model||"";
-$("productType").value=product.product_type||"";
-$("productCondition").value=product.condition||"";
+$("productBrand").value=product.brand||"";$("productModel").value=product.model||"";
+$("productType").value=product.product_type||"";$("productCondition").value=product.condition||"";
 $("warrantyStatus").value=product.warranty_status||"";
 $("billAvailable").value=String(product.bill_available===true);
 $("accessoriesAvailable").value=String(product.accessories_available===true);
 $("productDescription").value=product.description||"";
-selectedFiles=[];
-showPreview();
-openForm("edit");
-$("submitButton").textContent="Update Product";
-$("cancelEditButton").textContent="Cancel Editing";
+selectedFiles=[];showPreview();openForm("edit");
+$("submitButton").textContent="Update Product";$("cancelEditButton").textContent="Cancel Editing";
 showMessage("Edit product details and manage its photos.","info");
 }
-
-/* DELETE PRODUCT */
 async function deleteProduct(product){
 if(!confirm('Are you sure you want to delete "'+product.name+'"?'))return;
 try{
@@ -778,508 +476,199 @@ showProductsMessage("Deleting product...","info");
 const {data:userData,error:userError}=await supabase.auth.getUser();
 if(userError||!userData.user)throw new Error("Please login first.");
 const userId=userData.user.id;
-const {data,error}=await supabase.from("products")
-.delete().eq("id",product.id).eq("seller_id",userId).select("id");
-if(error)throw error;
-if(!data||!data.length)throw new Error("Product was not deleted.");
+const {data,error}=await supabase.from("products").delete().eq("id",product.id).eq("seller_id",userId).select("id");
+if(error)throw error;if(!data||!data.length)throw new Error("Product was not deleted.");
 const urls=Array.isArray(product.image_urls)&&product.image_urls.length?product.image_urls:(product.image_url?[product.image_url]:[]);
 await deletePhotosByUrl(urls,userId);
-showProductsMessage("Product deleted successfully.","success");
-await loadMyProducts();
-}catch(error){
-showProductsMessage(error.message||"Could not delete product.","error");
-}
+showProductsMessage("Product deleted successfully.","success");await loadMyProducts();
+}catch(error){showProductsMessage(error.message||"Could not delete product.","error");}
 }
 
-/* SUBMIT / UPDATE PRODUCT */
+/* SAVE PRODUCT */
 form.addEventListener("submit",async event=>{
-event.preventDefault();
-if(submitting||photoProcessing)return;
-const name=$("productName").value.trim();
-const price=Number($("productPrice").value);
-const category=$("productCategory").value;
-const condition=$("productCondition").value;
-
-if(!name||!Number.isFinite(price)||price<=0||!category||!condition){
-showMessage("Please enter valid product information.","error");
-return;
-}
-if(!editingProductId&&!selectedFiles.length){
-showMessage("Please add at least one product photo.","error");
-return;
-}
-
-submitting=true;
-$("submitButton").disabled=true;
-$("submitButton").textContent=editingProductId?"Updating...":"Submitting...";
+event.preventDefault();if(submitting||photoProcessing)return;
+const name=$("productName").value.trim(),price=Number($("productPrice").value);
+const category=$("productCategory").value,condition=$("productCondition").value;
+if(!name||!Number.isFinite(price)||price<=0||!category||!condition){showMessage("Please enter valid product information.","error");return;}
+if(!editingProductId&&!selectedFiles.length){showMessage("Please add at least one product photo.","error");return;}
+submitting=true;$("submitButton").disabled=true;$("submitButton").textContent=editingProductId?"Updating...":"Submitting...";
 let uploadedPaths=[];
-
 try{
 const {data:userData,error:userError}=await supabase.auth.getUser();
 if(userError||!userData.user)throw new Error("Please login first.");
-const userId=userData.user.id;
-let finalImages=[...editingProductImages];
-
-if(selectedFiles.length){
-showMessage("Uploading photos...","info");
-const uploaded=await uploadPhotos(userId);
-uploadedPaths=uploaded.paths;
-finalImages=finalImages.concat(uploaded.urls);
-}
+const userId=userData.user.id;let finalImages=[...editingProductImages];
+if(selectedFiles.length){showMessage("Uploading photos...","info");const uploaded=await uploadPhotos(userId);uploadedPaths=uploaded.paths;finalImages=finalImages.concat(uploaded.urls);}
 if(!finalImages.length)throw new Error("Please add at least one product photo.");
-
 const productData={
-name,price,category,
-subcategory:$("productSubcategory").value||null,
-brand:$("productBrand").value.trim()||null,
-model:$("productModel").value.trim()||null,
-product_type:$("productType").value||null,
-condition,
+name,price,category,subcategory:$("productSubcategory").value||null,
+brand:$("productBrand").value.trim()||null,model:$("productModel").value.trim()||null,
+product_type:$("productType").value||null,condition,
 warranty_status:$("warrantyStatus").value||null,
 bill_available:$("billAvailable").value==="true",
 accessories_available:$("accessoriesAvailable").value==="true",
 description:$("productDescription").value.trim(),
-image_url:finalImages[0],
-image_urls:finalImages
+image_url:finalImages[0],image_urls:finalImages
 };
-
 if(editingProductId){
-const {data,error}=await supabase.from("products")
-.update(productData).eq("id",editingProductId)
-.eq("seller_id",userId).eq("status","pending").select("id");
-if(error)throw error;
-if(!data||!data.length)throw new Error("Product was not updated. It may no longer be pending.");
+const {data,error}=await supabase.from("products").update(productData).eq("id",editingProductId).eq("seller_id",userId).eq("status","pending").select("id");
+if(error)throw error;if(!data||!data.length)throw new Error("Product was not updated. It may no longer be pending.");
 if(removedImageUrls.length)await deletePhotosByUrl(removedImageUrls,userId);
 }else{
-const {data,error}=await supabase.from("products")
-.insert({...productData,seller_id:userId,status:"pending"}).select("id");
-if(error)throw error;
-if(!data||!data.length)throw new Error("Product could not be saved.");
+const {data,error}=await supabase.from("products").insert({...productData,seller_id:userId,status:"pending"}).select("id");
+if(error)throw error;if(!data||!data.length)throw new Error("Product could not be saved.");
 }
-
 uploadedPaths=[];
-const wasEditing=Boolean(editingProductId);
-resetForm();
-closeForm();
+const wasEditing=Boolean(editingProductId);resetForm();closeForm();
 showProductsMessage(wasEditing?"Product updated successfully.":"Product submitted. Waiting for Admin approval.","success");
 await loadMyProducts();
-
 }catch(error){
-console.error(error);
-if(uploadedPaths.length)await supabase.storage.from(STORAGE_BUCKET).remove(uploadedPaths);
+console.error(error);if(uploadedPaths.length)await supabase.storage.from(STORAGE_BUCKET).remove(uploadedPaths);
 showMessage(error.message||"Something went wrong.","error");
-}finally{
-submitting=false;
-$("submitButton").disabled=false;
-$("submitButton").textContent=editingProductId?"Update Product":"Submit Product";
-}
+}finally{submitting=false;$("submitButton").disabled=false;$("submitButton").textContent=editingProductId?"Update Product":"Submit Product";}
 });
 
-/* ===================================
-   SELLER ORDER MANAGEMENT
-=================================== */
-
-function safeText(value){
-return value===null||value===undefined||value===""?"Not provided":String(value);
-}
-
-function statusClass(status){
-return String(status||"Pending").toLowerCase();
-}
-
+/* ORDER MANAGEMENT */
+function safeText(value){return value===null||value===undefined||value===""?"Not provided":String(value);}
+function statusClass(status){return String(status||"Pending").toLowerCase();}
 function createOrderField(label,value){
-const div=document.createElement("div");
-div.textContent=label+": ";
-const strong=document.createElement("strong");
-strong.textContent=safeText(value);
-div.appendChild(strong);
-return div;
+const div=document.createElement("div");div.textContent=label+": ";
+const strong=document.createElement("strong");strong.textContent=safeText(value);div.appendChild(strong);return div;
 }
-
 function getCancellationReason(order){
-const note=order.tracking_note||"";
-const match=note.match(/Cancellation reason:\s*([^|]+)/i);
+const note=order.tracking_note||"",match=note.match(/Cancellation reason:\s*([^|]+)/i);
 return match?match[1].trim():null;
 }
-
 function createOrderCard(order){
-const card=document.createElement("div");
-card.className="order-item";
-
+const card=document.createElement("div");card.className="order-item";
 const currentStatus=order.tracking_status||"Pending";
+const top=document.createElement("div");top.className="order-top";
+const heading=document.createElement("h3");heading.textContent="Order #"+order.order_id;
+const badge=document.createElement("span");badge.className="order-status "+statusClass(currentStatus);badge.textContent=currentStatus;
+top.append(heading,badge);card.appendChild(top);
 
-const top=document.createElement("div");
-top.className="order-top";
-
-const heading=document.createElement("h3");
-heading.textContent="Order #"+order.order_id;
-
-const badge=document.createElement("span");
-badge.className="order-status "+statusClass(currentStatus);
-badge.textContent=currentStatus;
-
-top.append(heading,badge);
-card.appendChild(top);
-
-const product=document.createElement("div");
-product.className="order-product";
-
-const img=document.createElement("img");
-img.src=order.image_url||"";
-img.alt=order.product_name||"Product";
-img.onerror=()=>img.style.display="none";
-
-const productInfo=document.createElement("div");
-productInfo.className="order-details";
-
+const product=document.createElement("div");product.className="order-product";
+const img=document.createElement("img");img.src=order.image_url||"";img.alt=order.product_name||"Product";img.onerror=()=>img.style.display="none";
+const productInfo=document.createElement("div");productInfo.className="order-details";
 productInfo.appendChild(createOrderField("Product",order.product_name));
 productInfo.appendChild(createOrderField("Quantity",order.quantity));
 productInfo.appendChild(createOrderField("Unit Price","₹"+Number(order.unit_price||0).toLocaleString("en-IN")));
 productInfo.appendChild(createOrderField("Item Total","₹"+Number(order.line_total||0).toLocaleString("en-IN")));
+product.append(img,productInfo);card.appendChild(product);
 
-product.append(img,productInfo);
-card.appendChild(product);
+const details=document.createElement("div");details.className="order-details";
+[["Customer",order.customer_name],["Mobile",order.mobile],["Email",order.email],["Address",order.address],["City",order.city],["State",order.state],["PIN Code",order.pincode],["Payment",order.payment_method],["Payment Status",order.payment_status]].forEach(([label,value])=>details.appendChild(createOrderField(label,value)));
+const date=document.createElement("div");date.textContent="Order Date: "+(order.order_date?new Date(order.order_date).toLocaleString("en-IN"):"Not available");
+details.appendChild(date);card.appendChild(details);
 
-const details=document.createElement("div");
-details.className="order-details";
-
-[
-["Customer",order.customer_name],
-["Mobile",order.mobile],
-["Email",order.email],
-["Address",order.address],
-["City",order.city],
-["State",order.state],
-["PIN Code",order.pincode],
-["Payment",order.payment_method],
-["Payment Status",order.payment_status]
-].forEach(([label,value])=>{
-details.appendChild(createOrderField(label,value));
-});
-
-const date=document.createElement("div");
-date.textContent="Order Date: "+(order.order_date?new Date(order.order_date).toLocaleString("en-IN"):"Not available");
-details.appendChild(date);
-card.appendChild(details);
-
-/* SHOW CANCELLATION REASON */
 if(currentStatus==="Cancelled"){
-const reason=getCancellationReason(order);
-const cancellationBox=document.createElement("div");
-cancellationBox.className="cancellation-box";
-
-const title=document.createElement("strong");
-title.textContent="Cancellation Details";
-cancellationBox.appendChild(title);
-
-const reasonLine=document.createElement("div");
-reasonLine.textContent="Reason: "+(reason||"Reason recorded in order notes.");
-cancellationBox.appendChild(reasonLine);
-
-if(order.tracking_updated_at){
-const dateLine=document.createElement("div");
-dateLine.textContent="Cancellation Date: "+new Date(order.tracking_updated_at).toLocaleString("en-IN");
-cancellationBox.appendChild(dateLine);
+const reason=getCancellationReason(order),box=document.createElement("div");box.className="cancellation-box";
+const title=document.createElement("strong");title.textContent="Cancellation Details";box.appendChild(title);
+const line=document.createElement("div");line.textContent="Reason: "+(reason||"Reason recorded in order notes.");box.appendChild(line);
+if(order.tracking_updated_at){const d=document.createElement("div");d.textContent="Cancellation Date: "+new Date(order.tracking_updated_at).toLocaleString("en-IN");box.appendChild(d);}
+card.appendChild(box);return card;
 }
+if(["Rejected","Delivered"].includes(currentStatus))return card;
 
-card.appendChild(cancellationBox);
-return card;
-}
-
-if(["Rejected","Delivered"].includes(currentStatus)){
-return card;
-}
-
-const actions=document.createElement("div");
-actions.className="order-actions";
-
+const actions=document.createElement("div");actions.className="order-actions";
 if(currentStatus==="Pending"){
-const accept=document.createElement("button");
-accept.className="accept-btn";
-accept.textContent="Accept Order";
-accept.onclick=()=>saveOrderStatus(order,"Accepted",accept);
-
-const reject=document.createElement("button");
-reject.className="reject-btn";
-reject.textContent="Reject Order";
-reject.onclick=()=>{
-if(confirm("Are you sure you want to reject this order?")){
-saveOrderStatus(order,"Rejected",reject);
+const accept=document.createElement("button");accept.className="accept-btn";accept.textContent="Accept Order";accept.onclick=()=>saveOrderStatus(order,"Accepted",accept);
+const reject=document.createElement("button");reject.className="reject-btn";reject.textContent="Reject Order";
+reject.onclick=()=>{if(confirm("Are you sure you want to reject this order?"))saveOrderStatus(order,"Rejected",reject);};
+actions.append(accept,reject);card.appendChild(actions);
 }
-};
-
-actions.append(accept,reject);
-card.appendChild(actions);
-}
-
-const fields=document.createElement("div");
-fields.className="order-fields";
-
-const nextStatuses=[];
-
-if(currentStatus==="Accepted")nextStatuses.push("Processing");
-if(currentStatus==="Processing")nextStatuses.push("Shipped");
-if(currentStatus==="Shipped")nextStatuses.push("Delivered");
-
+const fields=document.createElement("div");fields.className="order-fields";
+const nextStatuses=[];if(currentStatus==="Accepted")nextStatuses.push("Processing");if(currentStatus==="Processing")nextStatuses.push("Shipped");if(currentStatus==="Shipped")nextStatuses.push("Delivered");
 let statusSelect=null;
-
 if(nextStatuses.length){
-const statusLabel=document.createElement("label");
-statusLabel.textContent="Update Order Status";
-
-statusSelect=document.createElement("select");
-statusSelect.id="status-"+order.order_item_id;
-
-nextStatuses.forEach(status=>{
-const option=document.createElement("option");
-option.value=status;
-option.textContent=status;
-statusSelect.appendChild(option);
-});
-
-statusLabel.appendChild(statusSelect);
-fields.appendChild(statusLabel);
+const label=document.createElement("label");label.textContent="Update Order Status";
+statusSelect=document.createElement("select");statusSelect.id="status-"+order.order_item_id;
+nextStatuses.forEach(status=>{const option=document.createElement("option");option.value=status;option.textContent=status;statusSelect.appendChild(option);});
+label.appendChild(statusSelect);fields.appendChild(label);
 }
-
-const courierLabel=document.createElement("label");
-courierLabel.textContent="Courier Name";
-const courier=document.createElement("input");
-courier.id="courier-"+order.order_item_id;
-courier.value=order.courier_name||"";
-courier.placeholder="Enter courier name";
-courierLabel.appendChild(courier);
-fields.appendChild(courierLabel);
-
-const trackingLabel=document.createElement("label");
-trackingLabel.textContent="Tracking Number";
-const tracking=document.createElement("input");
-tracking.id="tracking-"+order.order_item_id;
-tracking.value=order.tracking_number||"";
-tracking.placeholder="Enter tracking number";
-trackingLabel.appendChild(tracking);
-fields.appendChild(trackingLabel);
-
-const locationLabel=document.createElement("label");
-locationLabel.textContent="Current Location";
-const location=document.createElement("input");
-location.id="location-"+order.order_item_id;
-location.value=order.location||"";
-location.placeholder="Enter delivery location";
-locationLabel.appendChild(location);
-fields.appendChild(locationLabel);
-
-const noteLabel=document.createElement("label");
-noteLabel.textContent="Order Note";
-const note=document.createElement("textarea");
-note.id="note-"+order.order_item_id;
-note.value=order.tracking_note||"";
-note.placeholder="Add an update for the customer";
-noteLabel.appendChild(note);
-fields.appendChild(noteLabel);
-
+const courierLabel=document.createElement("label");courierLabel.textContent="Courier Name";
+const courier=document.createElement("input");courier.id="courier-"+order.order_item_id;courier.value=order.courier_name||"";courier.placeholder="Enter courier name";courierLabel.appendChild(courier);fields.appendChild(courierLabel);
+const trackingLabel=document.createElement("label");trackingLabel.textContent="Tracking Number";
+const tracking=document.createElement("input");tracking.id="tracking-"+order.order_item_id;tracking.value=order.tracking_number||"";tracking.placeholder="Enter tracking number";trackingLabel.appendChild(tracking);fields.appendChild(trackingLabel);
+const locationLabel=document.createElement("label");locationLabel.textContent="Current Location";
+const location=document.createElement("input");location.id="location-"+order.order_item_id;location.value=order.location||"";location.placeholder="Enter delivery location";locationLabel.appendChild(location);fields.appendChild(locationLabel);
+const noteLabel=document.createElement("label");noteLabel.textContent="Order Note";
+const note=document.createElement("textarea");note.id="note-"+order.order_item_id;note.value=order.tracking_note||"";note.placeholder="Add an update for the customer";noteLabel.appendChild(note);fields.appendChild(noteLabel);
 if(nextStatuses.length){
-const update=document.createElement("button");
-update.className="update-btn";
-update.textContent="Save Order Update";
-update.onclick=()=>saveOrderStatus(order,statusSelect.value,update);
-fields.appendChild(update);
+const update=document.createElement("button");update.className="update-btn";update.textContent="Save Order Update";
+update.onclick=()=>saveOrderStatus(order,statusSelect.value,update);fields.appendChild(update);
 }
-
-/* CANCEL BUTTON ONLY FOR ACCEPTED OR PROCESSING */
 if(currentStatus==="Accepted"||currentStatus==="Processing"){
-const cancel=document.createElement("button");
-cancel.className="cancel-order-btn";
-cancel.textContent="Cancel Order";
-cancel.onclick=()=>{
-openCancellationDialog(order,cancel);
-};
-fields.appendChild(cancel);
+const cancel=document.createElement("button");cancel.className="cancel-order-btn";cancel.textContent="Cancel Order";
+cancel.onclick=()=>openCancellationDialog(order,cancel);fields.appendChild(cancel);
 }
-
-card.appendChild(fields);
-return card;
+card.appendChild(fields);return card;
 }
 
 /* CANCELLATION DIALOG */
 function openCancellationDialog(order,button){
 pendingCancellationOrder={order,button};
-$("cancellationReasonSelect").value="";
-$("otherCancellationReason").value="";
-$("otherReasonArea").style.display="none";
-$("cancelDialogOverlay").classList.add("open");
+$("cancellationReasonSelect").value="";$("otherCancellationReason").value="";
+$("otherReasonArea").style.display="none";$("cancelDialogOverlay").classList.add("open");
 }
-
-function closeCancellationDialog(){
-$("cancelDialogOverlay").classList.remove("open");
-pendingCancellationOrder=null;
-}
-
-$("cancellationReasonSelect").addEventListener("change",()=>{
-$("otherReasonArea").style.display=
-$("cancellationReasonSelect").value==="Other"?"block":"none";
-});
-
+function closeCancellationDialog(){$("cancelDialogOverlay").classList.remove("open");pendingCancellationOrder=null;}
+$("cancellationReasonSelect").addEventListener("change",()=>{$("otherReasonArea").style.display=$("cancellationReasonSelect").value==="Other"?"block":"none";});
 $("closeCancelDialog").onclick=closeCancellationDialog;
-
-$("cancelDialogOverlay").addEventListener("click",event=>{
-if(event.target===$("cancelDialogOverlay")){
-closeCancellationDialog();
-}
-});
-
+$("cancelDialogOverlay").addEventListener("click",event=>{if(event.target===$("cancelDialogOverlay"))closeCancellationDialog();});
 $("confirmCancelOrder").onclick=async()=>{
 if(!pendingCancellationOrder)return;
-
-const selectedReason=$("cancellationReasonSelect").value;
-let finalReason=selectedReason;
-
-if(!selectedReason){
-alert("Please select a cancellation reason.");
-return;
-}
-
-if(selectedReason==="Other"){
-finalReason=$("otherCancellationReason").value.trim();
-if(!finalReason){
-alert("Please explain the cancellation reason.");
-return;
-}
-}
-
-const confirmed=confirm(
-"Are you sure you want to cancel this order?\n\nReason: "+finalReason
-);
-
-if(!confirmed)return;
-
+const selectedReason=$("cancellationReasonSelect").value;let finalReason=selectedReason;
+if(!selectedReason){alert("Please select a cancellation reason.");return;}
+if(selectedReason==="Other"){finalReason=$("otherCancellationReason").value.trim();if(!finalReason){alert("Please explain the cancellation reason.");return;}}
+if(!confirm("Are you sure you want to cancel this order?\n\nReason: "+finalReason))return;
 const pending=pendingCancellationOrder;
-$("confirmCancelOrder").disabled=true;
-$("confirmCancelOrder").textContent="Cancelling...";
-
+$("confirmCancelOrder").disabled=true;$("confirmCancelOrder").textContent="Cancelling...";
 closeCancellationDialog();
-
-try{
-await saveOrderStatus(
-pending.order,
-"Cancelled",
-pending.button,
-finalReason
-);
-}finally{
-$("confirmCancelOrder").disabled=false;
-$("confirmCancelOrder").textContent="Confirm Cancellation";
-}
+try{await saveOrderStatus(pending.order,"Cancelled",pending.button,finalReason);}
+finally{$("confirmCancelOrder").disabled=false;$("confirmCancelOrder").textContent="Confirm Cancellation";}
 };
 
-/* LOAD ORDERS */
 async function loadSellerOrders(){
-$("refreshOrdersButton").disabled=true;
-$("refreshOrdersButton").textContent="Loading...";
+$("refreshOrdersButton").disabled=true;$("refreshOrdersButton").textContent="Loading...";
 $("ordersList").innerHTML='<div class="empty">Loading your orders...</div>';
-
 try{
 const {data:userData,error:userError}=await supabase.auth.getUser();
-
-if(userError||!userData.user){
-$("ordersList").innerHTML='<div class="empty">Please login to view your orders.</div>';
-return;
-}
-
-const {data,error}=await supabase.rpc("get_seller_orders");
-if(error)throw error;
-
-const orders=data||[];
-$("ordersList").innerHTML="";
-
-if(!orders.length){
-$("ordersList").innerHTML='<div class="empty">You have no orders yet.</div>';
-showOrdersMessage("No orders found for your products.","info");
-return;
-}
-
-orders.forEach(order=>{
-$("ordersList").appendChild(createOrderCard(order));
-});
-
+if(userError||!userData.user){$("ordersList").innerHTML='<div class="empty">Please login to view your orders.</div>';return;}
+const {data,error}=await supabase.rpc("get_seller_orders");if(error)throw error;
+const orders=data||[];$("ordersList").innerHTML="";
+if(!orders.length){$("ordersList").innerHTML='<div class="empty">You have no orders yet.</div>';showOrdersMessage("No orders found for your products.","info");return;}
+orders.forEach(order=>$("ordersList").appendChild(createOrderCard(order)));
 showOrdersMessage("Your orders are up to date.","success");
-
 }catch(error){
-console.error("Seller orders:",error);
-$("ordersList").innerHTML='<div class="empty">Could not load orders. Please refresh and try again.</div>';
+console.error("Seller orders:",error);$("ordersList").innerHTML='<div class="empty">Could not load orders. Please refresh and try again.</div>';
 showOrdersMessage(error.message||"Unable to load seller orders.","error");
-}finally{
-$("refreshOrdersButton").disabled=false;
-$("refreshOrdersButton").textContent="Refresh Orders";
+}finally{$("refreshOrdersButton").disabled=false;$("refreshOrdersButton").textContent="Refresh Orders";}
 }
-}
+$("refreshOrdersButton").onclick=loadSellerOrders;
 
-/* SAVE ORDER STATUS */
 async function saveOrderStatus(order,newStatus,button,cancellationReason){
-const allowedOrderStatuses=[
-"Accepted","Processing","Shipped","Delivered","Rejected","Cancelled"
-];
-
-if(!allowedOrderStatuses.includes(newStatus)){
-showOrdersMessage("Invalid order status.","error");
-return;
-}
-
-if(button){
-button.disabled=true;
-button.textContent="Saving...";
-}
-
+const allowed=["Accepted","Processing","Shipped","Delivered","Rejected","Cancelled"];
+if(!allowed.includes(newStatus)){showOrdersMessage("Invalid order status.","error");return;}
+if(button){button.disabled=true;button.textContent="Saving...";}
 try{
 const courier=$("courier-"+order.order_item_id)?.value.trim()||null;
 const tracking=$("tracking-"+order.order_item_id)?.value.trim()||null;
 const location=$("location-"+order.order_item_id)?.value.trim()||null;
 let note=$("note-"+order.order_item_id)?.value.trim()||null;
-
-if(newStatus==="Shipped"&&!tracking){
-throw new Error("Please enter a tracking number before marking the order as Shipped.");
-}
-
-if(newStatus==="Cancelled"){
-if(!cancellationReason||!cancellationReason.trim()){
-throw new Error("Cancellation reason is required.");
-}
-note="Cancellation reason: "+cancellationReason.trim();
-}
-
+if(newStatus==="Shipped"&&!tracking)throw new Error("Please enter a tracking number before marking the order as Shipped.");
+if(newStatus==="Cancelled"){if(!cancellationReason||!cancellationReason.trim())throw new Error("Cancellation reason is required.");note="Cancellation reason: "+cancellationReason.trim();}
 const {data,error}=await supabase.rpc("update_seller_order_status",{
-p_order_item_id:order.order_item_id,
-p_status:newStatus,
-p_tracking_number:tracking,
-p_courier_name:courier,
-p_location:location,
-p_note:note
+p_order_item_id:order.order_item_id,p_status:newStatus,p_tracking_number:tracking,
+p_courier_name:courier,p_location:location,p_note:note
 });
-
-if(error)throw error;
-if(data!==true)throw new Error("Order update was not confirmed.");
-
-showOrdersMessage("Order #"+order.order_id+" updated to "+newStatus+".","success");
-await loadSellerOrders();
-
+if(error)throw error;if(data!==true)throw new Error("Order update was not confirmed.");
+showOrdersMessage("Order #"+order.order_id+" updated to "+newStatus+".","success");await loadSellerOrders();
 }catch(error){
-console.error(error);
-showOrdersMessage(error.message||"Could not update order.","error");
-
-if(button){
-button.disabled=false;
-button.textContent=
-newStatus==="Cancelled"?"Cancel Order":
-newStatus==="Accepted"?"Accept Order":
-newStatus==="Rejected"?"Reject Order":
-"Save Order Update";
-}
+console.error(error);showOrdersMessage(error.message||"Could not update order.","error");
+if(button){button.disabled=false;button.textContent=newStatus==="Cancelled"?"Cancel Order":newStatus==="Accepted"?"Accept Order":newStatus==="Rejected"?"Reject Order":"Save Order Update";}
 }
 }
 
-/* ===================================
-   SELLER RETURN MANAGEMENT
-=================================== */
-
+/* RETURN MANAGEMENT */
 function getReturnStatusClass(status){
 if(status==="Return Approved")return "approved";
 if(status==="Return Rejected")return "rejected";
@@ -1287,192 +676,60 @@ if(status==="Product Received"||status==="Refund Completed")return "received";
 if(status==="Under Review"||status==="Return Requested")return "review";
 return "";
 }
-
 function createReturnCard(item){
-const card=document.createElement("div");
-card.className="return-item";
-
-const top=document.createElement("div");
-top.className="return-top";
-
-const heading=document.createElement("h3");
-heading.textContent="Return Request #"+item.id;
-
-const badge=document.createElement("span");
-badge.className="return-status "+getReturnStatusClass(item.status);
-badge.textContent=item.status;
-
-top.append(heading,badge);
-card.appendChild(top);
-
-const details=document.createElement("div");
-details.className="order-details";
-
-[
-["Order Item ID",item.order_item_id],
-["Reason",item.reason],
-["Description",item.description],
-["Request Date",item.created_at?new Date(item.created_at).toLocaleString("en-IN"):"Not available"]
-].forEach(([label,value])=>{
-details.appendChild(createOrderField(label,value));
-});
-
+const card=document.createElement("div");card.className="return-item";
+const top=document.createElement("div");top.className="return-top";
+const heading=document.createElement("h3");heading.textContent="Return Request #"+item.id;
+const badge=document.createElement("span");badge.className="return-status "+getReturnStatusClass(item.status);badge.textContent=item.status;
+top.append(heading,badge);card.appendChild(top);
+const details=document.createElement("div");details.className="order-details";
+[["Order Item ID",item.order_item_id],["Reason",item.reason],["Description",item.description],["Request Date",item.created_at?new Date(item.created_at).toLocaleString("en-IN"):"Not available"]].forEach(([label,value])=>details.appendChild(createOrderField(label,value)));
 card.appendChild(details);
-
-const terminalStatuses=[
-"Return Rejected",
-"Product Received",
-"Refund Processing",
-"Refund Completed"
-];
-
-if(terminalStatuses.includes(item.status)){
-return card;
-}
-
-const allowedStatuses=[
-"Under Review",
-"Return Approved",
-"Return Rejected",
-"Pickup Scheduled",
-"Product Received"
-];
-
-const label=document.createElement("label");
-label.textContent="Update Return Status";
-
+const terminal=["Return Rejected","Product Received","Refund Processing","Refund Completed"];
+if(terminal.includes(item.status))return card;
+const allowed=["Under Review","Return Approved","Return Rejected","Pickup Scheduled","Product Received"];
+const label=document.createElement("label");label.textContent="Update Return Status";
 const select=document.createElement("select");
-
-allowedStatuses.forEach(status=>{
-const option=document.createElement("option");
-option.value=status;
-option.textContent=status;
-option.selected=status===item.status;
-select.appendChild(option);
-});
-
-label.appendChild(select);
-card.appendChild(label);
-
-const actions=document.createElement("div");
-actions.className="return-actions";
-
-const update=document.createElement("button");
-update.type="button";
-update.textContent="Save Return Update";
-
+allowed.forEach(status=>{const option=document.createElement("option");option.value=status;option.textContent=status;option.selected=status===item.status;select.appendChild(option);});
+label.appendChild(select);card.appendChild(label);
+const actions=document.createElement("div");actions.className="return-actions";
+const update=document.createElement("button");update.type="button";update.textContent="Save Return Update";
 update.onclick=async()=>{
 const newStatus=select.value;
-
-if(newStatus===item.status){
-showReturnsMessage("Please select a different return status.","error");
-return;
-}
-
-if(!confirm("Are you sure you want to change this return status to "+newStatus+"?")){
-return;
-}
-
-update.disabled=true;
-update.textContent="Updating...";
-
+if(newStatus===item.status){showReturnsMessage("Please select a different return status.","error");return;}
+if(!confirm("Are you sure you want to change this return status to "+newStatus+"?"))return;
+update.disabled=true;update.textContent="Updating...";
 try{
-const {data,error}=await supabase.rpc("update_seller_return_status",{
-p_return_id:item.id,
-p_status:newStatus
-});
-
-if(error)throw error;
-if(!data)throw new Error("Return status update was not confirmed.");
-
-showReturnsMessage(
-"Return Request #"+item.id+" updated to "+newStatus+".",
-"success"
-);
-
-await loadSellerReturns();
-
-}catch(error){
-console.error("Return update:",error);
-showReturnsMessage(error.message||"Could not update return status.","error");
-update.disabled=false;
-update.textContent="Save Return Update";
-}
+const {data,error}=await supabase.rpc("update_seller_return_status",{p_return_id:item.id,p_status:newStatus});
+if(error)throw error;if(!data)throw new Error("Return status update was not confirmed.");
+showReturnsMessage("Return Request #"+item.id+" updated to "+newStatus+".","success");await loadSellerReturns();
+}catch(error){console.error("Return update:",error);showReturnsMessage(error.message||"Could not update return status.","error");update.disabled=false;update.textContent="Save Return Update";}
 };
-
-actions.appendChild(update);
-card.appendChild(actions);
-
-return card;
+actions.appendChild(update);card.appendChild(actions);return card;
 }
-
-/* LOAD SELLER RETURNS */
 async function loadSellerReturns(){
-const refresh=$("refreshReturnsButton");
-refresh.disabled=true;
-refresh.textContent="Loading...";
-
-$("returnsList").innerHTML=
-'<div class="empty">Loading return requests...</div>';
-
+const refresh=$("refreshReturnsButton");refresh.disabled=true;refresh.textContent="Loading...";
+$("returnsList").innerHTML='<div class="empty">Loading return requests...</div>';
 try{
 const {data:userData,error:userError}=await supabase.auth.getUser();
-
-if(userError||!userData.user){
-$("returnsList").innerHTML=
-'<div class="empty">Please login to view return requests.</div>';
-return;
-}
-
-const {data,error}=await supabase
-.from("returns")
-.select("id,order_item_id,reason,description,status,created_at,updated_at")
-.eq("seller_id",userData.user.id)
-.order("created_at",{ascending:false});
-
+if(userError||!userData.user){$("returnsList").innerHTML='<div class="empty">Please login to view return requests.</div>';return;}
+const {data,error}=await supabase.from("returns").select("id,order_item_id,reason,description,status,created_at,updated_at").eq("seller_id",userData.user.id).order("created_at",{ascending:false});
 if(error)throw error;
-
-const returns=data||[];
-$("returnsList").innerHTML="";
-
-if(!returns.length){
-$("returnsList").innerHTML=
-'<div class="empty">No return requests found for your products.</div>';
-
-showReturnsMessage("No return requests found.","info");
-return;
-}
-
-returns.forEach(item=>{
-$("returnsList").appendChild(createReturnCard(item));
-});
-
-showReturnsMessage(
-returns.length+" return request(s) loaded successfully.",
-"success"
-);
-
+const returns=data||[];$("returnsList").innerHTML="";
+if(!returns.length){$("returnsList").innerHTML='<div class="empty">No return requests found for your products.</div>';showReturnsMessage("No return requests found.","info");return;}
+returns.forEach(item=>$("returnsList").appendChild(createReturnCard(item)));
+showReturnsMessage(returns.length+" return request(s) loaded successfully.","success");
 }catch(error){
-console.error("Seller returns:",error);
-
-$("returnsList").innerHTML=
-'<div class="empty">Could not load return requests. Please refresh and try again.</div>';
-
+console.error("Seller returns:",error);$("returnsList").innerHTML='<div class="empty">Could not load return requests. Please refresh and try again.</div>';
 showReturnsMessage(error.message||"Unable to load return requests.","error");
-
-}finally{
-refresh.disabled=false;
-refresh.textContent="Refresh Return Requests";
+}finally{refresh.disabled=false;refresh.textContent="Refresh Return Requests";}
 }
-}
-
 $("refreshReturnsButton").onclick=loadSellerReturns;
 
 /* INITIAL LOAD */
 loadMyProducts();
 loadSellerOrders();
 loadSellerReturns();
-
 </script>
 </body>
 </html>
