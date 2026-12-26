@@ -16,6 +16,8 @@ body{
  color:#202b3c;
 }
 
+body.menu-open{overflow:hidden}
+
 header{
  background:#102a56;
  color:white;
@@ -26,53 +28,39 @@ header{
  position:sticky;
  top:0;
  z-index:850;
+ min-height:70px;
 }
 
 .header-title h1{margin:0 0 5px;font-size:23px}
 .header-title p{margin:0;color:#dce7f5;font-size:13px}
 
-.settings-wrapper{
- position:absolute;
- right:0;
- top:50%;
- transform:translateY(-50%);
-}
+/* HAMBURGER - ONLY THREE LINES */
 
-/* ONLY THREE LINES - NO BUTTON BOX */
-
-.settings-button{
+.menu-button{
  width:38px;
  height:42px;
- background:none !important;
- border:none !important;
- outline:none !important;
- box-shadow:none !important;
+ padding:0;
+ margin:0;
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
  gap:6px;
- cursor:pointer;
- padding:0;
- -webkit-appearance:none;
+ background:transparent;
+ border:0;
+ outline:0;
+ box-shadow:none;
+ border-radius:0;
  appearance:none;
+ -webkit-appearance:none;
+ cursor:pointer;
 }
 
-.settings-button:focus,
-.settings-button:active,
-.settings-button:hover{
- background:none !important;
- border:none !important;
- outline:none !important;
- box-shadow:none !important;
-}
-
-.settings-button span{
+.menu-button span{
  display:block;
  width:25px;
  height:2.5px;
- background:white;
- border:0;
+ background:#fff;
  border-radius:3px;
 }
 
@@ -81,19 +69,19 @@ header{
 .menu-overlay{
  position:fixed;
  inset:0;
- background:rgba(9,22,42,.55);
+ background:#0008;
  z-index:1998;
  opacity:0;
  visibility:hidden;
- transition:opacity .28s ease,visibility .28s ease;
+ transition:.25s;
 }
 
-.menu-overlay.show{
+.menu-overlay.open{
  opacity:1;
  visibility:visible;
 }
 
-.settings-menu{
+.menu-panel{
  position:fixed;
  top:0;
  right:0;
@@ -102,72 +90,80 @@ header{
  background:white;
  z-index:1999;
  overflow-y:auto;
- transform:translateX(105%);
- transition:transform .28s ease;
+ transform:translateX(100%);
+ transition:transform .3s ease;
  box-shadow:-5px 0 20px #0002;
- padding-bottom:25px;
+ padding:0 0 25px;
 }
 
-.settings-menu.show{transform:translateX(0)}
+.menu-panel.open{transform:translateX(0)}
 
 .menu-top{
- position:sticky;
- top:0;
- z-index:2;
- background:#102a56;
- color:white;
- padding:17px 20px;
  display:flex;
  justify-content:space-between;
  align-items:center;
+ padding:18px 18px;
+ color:#102a56;
+ font-size:20px;
+ font-weight:bold;
+ border-bottom:1px solid #eee;
 }
 
-.menu-top strong{font-size:18px}
-
 .menu-close{
- background:transparent;
+ width:34px;
+ height:34px;
  border:0;
- color:white;
- font-size:28px;
- line-height:1;
+ background:#edf3fb;
+ color:#193b68;
+ border-radius:50%;
+ font-size:22px;
  cursor:pointer;
 }
 
-.menu-section-title{
- padding:17px 18px 8px;
- color:#718096;
- font-size:11px;
+.menu-section{
+ padding:13px 18px 5px;
+ color:#64748b;
+ font-size:12px;
  font-weight:bold;
- letter-spacing:1px;
+ letter-spacing:.7px;
 }
 
-.settings-menu a{
+.menu-panel a{
  display:block;
- padding:12px 20px;
+ padding:11px 20px;
  color:#193b68;
  text-decoration:none;
  font-size:14px;
- font-weight:600;
  border-bottom:1px solid #f0f2f5;
+ font-weight:600;
 }
 
-.settings-menu a:active{background:#edf3fb}
+.menu-panel a:active{background:#edf3fb}
 
 .menu-language{
- padding:10px 18px 16px;
-}
-
-.language-select{
- width:100%;
- padding:12px;
+ width:calc(100% - 36px);
+ margin:8px 18px 12px;
+ padding:11px;
  border:1px solid #dce2eb;
  border-radius:8px;
- background:#f8fafc;
+ background:white;
  color:#193b68;
  font-size:14px;
 }
 
-/* PROFILE */
+.menu-language option{padding:5px}
+
+.menu-divider{
+ border:0;
+ border-top:1px solid #e5eaf1;
+ margin:10px 0;
+}
+
+.menu-logout{
+ color:#b42318!important;
+}
+
+/* PAGE */
 
 .container{
  max-width:750px;
@@ -239,6 +235,12 @@ header{
 
 .cover-edit{right:10px;bottom:10px}
 
+.profile-name{
+ margin:15px 0 8px;
+ font-size:22px;
+ color:#102a56;
+}
+
 .account-type{
  display:inline-block;
  background:#edf3fb;
@@ -256,7 +258,113 @@ header{
  line-height:1.5;
 }
 
-/* PHOTO POPUP */
+/* PROFILE DETAILS */
+
+.profile-details{
+ margin-top:18px;
+ border-top:1px solid #edf0f4;
+}
+
+.detail-row{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ padding:12px 0;
+ border-bottom:1px solid #edf0f4;
+ font-size:14px;
+}
+
+.detail-label{
+ color:#64748b;
+ font-weight:bold;
+}
+
+.detail-value{
+ color:#193b68;
+ text-align:right;
+ overflow-wrap:anywhere;
+}
+
+.primary-button{
+ background:#1769aa;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:13px 18px;
+ width:100%;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.secondary-button{
+ background:#e9edf3;
+ color:#344054;
+ border:0;
+ border-radius:7px;
+ padding:13px 18px;
+ width:100%;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.button-row{
+ display:flex;
+ gap:10px;
+ margin-top:15px;
+}
+
+.button-row button{flex:1}
+
+/* EDIT FORM */
+
+.edit-card{display:none}
+.edit-card.open{display:block}
+
+.form-group{margin-bottom:14px}
+
+.form-group label{
+ display:block;
+ font-weight:bold;
+ color:#193b68;
+ margin-bottom:6px;
+ font-size:14px;
+}
+
+.form-group input{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccd3dd;
+ border-radius:8px;
+ font-size:15px;
+ background:white;
+ color:#202b3c;
+}
+
+.form-group input:focus{
+ outline:2px solid #1769aa33;
+ border-color:#1769aa;
+}
+
+.form-note{
+ color:#64748b;
+ font-size:12px;
+ line-height:1.5;
+ margin-top:5px;
+}
+
+.password-section{
+ margin-top:22px;
+ padding-top:18px;
+ border-top:1px solid #e5eaf1;
+}
+
+.password-section h3{
+ color:#193b68;
+ font-size:16px;
+ margin:0 0 12px;
+}
 
 .hidden-file{
  position:fixed;
@@ -271,12 +379,14 @@ header{
  opacity:0;
 }
 
+/* PHOTO POPUP */
+
 .photo-overlay{
  display:none;
  position:fixed;
  inset:0;
  background:#0008;
- z-index:3000;
+ z-index:2000;
  align-items:center;
  justify-content:center;
  padding:20px;
@@ -337,93 +447,9 @@ header{
  cursor:pointer;
 }
 
-/* EDIT PROFILE */
-
-.edit-profile-button{
- width:100%;
- padding:13px 18px;
- background:#1769aa;
- color:white;
- border:0;
- border-radius:8px;
- font-size:15px;
- font-weight:bold;
- cursor:pointer;
-}
-
-.edit-profile-overlay{
- display:none;
- position:fixed;
- inset:0;
- background:#0008;
- z-index:2500;
- align-items:center;
- justify-content:center;
- padding:18px;
- overflow-y:auto;
-}
-
-.edit-profile-overlay.open{display:flex}
-
-.edit-profile-box{
- width:100%;
- max-width:480px;
- max-height:90vh;
- overflow-y:auto;
- background:white;
- border-radius:14px;
- padding:23px;
- box-shadow:0 5px 25px #0004;
-}
-
-.edit-profile-box h2{
- margin:0 0 20px;
- color:#102a56;
-}
-
-input[type="text"],
-input[type="tel"]{
- width:100%;
- padding:13px;
- border:1px solid #ccd3dd;
- border-radius:8px;
- margin:7px 0 15px;
- font-size:15px;
-}
-
-label{
- font-weight:bold;
- color:#193b68;
-}
-
-.save-button{
- background:#1769aa;
- color:white;
- border:0;
- border-radius:7px;
- padding:13px 18px;
- width:100%;
- font-size:15px;
- font-weight:bold;
- cursor:pointer;
-}
-
-.cancel-edit-button{
- background:#e9edf3;
- color:#344054;
- border:0;
- border-radius:7px;
- padding:13px 18px;
- width:100%;
- margin-top:10px;
- font-size:15px;
- font-weight:bold;
- cursor:pointer;
-}
-
 button:disabled{opacity:.6;cursor:not-allowed}
 
-/* BOTTOM NAV */
+/* BOTTOM NAVIGATION */
 
 .bottom-nav{
  position:fixed;
@@ -475,6 +501,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  .header-title h1{font-size:21px}
  .card{padding:17px}
  .bottom-nav a small{font-size:10px}
+ .button-row{flex-direction:column}
 }
 </style>
 </head>
@@ -487,28 +514,25 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <p>Manage your marketplace account</p>
  </div>
 
- <div class="settings-wrapper">
-  <button type="button" class="settings-button"
-   id="menuButton" aria-label="Open menu"
-   aria-expanded="false">
-   <span></span>
-   <span></span>
-   <span></span>
-  </button>
- </div>
+ <button type="button" class="menu-button" id="menuButton"
+ aria-label="Open menu" aria-expanded="false">
+  <span></span>
+  <span></span>
+  <span></span>
+ </button>
 </header>
 
 <div class="menu-overlay" id="menuOverlay"></div>
 
-<nav class="settings-menu" id="menuPanel">
+<nav class="menu-panel" id="menuPanel">
 
  <div class="menu-top">
-  <strong>All In One Market</strong>
-  <button type="button" class="menu-close"
-   id="menuClose" aria-label="Close menu">×</button>
+  <span>ALL IN ONE MARKET</span>
+  <button type="button" class="menu-close" id="menuClose"
+  aria-label="Close menu">×</button>
  </div>
 
- <div class="menu-section-title">SHOPPING</div>
+ <div class="menu-section">SHOPPING</div>
  <a href="index.html">Home</a>
  <a href="products.html">Explore All Products</a>
  <a href="cart.html">My Cart</a>
@@ -516,13 +540,13 @@ button:disabled{opacity:.6;cursor:not-allowed}
  <a href="customer.html#ordersSection">My Orders</a>
  <a href="settings.html?section=purchase-history">Purchase History</a>
 
- <div class="menu-section-title">SHOP BY CATEGORIES</div>
+ <div class="menu-section">SHOP BY CATEGORIES</div>
  <a href="products.html?category=Mobiles">Mobiles</a>
  <a href="products.html?category=Electronics">Electronics</a>
  <a href="products.html?category=Fashion">Fashion</a>
  <a href="products.html?category=Kids">Kids Products</a>
  <a href="products.html?category=Footwear">Footwear</a>
- <a href="products.html?category=Home%20%26%20Kitchen">Home &amp; Kitchen</a>
+ <a href="products.html?category=Home">Home & Kitchen</a>
  <a href="products.html?category=Furniture">Furniture</a>
  <a href="products.html?category=Grocery">Grocery</a>
  <a href="products.html?category=Beauty">Beauty</a>
@@ -537,106 +561,106 @@ button:disabled{opacity:.6;cursor:not-allowed}
  <a href="products.html?category=Gifts">Gifts</a>
  <a href="products.html?category=Other">Other Products</a>
 
- <div class="menu-section-title">SELLER CENTER</div>
+ <div class="menu-section">SELLER CENTER</div>
  <a href="seller.html">Seller Dashboard</a>
  <a href="seller.html">Become a Seller</a>
  <a href="settings.html?section=selling-history">My Selling History</a>
 
- <div class="menu-section-title">CUSTOMER ACCOUNT</div>
+ <div class="menu-section">CUSTOMER ACCOUNT</div>
  <a href="customer.html">Customer Dashboard</a>
  <a href="profile.html">My Profile</a>
  <a href="profile.html?section=wishlist">My Wishlist</a>
  <a href="customer.html#ordersSection">My Orders</a>
  <a href="settings.html?section=addresses">Saved Addresses</a>
 
- <div class="menu-section-title">ACCOUNT &amp; SETTINGS</div>
+ <div class="menu-section">ACCOUNT & SETTINGS</div>
  <a href="settings.html">Account Settings</a>
- <a href="settings.html?section=privacy">Privacy &amp; Security</a>
+ <a href="settings.html?section=privacy">Privacy & Security</a>
 
- <div class="menu-section-title" id="adminHeading"
-  style="display:none">ADMINISTRATION</div>
- <a href="admin.html" id="adminLink" style="display:none">
-  Admin Dashboard
- </a>
-
- <div class="menu-section-title">LANGUAGE</div>
- <div class="menu-language">
-  <select class="language-select" id="languageSelect">
-   <option>English</option>
-   <option>Hindi</option>
-   <option>Bengali</option>
-   <option>Gujarati</option>
-   <option>Marathi</option>
-   <option>Tamil</option>
-   <option>Telugu</option>
-   <option>Punjabi</option>
-   <option>Urdu</option>
-   <option>Kannada</option>
-   <option>Malayalam</option>
-   <option>Nepali</option>
-   <option>Assamese</option>
-   <option>Odia</option>
-   <option>Sanskrit</option>
-   <option>Kashmiri</option>
-   <option>Sindhi</option>
-   <option>Konkani</option>
-   <option>Dogri</option>
-   <option>Maithili</option>
-   <option>Santali</option>
-   <option>Bodo</option>
-   <option>Manipuri</option>
-   <option>Arabic</option>
-   <option>Chinese</option>
-   <option>Japanese</option>
-   <option>Korean</option>
-   <option>Thai</option>
-   <option>Vietnamese</option>
-   <option>Indonesian</option>
-   <option>Malay</option>
-   <option>Filipino</option>
-   <option>Burmese</option>
-   <option>Khmer</option>
-   <option>Lao</option>
-   <option>Sinhala</option>
-   <option>Persian</option>
-   <option>Hebrew</option>
-   <option>Turkish</option>
-   <option>Russian</option>
-   <option>Ukrainian</option>
-   <option>Polish</option>
-   <option>Czech</option>
-   <option>Slovak</option>
-   <option>Hungarian</option>
-   <option>Romanian</option>
-   <option>Bulgarian</option>
-   <option>Greek</option>
-   <option>Albanian</option>
-   <option>Serbian</option>
-   <option>Croatian</option>
-   <option>Bosnian</option>
-   <option>Slovenian</option>
-   <option>Macedonian</option>
-   <option>German</option>
-   <option>French</option>
-   <option>Spanish</option>
-   <option>Portuguese</option>
-   <option>Italian</option>
-   <option>Dutch</option>
-   <option>Swedish</option>
-   <option>Norwegian</option>
-   <option>Danish</option>
-   <option>Finnish</option>
-   <option>Icelandic</option>
-   <option>Irish</option>
-   <option>Welsh</option>
-   <option>Swahili</option>
-   <option>Amharic</option>
-  </select>
+ <div class="menu-section" id="adminMenuHeading" hidden>
+  ADMINISTRATION
  </div>
+ <a href="admin.html" id="adminMenuLink" hidden>Admin Dashboard</a>
 
- <div class="menu-section-title">ACCOUNT ACCESS</div>
- <a href="login.html" id="loginLink">Login / Sign Up</a>
- <a href="#" id="logoutLink" style="display:none">Logout</a>
+ <div class="menu-section">LANGUAGE</div>
+ <select class="menu-language" id="languageSelect"
+ aria-label="Select Language">
+  <option value="English">🌐 English</option>
+  <option value="Hindi">Hindi</option>
+  <option value="Bengali">Bengali</option>
+  <option value="Gujarati">Gujarati</option>
+  <option value="Marathi">Marathi</option>
+  <option value="Tamil">Tamil</option>
+  <option value="Telugu">Telugu</option>
+  <option value="Punjabi">Punjabi</option>
+  <option value="Urdu">Urdu</option>
+  <option value="Kannada">Kannada</option>
+  <option value="Malayalam">Malayalam</option>
+  <option value="Nepali">Nepali</option>
+  <option value="Assamese">Assamese</option>
+  <option value="Odia">Odia</option>
+  <option value="Sanskrit">Sanskrit</option>
+  <option value="Kashmiri">Kashmiri</option>
+  <option value="Sindhi">Sindhi</option>
+  <option value="Konkani">Konkani</option>
+  <option value="Dogri">Dogri</option>
+  <option value="Maithili">Maithili</option>
+  <option value="Santali">Santali</option>
+  <option value="Bodo">Bodo</option>
+  <option value="Manipuri">Manipuri</option>
+  <option value="Arabic">Arabic</option>
+  <option value="Chinese">Chinese</option>
+  <option value="Japanese">Japanese</option>
+  <option value="Korean">Korean</option>
+  <option value="Thai">Thai</option>
+  <option value="Vietnamese">Vietnamese</option>
+  <option value="Indonesian">Indonesian</option>
+  <option value="Malay">Malay</option>
+  <option value="Filipino">Filipino</option>
+  <option value="Burmese">Burmese</option>
+  <option value="Khmer">Khmer</option>
+  <option value="Lao">Lao</option>
+  <option value="Sinhala">Sinhala</option>
+  <option value="Persian">Persian</option>
+  <option value="Hebrew">Hebrew</option>
+  <option value="Turkish">Turkish</option>
+  <option value="Russian">Russian</option>
+  <option value="Ukrainian">Ukrainian</option>
+  <option value="Polish">Polish</option>
+  <option value="Czech">Czech</option>
+  <option value="Slovak">Slovak</option>
+  <option value="Hungarian">Hungarian</option>
+  <option value="Romanian">Romanian</option>
+  <option value="Bulgarian">Bulgarian</option>
+  <option value="Greek">Greek</option>
+  <option value="Albanian">Albanian</option>
+  <option value="Serbian">Serbian</option>
+  <option value="Croatian">Croatian</option>
+  <option value="Bosnian">Bosnian</option>
+  <option value="Slovenian">Slovenian</option>
+  <option value="Macedonian">Macedonian</option>
+  <option value="German">German</option>
+  <option value="French">French</option>
+  <option value="Spanish">Spanish</option>
+  <option value="Portuguese">Portuguese</option>
+  <option value="Italian">Italian</option>
+  <option value="Dutch">Dutch</option>
+  <option value="Swedish">Swedish</option>
+  <option value="Norwegian">Norwegian</option>
+  <option value="Danish">Danish</option>
+  <option value="Finnish">Finnish</option>
+  <option value="Icelandic">Icelandic</option>
+  <option value="Irish">Irish</option>
+  <option value="Welsh">Welsh</option>
+  <option value="Swahili">Swahili</option>
+  <option value="Amharic">Amharic</option>
+ </select>
+
+ <div class="menu-section">ACCOUNT ACCESS</div>
+ <a href="login.html" id="loginMenuLink">Login / Sign Up</a>
+ <a href="#" id="logoutMenuLink" class="menu-logout" hidden>
+  Logout
+ </a>
 
 </nav>
 
@@ -675,33 +699,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <input type="file" id="galleryFile" class="hidden-file"
  accept="image/jpeg,image/png,image/webp">
 
-<!-- EDIT PROFILE FORM -->
-
-<div class="edit-profile-overlay" id="editProfileOverlay">
- <div class="edit-profile-box">
-
-  <h2>Edit Profile</h2>
-
-  <label for="fullName">Username / Full Name</label>
-  <input id="fullName" type="text" maxlength="100"
-   placeholder="Enter your full name">
-
-  <label for="mobile">Mobile Number</label>
-  <input id="mobile" type="tel" maxlength="20"
-   placeholder="Enter mobile number">
-
-  <button type="button" id="saveBtn" class="save-button">
-   Save Profile
-  </button>
-
-  <button type="button" id="cancelEditBtn"
-   class="cancel-edit-button">
-   Cancel
-  </button>
-
- </div>
-</div>
-
 <!-- PROFILE CONTENT -->
 
 <div class="container">
@@ -732,20 +729,107 @@ button:disabled{opacity:.6;cursor:not-allowed}
    </button>
   </div>
 
-  <h2 id="profileName">Loading...</h2>
+  <h2 class="profile-name" id="profileName">Loading...</h2>
 
   <p>
    <span class="account-type" id="accountType">Loading...</span>
   </p>
 
+  <div class="profile-details">
+   <div class="detail-row">
+    <span class="detail-label">Username</span>
+    <span class="detail-value" id="displayUsername">—</span>
+   </div>
+
+   <div class="detail-row">
+    <span class="detail-label">Mobile Number</span>
+    <span class="detail-value" id="displayMobile">—</span>
+   </div>
+
+   <div class="detail-row">
+    <span class="detail-label">Email Address</span>
+    <span class="detail-value" id="displayEmail">—</span>
+   </div>
+  </div>
+
   <p class="status" id="status">
    Connecting to your account...
   </p>
 
-  <button type="button" class="edit-profile-button"
+  <button type="button" class="primary-button"
    id="openEditProfile">
    Edit Profile
   </button>
+
+ </section>
+
+ <!-- EDIT PROFILE FORM - HIDDEN INITIALLY -->
+
+ <section class="card edit-card" id="editProfileCard">
+
+  <h2>Edit Profile</h2>
+
+  <p class="status">
+   Update your personal and account information below.
+  </p>
+
+  <div class="form-group">
+   <label for="fullName">Full Name</label>
+   <input id="fullName" type="text" maxlength="100"
+    placeholder="Enter your full name" autocomplete="name">
+  </div>
+
+  <div class="form-group">
+   <label for="username">Username</label>
+   <input id="username" type="text" maxlength="30"
+    placeholder="Choose a username" autocomplete="username">
+   <div class="form-note">
+    Username में केवल English letters, numbers और underscore (_) इस्तेमाल करें।
+   </div>
+  </div>
+
+  <div class="form-group">
+   <label for="mobile">Mobile Number</label>
+   <input id="mobile" type="tel" maxlength="20"
+    placeholder="Enter mobile number" autocomplete="tel">
+  </div>
+
+  <div class="form-group">
+   <label for="email">Email Address</label>
+   <input id="email" type="email" maxlength="254"
+    placeholder="Enter your email" autocomplete="email">
+   <div class="form-note">
+    Email बदलने पर Supabase की सेटिंग के अनुसार नए Email पर Confirmation आ सकता है।
+   </div>
+  </div>
+
+  <div class="password-section">
+   <h3>Change Password (Optional)</h3>
+
+   <div class="form-group">
+    <label for="newPassword">New Password</label>
+    <input id="newPassword" type="password"
+     placeholder="Enter new password" autocomplete="new-password">
+   </div>
+
+   <div class="form-group">
+    <label for="confirmPassword">Confirm New Password</label>
+    <input id="confirmPassword" type="password"
+     placeholder="Confirm new password" autocomplete="new-password">
+   </div>
+  </div>
+
+  <div class="button-row">
+   <button type="button" class="primary-button" id="saveBtn">
+    Submit / Save Profile
+   </button>
+
+   <button type="button" class="secondary-button" id="cancelEditBtn">
+    Cancel
+   </button>
+  </div>
+
+  <p class="status" id="editStatus" aria-live="polite"></p>
 
  </section>
 
@@ -756,7 +840,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <nav class="bottom-nav">
 
  <a href="index.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
+  <svg viewBox="0 0 24 24">
    <path d="m3 10 9-7 9 7"/>
    <path d="M5 9v12h14V9"/>
    <path d="M9 21v-7h6v7"/>
@@ -765,7 +849,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </a>
 
  <a href="products.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
+  <svg viewBox="0 0 24 24">
    <rect x="3" y="3" width="8" height="8" rx="1"/>
    <rect x="13" y="3" width="8" height="8" rx="1"/>
    <rect x="3" y="13" width="8" height="8" rx="1"/>
@@ -775,7 +859,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </a>
 
  <a href="seller.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
+  <svg viewBox="0 0 24 24">
    <circle cx="12" cy="8" r="4"/>
    <path d="M4 21a8 8 0 0 1 16 0"/>
   </svg>
@@ -783,7 +867,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </a>
 
  <a href="cart.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
+  <svg viewBox="0 0 24 24">
    <path d="M3 3h2l2.5 12h11L21 7H6"/>
    <circle cx="9" cy="20" r="1"/>
    <circle cx="18" cy="20" r="1"/>
@@ -791,8 +875,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <small>Cart</small>
  </a>
 
- <a href="settings.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
+ <a href="settings.html" class="active">
+  <svg viewBox="0 0 24 24">
    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
    <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4-1 2-3.5-2-1.5Z"/>
   </svg>
@@ -812,7 +896,7 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
  "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
-const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null;
 let currentProfile=null;
@@ -820,28 +904,34 @@ let selectedPhotoType="avatar";
 
 const $=id=>document.getElementById(id);
 
+/* STATUS MESSAGES */
+
 function message(text){
  $("status").textContent=text;
+}
+
+function editMessage(text){
+ $("editStatus").textContent=text;
 }
 
 /* SIDE MENU */
 
 function openMenu(){
- $("menuPanel").classList.add("show");
- $("menuOverlay").classList.add("show");
+ $("menuPanel").classList.add("open");
+ $("menuOverlay").classList.add("open");
  $("menuButton").setAttribute("aria-expanded","true");
- document.body.style.overflow="hidden";
+ document.body.classList.add("menu-open");
 }
 
 function closeMenu(){
- $("menuPanel").classList.remove("show");
- $("menuOverlay").classList.remove("show");
+ $("menuPanel").classList.remove("open");
+ $("menuOverlay").classList.remove("open");
  $("menuButton").setAttribute("aria-expanded","false");
- document.body.style.overflow="";
+ document.body.classList.remove("menu-open");
 }
 
 $("menuButton").addEventListener("click",()=>{
- if($("menuPanel").classList.contains("show")){
+ if($("menuPanel").classList.contains("open")){
   closeMenu();
  }else{
   openMenu();
@@ -859,63 +949,80 @@ document.addEventListener("keydown",event=>{
  if(event.key==="Escape"){
   closeMenu();
   closePhotoChooser();
-  closeEditProfile();
  }
 });
 
 /* LANGUAGE */
 
 const languageSelect=$("languageSelect");
-const savedLanguage=localStorage.getItem("marketplaceLanguage") || "English";
 
-if([...languageSelect.options].some(o=>o.value===savedLanguage || o.text===savedLanguage)){
+const savedLanguage=localStorage.getItem("marketplaceLanguage");
+
+if(savedLanguage){
  languageSelect.value=savedLanguage;
 }
 
 languageSelect.addEventListener("change",()=>{
- localStorage.setItem("marketplaceLanguage",languageSelect.value);
+ localStorage.setItem(
+  "marketplaceLanguage",
+  languageSelect.value
+ );
 });
 
-/* LOGIN / LOGOUT / ADMIN MENU */
+/* ACCOUNT MENU AND ADMIN VISIBILITY */
 
 async function updateAccountMenu(){
 
- const {data}=await supabase.auth.getSession();
- const user=data.session?.user;
+ const {data:{session}}=await supabase.auth.getSession();
 
- $("loginLink").style.display=user ? "none" : "block";
- $("logoutLink").style.display=user ? "block" : "none";
+ const loggedIn=!!session;
 
- if(user){
-  const {data:admin}=await supabase
-   .from("admin_users")
-   .select("user_id")
-   .eq("user_id",user.id)
-   .maybeSingle();
+ $("loginMenuLink").hidden=loggedIn;
+ $("logoutMenuLink").hidden=!loggedIn;
 
-  const isAdmin=!!admin;
+ $("adminMenuHeading").hidden=true;
+ $("adminMenuLink").hidden=true;
 
-  $("adminLink").style.display=isAdmin ? "block" : "none";
-  $("adminHeading").style.display=isAdmin ? "block" : "none";
- }else{
-  $("adminLink").style.display="none";
-  $("adminHeading").style.display="none";
+ if(!loggedIn) return;
+
+ const {data:adminData,error:adminError}=await supabase
+  .from("admin_users")
+  .select("id")
+  .eq("id",session.user.id)
+  .maybeSingle();
+
+ if(!adminError && adminData){
+  $("adminMenuHeading").hidden=false;
+  $("adminMenuLink").hidden=false;
  }
 }
 
-$("logoutLink").addEventListener("click",async event=>{
+/* LOGOUT */
+
+async function logout(){
+
+ if(!confirm("Are you sure you want to logout?")) return;
+
+ const {error}=await supabase.auth.signOut();
+
+ if(error){
+  message("Logout failed: "+error.message);
+  return;
+ }
+
+ location.href="login.html";
+}
+
+$("logoutMenuLink").addEventListener("click",async event=>{
  event.preventDefault();
  closeMenu();
  await logout();
 });
 
-supabase.auth.onAuthStateChange(()=>{
- updateAccountMenu();
-});
-
 /* PHOTO POPUP */
 
 function openPhotoChooser(type){
+
  selectedPhotoType=type;
 
  $("photoTitle").textContent=
@@ -943,8 +1050,6 @@ $("photoOverlay").addEventListener("click",event=>{
   closePhotoChooser();
  }
 });
-
-/* NATIVE FILE PICKER */
 
 function openNativeFilePicker(input){
 
@@ -996,6 +1101,32 @@ async function loadImage(path,element,type){
  };
 }
 
+/* UPDATE PROFILE DISPLAY */
+
+function renderProfile(){
+
+ if(!currentProfile) return;
+
+ const metadata=currentUser.user_metadata || {};
+
+ const name=currentProfile.full_name ||
+  metadata.full_name ||
+  "Marketplace User";
+
+ const username=metadata.username || "";
+
+ $("profileName").textContent=name;
+ $("accountType").textContent=
+  currentProfile.account_type || "customer";
+
+ $("displayUsername").textContent=username || "Not added";
+ $("displayMobile").textContent=
+  currentProfile.mobile_number || "Not added";
+
+ $("displayEmail").textContent=
+  currentUser.email || "Not added";
+}
+
 /* LOAD PROFILE */
 
 async function loadProfile(){
@@ -1034,7 +1165,8 @@ async function loadProfile(){
    .upsert({
     id:currentUser.id,
     full_name:currentUser.user_metadata?.full_name || "",
-    account_type:currentUser.user_metadata?.account_type || "customer"
+    account_type:currentUser.user_metadata?.account_type || "customer",
+    mobile_number:currentUser.user_metadata?.mobile_number || ""
    })
    .select("id,full_name,account_type,profile_picture,cover_photo,mobile_number")
    .single();
@@ -1047,12 +1179,15 @@ async function loadProfile(){
   currentProfile=newProfile;
  }
 
- const name=currentProfile.full_name || "Marketplace User";
-
  $("fullName").value=currentProfile.full_name || "";
+ $("username").value=currentUser.user_metadata?.username || "";
  $("mobile").value=currentProfile.mobile_number || "";
- $("profileName").textContent=name;
- $("accountType").textContent=currentProfile.account_type || "customer";
+ $("email").value=currentUser.email || "";
+
+ $("newPassword").value="";
+ $("confirmPassword").value="";
+
+ renderProfile();
 
  await loadImage(
   currentProfile.profile_picture,
@@ -1069,32 +1204,32 @@ async function loadProfile(){
  message("Your profile is ready.");
 }
 
-/* OPEN / CLOSE EDIT PROFILE */
+/* OPEN AND CLOSE EDIT FORM */
 
-function openEditProfile(){
+$("openEditProfile").addEventListener("click",()=>{
 
- if(!currentUser || !currentProfile){
-  message("Please wait until your profile loads.");
-  return;
- }
+ $("fullName").value=currentProfile?.full_name || "";
+ $("username").value=currentUser?.user_metadata?.username || "";
+ $("mobile").value=currentProfile?.mobile_number || "";
+ $("email").value=currentUser?.email || "";
 
- $("fullName").value=currentProfile.full_name || "";
- $("mobile").value=currentProfile.mobile_number || "";
+ $("newPassword").value="";
+ $("confirmPassword").value="";
 
- $("editProfileOverlay").classList.add("open");
-}
+ editMessage("");
 
-function closeEditProfile(){
- $("editProfileOverlay").classList.remove("open");
-}
+ $("editProfileCard").classList.add("open");
 
-$("openEditProfile").addEventListener("click",openEditProfile);
-$("cancelEditBtn").addEventListener("click",closeEditProfile);
+ $("editProfileCard").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+});
 
-$("editProfileOverlay").addEventListener("click",event=>{
- if(event.target===$("editProfileOverlay")){
-  closeEditProfile();
- }
+$("cancelEditBtn").addEventListener("click",()=>{
+
+ $("editProfileCard").classList.remove("open");
+ editMessage("");
 });
 
 /* SAVE PROFILE */
@@ -1104,49 +1239,145 @@ async function saveProfile(){
  if(!currentUser || !currentProfile) return;
 
  const name=$("fullName").value.trim();
+ const username=$("username").value.trim();
  const mobile=$("mobile").value.trim();
+ const email=$("email").value.trim();
+
+ const newPassword=$("newPassword").value;
+ const confirmPassword=$("confirmPassword").value;
 
  if(!name){
-  alert("Please enter your full name.");
-  $("fullName").focus();
+  editMessage("Please enter your full name.");
   return;
  }
 
+ if(username && !/^[A-Za-z0-9_]+$/.test(username)){
+  editMessage("Username can contain only English letters, numbers and underscore.");
+  return;
+ }
+
+ if(username.length>30){
+  editMessage("Username must be 30 characters or less.");
+  return;
+ }
+
+ if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  editMessage("Please enter a valid email address.");
+  return;
+ }
+
+ if(newPassword || confirmPassword){
+
+  if(newPassword.length<6){
+   editMessage("New password must be at least 6 characters.");
+   return;
+  }
+
+  if(newPassword!==confirmPassword){
+   editMessage("New password and confirm password do not match.");
+   return;
+  }
+ }
+
  $("saveBtn").disabled=true;
- message("Saving profile...");
+ editMessage("Saving your profile...");
 
  try{
 
-  const {data,error}=await supabase
+  /* UPDATE DATABASE PROFILE FIELDS */
+
+  const {data:profileData,error:profileError}=await supabase
    .from("profiles")
    .update({
     full_name:name,
     mobile_number:mobile
    })
    .eq("id",currentUser.id)
-   .select("id");
+   .select("id,full_name,account_type,profile_picture,cover_photo,mobile_number");
 
-  if(error){
-   message("Save failed: "+error.message);
+  if(profileError){
+   editMessage("Profile save failed: "+profileError.message);
    return;
   }
 
-  if(!data || !data.length){
-   message("Profile was not updated. Check permissions.");
+  if(!profileData || !profileData.length){
+   editMessage("Profile was not updated. Please check Supabase permissions.");
    return;
   }
 
-  currentProfile.full_name=name;
-  currentProfile.mobile_number=mobile;
+  currentProfile=profileData[0];
 
-  $("profileName").textContent=name;
+  /* UPDATE USERNAME IN AUTH METADATA */
 
-  closeEditProfile();
-  message("Profile saved successfully!");
+  const {data:metadataData,error:metadataError}=await supabase.auth
+   .updateUser({
+    data:{
+     username:username,
+     full_name:name
+    }
+   });
+
+  if(metadataError){
+   editMessage("Profile details saved, but username update failed: "+metadataError.message);
+   return;
+  }
+
+  if(metadataData?.user){
+   currentUser=metadataData.user;
+  }
+
+  /* UPDATE EMAIL IF CHANGED */
+
+  if(email!==currentUser.email){
+
+   const {error:emailError}=await supabase.auth
+    .updateUser({email:email});
+
+   if(emailError){
+    editMessage("Profile saved, but email update failed: "+emailError.message);
+    return;
+   }
+
+   editMessage(
+    "Profile details saved. Please check your new email for confirmation."
+   );
+  }
+
+  /* OPTIONAL PASSWORD UPDATE */
+
+  if(newPassword){
+
+   const {error:passwordError}=await supabase.auth
+    .updateUser({password:newPassword});
+
+   if(passwordError){
+    editMessage("Profile saved, but password update failed: "+passwordError.message);
+    return;
+   }
+  }
+
+  $("newPassword").value="";
+  $("confirmPassword").value="";
+
+  renderProfile();
+
+  $("editProfileCard").classList.remove("open");
+
+  message("आपकी प्रोफाइल सफलतापूर्वक अपडेट हो गई है।");
+
+  editMessage("Profile updated successfully!");
+
+  window.scrollTo({
+   top:0,
+   behavior:"smooth"
+  });
 
  }catch(error){
-  message("Save failed: "+error.message);
+
+  editMessage("Save failed: "+error.message);
+
  }finally{
+
   $("saveBtn").disabled=false;
  }
 }
@@ -1241,23 +1472,13 @@ $("galleryFile").addEventListener("change",function(){
  handleSelectedFile(this);
 });
 
-/* LOGOUT */
+/* AUTH STATE */
 
-async function logout(){
+supabase.auth.onAuthStateChange(()=>{
+ updateAccountMenu();
+});
 
- if(!confirm("Are you sure you want to logout?")) return;
-
- const {error}=await supabase.auth.signOut();
-
- if(error){
-  message("Logout failed: "+error.message);
-  return;
- }
-
- location.href="login.html";
-}
-
-/* START */
+/* INITIALIZE */
 
 await updateAccountMenu();
 await loadProfile();
