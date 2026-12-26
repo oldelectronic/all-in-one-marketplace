@@ -9,12 +9,15 @@
 :root{
   --navy:#102a56;
   --blue:#1769aa;
-  --bg:#f5f7fb;
+  --blue2:#247fc4;
+  --bg:#f1f5fb;
   --text:#202b3c;
   --muted:#667085;
-  --border:#e5eaf2;
+  --border:#e1e8f2;
   --danger:#c62828;
   --green:#16804a;
+  --white:#fff;
+  --shadow:0 5px 20px rgba(16,42,86,.07);
 }
 
 *{box-sizing:border-box}
@@ -31,16 +34,16 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 
 header{
-  min-height:75px;
+  min-height:72px;
   background:var(--navy);
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:10px 16px;
+  padding:10px 18px;
   position:sticky;
   top:0;
   z-index:1000;
-  box-shadow:0 2px 8px #152b4525;
+  box-shadow:0 3px 12px #102a5630;
 }
 
 .header-inner{
@@ -50,13 +53,13 @@ header{
   align-items:center;
   justify-content:center;
   position:relative;
-  min-height:50px;
+  min-height:48px;
 }
 
 .brand{
   font-weight:900;
   color:white;
-  font-size:clamp(17px,4vw,30px);
+  font-size:clamp(17px,4vw,29px);
   letter-spacing:1px;
   text-align:center;
 }
@@ -66,64 +69,102 @@ header{
   right:0;
   top:50%;
   transform:translateY(-50%);
-  width:42px;
-  height:42px;
-  background:transparent;
-  color:white;
-  border:0;
-  border-radius:5px;
+  width:46px;
+  height:46px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:10px;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:5px;
   padding:0;
 }
 
+.hamb:hover{background:rgba(255,255,255,.2)}
+
 .hamb span{
   display:block;
-  width:25px;
+  width:23px;
   height:2.5px;
   background:white;
   border-radius:5px;
 }
 
 main{
-  max-width:1100px;
-  margin:20px auto;
-  padding:0 14px;
+  max-width:1150px;
+  margin:25px auto;
+  padding:0 16px;
 }
 
-.page-title{
+.hero{
+  background:linear-gradient(125deg,#102a56,#1769aa);
+  border-radius:18px;
+  padding:25px;
+  color:white;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:18px;
+  flex-wrap:wrap;
+  box-shadow:0 8px 25px #102a5625;
+  margin-bottom:22px;
+}
+
+.hero h1{
+  margin:0 0 9px;
+  font-size:26px;
+  color:white;
+}
+
+.hero p{
+  margin:0;
+  line-height:1.6;
+  color:#e0ecff;
+  max-width:580px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:10px;
   flex-wrap:wrap;
 }
 
-h1{
-  font-size:23px;
-  margin:5px 0 18px;
+.hero button{
+  background:white;
   color:var(--navy);
+  border-radius:9px;
+  padding:12px 17px;
 }
 
+.hero button:hover{background:#eaf2fc}
+
+.hero .outline{
+  background:transparent;
+  color:white;
+  border:1px solid #ffffff88;
+}
+
+.hero .outline:hover{background:#ffffff20}
+
+h1,h2{color:var(--navy)}
+
 h2{
-  font-size:18px;
-  margin:0 0 15px;
-  color:var(--navy);
+  font-size:19px;
+  margin:0 0 16px;
 }
 
 .muted{color:var(--muted)}
 
 button{
-  cursor:pointer;
   border:0;
-  border-radius:7px;
+  border-radius:8px;
   padding:11px 15px;
   background:var(--blue);
   color:white;
-  font-weight:bold;
+  font-weight:700;
+  transition:.2s;
 }
 
 button:hover{background:var(--navy)}
@@ -131,43 +172,83 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 .grid{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin:16px 0;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin:20px 0 24px;
 }
 
 .card,.panel{
   background:white;
   border:1px solid var(--border);
-  border-radius:10px;
-  padding:16px;
-  box-shadow:0 2px 9px #152b4508;
+  border-radius:13px;
+  padding:19px;
+  box-shadow:var(--shadow);
+}
+
+.stat{
+  position:relative;
+  overflow:hidden;
+  min-height:120px;
+}
+
+.stat:after{
+  content:"";
+  position:absolute;
+  right:-18px;
+  bottom:-28px;
+  width:85px;
+  height:85px;
+  background:#eaf2fc;
+  border-radius:50%;
+}
+
+.stat-label{
+  font-size:13px;
+  color:var(--muted);
+  font-weight:700;
 }
 
 .stat strong{
-  font-size:25px;
+  font-size:29px;
   display:block;
-  margin-top:8px;
+  margin-top:12px;
   color:var(--navy);
+  position:relative;
+  z-index:1;
 }
+
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:24px 0 12px;
+}
+
+.section-heading h2{margin:0}
 
 .tabs{
   display:flex;
   gap:8px;
-  overflow:auto;
-  margin:18px 0;
+  overflow-x:auto;
+  margin:15px 0;
+  padding:5px 2px 10px;
 }
 
 .tabs button{
   white-space:nowrap;
-  background:#eaf2fc;
+  background:white;
   color:var(--navy);
-  border:1px solid #d5dce8;
+  border:1px solid var(--border);
+  border-radius:9px;
+  box-shadow:0 2px 6px #102a5608;
 }
 
 .tabs button.active{
-  background:var(--blue);
+  background:var(--navy);
   color:white;
+  border-color:var(--navy);
 }
 
 .panel{margin:14px 0}
@@ -176,7 +257,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .form-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+  gap:15px;
 }
 
 label{
@@ -184,14 +265,14 @@ label{
   font-size:13px;
   font-weight:700;
   color:#435267;
-  margin-bottom:6px;
+  margin-bottom:7px;
 }
 
 input,select,textarea{
   width:100%;
   padding:12px;
   border:1px solid #ccd5e1;
-  border-radius:7px;
+  border-radius:8px;
   background:white;
   color:var(--text);
 }
@@ -199,16 +280,17 @@ input,select,textarea{
 input:focus,select:focus,textarea:focus{
   outline:none;
   border-color:var(--blue);
+  box-shadow:0 0 0 3px #1769aa18;
 }
 
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:100px;resize:vertical}
 .field.full{grid-column:1/-1}
 
 .actions{
   display:flex;
-  gap:8px;
+  gap:9px;
   flex-wrap:wrap;
-  margin-top:14px;
+  margin-top:16px;
 }
 
 .secondary{
@@ -221,38 +303,38 @@ textarea{min-height:90px;resize:vertical}
 .danger:hover{background:#a51d1d}
 .success{background:var(--green)}
 
-.list{display:grid;gap:10px}
+.list{display:grid;gap:12px}
 
 .row{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:14px;
   border:1px solid var(--border);
-  border-radius:9px;
-  padding:12px;
+  border-radius:11px;
+  padding:14px;
   background:white;
 }
 
 .row img{
-  width:66px;
-  height:66px;
+  width:75px;
+  height:75px;
   object-fit:cover;
-  border-radius:7px;
+  border-radius:9px;
   background:#eef1f5;
 }
 
 .row .grow{flex:1;min-width:0}
-.row strong{display:block;margin-bottom:5px}
+.row strong{display:block;margin-bottom:7px}
 
 .row-actions{
   display:flex;
-  gap:6px;
+  gap:7px;
   flex-wrap:wrap;
 }
 
 .badge{
   display:inline-block;
-  padding:4px 8px;
+  padding:5px 9px;
   border-radius:20px;
   background:#eaf2fc;
   color:var(--navy);
@@ -281,7 +363,7 @@ textarea{min-height:90px;resize:vertical}
   height:68px;
   background:white;
   border-top:1px solid var(--border);
-  box-shadow:0 -2px 10px #00000012;
+  box-shadow:0 -3px 14px #102a5612;
   display:flex;
   justify-content:space-around;
   align-items:center;
@@ -317,14 +399,14 @@ textarea{min-height:90px;resize:vertical}
 }
 
 .bottom-nav a.active{
-  color:var(--navy);
+  color:var(--blue);
   font-weight:bold;
 }
 
 .menu-overlay{
   position:fixed;
   inset:0;
-  background:#101c2c77;
+  background:#101c2c88;
   z-index:1998;
   display:none;
 }
@@ -337,7 +419,6 @@ textarea{min-height:90px;resize:vertical}
   top:0;
   bottom:0;
   right:0;
-  left:auto;
   width:min(360px,88vw);
   background:white;
   overflow-y:auto;
@@ -347,9 +428,7 @@ textarea{min-height:90px;resize:vertical}
   padding:0 0 20px;
 }
 
-.settings-menu.show{
-  transform:translateX(0);
-}
+.settings-menu.show{transform:translateX(0)}
 
 .menu-head{
   display:flex;
@@ -385,8 +464,7 @@ textarea{min-height:90px;resize:vertical}
   margin:0 0 8px;
 }
 
-.menu-group a,
-.menu-group button{
+.menu-group a,.menu-group button{
   display:block;
   width:100%;
   text-align:left;
@@ -394,13 +472,12 @@ textarea{min-height:90px;resize:vertical}
   color:#26384d;
   background:none;
   padding:11px 10px;
-  border-radius:6px;
+  border-radius:7px;
   font-size:14px;
   font-weight:600;
 }
 
-.menu-group a:hover,
-.menu-group button:hover{
+.menu-group a:hover,.menu-group button:hover{
   background:#edf2f8;
   color:var(--blue);
 }
@@ -433,15 +510,19 @@ textarea{min-height:90px;resize:vertical}
 
 .dialog-box{
   background:white;
-  border-radius:12px;
-  padding:20px;
+  border-radius:13px;
+  padding:22px;
   width:min(440px,100%);
+  box-shadow:0 10px 35px #0002;
 }
 
 .empty{
   text-align:center;
   color:var(--muted);
-  padding:25px;
+  padding:30px 15px;
+  background:#f8faff;
+  border:1px dashed #d5deeb;
+  border-radius:10px;
 }
 
 .notice{
@@ -453,19 +534,23 @@ textarea{min-height:90px;resize:vertical}
 }
 
 @media(max-width:700px){
-  .grid{grid-template-columns:repeat(2,1fr)}
+  main{padding:0 12px;margin:17px auto}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .form-grid{grid-template-columns:1fr}
-  .row{align-items:flex-start}
-  .row-actions{flex-direction:column}
-  .row-actions button{padding:8px}
-  .page-title h1{font-size:21px}
-  header{padding:8px 12px}
-  main{padding:0 12px}
+  .row{align-items:flex-start;flex-wrap:wrap}
+  .row-actions{width:100%}
+  .row-actions button{padding:9px}
+  .hero{padding:20px;border-radius:14px}
+  .hero h1{font-size:22px}
+  .hero-actions{width:100%}
+  .hero-actions button{flex:1}
+  .stat{padding:14px;min-height:105px}
+  .stat strong{font-size:25px}
 }
 
 @media(max-width:380px){
-  .brand{font-size:16px;letter-spacing:0}
-  .hamb{width:35px}
+  .brand{font-size:15px;letter-spacing:0}
+  .hamb{width:39px;height:39px}
   .bottom-nav small{font-size:10px}
 }
 </style>
@@ -476,16 +561,10 @@ textarea{min-height:90px;resize:vertical}
 <header>
   <div class="header-inner">
     <div class="brand">ALL IN ONE MARKET</div>
-
-    <button class="hamb"
-      id="settingsButton"
-      type="button"
-      aria-label="Open menu"
-      aria-expanded="false"
+    <button class="hamb" id="settingsButton" type="button"
+      aria-label="Open menu" aria-expanded="false"
       aria-controls="settingsMenu">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
   </div>
 </header>
@@ -493,7 +572,6 @@ textarea{min-height:90px;resize:vertical}
 <div class="menu-overlay" id="menuOverlay"></div>
 
 <aside class="settings-menu" id="settingsMenu">
-
 <div class="menu-head">
   <span>ALL IN ONE MARKET</span>
   <button class="menu-close" id="menuClose" type="button">×</button>
@@ -571,43 +649,55 @@ textarea{min-height:90px;resize:vertical}
 <a href="login.html" id="loginLink">Login / Sign Up</a>
 <button id="logoutButton" class="hidden" type="button">Logout</button>
 </div>
-
 </aside>
 
 <main>
 
-<div class="page-title">
-<h1>Seller Dashboard</h1>
-<button id="addProductTop">＋ Add Product</button>
+<section class="hero">
+  <div>
+    <h1>Seller Dashboard</h1>
+    <p>Manage your products, track orders and handle customer return requests from one place.</p>
+  </div>
+  <div class="hero-actions">
+    <button id="addProductTop">＋ Add Product</button>
+    <button class="outline" id="viewProductsTop">View Products</button>
+  </div>
+</section>
+
+<div class="section-heading">
+  <h2>Dashboard Overview</h2>
+  <span class="muted">Your store at a glance</span>
 </div>
 
 <div class="grid">
-<div class="card stat">
-<span class="muted">Total Products</span>
-<strong id="statProducts">0</strong>
+  <div class="card stat">
+    <span class="stat-label">Total Products</span>
+    <strong id="statProducts">0</strong>
+  </div>
+  <div class="card stat">
+    <span class="stat-label">Active Products</span>
+    <strong id="statActive">0</strong>
+  </div>
+  <div class="card stat">
+    <span class="stat-label">Orders</span>
+    <strong id="statOrders">0</strong>
+  </div>
+  <div class="card stat">
+    <span class="stat-label">Return Requests</span>
+    <strong id="statReturns">0</strong>
+  </div>
 </div>
 
-<div class="card stat">
-<span class="muted">Active Products</span>
-<strong id="statActive">0</strong>
-</div>
-
-<div class="card stat">
-<span class="muted">Orders</span>
-<strong id="statOrders">0</strong>
-</div>
-
-<div class="card stat">
-<span class="muted">Return Requests</span>
-<strong id="statReturns">0</strong>
-</div>
+<div class="section-heading">
+  <h2>Manage Your Store</h2>
+  <span class="muted">Products, orders and returns</span>
 </div>
 
 <div class="tabs">
-<button class="active" data-tab="productsPanel">My Products</button>
-<button data-tab="productFormPanel">Add / Edit Product</button>
-<button data-tab="ordersPanel">Orders</button>
-<button data-tab="returnsPanel">Returns</button>
+  <button class="active" data-tab="productsPanel">My Products</button>
+  <button data-tab="productFormPanel">Add / Edit Product</button>
+  <button data-tab="ordersPanel">Orders</button>
+  <button data-tab="returnsPanel">Returns</button>
 </div>
 
 <section class="panel" id="productsPanel">
@@ -624,7 +714,6 @@ textarea{min-height:90px;resize:vertical}
 <input type="hidden" id="productId">
 
 <div class="form-grid">
-
 <div class="field">
 <label for="productName">Product Name *</label>
 <input id="productName" required maxlength="150">
@@ -639,24 +728,15 @@ textarea{min-height:90px;resize:vertical}
 <label for="category">Category *</label>
 <select id="category" required>
 <option value="">Select category</option>
-<option>Mobiles</option>
-<option>Electronics</option>
-<option>Fashion</option>
-<option>Kids Products</option>
-<option>Footwear</option>
-<option>Home & Kitchen</option>
-<option>Furniture</option>
-<option>Grocery</option>
-<option>Beauty</option>
-<option>Health</option>
-<option>Sports</option>
-<option>Toys</option>
-<option>Books</option>
-<option>Automobiles</option>
-<option>Computers</option>
-<option>Watches</option>
-<option>Jewellery</option>
-<option>Gifts</option>
+<option>Mobiles</option><option>Electronics</option>
+<option>Fashion</option><option>Kids Products</option>
+<option>Footwear</option><option>Home & Kitchen</option>
+<option>Furniture</option><option>Grocery</option>
+<option>Beauty</option><option>Health</option>
+<option>Sports</option><option>Toys</option>
+<option>Books</option><option>Automobiles</option>
+<option>Computers</option><option>Watches</option>
+<option>Jewellery</option><option>Gifts</option>
 <option>Other Products</option>
 </select>
 </div>
@@ -680,9 +760,7 @@ textarea{min-height:90px;resize:vertical}
 <label for="productType">Product Type</label>
 <select id="productType">
 <option value="">Select</option>
-<option>New</option>
-<option>Used</option>
-<option>Refurbished</option>
+<option>New</option><option>Used</option><option>Refurbished</option>
 </select>
 </div>
 
@@ -690,10 +768,8 @@ textarea{min-height:90px;resize:vertical}
 <label for="condition">Condition</label>
 <select id="condition">
 <option value="">Select</option>
-<option>Excellent</option>
-<option>Good</option>
-<option>Fair</option>
-<option>Needs Repair</option>
+<option>Excellent</option><option>Good</option>
+<option>Fair</option><option>Needs Repair</option>
 </select>
 </div>
 
@@ -705,9 +781,7 @@ textarea{min-height:90px;resize:vertical}
 <div class="field">
 <label for="bill">Bill Available?</label>
 <select id="bill">
-<option value="">Select</option>
-<option>Yes</option>
-<option>No</option>
+<option value="">Select</option><option>Yes</option><option>No</option>
 </select>
 </div>
 
@@ -734,7 +808,6 @@ textarea{min-height:90px;resize:vertical}
 Images are compressed before upload. Maximum 6 photos.
 </div>
 </div>
-
 </div>
 
 <div class="actions">
@@ -742,7 +815,6 @@ Images are compressed before upload. Maximum 6 photos.
 <button type="button" class="secondary" id="resetForm">Clear</button>
 <button type="button" class="secondary" id="cancelEdit">Cancel</button>
 </div>
-
 <p id="formMessage" class="muted"></p>
 </form>
 </section>
@@ -764,59 +836,32 @@ Images are compressed before upload. Maximum 6 photos.
 </main>
 
 <nav class="bottom-nav">
-
 <a href="index.html">
-<svg viewBox="0 0 24 24" aria-hidden="true">
-<path d="m3 10 9-7 9 7"/>
-<path d="M5 9v12h14V9"/>
-<path d="M9 21v-7h6v7"/>
-</svg>
+<svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
 <small>Home</small>
 </a>
-
 <a href="products.html">
-<svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="3" y="3" width="8" height="8" rx="1"/>
-<rect x="13" y="3" width="8" height="8" rx="1"/>
-<rect x="3" y="13" width="8" height="8" rx="1"/>
-<rect x="13" y="13" width="8" height="8" rx="1"/>
-</svg>
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
 <small>Products</small>
 </a>
-
 <a href="seller.html" class="active">
-<svg viewBox="0 0 24 24" aria-hidden="true">
-<circle cx="12" cy="8" r="4"/>
-<path d="M4 21a8 8 0 0 1 16 0"/>
-</svg>
+<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
 <small>Seller</small>
 </a>
-
 <a href="cart.html">
-<svg viewBox="0 0 24 24" aria-hidden="true">
-<path d="M3 3h2l2.5 12h11L21 7H6"/>
-<circle cx="9" cy="20" r="1"/>
-<circle cx="18" cy="20" r="1"/>
-</svg>
+<svg viewBox="0 0 24 24"><path d="M3 3h2l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
 <small>Cart</small>
 </a>
-
 <a href="settings.html">
-<svg viewBox="0 0 24 24" aria-hidden="true">
-<circle cx="12" cy="12" r="3"/>
-<path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 3.1-.2-.1a1.7 1.7 0 0 0-1.8.1 1.7 1.7 0 0 0-.9 1.5v.2h-3.6v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8-.1l-.2.1-1.8-3.1.1-.1A1.7 1.7 0 0 0 7 15a1.7 1.7 0 0 0-1.5-1H5.3v-3.6h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.1-1.8l-.1-.2 1.8-3.1.2.1a1.7 1.7 0 0 0 1.8-.1 1.7 1.7 0 0 0 .9-1.5v-.2h3.6v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8.1l.2-.1 1.8 3.1-.1.2a1.7 1.7 0 0 0-.1 1.8 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.6 1Z"/>
-</svg>
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 3.1-.2-.1a1.7 1.7 0 0 0-1.8.1 1.7 1.7 0 0 0-.9 1.5v.2h-3.6v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8-.1l-.2.1-1.8-3.1.1-.1A1.7 1.7 0 0 0 7 15a1.7 1.7 0 0 0-1.5-1H5.3v-3.6h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.1-1.8l-.1-.2 1.8-3.1.2.1a1.7 1.7 0 0 0 1.8-.1 1.7 1.7 0 0 0 .9-1.5v-.2h3.6v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8.1l.2-.1 1.8 3.1-.1.2a1.7 1.7 0 0 0-.1 1.8 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>
 <small>Settings</small>
 </a>
-
 </nav>
 
 <div class="dialog" id="cancelDialog">
 <div class="dialog-box">
 <h2>Cancel Order</h2>
-
 <label for="cancelReason">Cancellation reason</label>
-
 <select id="cancelReason">
 <option value="">Select reason</option>
 <option>Out of stock</option>
@@ -824,11 +869,7 @@ Images are compressed before upload. Maximum 6 photos.
 <option>Customer requested cancellation</option>
 <option>Other</option>
 </select>
-
-<textarea id="cancelNote"
-placeholder="Additional details (optional)"
-style="margin-top:10px"></textarea>
-
+<textarea id="cancelNote" placeholder="Additional details (optional)" style="margin-top:10px"></textarea>
 <div class="actions">
 <button class="danger" id="confirmCancel">Confirm Cancellation</button>
 <button class="secondary" id="closeCancel">Close</button>
@@ -844,7 +885,6 @@ const SUPABASE_KEY = "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 const STORAGE_BUCKET = "product-images";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
 const $ = id => document.getElementById(id);
 
 let currentUser = null;
@@ -877,13 +917,11 @@ languages.forEach(lang => {
   const b = document.createElement("button");
   b.textContent = lang;
   b.type = "button";
-
   b.addEventListener("click", () => {
     localStorage.setItem("marketplaceLanguage", lang);
     $("selectedLanguage").textContent = lang;
     languageOptions.classList.add("hidden");
   });
-
   languageOptions.appendChild(b);
 });
 
@@ -922,29 +960,20 @@ document.querySelectorAll(".settings-menu a").forEach(link => {
 
 document.querySelectorAll(".tabs button").forEach(btn => {
   btn.addEventListener("click", () => {
-
     document.querySelectorAll(".tabs button").forEach(b =>
       b.classList.remove("active")
     );
-
     btn.classList.add("active");
 
-    [
-      "productsPanel",
-      "productFormPanel",
-      "ordersPanel",
-      "returnsPanel"
-    ].forEach(id => {
+    ["productsPanel","productFormPanel","ordersPanel","returnsPanel"]
+    .forEach(id => {
       $(id).classList.toggle("hidden", id !== btn.dataset.tab);
     });
   });
 });
 
 function showTab(id) {
-  document.querySelector(
-    `.tabs button[data-tab="${id}"]`
-  ).click();
-
+  document.querySelector(`.tabs button[data-tab="${id}"]`).click();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -953,18 +982,13 @@ $("addProductTop").onclick = () => {
   showTab("productFormPanel");
 };
 
-$("cancelEdit").onclick = () =>
-showTab("productsPanel");
-
+$("viewProductsTop").onclick = () => showTab("productsPanel");
+$("cancelEdit").onclick = () => showTab("productsPanel");
 $("resetForm").onclick = resetProductForm;
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
 }
 
@@ -974,12 +998,10 @@ function money(v) {
 
 function setMessage(msg, error = false) {
   $("formMessage").textContent = msg;
-  $("formMessage").style.color =
-  error ? "#c62828" : "#16804a";
+  $("formMessage").style.color = error ? "#c62828" : "#16804a";
 }
 
 async function loadMyProducts() {
-
   $("productsList").innerHTML =
   '<div class="empty">Loading products…</div>';
 
@@ -996,9 +1018,7 @@ async function loadMyProducts() {
   }
 
   products = data || [];
-
   $("statProducts").textContent = products.length;
-
   $("statActive").textContent =
   products.filter(p => p.status === "active" || !p.status).length;
 
@@ -1006,7 +1026,6 @@ async function loadMyProducts() {
 }
 
 function renderProducts() {
-
   if(!products.length) {
     $("productsList").innerHTML =
     '<div class="empty">You have not added any products yet.</div>';
@@ -1014,7 +1033,6 @@ function renderProducts() {
   }
 
   $("productsList").innerHTML = products.map(p => {
-
     const pics = Array.isArray(p.images)
       ? p.images
       : (p.image_url ? [p.image_url] : []);
@@ -1022,21 +1040,14 @@ function renderProducts() {
     return `
     <div class="row">
       <img src="${escapeHtml(pics[0] || "")}" alt="">
-
       <div class="grow">
         <strong>${escapeHtml(p.name || p.product_name || "Unnamed product")}</strong>
-
-        <span>
-          ${money(p.price)} ·
-          <span class="badge">${escapeHtml(p.status || "active")}</span>
-        </span>
-
+        <span>${money(p.price)} · <span class="badge">${escapeHtml(p.status || "active")}</span></span>
         <div class="muted">
           ${escapeHtml(p.category || "")}
           ${p.stock != null ? "· Stock: " + escapeHtml(p.stock) : ""}
         </div>
       </div>
-
       <div class="row-actions">
         <button class="secondary" data-edit="${escapeHtml(p.id)}">Edit</button>
         <button class="danger" data-delete="${escapeHtml(p.id)}">Delete</button>
@@ -1054,7 +1065,6 @@ function renderProducts() {
 }
 
 async function editProduct(id) {
-
   const p = products.find(x => String(x.id) === String(id));
   if(!p) return;
 
@@ -1078,18 +1088,14 @@ async function editProduct(id) {
     : (p.image_url ? [p.image_url] : []);
 
   renderPhotoPreview();
-
   $("formTitle").textContent = "Edit Product";
   $("saveProductButton").textContent = "Update Product";
-
   setMessage("");
   showTab("productFormPanel");
 }
 
 async function deleteProduct(id) {
-
-  if(!confirm("Are you sure you want to delete this product?"))
-  return;
+  if(!confirm("Are you sure you want to delete this product?")) return;
 
   const {error} = await supabase
     .from("products")
@@ -1106,44 +1112,32 @@ async function deleteProduct(id) {
 }
 
 function resetProductForm() {
-
   $("productForm").reset();
   $("productId").value = "";
   $("stock").value = 1;
   editingPhotos = [];
   $("productPhotos").value = "";
-
   $("formTitle").textContent = "Add New Product";
   $("saveProductButton").textContent = "Save Product";
   $("photoPreview").innerHTML = "";
-
   setMessage("");
 }
 
 async function compressImage(file) {
-
   return new Promise((resolve,reject) => {
-
     const img = new Image();
     const url = URL.createObjectURL(file);
 
     img.onload = () => {
-
       const max = 1600;
       const scale = Math.min(1,max/Math.max(img.width,img.height));
-
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(img.width * scale);
       canvas.height = Math.round(img.height * scale);
-
-      canvas.getContext("2d").drawImage(
-        img,0,0,canvas.width,canvas.height
-      );
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
 
       canvas.toBlob(blob => {
-
         URL.revokeObjectURL(url);
-
         if(blob) {
           resolve(new File(
             [blob],
@@ -1153,7 +1147,6 @@ async function compressImage(file) {
         } else {
           reject(new Error("Image compression failed"));
         }
-
       },"image/jpeg",.82);
     };
 
@@ -1167,15 +1160,12 @@ async function compressImage(file) {
 }
 
 async function uploadPhotos(files) {
-
   const urls = [...editingPhotos];
 
   for(const file of files) {
-
     if(urls.length >= 6) break;
 
     const compressed = await compressImage(file);
-
     const path =
     `${currentUser.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
 
@@ -1199,14 +1189,12 @@ async function uploadPhotos(files) {
 }
 
 function renderPhotoPreview() {
-
   $("photoPreview").innerHTML = editingPhotos.map(url =>
     `<img src="${escapeHtml(url)}" alt="Product photo">`
   ).join("");
 }
 
 $("productPhotos").addEventListener("change",async e => {
-
   const files = [...e.target.files];
 
   if(files.length + editingPhotos.length > 6) {
@@ -1216,36 +1204,27 @@ $("productPhotos").addEventListener("change",async e => {
   }
 
   try {
-
     for(const f of files) {
-
       const blob = await compressImage(f);
       const url = URL.createObjectURL(blob);
-
       const img = document.createElement("img");
       img.src = url;
-
       $("photoPreview").appendChild(img);
     }
-
   } catch(err) {
     alert(err.message);
   }
 });
 
 $("productForm").addEventListener("submit",async e => {
-
   e.preventDefault();
-
   if(!currentUser) return;
 
   const btn = $("saveProductButton");
   btn.disabled = true;
-
   setMessage("Saving product…");
 
   try {
-
     const files = [...$("productPhotos").files];
     const images = await uploadPhotos(files);
 
@@ -1281,25 +1260,18 @@ $("productForm").addEventListener("submit",async e => {
     if(result.error) throw result.error;
 
     setMessage("Product saved successfully.");
-
     resetProductForm();
-
     await loadMyProducts();
-
     showTab("productsPanel");
 
   } catch(err) {
-
     setMessage("Error: " + err.message,true);
-
   } finally {
-
     btn.disabled = false;
   }
 });
 
 async function loadOrders() {
-
   $("ordersList").innerHTML =
   '<div class="empty">Loading orders…</div>';
 
@@ -1312,14 +1284,11 @@ async function loadOrders() {
   }
 
   orders = data || [];
-
   $("statOrders").textContent = orders.length;
-
   renderOrders();
 }
 
 function renderOrders() {
-
   if(!orders.length) {
     $("ordersList").innerHTML =
     '<div class="empty">No orders found.</div>';
@@ -1328,22 +1297,12 @@ function renderOrders() {
 
   $("ordersList").innerHTML = orders.map(o => `
   <div class="row">
-
     <div class="grow">
       <strong>Order #${escapeHtml(o.order_id || o.id || "")}</strong>
-
-      <div>
-        ${escapeHtml(o.product_name || o.name || "Product")}
-        · ${money(o.amount || o.total_amount || o.price)}
-      </div>
-
-      <div class="muted">
-        Status: ${escapeHtml(o.status || "pending")}
-      </div>
+      <div>${escapeHtml(o.product_name || o.name || "Product")} · ${money(o.amount || o.total_amount || o.price)}</div>
+      <div class="muted">Status: ${escapeHtml(o.status || "pending")}</div>
     </div>
-
     <div class="row-actions">
-
       <select data-status="${escapeHtml(o.id || o.order_id)}">
         <option value="">Update status</option>
         <option value="processing">Processing</option>
@@ -1351,25 +1310,17 @@ function renderOrders() {
         <option value="delivered">Delivered</option>
         <option value="cancelled">Cancelled</option>
       </select>
-
-      <button class="danger" data-cancel="${escapeHtml(o.id || o.order_id)}">
-        Cancel
-      </button>
-
+      <button class="danger" data-cancel="${escapeHtml(o.id || o.order_id)}">Cancel</button>
     </div>
-  </div>
-  `).join("");
+  </div>`).join("");
 
   $("ordersList").querySelectorAll("[data-status]").forEach(s => {
-
     s.onchange = async () => {
-      if(s.value)
-      await updateOrderStatus(s.dataset.status,s.value);
+      if(s.value) await updateOrderStatus(s.dataset.status,s.value);
     };
   });
 
   $("ordersList").querySelectorAll("[data-cancel]").forEach(b => {
-
     b.onclick = () => {
       cancelOrderId = b.dataset.cancel;
       $("cancelDialog").classList.add("show");
@@ -1378,13 +1329,9 @@ function renderOrders() {
 }
 
 async function updateOrderStatus(id,status) {
-
   const {error} = await supabase.rpc(
     "update_seller_order_status",
-    {
-      p_order_id:id,
-      p_status:status
-    }
+    {p_order_id:id,p_status:status}
   );
 
   if(error) {
@@ -1399,7 +1346,6 @@ $("closeCancel").onclick = () =>
 $("cancelDialog").classList.remove("show");
 
 $("confirmCancel").onclick = async () => {
-
   const reason = $("cancelReason").value;
 
   if(!reason) {
@@ -1428,12 +1374,10 @@ $("confirmCancel").onclick = async () => {
   $("cancelDialog").classList.remove("show");
   $("cancelReason").value = "";
   $("cancelNote").value = "";
-
   await loadOrders();
 };
 
 async function loadReturns() {
-
   $("returnsList").innerHTML =
   '<div class="empty">Loading returns…</div>';
 
@@ -1450,14 +1394,11 @@ async function loadReturns() {
   }
 
   returns = data || [];
-
   $("statReturns").textContent = returns.length;
-
   renderReturns();
 }
 
 function renderReturns() {
-
   if(!returns.length) {
     $("returnsList").innerHTML =
     '<div class="empty">No return requests.</div>';
@@ -1466,37 +1407,23 @@ function renderReturns() {
 
   $("returnsList").innerHTML = returns.map(r => `
   <div class="row">
-
     <div class="grow">
       <strong>Return #${escapeHtml(r.id)}</strong>
-
-      <div>
-        ${escapeHtml(r.product_name || "Product")}
-        · ${escapeHtml(r.reason || "No reason provided")}
-      </div>
-
-      <div class="muted">
-        Status: ${escapeHtml(r.status || "pending")}
-      </div>
+      <div>${escapeHtml(r.product_name || "Product")} · ${escapeHtml(r.reason || "No reason provided")}</div>
+      <div class="muted">Status: ${escapeHtml(r.status || "pending")}</div>
     </div>
-
     <div class="row-actions">
-
       <select data-return="${escapeHtml(r.id)}">
         <option value="">Update</option>
         <option value="approved">Approve</option>
         <option value="rejected">Reject</option>
         <option value="completed">Completed</option>
       </select>
-
     </div>
-  </div>
-  `).join("");
+  </div>`).join("");
 
   $("returnsList").querySelectorAll("[data-return]").forEach(s => {
-
     s.onchange = async () => {
-
       if(!s.value) return;
 
       const {error} = await supabase.rpc(
@@ -1508,14 +1435,12 @@ function renderReturns() {
       );
 
       if(error) alert(error.message);
-
       await loadReturns();
     };
   });
 }
 
 async function init() {
-
   const {
     data:{session},
     error
@@ -1524,10 +1449,8 @@ async function init() {
   if(error) console.error(error);
 
   if(!session) {
-
     $("productsList").innerHTML =
     '<div class="empty">Please <a href="login.html">login</a> to access your seller dashboard.</div>';
-
     return;
   }
 
@@ -1542,8 +1465,7 @@ async function init() {
     .eq("user_id",currentUser.id)
     .maybeSingle();
 
-  if(admin)
-  $("adminMenu").classList.remove("hidden");
+  if(admin) $("adminMenu").classList.remove("hidden");
 
   await Promise.all([
     loadMyProducts(),
@@ -1558,12 +1480,10 @@ $("logoutButton").onclick = async () => {
 };
 
 supabase.auth.onAuthStateChange((_event,session) => {
-  if(!session && currentUser)
-  location.href = "login.html";
+  if(!session && currentUser) location.href = "login.html";
 });
 
 init();
-
 </script>
 
 </body>
