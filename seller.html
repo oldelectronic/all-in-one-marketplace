@@ -11,7 +11,7 @@ header{background:#102a56;color:white;padding:15px 18px;display:flex;align-items
 header h1{margin:0 0 5px;font-size:22px}
 header p{margin:0;color:#dce7f5;font-size:13px}
 .header-title{flex:1;text-align:center}
-.menu-button{margin-left:auto;background:transparent;color:white;font-size:27px;padding:5px 10px;border:1px solid #ffffff55;border-radius:6px;cursor:pointer}
+.menu-button{margin-left:auto;background:transparent;color:white;font-size:27px;padding:5px 10px;border:0;border-radius:0;cursor:pointer}
 .menu-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:1500}
 .menu-overlay.open{display:block}
 .menu-panel{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(82vw,320px);background:#102a56;z-index:1600;padding:18px;transform:translateX(105%);transition:transform .25s ease;overflow-y:auto;box-shadow:-5px 0 20px #0003}
@@ -20,6 +20,18 @@ header p{margin:0;color:#dce7f5;font-size:13px}
 .menu-close{background:transparent;color:white;font-size:28px;padding:2px 9px}
 .menu-panel a{display:block;padding:14px 10px;color:white;text-decoration:none;border-bottom:1px solid #ffffff22;font-weight:bold}
 .menu-panel a:hover{background:#193b68}
+
+/* LANGUAGE SELECTOR */
+.language-dropdown{padding:14px 10px;border-bottom:1px solid #ffffff22}
+.language-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:white;color:#102a56;border:1px solid #ccd3dd;border-radius:7px;padding:12px;font-size:15px;font-weight:bold;text-align:left}
+.language-toggle span{pointer-events:none}
+.language-arrow{font-size:13px}
+.language-options{display:none;flex-direction:column;max-height:260px;overflow-y:auto;background:white;border:1px solid #ccd3dd;border-radius:7px;margin-top:7px}
+.language-options.show{display:flex}
+.language-options button{width:100%;background:white;color:#202b3c;border-radius:0;text-align:left;padding:11px 13px;border-bottom:1px solid #e5eaf2;font-size:14px}
+.language-options button:last-child{border-bottom:0}
+.language-options button:hover{background:#f5f7fb}
+
 .container{max-width:700px;margin:25px auto;padding:20px}
 .card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 12px #00000010;margin-bottom:20px}
 h2{margin-top:0}
@@ -110,12 +122,91 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <h1>Seller Dashboard</h1>
 <p>Manage your products and sales</p>
 </div>
-<button type="button" class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+<button type="button" class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button>
 </header>
 
 <div class="menu-overlay" id="menuOverlay"></div>
 <div class="menu-panel" id="menuPanel">
 <div class="menu-header">Menu <button type="button" class="menu-close" id="menuClose" aria-label="Close menu">×</button></div>
+
+<div class="language-dropdown">
+<button type="button" class="language-toggle" id="languageToggle" aria-expanded="false">
+<span id="selectedLanguage">🌐 English</span>
+<span class="language-arrow" id="languageArrow">▼</span>
+</button>
+<div class="language-options" id="languageOptions">
+<button type="button" data-language="English">English</button>
+<button type="button" data-language="Hindi">Hindi</button>
+<button type="button" data-language="Bengali">Bengali</button>
+<button type="button" data-language="Gujarati">Gujarati</button>
+<button type="button" data-language="Marathi">Marathi</button>
+<button type="button" data-language="Tamil">Tamil</button>
+<button type="button" data-language="Telugu">Telugu</button>
+<button type="button" data-language="Punjabi">Punjabi</button>
+<button type="button" data-language="Urdu">Urdu</button>
+<button type="button" data-language="Kannada">Kannada</button>
+<button type="button" data-language="Malayalam">Malayalam</button>
+<button type="button" data-language="Nepali">Nepali</button>
+<button type="button" data-language="Assamese">Assamese</button>
+<button type="button" data-language="Odia">Odia</button>
+<button type="button" data-language="Sanskrit">Sanskrit</button>
+<button type="button" data-language="Kashmiri">Kashmiri</button>
+<button type="button" data-language="Sindhi">Sindhi</button>
+<button type="button" data-language="Konkani">Konkani</button>
+<button type="button" data-language="Dogri">Dogri</button>
+<button type="button" data-language="Maithili">Maithili</button>
+<button type="button" data-language="Santali">Santali</button>
+<button type="button" data-language="Bodo">Bodo</button>
+<button type="button" data-language="Manipuri">Manipuri</button>
+<button type="button" data-language="Arabic">Arabic</button>
+<button type="button" data-language="Chinese">Chinese</button>
+<button type="button" data-language="Japanese">Japanese</button>
+<button type="button" data-language="Korean">Korean</button>
+<button type="button" data-language="Thai">Thai</button>
+<button type="button" data-language="Vietnamese">Vietnamese</button>
+<button type="button" data-language="Indonesian">Indonesian</button>
+<button type="button" data-language="Malay">Malay</button>
+<button type="button" data-language="Filipino">Filipino</button>
+<button type="button" data-language="Burmese">Burmese</button>
+<button type="button" data-language="Khmer">Khmer</button>
+<button type="button" data-language="Lao">Lao</button>
+<button type="button" data-language="Sinhala">Sinhala</button>
+<button type="button" data-language="Persian">Persian</button>
+<button type="button" data-language="Hebrew">Hebrew</button>
+<button type="button" data-language="Turkish">Turkish</button>
+<button type="button" data-language="Russian">Russian</button>
+<button type="button" data-language="Ukrainian">Ukrainian</button>
+<button type="button" data-language="Polish">Polish</button>
+<button type="button" data-language="Czech">Czech</button>
+<button type="button" data-language="Slovak">Slovak</button>
+<button type="button" data-language="Hungarian">Hungarian</button>
+<button type="button" data-language="Romanian">Romanian</button>
+<button type="button" data-language="Bulgarian">Bulgarian</button>
+<button type="button" data-language="Greek">Greek</button>
+<button type="button" data-language="Albanian">Albanian</button>
+<button type="button" data-language="Serbian">Serbian</button>
+<button type="button" data-language="Croatian">Croatian</button>
+<button type="button" data-language="Bosnian">Bosnian</button>
+<button type="button" data-language="Slovenian">Slovenian</button>
+<button type="button" data-language="Macedonian">Macedonian</button>
+<button type="button" data-language="German">German</button>
+<button type="button" data-language="French">French</button>
+<button type="button" data-language="Spanish">Spanish</button>
+<button type="button" data-language="Portuguese">Portuguese</button>
+<button type="button" data-language="Italian">Italian</button>
+<button type="button" data-language="Dutch">Dutch</button>
+<button type="button" data-language="Swedish">Swedish</button>
+<button type="button" data-language="Norwegian">Norwegian</button>
+<button type="button" data-language="Danish">Danish</button>
+<button type="button" data-language="Finnish">Finnish</button>
+<button type="button" data-language="Icelandic">Icelandic</button>
+<button type="button" data-language="Irish">Irish</button>
+<button type="button" data-language="Welsh">Welsh</button>
+<button type="button" data-language="Swahili">Swahili</button>
+<button type="button" data-language="Amharic">Amharic</button>
+</div>
+</div>
+
 <a href="index.html">Home</a>
 <a href="products.html">All Products</a>
 <a href="seller.html">Seller Dashboard</a>
@@ -279,6 +370,32 @@ $("menuButton").addEventListener("click",openMenu);
 $("menuClose").addEventListener("click",closeMenu);
 $("menuOverlay").addEventListener("click",closeMenu);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();closeCancellationDialog();}});
+
+/* LANGUAGE SELECTOR */
+const languageOptions=$("languageOptions");
+const languageToggle=$("languageToggle");
+const languageArrow=$("languageArrow");
+const selectedLanguage=$("selectedLanguage");
+
+function setLanguage(language){
+selectedLanguage.textContent="🌐 "+language;
+localStorage.setItem("marketplaceLanguage",language);
+languageOptions.classList.remove("show");
+languageToggle.setAttribute("aria-expanded","false");
+languageArrow.textContent="▼";
+}
+const savedLanguage=localStorage.getItem("marketplaceLanguage")||"English";
+const validLanguage=[...languageOptions.querySelectorAll("[data-language]")].some(button=>button.dataset.language===savedLanguage);
+setLanguage(validLanguage?savedLanguage:"English");
+
+languageToggle.addEventListener("click",()=>{
+const isOpen=languageOptions.classList.toggle("show");
+languageToggle.setAttribute("aria-expanded",String(isOpen));
+languageArrow.textContent=isOpen?"▲":"▼";
+});
+languageOptions.querySelectorAll("[data-language]").forEach(button=>{
+button.addEventListener("click",()=>setLanguage(button.dataset.language));
+});
 
 /* MESSAGES */
 function showMessage(text,type){$("message").textContent=text;$("message").className="message "+type;}
