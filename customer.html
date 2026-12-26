@@ -17,15 +17,16 @@
 body {
     background: #f3f6fb;
     color: #202b3c;
-    padding-bottom: 85px;
+    padding-bottom: 82px;
 }
 
 /* HEADER */
 
 header {
-    background: #102a56;
+    background: linear-gradient(135deg, #102a56, #193b68);
     color: white;
-    padding: 12px 4%;
+    padding: 13px 4%;
+    box-shadow: 0 3px 12px #102a5625;
 }
 
 .header-top {
@@ -35,41 +36,43 @@ header {
 
 .brand-row {
     display: grid;
-    grid-template-columns: minmax(100px, 1fr) auto 40px;
+    grid-template-columns: minmax(90px, 1fr) auto 40px;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     min-height: 65px;
 }
 
-/* USER PROFILE */
+/* PROFILE */
 
 .user-area {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     min-width: 0;
 }
 
 .profile-upload {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 2px solid #f5d58a;
-    background: transparent;
+    background: #ffffff15;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     flex-shrink: 0;
     cursor: pointer;
-    color: white;
-    font-size: 19px;
 }
 
 .profile-upload img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+#profilePlaceholder {
+    font-size: 21px;
 }
 
 .user-details {
@@ -92,7 +95,7 @@ header {
     margin-top: 4px;
 }
 
-/* CENTER TITLE AND CLOCK */
+/* BRAND AND CLOCK */
 
 .brand-clock {
     text-align: center;
@@ -104,33 +107,31 @@ header {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 9px;
+    gap: 8px;
 }
 
 .logo {
     font-size: clamp(15px, 3vw, 25px);
     font-weight: 900;
-    letter-spacing: 1px;
+    letter-spacing: .6px;
     line-height: 1.2;
     white-space: nowrap;
 }
 
 .clock-time {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: bold;
     color: white;
     white-space: nowrap;
-    letter-spacing: .4px;
 }
 
 .clock-date {
     font-size: 11px;
     color: #f5d58a;
     margin-top: 6px;
-    text-align: center;
 }
 
-/* RIGHT MENU */
+/* MENU */
 
 .menu-button {
     width: 40px;
@@ -144,14 +145,17 @@ header {
     gap: 5px;
     cursor: pointer;
     justify-self: end;
+    padding: 5px;
 }
 
-.menu-button:hover {
+.menu-button:hover,
+.menu-button:focus {
     background: transparent;
+    border-color: transparent;
 }
 
 .menu-button span {
-    width: 23px;
+    width: 24px;
     height: 2px;
     background: white;
     border-radius: 5px;
@@ -160,12 +164,12 @@ header {
 .dropdown-menu {
     display: none;
     position: absolute;
-    top: 65px;
+    top: 70px;
     right: 0;
-    width: 220px;
+    width: 225px;
     background: white;
-    border-radius: 9px;
-    box-shadow: 0 5px 20px #0003;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px #0003;
     z-index: 2000;
     overflow: hidden;
 }
@@ -176,47 +180,54 @@ header {
 
 .dropdown-menu a {
     display: block;
-    padding: 13px 16px;
+    padding: 14px 16px;
     color: #102a56;
     text-decoration: none;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #edf0f4;
     font-size: 14px;
+    font-weight: 600;
+}
+
+.dropdown-menu a:hover {
+    background: #f0f4fa;
 }
 
 /* MAIN */
 
 .container {
     max-width: 950px;
-    margin: 20px auto;
-    padding: 14px;
+    margin: 25px auto;
+    padding: 0 16px;
 }
 
 .card {
     background: white;
-    padding: 20px;
-    border-radius: 13px;
+    padding: 22px;
+    border-radius: 16px;
     margin-bottom: 18px;
-    box-shadow: 0 3px 14px #102a5610;
+    box-shadow: 0 4px 20px #102a560c;
+    border: 1px solid #e9edf3;
 }
 
 h2 {
     color: #102a56;
-    font-size: 20px;
+    font-size: 21px;
+    font-weight: 800;
     margin-bottom: 15px;
 }
 
-/* ALL BUTTONS - NAVY BLUE THEME */
+/* BUTTONS */
 
 button {
     background: #193b68;
-    color: #ffffff;
+    color: white;
     border: 1px solid #193b68;
-    border-radius: 8px;
-    padding: 11px 15px;
+    border-radius: 9px;
+    padding: 12px 17px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: background .2s ease, border-color .2s ease;
+    transition: .2s ease;
 }
 
 button:hover {
@@ -232,11 +243,16 @@ button:disabled {
 /* ORDERS */
 
 .order-card {
-    border: 1px solid #e1e6ee;
-    border-radius: 11px;
-    padding: 16px;
-    margin: 14px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 19px;
+    margin: 16px 0;
     background: white;
+    transition: box-shadow .2s ease;
+}
+
+.order-card:hover {
+    box-shadow: 0 5px 18px #102a5610;
 }
 
 .order-top {
@@ -248,19 +264,20 @@ button:disabled {
 }
 
 .order-id {
-    font-weight: bold;
+    font-size: 17px;
+    font-weight: 800;
     color: #193b68;
 }
 
 .order-date {
     color: #667085;
     font-size: 13px;
-    margin-top: 7px;
+    margin-top: 9px;
 }
 
 .order-status {
     display: inline-block;
-    padding: 7px 11px;
+    padding: 7px 12px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: bold;
@@ -295,61 +312,86 @@ button:disabled {
 
 .order-detail {
     border-top: 1px solid #edf0f4;
-    margin-top: 13px;
-    padding-top: 12px;
+    margin-top: 15px;
+    padding-top: 14px;
     font-size: 14px;
-    line-height: 1.8;
+    line-height: 1.9;
     overflow-wrap: anywhere;
 }
 
-.order-total {
-    font-size: 17px;
-    font-weight: bold;
-    color: #193b68;
-    margin-top: 10px;
+.order-detail strong {
+    color: #27364a;
 }
 
+.order-total {
+    font-size: 19px;
+    font-weight: 800;
+    color: #193b68;
+    margin-top: 16px;
+}
+
+/* PRODUCTS */
+
 .order-items {
-    margin-top: 10px;
-    padding: 12px;
-    background: #f4f6fa;
-    border-radius: 8px;
+    margin-top: 13px;
+    padding: 15px;
+    background: #f5f7fb;
+    border: 1px solid #edf0f5;
+    border-radius: 11px;
     font-size: 14px;
+}
+
+.order-items > strong {
+    display: block;
+    color: #193b68;
+    font-size: 15px;
+    margin-bottom: 7px;
 }
 
 .order-product {
     border-bottom: 1px solid #e1e6ee;
-    padding: 12px 0;
+    padding: 14px 0;
 }
 
 .order-product:last-child {
     border-bottom: none;
 }
 
+.order-product > div {
+    margin: 5px 0;
+}
+
+.order-product strong {
+    color: #27364a;
+}
+
 /* RETURN BUTTON */
 
 .return-button {
-    margin-top: 10px;
+    margin-top: 12px;
     width: 100%;
     background: #193b68;
-    color: #ffffff;
+    color: white;
     border: 1px solid #193b68;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 15px;
 }
 
 .return-button:hover {
     background: #102a56;
-    border-color: #102a56;
 }
 
 .return-status {
     display: block;
-    margin-top: 10px;
-    padding: 10px;
+    margin-top: 11px;
+    padding: 11px;
     background: #fff4d6;
     color: #946200;
-    border-radius: 8px;
+    border-radius: 9px;
     font-size: 13px;
     font-weight: bold;
+    line-height: 1.7;
 }
 
 .return-status.completed {
@@ -363,19 +405,19 @@ button:disabled {
 }
 
 .message {
-    padding: 12px;
-    border-radius: 8px;
+    padding: 14px;
+    border-radius: 10px;
     background: #f4f6fa;
     color: #475467;
     font-size: 14px;
     margin-top: 12px;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .note {
     font-size: 13px;
     color: #667085;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 /* RETURN MODAL */
@@ -401,8 +443,9 @@ button:disabled {
     max-width: 430px;
     max-height: 90vh;
     overflow-y: auto;
-    border-radius: 15px;
-    padding: 22px;
+    border-radius: 16px;
+    padding: 23px;
+    box-shadow: 0 10px 35px #0003;
 }
 
 .return-content h2 {
@@ -418,7 +461,7 @@ button:disabled {
 .return-message {
     display: none;
     padding: 12px;
-    border-radius: 8px;
+    border-radius: 9px;
     margin-bottom: 14px;
     font-size: 14px;
     line-height: 1.5;
@@ -438,15 +481,15 @@ button:disabled {
 
 .form-group {
     text-align: left;
-    margin-bottom: 16px;
+    margin-bottom: 17px;
 }
 
 .form-group label {
     display: block;
     color: #344054;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 14px;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 }
 
 .form-group select,
@@ -454,8 +497,10 @@ button:disabled {
     width: 100%;
     padding: 13px;
     border: 1px solid #ccd3dd;
-    border-radius: 8px;
+    border-radius: 9px;
     font-size: 15px;
+    background: white;
+    color: #202b3c;
 }
 
 .form-group textarea {
@@ -474,10 +519,8 @@ button:disabled {
     min-width: 110px;
 }
 
-/* CANCEL BUTTON */
-
 .cancel-button {
-    background: #ffffff;
+    background: white;
     color: #193b68;
     border: 1px solid #193b68;
 }
@@ -485,7 +528,6 @@ button:disabled {
 .cancel-button:hover {
     background: #edf2f8;
     color: #102a56;
-    border-color: #102a56;
 }
 
 /* BOTTOM NAVIGATION */
@@ -495,7 +537,7 @@ button:disabled {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 68px;
+    height: 70px;
     background: white;
     border-top: 1px solid #e5eaf2;
     display: flex;
@@ -503,7 +545,7 @@ button:disabled {
     align-items: center;
     padding: 5px 2px;
     z-index: 1000;
-    box-shadow: 0 -3px 12px #102a5610;
+    box-shadow: 0 -3px 15px #102a5610;
 }
 
 .bottom-nav a {
@@ -513,7 +555,7 @@ button:disabled {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     color: #667085;
     text-decoration: none;
     font-size: 11px;
@@ -521,8 +563,8 @@ button:disabled {
 }
 
 .bottom-nav svg {
-    width: 22px;
-    height: 22px;
+    width: 23px;
+    height: 23px;
     stroke: currentColor;
     fill: none;
     stroke-width: 1.8;
@@ -534,7 +576,7 @@ button:disabled {
     color: #193b68;
 }
 
-/* MOBILE HEADER */
+/* MOBILE */
 
 @media(max-width:600px) {
     header {
@@ -542,13 +584,13 @@ button:disabled {
     }
 
     .brand-row {
-        grid-template-columns: minmax(75px, 1fr) minmax(0, 2fr) 36px;
+        grid-template-columns: minmax(72px, 1fr) minmax(0, 2fr) 36px;
         gap: 5px;
     }
 
     .profile-upload {
-        width: 36px;
-        height: 36px;
+        width: 37px;
+        height: 37px;
     }
 
     .user-area {
@@ -565,12 +607,12 @@ button:disabled {
     }
 
     .logo {
-        font-size: clamp(13px, 3.8vw, 20px);
-        letter-spacing: .3px;
+        font-size: clamp(12px, 3.8vw, 20px);
+        letter-spacing: .2px;
     }
 
     .clock-time {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .clock-date {
@@ -585,30 +627,57 @@ button:disabled {
         width: 36px;
     }
 
+    .container {
+        margin: 17px auto;
+        padding: 0 12px;
+    }
+
     .card {
         padding: 16px;
+        border-radius: 13px;
+    }
+
+    .order-card {
+        padding: 15px;
+    }
+
+    .order-items {
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .order-id {
+        font-size: 16px;
     }
 }
 
 @media(max-width:360px) {
     .brand-row {
-        grid-template-columns: minmax(65px, 1fr) minmax(0, 2fr) 32px;
+        grid-template-columns: minmax(62px, 1fr) minmax(0, 2fr) 32px;
     }
 
     .user-name {
-        max-width: 62px;
+        max-width: 60px;
     }
 
     .logo {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .clock-time {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .bottom-nav a {
         font-size: 10px;
+    }
+
+    .bottom-nav svg {
+        width: 21px;
+        height: 21px;
     }
 }
 </style>
@@ -620,8 +689,6 @@ button:disabled {
     <div class="header-top">
 
         <div class="brand-row">
-
-            <!-- LEFT: PROFILE AND USERNAME -->
 
             <div class="user-area">
 
@@ -654,8 +721,6 @@ button:disabled {
 
             </div>
 
-            <!-- CENTER: TITLE AND LIVE CLOCK -->
-
             <div class="brand-clock">
 
                 <div class="brand-title">
@@ -671,8 +736,6 @@ button:disabled {
                 </div>
 
             </div>
-
-            <!-- RIGHT: MENU -->
 
             <button class="menu-button"
                     id="menuButton"
@@ -729,6 +792,7 @@ button:disabled {
 <!-- RETURN REQUEST MODAL -->
 
 <div class="return-panel" id="returnPanel">
+
     <div class="return-content">
 
         <h2>Return Order</h2>
@@ -742,7 +806,10 @@ button:disabled {
         <form id="returnForm">
 
             <div class="form-group">
-                <label for="returnReason">Select Return Reason</label>
+
+                <label for="returnReason">
+                    Select Return Reason
+                </label>
 
                 <select id="returnReason" required>
                     <option value="">Select a reason</option>
@@ -753,17 +820,23 @@ button:disabled {
                     <option value="Missing Accessories">Missing Accessories</option>
                     <option value="Other">Other</option>
                 </select>
+
             </div>
 
             <div class="form-group">
-                <label for="returnDescription">Describe the Problem</label>
+
+                <label for="returnDescription">
+                    Describe the Problem
+                </label>
 
                 <textarea id="returnDescription"
                           maxlength="1000"
                           placeholder="Explain why you want to return this product..."></textarea>
+
             </div>
 
             <div class="form-actions">
+
                 <button type="submit" id="submitReturnBtn">
                     Submit Request
                 </button>
@@ -773,10 +846,13 @@ button:disabled {
                         onclick="closeReturnForm()">
                     Cancel
                 </button>
+
             </div>
 
         </form>
+
     </div>
+
 </div>
 
 <!-- BOTTOM NAVIGATION -->
@@ -858,6 +934,7 @@ const menuButton = $("menuButton");
 const dropdownMenu = $("dropdownMenu");
 
 menuButton.addEventListener("click", function(event) {
+
     event.stopPropagation();
 
     dropdownMenu.classList.toggle("show");
@@ -866,21 +943,31 @@ menuButton.addEventListener("click", function(event) {
         "aria-expanded",
         dropdownMenu.classList.contains("show")
     );
+
 });
 
 document.addEventListener("click", function(event) {
+
     if (
         !dropdownMenu.contains(event.target) &&
         !menuButton.contains(event.target)
     ) {
+
         dropdownMenu.classList.remove("show");
-        menuButton.setAttribute("aria-expanded", "false");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
     }
+
 });
 
 /* LIVE CLOCK */
 
 function updateClock() {
+
     const now = new Date();
 
     $("liveTime").textContent =
@@ -897,6 +984,7 @@ function updateClock() {
             month: "short",
             year: "numeric"
         });
+
 }
 
 updateClock();
@@ -905,11 +993,17 @@ setInterval(updateClock, 1000);
 /* USERNAME AND PROFILE PHOTO */
 
 async function loadUsername() {
-    const { data, error } = await supabase.auth.getUser();
+
+    const { data, error } =
+        await supabase.auth.getUser();
 
     if (error || !data.user) {
-        $("headerUsername").textContent = "Please Login";
+
+        $("headerUsername").textContent =
+            "Please Login";
+
         return;
+
     }
 
     currentUser = data.user;
@@ -922,7 +1016,10 @@ async function loadUsername() {
             .maybeSingle();
 
     if (profileError) {
-        console.error("Profile loading error:", profileError);
+        console.error(
+            "Profile loading error:",
+            profileError
+        );
     }
 
     const username =
@@ -936,94 +1033,147 @@ async function loadUsername() {
     if (profile?.profile_picture) {
         await showProfilePhoto(profile.profile_picture);
     }
+
 }
 
 async function showProfilePhoto(path) {
+
     try {
+
         let imageUrl = path;
 
         if (!/^https?:\/\//i.test(path)) {
-            const { data, error } = await supabase.storage
-                .from("profile-pictures")
-                .createSignedUrl(path, 3600);
+
+            const { data, error } =
+                await supabase.storage
+                    .from("profile-pictures")
+                    .createSignedUrl(path, 3600);
 
             if (error) throw error;
 
             imageUrl = data.signedUrl;
+
         }
 
         $("profilePhoto").src = imageUrl;
+
         $("profilePhoto").style.display = "block";
+
         $("profilePlaceholder").style.display = "none";
 
     } catch (error) {
-        console.error("Profile photo display error:", error);
+
+        console.error(
+            "Profile photo display error:",
+            error
+        );
+
     }
+
 }
 
-$("profilePhotoInput").addEventListener("change", async function() {
-    const file = this.files?.[0];
+/* PROFILE PHOTO UPLOAD */
 
-    if (!file || !currentUser) {
-        alert("Please log in first.");
-        return;
+$("profilePhotoInput").addEventListener(
+    "change",
+    async function() {
+
+        const file = this.files?.[0];
+
+        if (!file || !currentUser) {
+
+            alert("Please log in first.");
+
+            return;
+
+        }
+
+        if (!file.type.startsWith("image/")) {
+
+            alert("Please select an image file.");
+
+            this.value = "";
+
+            return;
+
+        }
+
+        if (file.size > 3 * 1024 * 1024) {
+
+            alert("Image size must be 3 MB or less.");
+
+            this.value = "";
+
+            return;
+
+        }
+
+        try {
+
+            const extension =
+                file.name.split(".").pop().toLowerCase();
+
+            const filePath =
+                currentUser.id +
+                "/" +
+                Date.now() +
+                "." +
+                extension;
+
+            const { error: uploadError } =
+                await supabase.storage
+                    .from("profile-pictures")
+                    .upload(filePath, file, {
+                        cacheControl: "3600",
+                        upsert: false
+                    });
+
+            if (uploadError) throw uploadError;
+
+            const { error: updateError } =
+                await supabase
+                    .from("profiles")
+                    .update({
+                        profile_picture: filePath
+                    })
+                    .eq("id", currentUser.id);
+
+            if (updateError) throw updateError;
+
+            await showProfilePhoto(filePath);
+
+            alert("Profile picture updated successfully.");
+
+        } catch (error) {
+
+            console.error(
+                "Photo upload error:",
+                error
+            );
+
+            alert(
+                "Photo upload failed: " + error.message
+            );
+
+        } finally {
+
+            this.value = "";
+
+        }
+
     }
-
-    if (!file.type.startsWith("image/")) {
-        alert("Please select an image file.");
-        this.value = "";
-        return;
-    }
-
-    if (file.size > 3 * 1024 * 1024) {
-        alert("Image size must be 3 MB or less.");
-        this.value = "";
-        return;
-    }
-
-    try {
-        const extension =
-            file.name.split(".").pop().toLowerCase();
-
-        const filePath =
-            currentUser.id + "/" + Date.now() + "." + extension;
-
-        const { error: uploadError } = await supabase.storage
-            .from("profile-pictures")
-            .upload(filePath, file, {
-                cacheControl: "3600",
-                upsert: false
-            });
-
-        if (uploadError) throw uploadError;
-
-        const { error: updateError } = await supabase
-            .from("profiles")
-            .update({ profile_picture: filePath })
-            .eq("id", currentUser.id);
-
-        if (updateError) throw updateError;
-
-        await showProfilePhoto(filePath);
-
-        alert("Profile picture updated successfully.");
-
-    } catch (error) {
-        console.error("Photo upload error:", error);
-        alert("Photo upload failed: " + error.message);
-    } finally {
-        this.value = "";
-    }
-});
+);
 
 /* STATUS */
 
 function getStatus(status) {
+
     const value = String(status || "pending")
         .toLowerCase()
         .replaceAll(" ", "_");
 
     const labels = {
+
         pending: "Pending",
         confirmed: "Confirmed",
         accepted: "Accepted",
@@ -1035,9 +1185,11 @@ function getStatus(status) {
         rejected: "Rejected",
         order_placed: "Order Placed",
         order_confirmed: "Order Confirmed"
+
     };
 
     const classes = {
+
         pending: "status-pending",
         confirmed: "status-confirmed",
         accepted: "status-confirmed",
@@ -1049,17 +1201,24 @@ function getStatus(status) {
         rejected: "status-cancelled",
         order_placed: "status-pending",
         order_confirmed: "status-confirmed"
+
     };
 
     return {
-        label: labels[value] || value.replaceAll("_", " "),
+
+        label: labels[value] ||
+            value.replaceAll("_", " "),
+
         className: classes[value] || ""
+
     };
+
 }
 
 /* DATE */
 
 function formatDate(value) {
+
     if (!value) return "Date not available";
 
     const date = new Date(value);
@@ -1069,32 +1228,42 @@ function formatDate(value) {
     }
 
     return date.toLocaleString("en-IN", {
+
         day: "2-digit",
         month: "short",
         year: "numeric",
         hour: "2-digit",
         minute: "2-digit"
+
     });
+
 }
 
 /* SAFE TEXT */
 
 function safeText(value) {
+
     return String(value ?? "")
         .replace(/[&<>"']/g, function(character) {
+
             return {
+
                 "&": "&amp;",
                 "<": "&lt;",
                 ">": "&gt;",
                 '"': "&quot;",
                 "'": "&#039;"
+
             }[character];
+
         });
+
 }
 
 /* RETURN STATUS */
 
 function returnStatusClass(status) {
+
     if (status === "Refund Completed") {
         return "completed";
     }
@@ -1104,215 +1273,329 @@ function returnStatusClass(status) {
     }
 
     return "";
+
 }
 
 function renderReturnStatus(request) {
+
     return `
+
         <div class="return-status ${returnStatusClass(request.status)}">
+
             Return Request: ${safeText(request.status)}
+
             <br>
-            Request Date: ${safeText(formatDate(request.created_at))}
+
+            Request Date:
+            ${safeText(formatDate(request.created_at))}
+
         </div>
+
     `;
+
 }
 
 /* LOAD RETURN REQUESTS */
 
 async function loadReturnsForItem(itemId) {
+
     const { data, error } = await supabase
         .from("returns")
         .select("id, order_item_id, reason, status, created_at")
         .eq("order_item_id", itemId)
-        .order("created_at", { ascending: false });
+        .order("created_at", {
+            ascending: false
+        });
 
     if (error) {
-        console.error("Return requests loading error:", error);
+
+        console.error(
+            "Return requests loading error:",
+            error
+        );
+
         return [];
+
     }
 
     return data || [];
+
 }
 
 /* DELIVERY STATUS */
 
 async function getItemDeliveryStatus(itemId, orderStatus) {
+
     const { data, error } = await supabase
         .from("order_tracking")
         .select("status, created_at")
         .eq("order_item_id", itemId)
-        .order("created_at", { ascending: false })
+        .order("created_at", {
+            ascending: false
+        })
         .limit(1);
 
     if (error) {
-        console.error("Tracking status error:", error);
+
+        console.error(
+            "Tracking status error:",
+            error
+        );
+
         return orderStatus || "";
+
     }
 
     if (data && data.length > 0) {
-        return data[0].status || orderStatus || "";
+
+        return data[0].status ||
+            orderStatus ||
+            "";
+
     }
 
     return orderStatus || "";
+
 }
 
 /* RETURN FORM */
 
 window.openReturnForm = function(itemId, productName) {
+
     selectedReturnItem = {
+
         id: itemId,
         name: productName
+
     };
 
-    $("returnProductName").textContent = productName;
+    $("returnProductName").textContent =
+        productName;
+
     $("returnReason").value = "";
+
     $("returnDescription").value = "";
 
     const message = $("returnMessage");
+
     message.className = "return-message";
+
     message.textContent = "";
 
     $("returnPanel").classList.add("show");
+
 };
 
 window.closeReturnForm = function() {
+
     $("returnPanel").classList.remove("show");
+
     selectedReturnItem = null;
+
 };
 
-$("returnPanel").addEventListener("click", function(event) {
-    if (event.target === $("returnPanel")) {
-        closeReturnForm();
+$("returnPanel").addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === $("returnPanel")) {
+            closeReturnForm();
+        }
+
     }
-});
+);
 
 /* SUBMIT RETURN REQUEST */
 
-$("returnForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
+$("returnForm").addEventListener(
+    "submit",
+    async function(event) {
 
-    if (!currentUser) {
-        alert("Please log in first.");
-        return;
-    }
+        event.preventDefault();
 
-    if (!selectedReturnItem) return;
+        if (!currentUser) {
 
-    const reason = $("returnReason").value;
-    const description = $("returnDescription").value.trim();
+            alert("Please log in first.");
 
-    const button = $("submitReturnBtn");
-    const message = $("returnMessage");
-
-    if (!reason) {
-        message.textContent = "Please select a return reason.";
-        message.className = "return-message error";
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Submitting...";
-    message.className = "return-message";
-    message.textContent = "";
-
-    try {
-        const { data: existing, error: existingError } =
-            await supabase
-                .from("returns")
-                .select("id, status")
-                .eq("order_item_id", selectedReturnItem.id);
-
-        if (existingError) throw existingError;
-
-        const activeStatuses = [
-            "Return Requested",
-            "Under Review",
-            "Return Approved",
-            "Pickup Scheduled",
-            "Product Received",
-            "Refund Processing"
-        ];
-
-        const activeRequest = (existing || []).find(
-            item => activeStatuses.includes(item.status)
-        );
-
-        if (activeRequest) {
-            message.textContent =
-                "A return request already exists for this product.";
-
-            message.className = "return-message error";
             return;
+
         }
 
-        const { error } = await supabase
-            .from("returns")
-            .insert({
-                order_item_id: selectedReturnItem.id,
-                customer_id: currentUser.id,
-                reason: reason,
-                description: description
-            });
+        if (!selectedReturnItem) return;
 
-        if (error) throw error;
+        const reason = $("returnReason").value;
 
-        message.textContent =
-            "Your return request has been submitted successfully.";
+        const description =
+            $("returnDescription").value.trim();
 
-        message.className = "return-message success";
+        const button = $("submitReturnBtn");
 
-        await loadOrders();
+        const message = $("returnMessage");
 
-        setTimeout(function() {
-            closeReturnForm();
-        }, 1500);
+        if (!reason) {
 
-    } catch (error) {
-        console.error("Return request error:", error);
+            message.textContent =
+                "Please select a return reason.";
 
-        message.textContent =
-            "Could not submit request: " + error.message;
+            message.className =
+                "return-message error";
 
-        message.className = "return-message error";
+            return;
 
-    } finally {
-        button.disabled = false;
-        button.textContent = "Submit Request";
+        }
+
+        button.disabled = true;
+
+        button.textContent = "Submitting...";
+
+        message.className = "return-message";
+
+        message.textContent = "";
+
+        try {
+
+            const { data: existing, error: existingError } =
+                await supabase
+                    .from("returns")
+                    .select("id, status")
+                    .eq(
+                        "order_item_id",
+                        selectedReturnItem.id
+                    );
+
+            if (existingError) throw existingError;
+
+            const activeStatuses = [
+
+                "Return Requested",
+                "Under Review",
+                "Return Approved",
+                "Pickup Scheduled",
+                "Product Received",
+                "Refund Processing"
+
+            ];
+
+            const activeRequest = (existing || []).find(
+                item => activeStatuses.includes(item.status)
+            );
+
+            if (activeRequest) {
+
+                message.textContent =
+                    "A return request already exists for this product.";
+
+                message.className =
+                    "return-message error";
+
+                return;
+
+            }
+
+            const { error } = await supabase
+                .from("returns")
+                .insert({
+
+                    order_item_id: selectedReturnItem.id,
+
+                    customer_id: currentUser.id,
+
+                    reason: reason,
+
+                    description: description
+
+                });
+
+            if (error) throw error;
+
+            message.textContent =
+                "Your return request has been submitted successfully.";
+
+            message.className =
+                "return-message success";
+
+            await loadOrders();
+
+            setTimeout(function() {
+                closeReturnForm();
+            }, 1500);
+
+        } catch (error) {
+
+            console.error(
+                "Return request error:",
+                error
+            );
+
+            message.textContent =
+                "Could not submit request: " + error.message;
+
+            message.className =
+                "return-message error";
+
+        } finally {
+
+            button.disabled = false;
+
+            button.textContent = "Submit Request";
+
+        }
+
     }
-});
+);
 
 /* LOAD ORDER ITEMS */
 
 async function loadOrderItems(orderId) {
+
     const { data, error } = await supabase
         .from("order_items")
         .select("*")
         .eq("order_id", orderId);
 
     if (error) {
-        console.error("Order items error:", error);
+
+        console.error(
+            "Order items error:",
+            error
+        );
+
         return null;
+
     }
 
     return data || [];
+
 }
 
 /* DISPLAY ORDER ITEMS */
 
 async function renderOrderItems(items, orderStatus) {
+
     if (!items || !items.length) {
+
         return `
+
             <div class="order-items">
+
                 Product details are not available.
+
             </div>
+
         `;
+
     }
 
     let html = `
+
         <div class="order-items">
+
             <strong>Products:</strong>
+
     `;
 
     for (const item of items) {
+
         const name =
             item.product_name ||
             item.name ||
@@ -1326,29 +1609,34 @@ async function renderOrderItems(items, orderStatus) {
             item.price ??
             item.product_price;
 
-        const deliveryStatus = await getItemDeliveryStatus(
-            item.id,
-            orderStatus
-        );
+        const deliveryStatus =
+            await getItemDeliveryStatus(
+                item.id,
+                orderStatus
+            );
 
         const normalizedStatus =
             String(deliveryStatus || "")
                 .trim()
                 .toLowerCase();
 
-        const isDelivered = normalizedStatus === "delivered";
+        const isDelivered =
+            normalizedStatus === "delivered";
 
         const isCancelled =
             normalizedStatus === "cancelled" ||
             normalizedStatus === "rejected";
 
-        const returnRequests = await loadReturnsForItem(item.id);
+        const returnRequests =
+            await loadReturnsForItem(item.id);
 
         const activeRequest = returnRequests.find(
-            request => request.status !== "Return Rejected"
+            request =>
+                request.status !== "Return Rejected"
         );
 
         html += `
+
             <div class="order-product">
 
                 <div>
@@ -1357,78 +1645,119 @@ async function renderOrderItems(items, orderStatus) {
 
                 <div>
                     Qty: ${safeText(quantity)}
+
                     ${
                         price !== undefined && price !== null
                             ? " — ₹" + safeText(price)
                             : ""
                     }
+
                 </div>
 
                 <div>
+
                     Delivery Status:
+
                     <strong>
-                        ${safeText(deliveryStatus || "Not available")}
+                        ${safeText(
+                            deliveryStatus || "Not available"
+                        )}
                     </strong>
+
                 </div>
 
                 ${
                     activeRequest
+
                         ? renderReturnStatus(activeRequest)
+
                         : isDelivered
+
                             ? `
+
                                 <button
                                     class="return-button"
                                     type="button"
                                     data-item-id="${safeText(item.id)}"
                                     data-product-name="${safeText(name)}">
+
                                     Return Order
+
                                 </button>
+
                             `
+
                             : isCancelled
+
                                 ? `
+
                                     <p class="note" style="margin-top:8px;">
+
                                         Return is not available for cancelled or rejected orders.
+
                                     </p>
+
                                 `
+
                                 : `
+
                                     <p class="note" style="margin-top:8px;">
+
                                         Return option will be available after delivery.
+
                                     </p>
+
                                 `
+
                 }
 
             </div>
+
         `;
+
     }
 
     html += "</div>";
+
     return html;
+
 }
 
 /* LOAD CUSTOMER ORDERS */
 
 window.loadOrders = async function() {
+
     const button = $("refreshOrdersBtn");
 
     button.disabled = true;
+
     button.textContent = "Loading...";
 
     const ordersList = $("ordersList");
+
     const ordersMessage = $("ordersMessage");
 
     ordersList.innerHTML = "";
+
     ordersMessage.style.display = "block";
-    ordersMessage.textContent = "Loading your orders...";
+
+    ordersMessage.textContent =
+        "Loading your orders...";
 
     try {
+
         const { data: authData, error: authError } =
             await supabase.auth.getUser();
 
         if (authError || !authData.user) {
+
             currentUser = null;
+
             ordersMessage.textContent =
                 "Please log in to view your orders.";
+
             return;
+
         }
 
         currentUser = authData.user;
@@ -1436,24 +1765,37 @@ window.loadOrders = async function() {
         const { data: orders, error } = await supabase
             .from("orders")
             .select("*")
-            .order("created_at", { ascending: false });
+            .order("created_at", {
+                ascending: false
+            });
 
         if (error) {
-            console.error("Orders loading error:", error);
+
+            console.error(
+                "Orders loading error:",
+                error
+            );
+
             ordersMessage.textContent =
                 "Could not load orders: " + error.message;
+
             return;
+
         }
 
         if (!orders || orders.length === 0) {
+
             ordersMessage.textContent =
                 "You have not placed any orders yet.";
+
             return;
+
         }
 
         ordersMessage.style.display = "none";
 
         for (const order of orders) {
+
             const orderId = order.id;
 
             const status = getStatus(
@@ -1475,10 +1817,12 @@ window.loadOrders = async function() {
                 "Not available";
 
             const addressParts = [
+
                 order.address,
                 order.city,
                 order.state,
                 order.pincode
+
             ].filter(Boolean);
 
             const address =
@@ -1486,98 +1830,152 @@ window.loadOrders = async function() {
                 order.delivery_address ||
                 "";
 
-            const items = await loadOrderItems(orderId);
+            const items =
+                await loadOrderItems(orderId);
 
-            const renderedItems = await renderOrderItems(
-                items,
-                order.order_status || order.status
-            );
+            const renderedItems =
+                await renderOrderItems(
+                    items,
+                    order.order_status || order.status
+                );
 
-            const card = document.createElement("div");
+            const card =
+                document.createElement("div");
+
             card.className = "order-card";
 
             card.innerHTML = `
+
                 <div class="order-top">
+
                     <div class="order-id">
+
                         Order #${safeText(orderId)}
+
                     </div>
 
                     <span class="order-status ${status.className}">
+
                         ${safeText(status.label)}
+
                     </span>
+
                 </div>
 
                 <div class="order-date">
+
                     Ordered: ${safeText(formatDate(orderDate))}
+
                 </div>
 
                 <div class="order-detail">
+
                     <div>
+
                         <strong>Payment Method:</strong>
+
                         ${safeText(payment)}
+
                     </div>
 
                     <div>
+
                         <strong>Payment Status:</strong>
-                        ${safeText(order.payment_status || "Not available")}
+
+                        ${safeText(
+                            order.payment_status || "Not available"
+                        )}
+
                     </div>
 
                     ${
                         address
+
                             ? `
+
                                 <div>
+
                                     <strong>Delivery Address:</strong>
+
                                     ${safeText(address)}
+
                                 </div>
+
                             `
+
                             : ""
+
                     }
 
                     ${renderedItems}
 
                     ${
                         total !== undefined && total !== null
+
                             ? `
+
                                 <div class="order-total">
+
                                     Total: ₹${safeText(total)}
+
                                 </div>
+
                             `
+
                             : ""
+
                     }
+
                 </div>
+
             `;
 
             ordersList.appendChild(card);
+
         }
 
     } catch (error) {
+
         console.error(error);
+
         ordersMessage.style.display = "block";
+
         ordersMessage.textContent =
             "Something went wrong while loading orders.";
 
     } finally {
+
         button.disabled = false;
+
         button.textContent = "Refresh Orders";
+
     }
+
 };
 
 /* RETURN BUTTON EVENTS */
 
-$("ordersList").addEventListener("click", function(event) {
-    const button = event.target.closest(".return-button");
+$("ordersList").addEventListener(
+    "click",
+    function(event) {
 
-    if (!button) return;
+        const button =
+            event.target.closest(".return-button");
 
-    openReturnForm(
-        button.dataset.itemId,
-        button.dataset.productName
-    );
-});
+        if (!button) return;
+
+        openReturnForm(
+            button.dataset.itemId,
+            button.dataset.productName
+        );
+
+    }
+);
 
 /* START */
 
 await loadUsername();
+
 await loadOrders();
 
 </script>
