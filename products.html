@@ -6,465 +6,74 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-
 <title>Products | All In One Market</title>
 
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
- font-family:Arial,sans-serif;
-}
-
-body{
- background:#f5f7fb;
- color:#202b3c;
- padding-bottom:90px;
-}
-
-header{
- background:#102a56;
- color:white;
- padding:15px 5%;
- position:sticky;
- top:0;
- z-index:850;
-}
-
-.header-top{
- position:relative;
- min-height:50px;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-
-.logo{
- position:absolute;
- left:50%;
- transform:translateX(-50%);
- text-align:center;
- white-space:nowrap;
- font-size:clamp(19px,5vw,30px);
- font-weight:900;
- letter-spacing:1px;
-}
-
-/* HAMBURGER - NO BOX OR BORDER */
-
-.menu-button{
- position:absolute;
- right:0;
- top:50%;
- transform:translateY(-50%);
- width:42px;
- height:42px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- gap:5px;
- background:transparent;
- border:none;
- outline:none;
- box-shadow:none;
- border-radius:0;
- padding:0;
- cursor:pointer;
- -webkit-tap-highlight-color:transparent;
-}
-
-.menu-button span{
- width:25px;
- height:2.5px;
- background:white;
- border-radius:5px;
- display:block;
-}
-
-/* MENU */
-
-.menu-overlay{
- position:fixed;
- inset:0;
- background:#0007;
- z-index:1000;
- opacity:0;
- visibility:hidden;
- transition:.25s;
-}
-
-.menu-overlay.open{
- opacity:1;
- visibility:visible;
-}
-
-.dropdown-menu{
- position:fixed;
- top:0;
- right:0;
- width:min(340px,88vw);
- height:100%;
- background:white;
- z-index:1100;
- overflow-y:auto;
- transform:translateX(100%);
- transition:transform .3s ease;
- box-shadow:-5px 0 20px #0002;
- padding:0 0 25px;
-}
-
-.dropdown-menu.show{
- transform:translateX(0);
-}
-
-.menu-top{
- background:#102a56;
- color:white;
- padding:20px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- position:sticky;
- top:0;
- z-index:2;
-}
-
-.menu-heading{
- font-size:19px;
- font-weight:bold;
-}
-
-.close-menu{
- background:transparent;
- border:none;
- color:white;
- font-size:30px;
- line-height:1;
- cursor:pointer;
- padding:0 5px;
-}
-
-.menu-section-title{
- padding:15px 20px 8px;
- color:#1769aa;
- font-size:13px;
- font-weight:bold;
- text-transform:uppercase;
- letter-spacing:.6px;
- background:#f5f7fb;
-}
-
-.dropdown-menu a{
- display:block;
- padding:13px 20px;
- color:#102a56;
- text-decoration:none;
- font-size:14px;
- font-weight:bold;
- border-bottom:1px solid #eee;
-}
-
-.dropdown-menu a:active{
- background:#f1f5fa;
-}
-
-.language-list{
- padding:12px 20px;
- display:flex;
- flex-wrap:wrap;
- gap:8px;
-}
-
-.language-list button{
- padding:8px 10px;
- border:1px solid #d5dce8;
- background:white;
- color:#102a56;
- border-radius:5px;
- font-size:12px;
- cursor:pointer;
-}
-
-.language-list button:active{
- background:#eaf2fc;
-}
-
-.menu-note{
- padding:5px 20px 12px;
- color:#667085;
- font-size:12px;
- line-height:1.5;
-}
-
-/* SEARCH */
-
-.search-area{
- background:white;
- padding:16px 5%;
- border-bottom:1px solid #e5eaf2;
-}
-
-.search-area input{
- width:100%;
- padding:14px;
- border:1px solid #d5dce8;
- border-radius:6px;
- font-size:15px;
- outline:none;
-}
-
-.search-area input:focus{
- border-color:#1769aa;
-}
-
-.page-heading{
- padding:22px 5% 10px;
-}
-
-.page-heading h1{
- font-size:24px;
- color:#102a56;
- margin-bottom:6px;
-}
-
-.page-heading p{
- font-size:14px;
- color:#667085;
-}
-
-.container{
- padding:15px 5% 30px;
-}
-
-.filters{
- display:flex;
- gap:12px;
- flex-wrap:wrap;
- margin-bottom:18px;
-}
-
-.filters select{
- flex:1;
- min-width:140px;
- padding:13px;
- border:1px solid #d5dce8;
- border-radius:6px;
- background:white;
- font-size:14px;
- color:#202b3c;
-}
-
-.result-count{
- color:#667085;
- font-size:14px;
- margin-bottom:15px;
-}
-
-.products{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:18px;
-}
-
-.product{
- background:white;
- border:1px solid #e5eaf2;
- border-radius:8px;
- padding:14px;
- min-width:0;
-}
-
-.product-image{
- height:155px;
- background:#edf2f8;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:42px;
- border-radius:6px;
- margin-bottom:13px;
- overflow:hidden;
-}
-
-.product-image img{
- width:100%;
- height:100%;
- object-fit:contain;
-}
-
-.product h3{
- margin-bottom:8px;
- font-size:16px;
- overflow-wrap:anywhere;
-}
-
-.condition,
-.category-label{
- color:#667085;
- font-size:13px;
- margin-top:5px;
-}
-
-.price{
- color:#16804a;
- font-weight:bold;
- font-size:19px;
- margin:12px 0;
-}
-
-.product a{
- display:block;
- text-align:center;
- background:#1769aa;
- color:white;
- text-decoration:none;
- padding:11px;
- border-radius:5px;
- font-size:14px;
-}
-
-.product a:hover{
- background:#102a56;
-}
-
-#statusMessage,
-#noProducts{
- padding:18px 0;
- color:#667085;
- font-size:14px;
-}
-
-#noProducts{
- display:none;
-}
-
-footer{
- background:#102a56;
- color:white;
- text-align:center;
- padding:25px;
- line-height:1.8;
-}
-
-/* BOTTOM NAVIGATION */
-
-.bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- height:68px;
- background:#fff;
- border-top:1px solid #e5eaf2;
- display:flex;
- justify-content:space-around;
- align-items:center;
- padding:5px 2px;
- z-index:800;
- box-shadow:0 -3px 12px rgba(16,42,86,.06);
-}
-
-.bottom-nav a{
- flex:1;
- height:100%;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- gap:4px;
- color:#667085;
- text-decoration:none;
- font-size:11px;
- font-weight:600;
-}
-
-.bottom-nav a svg{
- width:22px;
- height:22px;
- stroke:currentColor;
- fill:none;
- stroke-width:1.8;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-
-.bottom-nav a.active{
- color:#1769aa;
-}
-
-@media(max-width:700px){
- .products{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
- }
-
- .product{
-  padding:11px;
- }
-
- .product-image{
-  height:125px;
- }
-
- .filters{
-  flex-direction:column;
- }
-
- .filters select{
-  width:100%;
- }
-
- .page-heading h1{
-  font-size:22px;
- }
-}
-
-@media(max-width:360px){
- .logo{
-  font-size:17px;
- }
-
- .bottom-nav a{
-  font-size:10px;
- }
-
- .bottom-nav a svg{
-  width:20px;
-  height:20px;
- }
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f7fb;color:#202b3c;padding-bottom:90px}
+header{background:#102a56;color:white;padding:15px 5%;position:sticky;top:0;z-index:850}
+.header-top{position:relative;min-height:50px;display:flex;align-items:center;justify-content:center}
+.logo{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:clamp(19px,5vw,30px);font-weight:900;letter-spacing:1px}
+.menu-button{position:absolute;right:0;top:50%;transform:translateY(-50%);width:42px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:transparent;border:none;outline:none;box-shadow:none;border-radius:0;padding:0;cursor:pointer}
+.menu-button span{width:25px;height:2.5px;background:white;border-radius:5px;display:block}
+.menu-overlay{position:fixed;inset:0;background:#0007;z-index:1000;opacity:0;visibility:hidden;transition:.25s}
+.menu-overlay.open{opacity:1;visibility:visible}
+.dropdown-menu{position:fixed;top:0;right:0;width:min(340px,88vw);height:100%;background:white;z-index:1100;overflow-y:auto;transform:translateX(100%);transition:transform .3s ease;box-shadow:-5px 0 20px #0002;padding:0 0 25px}
+.dropdown-menu.show{transform:translateX(0)}
+.menu-top{background:#102a56;color:white;padding:20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2}
+.menu-heading{font-size:19px;font-weight:bold}
+.close-menu{background:transparent;border:none;color:white;font-size:30px;line-height:1;cursor:pointer;padding:0 5px}
+.menu-section-title{padding:15px 20px 8px;color:#1769aa;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;background:#f5f7fb}
+.dropdown-menu a{display:block;padding:13px 20px;color:#102a56;text-decoration:none;font-size:14px;font-weight:bold;border-bottom:1px solid #eee}
+.language-dropdown{position:relative;padding:12px 20px}
+.language-toggle{width:100%;padding:12px 14px;background:white;border:1px solid #d5dce8;border-radius:7px;color:#102a56;font-size:15px;font-weight:bold;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.language-options{display:none;flex-wrap:wrap;gap:8px;padding-top:12px}
+.language-options.show{display:flex}
+.language-options button{padding:9px 11px;border:1px solid #d5dce8;background:white;color:#102a56;border-radius:5px;font-size:12px;cursor:pointer}
+.menu-note{padding:5px 20px 12px;color:#667085;font-size:12px;line-height:1.5}
+.search-area{background:white;padding:16px 5%;border-bottom:1px solid #e5eaf2}
+.search-area input{width:100%;padding:14px;border:1px solid #d5dce8;border-radius:6px;font-size:15px;outline:none}
+.search-area input:focus{border-color:#1769aa}
+.page-heading{padding:22px 5% 10px}
+.page-heading h1{font-size:24px;color:#102a56;margin-bottom:6px}
+.page-heading p{font-size:14px;color:#667085}
+.container{padding:15px 5% 30px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.filters select{flex:1;min-width:140px;padding:13px;border:1px solid #d5dce8;border-radius:6px;background:white;font-size:14px;color:#202b3c}
+.result-count{color:#667085;font-size:14px;margin-bottom:15px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product{background:white;border:1px solid #e5eaf2;border-radius:8px;padding:14px;min-width:0}
+.product-image{height:155px;background:#edf2f8;display:flex;align-items:center;justify-content:center;font-size:42px;border-radius:6px;margin-bottom:13px;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:contain}
+.product h3{margin-bottom:8px;font-size:16px;overflow-wrap:anywhere}
+.condition,.category-label{color:#667085;font-size:13px;margin-top:5px}
+.price{color:#16804a;font-weight:bold;font-size:19px;margin:12px 0}
+.product a{display:block;text-align:center;background:#1769aa;color:white;text-decoration:none;padding:11px;border-radius:5px;font-size:14px}
+#statusMessage,#noProducts{padding:18px 0;color:#667085;font-size:14px}
+#noProducts{display:none}
+footer{background:#102a56;color:white;text-align:center;padding:25px;line-height:1.8}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:68px;background:#fff;border-top:1px solid #e5eaf2;display:flex;justify-content:space-around;align-items:center;padding:5px 2px;z-index:800;box-shadow:0 -3px 12px rgba(16,42,86,.06)}
+.bottom-nav a{flex:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#667085;text-decoration:none;font-size:11px;font-weight:600}
+.bottom-nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav a.active{color:#1769aa}
+@media(max-width:700px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{padding:11px}.product-image{height:125px}.filters{flex-direction:column}.filters select{width:100%}.page-heading h1{font-size:22px}}
+@media(max-width:360px){.logo{font-size:17px}.bottom-nav a{font-size:10px}.bottom-nav a svg{width:20px;height:20px}}
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="header-top">
-
   <div class="logo">ALL IN ONE MARKET</div>
-
-  <button
-   class="menu-button"
-   id="menuButton"
-   aria-label="Open menu"
-   aria-expanded="false"
-   type="button">
-
-   <span></span>
-   <span></span>
-   <span></span>
-
+  <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" type="button">
+   <span></span><span></span><span></span>
   </button>
-
  </div>
 </header>
 
 <div class="menu-overlay" id="menuOverlay"></div>
 
 <nav class="dropdown-menu" id="dropdownMenu">
-
  <div class="menu-top">
   <div class="menu-heading">ALL IN ONE MARKET</div>
   <button class="close-menu" id="closeMenu" aria-label="Close menu">×</button>
@@ -515,44 +124,97 @@ footer{
  <a href="settings.html">Account Settings</a>
  <a href="settings.html">Privacy & Security</a>
 
- <div class="menu-section-title" id="adminSection" style="display:none">
-  Administration
- </div>
- <a href="admin.html" id="adminLink" style="display:none">
-  Admin Dashboard
- </a>
+ <div class="menu-section-title" id="adminSection" style="display:none">Administration</div>
+ <a href="admin.html" id="adminLink" style="display:none">Admin Dashboard</a>
 
  <div class="menu-section-title">Language</div>
- <div class="language-list">
-  <button type="button" data-language="English">English</button>
-  <button type="button" data-language="Hindi">हिन्दी</button>
-  <button type="button" data-language="Bengali">বাংলা</button>
-  <button type="button" data-language="Gujarati">ગુજરાતી</button>
-  <button type="button" data-language="Marathi">मराठी</button>
-  <button type="button" data-language="Tamil">தமிழ்</button>
-  <button type="button" data-language="Telugu">తెలుగు</button>
-  <button type="button" data-language="Punjabi">ਪੰਜਾਬੀ</button>
-  <button type="button" data-language="Urdu">اردو</button>
-  <button type="button" data-language="Kannada">ಕನ್ನಡ</button>
-  <button type="button" data-language="Malayalam">മലയാളം</button>
-  <button type="button" data-language="Nepali">नेपाली</button>
+ <div class="language-dropdown">
+  <button type="button" class="language-toggle" id="languageToggle" aria-expanded="false">
+   <span>🌐 Language</span><span id="languageArrow">▼</span>
+  </button>
+
+  <div class="language-options" id="languageOptions">
+   <button type="button" data-language="English">English</button>
+   <button type="button" data-language="Hindi">हिन्दी</button>
+   <button type="button" data-language="Bengali">বাংলা</button>
+   <button type="button" data-language="Gujarati">ગુજરાતી</button>
+   <button type="button" data-language="Marathi">मराठी</button>
+   <button type="button" data-language="Tamil">தமிழ்</button>
+   <button type="button" data-language="Telugu">తెలుగు</button>
+   <button type="button" data-language="Punjabi">ਪੰਜਾਬੀ</button>
+   <button type="button" data-language="Urdu">اردو</button>
+   <button type="button" data-language="Kannada">ಕನ್ನಡ</button>
+   <button type="button" data-language="Malayalam">മലയാളം</button>
+   <button type="button" data-language="Nepali">नेपाली</button>
+   <button type="button" data-language="Assamese">অসমীয়া</button>
+   <button type="button" data-language="Odia">ଓଡ଼ିଆ</button>
+   <button type="button" data-language="Sanskrit">संस्कृतम्</button>
+   <button type="button" data-language="Kashmiri">कॉशुर</button>
+   <button type="button" data-language="Sindhi">سنڌي</button>
+   <button type="button" data-language="Konkani">कोंकणी</button>
+   <button type="button" data-language="Dogri">डोगरी</button>
+   <button type="button" data-language="Maithili">मैथिली</button>
+   <button type="button" data-language="Santali">ᱥᱟᱱᱛᱟᱲᱤ</button>
+   <button type="button" data-language="Bodo">बड़ो</button>
+   <button type="button" data-language="Manipuri">মৈতৈলোন্</button>
+   <button type="button" data-language="Arabic">العربية</button>
+   <button type="button" data-language="Chinese">中文</button>
+   <button type="button" data-language="Japanese">日本語</button>
+   <button type="button" data-language="Korean">한국어</button>
+   <button type="button" data-language="Thai">ไทย</button>
+   <button type="button" data-language="Vietnamese">Tiếng Việt</button>
+   <button type="button" data-language="Indonesian">Bahasa Indonesia</button>
+   <button type="button" data-language="Malay">Bahasa Melayu</button>
+   <button type="button" data-language="Filipino">Filipino</button>
+   <button type="button" data-language="Burmese">မြန်မာ</button>
+   <button type="button" data-language="Khmer">ខ្មែរ</button>
+   <button type="button" data-language="Lao">ລາວ</button>
+   <button type="button" data-language="Sinhala">සිංහල</button>
+   <button type="button" data-language="Persian">فارسی</button>
+   <button type="button" data-language="Hebrew">עברית</button>
+   <button type="button" data-language="Turkish">Türkçe</button>
+   <button type="button" data-language="Russian">Русский</button>
+   <button type="button" data-language="Ukrainian">Українська</button>
+   <button type="button" data-language="Polish">Polski</button>
+   <button type="button" data-language="Czech">Čeština</button>
+   <button type="button" data-language="Slovak">Slovenčina</button>
+   <button type="button" data-language="Hungarian">Magyar</button>
+   <button type="button" data-language="Romanian">Română</button>
+   <button type="button" data-language="Bulgarian">Български</button>
+   <button type="button" data-language="Greek">Ελληνικά</button>
+   <button type="button" data-language="Albanian">Shqip</button>
+   <button type="button" data-language="Serbian">Српски</button>
+   <button type="button" data-language="Croatian">Hrvatski</button>
+   <button type="button" data-language="Bosnian">Bosanski</button>
+   <button type="button" data-language="Slovenian">Slovenščina</button>
+   <button type="button" data-language="Macedonian">Македонски</button>
+   <button type="button" data-language="German">Deutsch</button>
+   <button type="button" data-language="French">Français</button>
+   <button type="button" data-language="Spanish">Español</button>
+   <button type="button" data-language="Portuguese">Português</button>
+   <button type="button" data-language="Italian">Italiano</button>
+   <button type="button" data-language="Dutch">Nederlands</button>
+   <button type="button" data-language="Swedish">Svenska</button>
+   <button type="button" data-language="Norwegian">Norsk</button>
+   <button type="button" data-language="Danish">Dansk</button>
+   <button type="button" data-language="Finnish">Suomi</button>
+   <button type="button" data-language="Icelandic">Íslenska</button>
+   <button type="button" data-language="Irish">Gaeilge</button>
+   <button type="button" data-language="Welsh">Cymraeg</button>
+   <button type="button" data-language="Swahili">Kiswahili</button>
+   <button type="button" data-language="Amharic">አማርኛ</button>
+  </div>
  </div>
- <p class="menu-note">
-  Your language preference will be saved. Full translation is not enabled yet.
- </p>
+
+ <p class="menu-note">Your language preference will be saved. Full translation is not enabled yet.</p>
 
  <div class="menu-section-title">Account Access</div>
  <a href="login.html" id="loginLink">Login / Sign Up</a>
  <a href="#" id="logoutLink" style="display:none">Logout</a>
-
 </nav>
 
 <div class="search-area">
- <input
-  type="search"
-  id="searchInput"
-  placeholder="Search products by name or description..."
-  aria-label="Search products">
+ <input type="search" id="searchInput" placeholder="Search products by name or description..." aria-label="Search products">
 </div>
 
 <section class="page-heading">
@@ -561,9 +223,7 @@ footer{
 </section>
 
 <main class="container">
-
  <div class="filters">
-
   <select id="categoryFilter">
    <option value="all">All Categories</option>
    <option value="mobiles">Mobiles</option>
@@ -577,25 +237,17 @@ footer{
    <option value="beauty">Beauty</option>
    <option value="other">Other</option>
   </select>
-
   <select id="conditionFilter">
    <option value="all">All Conditions</option>
    <option value="new">Brand New</option>
    <option value="used">Second Hand</option>
   </select>
-
  </div>
 
  <p class="result-count" id="resultCount"></p>
-
  <p id="statusMessage">Loading products...</p>
-
  <div class="products" id="productList"></div>
-
- <p id="noProducts">
-  No products found. Try changing your search or filters.
- </p>
-
+ <p id="noProducts">No products found. Try changing your search or filters.</p>
 </main>
 
 <footer>
@@ -605,75 +257,39 @@ footer{
 </footer>
 
 <nav class="bottom-nav">
-
  <a href="index.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-   <path d="m3 10 9-7 9 7"/>
-   <path d="M5 9v12h14V9"/>
-   <path d="M9 21v-7h6v7"/>
-  </svg>
+  <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
   <span>Home</span>
  </a>
-
  <a href="products.html" class="active">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-   <rect x="3" y="3" width="8" height="8" rx="1"/>
-   <rect x="13" y="3" width="8" height="8" rx="1"/>
-   <rect x="3" y="13" width="8" height="8" rx="1"/>
-   <rect x="13" y="13" width="8" height="8" rx="1"/>
-  </svg>
+  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
   <span>Products</span>
  </a>
-
  <a href="seller.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-   <circle cx="12" cy="8" r="4"/>
-   <path d="M4 21a8 8 0 0 1 16 0"/>
-  </svg>
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
   <span>Seller</span>
  </a>
-
  <a href="cart.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-   <path d="M3 3h2l2.5 12h11L21 7H6"/>
-   <circle cx="9" cy="20" r="1"/>
-   <circle cx="18" cy="20" r="1"/>
-  </svg>
+  <svg viewBox="0 0 24 24"><path d="M3 3h2l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
   <span>Cart</span>
  </a>
-
  <a href="settings.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-   <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-   <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
-  </svg>
+  <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/></svg>
   <span>Settings</span>
  </a>
-
 </nav>
 
 <script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 
-import {createClient} from
-'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL="https://idbhxadgsqcjhiiuduli.supabase.co";
+const SUPABASE_KEY="sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_URL =
-"https://idbhxadgsqcjhiiuduli.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
-
-const supabase=createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
-/* MENU ELEMENTS */
-
+/* MENU */
 const menuButton=document.getElementById("menuButton");
 const dropdownMenu=document.getElementById("dropdownMenu");
 const menuOverlay=document.getElementById("menuOverlay");
-const closeMenuButton=document.getElementById("closeMenu");
 
 function openMenu(){
  dropdownMenu.classList.add("show");
@@ -681,101 +297,88 @@ function openMenu(){
  menuButton.setAttribute("aria-expanded","true");
  document.body.style.overflow="hidden";
 }
-
 function closeMenu(){
  dropdownMenu.classList.remove("show");
  menuOverlay.classList.remove("open");
  menuButton.setAttribute("aria-expanded","false");
  document.body.style.overflow="";
 }
-
 menuButton.addEventListener("click",()=>{
- if(dropdownMenu.classList.contains("show")){
-  closeMenu();
- }else{
-  openMenu();
- }
+ dropdownMenu.classList.contains("show")?closeMenu():openMenu();
 });
-
-closeMenuButton.addEventListener("click",closeMenu);
+document.getElementById("closeMenu").addEventListener("click",closeMenu);
 menuOverlay.addEventListener("click",closeMenu);
+dropdownMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
 
-dropdownMenu.querySelectorAll("a").forEach(link=>{
- link.addEventListener("click",closeMenu);
+/* LANGUAGE DROPDOWN */
+const languageToggle=document.getElementById("languageToggle");
+const languageOptions=document.getElementById("languageOptions");
+const languageArrow=document.getElementById("languageArrow");
+
+languageToggle.addEventListener("click",()=>{
+ const isOpen=languageOptions.classList.toggle("show");
+ languageToggle.setAttribute("aria-expanded",String(isOpen));
+ languageArrow.textContent=isOpen?"▲":"▼";
 });
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape") closeMenu();
-});
-
-/* LANGUAGE */
 
 document.querySelectorAll("[data-language]").forEach(button=>{
  button.addEventListener("click",()=>{
   const language=button.dataset.language;
   localStorage.setItem("marketplaceLanguage",language);
+  languageToggle.querySelector("span").textContent="🌐 "+language;
+  languageOptions.classList.remove("show");
+  languageToggle.setAttribute("aria-expanded","false");
+  languageArrow.textContent="▼";
   alert(language+" selected. Full translation is not enabled yet.");
  });
 });
 
+const savedLanguage=localStorage.getItem("marketplaceLanguage");
+if(savedLanguage){
+ languageToggle.querySelector("span").textContent="🌐 "+savedLanguage;
+}
+
 /* LOGIN / LOGOUT AND ADMIN MENU */
-
 async function updateAccountMenu(){
-
  const {data:{session}}=await supabase.auth.getSession();
-
  const loginLink=document.getElementById("loginLink");
  const logoutLink=document.getElementById("logoutLink");
  const adminLink=document.getElementById("adminLink");
  const adminSection=document.getElementById("adminSection");
 
  if(session){
-
   loginLink.style.display="none";
   logoutLink.style.display="block";
-
   const {data:adminData,error:adminError}=await supabase
-   .from("admin_users")
-   .select("user_id")
-   .eq("user_id",session.user.id)
-   .maybeSingle();
+   .from("admin_users").select("user_id")
+   .eq("user_id",session.user.id).maybeSingle();
 
-  if(!adminError && adminData){
+  if(!adminError&&adminData){
    adminLink.style.display="block";
    adminSection.style.display="block";
+  }else{
+   adminLink.style.display="none";
+   adminSection.style.display="none";
   }
-
  }else{
-
   loginLink.style.display="block";
   logoutLink.style.display="none";
   adminLink.style.display="none";
   adminSection.style.display="none";
-
  }
 }
 
 document.getElementById("logoutLink").addEventListener("click",async event=>{
  event.preventDefault();
-
  const {error}=await supabase.auth.signOut();
-
- if(error){
-  alert("Logout failed. Please try again.");
-  return;
- }
-
+ if(error){alert("Logout failed. Please try again.");return;}
  window.location.href="index.html";
 });
-
-supabase.auth.onAuthStateChange(()=>{
- updateAccountMenu();
-});
-
+supabase.auth.onAuthStateChange(()=>updateAccountMenu());
 updateAccountMenu();
 
-/* PAGE ELEMENTS */
-
+/* PRODUCTS */
 const productList=document.getElementById("productList");
 const searchInput=document.getElementById("searchInput");
 const categoryFilter=document.getElementById("categoryFilter");
@@ -787,134 +390,65 @@ const resultCount=document.getElementById("resultCount");
 let allProducts=[];
 
 function normalizeCategory(value){
- return String(value||"")
-  .toLowerCase()
-  .replace(/[^a-z0-9]/g,"");
+ return String(value||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 }
-
 function isNewCondition(value){
- return [
-  "new",
-  "brand_new",
-  "open_box"
- ].includes(String(value||"").toLowerCase());
+ return ["new","brand_new","open_box"].includes(String(value||"").toLowerCase());
 }
-
 function isUsedCondition(value){
- return [
-  "used",
-  "like_new",
-  "excellent",
-  "good",
-  "fair",
-  "refurbished",
-  "damaged",
-  "for_parts",
-  "non_working"
- ].includes(String(value||"").toLowerCase());
+ return ["used","like_new","excellent","good","fair","refurbished","damaged","for_parts","non_working"].includes(String(value||"").toLowerCase());
 }
-
 function getConditionLabel(value){
-
  const labels={
-  new:"Brand New",
-  brand_new:"Brand New",
-  open_box:"Open Box",
-  used:"Second Hand",
-  like_new:"Like New",
-  excellent:"Excellent",
-  good:"Good",
-  fair:"Fair",
-  refurbished:"Refurbished",
-  damaged:"Damaged",
-  for_parts:"For Parts",
-  non_working:"Non Working"
+  new:"Brand New",brand_new:"Brand New",open_box:"Open Box",
+  used:"Second Hand",like_new:"Like New",excellent:"Excellent",
+  good:"Good",fair:"Fair",refurbished:"Refurbished",
+  damaged:"Damaged",for_parts:"For Parts",non_working:"Non Working"
  };
-
- return labels[String(value||"").toLowerCase()]
-  ||"Not Specified";
+ return labels[String(value||"").toLowerCase()]||"Not Specified";
 }
-
-/* LOAD PRODUCTS */
 
 async function loadProducts(){
-
  statusMessage.style.display="block";
  statusMessage.textContent="Loading products...";
  productList.innerHTML="";
  noProducts.style.display="none";
 
- const {data,error}=await supabase
-  .from("products")
-  .select(`
-   id,
-   name,
-   description,
-   price,
-   condition,
-   image_url,
-   category,
-   created_at
-  `)
+ const {data,error}=await supabase.from("products")
+  .select("id,name,description,price,condition,image_url,category,created_at")
   .eq("status","active")
-  .order("created_at",{
-   ascending:false
-  });
+  .order("created_at",{ascending:false});
 
  if(error){
   console.error("Supabase error:",error);
-  statusMessage.textContent=
-   "Unable to load products. Please refresh and try again.";
+  statusMessage.textContent="Unable to load products. Please refresh and try again.";
   return;
  }
-
  allProducts=data||[];
-
  statusMessage.style.display="none";
-
  filterProducts();
 }
 
-/* DISPLAY PRODUCTS */
-
 function displayProducts(products){
-
  productList.innerHTML="";
-
- resultCount.textContent=
-  "Showing "+products.length+" products";
-
- if(products.length===0){
-  noProducts.style.display="block";
-  return;
- }
-
+ resultCount.textContent="Showing "+products.length+" products";
+ if(products.length===0){noProducts.style.display="block";return;}
  noProducts.style.display="none";
 
  products.forEach(product=>{
-
   const card=document.createElement("div");
   card.className="product";
-
   const imageBox=document.createElement("div");
   imageBox.className="product-image";
 
   if(product.image_url){
-
    const img=document.createElement("img");
    img.src=product.image_url;
    img.alt=product.name||"Product";
    img.loading="lazy";
-
-   img.onerror=function(){
-    imageBox.innerHTML="📦";
-   };
-
+   img.onerror=()=>{imageBox.innerHTML="📦";};
    imageBox.appendChild(img);
-
-  }else{
-   imageBox.textContent="📦";
-  }
+  }else{imageBox.textContent="📦";}
 
   const title=document.createElement("h3");
   title.textContent=product.name||"Unnamed Product";
@@ -929,115 +463,54 @@ function displayProducts(products){
 
   const price=document.createElement("p");
   price.className="price";
-  price.textContent=
-   "₹"+Number(product.price||0).toLocaleString("en-IN");
+  price.textContent="₹"+Number(product.price||0).toLocaleString("en-IN");
 
   const link=document.createElement("a");
   link.textContent="View Product";
-
-  const detailsURL=new URL(
-   "product-details.html",
-   window.location.href
-  );
-
-  detailsURL.searchParams.set(
-   "id",
-   String(product.id)
-  );
-
-  detailsURL.searchParams.set(
-   "v",
-   "20261226"
-  );
-
+  const detailsURL=new URL("product-details.html",window.location.href);
+  detailsURL.searchParams.set("id",String(product.id));
+  detailsURL.searchParams.set("v","20261226");
   link.href=detailsURL.toString();
 
-  card.append(
-   imageBox,
-   title,
-   condition,
-   category,
-   price,
-   link
-  );
-
+  card.append(imageBox,title,condition,category,price,link);
   productList.appendChild(card);
-
  });
 }
 
-/* SEARCH AND FILTER */
-
 function filterProducts(){
-
- const search=
-  searchInput.value.trim().toLowerCase();
-
+ const search=searchInput.value.trim().toLowerCase();
  const category=categoryFilter.value;
  const condition=conditionFilter.value;
 
  const filtered=allProducts.filter(product=>{
-
-  const name=
-   String(product.name||"").toLowerCase();
-
-  const description=
-   String(product.description||"").toLowerCase();
-
-  const productCategory=
-   normalizeCategory(product.category);
-
-  const matchesSearch=
-   name.includes(search)||
-   description.includes(search);
-
-  const matchesCategory=
-   category==="all"||
-   productCategory===category;
-
+  const name=String(product.name||"").toLowerCase();
+  const description=String(product.description||"").toLowerCase();
+  const productCategory=normalizeCategory(product.category);
+  const matchesSearch=name.includes(search)||description.includes(search);
+  const matchesCategory=category==="all"||productCategory===category;
   let matchesCondition=true;
 
-  if(condition==="new"){
-   matchesCondition=isNewCondition(product.condition);
-  }else if(condition==="used"){
-   matchesCondition=isUsedCondition(product.condition);
-  }
+  if(condition==="new")matchesCondition=isNewCondition(product.condition);
+  else if(condition==="used")matchesCondition=isUsedCondition(product.condition);
 
   return matchesSearch&&matchesCategory&&matchesCondition;
-
  });
-
  displayProducts(filtered);
 }
-
-/* EVENTS */
 
 searchInput.addEventListener("input",filterProducts);
 categoryFilter.addEventListener("change",filterProducts);
 conditionFilter.addEventListener("change",filterProducts);
 
-/* URL PARAMETERS */
-
 const params=new URLSearchParams(window.location.search);
-
 searchInput.value=params.get("search")||"";
+const urlCategory=normalizeCategory(params.get("category")||"");
 
-const urlCategory=
- normalizeCategory(params.get("category")||"");
-
-if(
- Array.from(categoryFilter.options).some(
-  option=>option.value===urlCategory
- )
-){
+if(Array.from(categoryFilter.options).some(option=>option.value===urlCategory)){
  categoryFilter.value=urlCategory;
 }
 
-/* START */
-
 loadProducts();
-
 </script>
-
 </body>
 </html>
