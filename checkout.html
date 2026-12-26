@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Checkout | All In One Market</title>
 
 <style>
@@ -17,16 +16,129 @@
 body{
     background:#f5f7fb;
     color:#202b3c;
-    padding-bottom:85px;
+    padding-bottom:90px;
 }
 
 header{
     background:#102a56;
     color:white;
-    padding:22px 5%;
+    padding:17px 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
 }
 
-header h1{margin-bottom:8px;}
+.header-text{flex:1}
+
+header h1{
+    margin-bottom:6px;
+    font-size:22px;
+}
+
+header p{
+    font-size:13px;
+    color:#d7e2f3;
+}
+
+/* RIGHT SIDE SLIDE MENU */
+
+.menu-button{
+    width:42px;
+    height:42px;
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:7px;
+    background:transparent;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    cursor:pointer;
+}
+
+.menu-button span{
+    width:21px;
+    height:2px;
+    background:white;
+    border-radius:3px;
+}
+
+.menu-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    z-index:1500;
+    opacity:0;
+    visibility:hidden;
+    transition:.25s;
+}
+
+.menu-overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.side-menu{
+    position:fixed;
+    top:0;
+    right:0;
+    width:min(82vw,320px);
+    height:100vh;
+    height:100dvh;
+    background:#102a56;
+    z-index:1600;
+    transform:translateX(105%);
+    transition:transform .28s ease;
+    overflow-y:auto;
+    padding-bottom:25px;
+    box-shadow:-5px 0 20px rgba(0,0,0,.2);
+}
+
+.side-menu.open{
+    transform:translateX(0);
+}
+
+.menu-header{
+    padding:22px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.2);
+}
+
+.menu-header h2{
+    margin:0;
+    font-size:19px;
+    color:white;
+}
+
+.close-menu{
+    background:transparent;
+    color:white;
+    font-size:28px;
+    padding:0 7px;
+    cursor:pointer;
+}
+
+.menu-links{padding:12px}
+
+.menu-links a{
+    display:block;
+    text-decoration:none;
+    color:white;
+    padding:14px 12px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    font-size:15px;
+    font-weight:600;
+    border-radius:5px;
+}
+
+.menu-links a:hover{
+    background:#193b68;
+}
+
+/* CHECKOUT */
 
 .container{
     max-width:1050px;
@@ -140,9 +252,7 @@ header h1{margin-bottom:8px;}
     color:#16804a;
 }
 
-.free-delivery{
-    color:#16804a;
-}
+.free-delivery{color:#16804a;}
 
 .delivery-note{
     background:#eaf7ef;
@@ -209,7 +319,7 @@ header h1{margin-bottom:8px;}
     border:0;
     padding:13px 18px;
     border-radius:5px;
-    margin-top:18px;
+    margin:8px 5px 0;
     cursor:pointer;
 }
 
@@ -223,6 +333,8 @@ header h1{margin-bottom:8px;}
     font-size:13px;
     margin-top:15px;
 }
+
+/* ORDER CONFIRMATION */
 
 .confirmation{
     display:none;
@@ -305,32 +417,51 @@ footer{
 
 footer p{margin-top:8px;}
 
+/* BOTTOM NAVIGATION */
+
 .bottom-nav{
     position:fixed;
     bottom:0;
     left:0;
     width:100%;
-    height:68px;
+    min-height:72px;
     background:white;
-    border-top:1px solid #ddd;
+    border-top:1px solid #e5eaf2;
     display:flex;
     justify-content:space-around;
     align-items:center;
-    z-index:10;
-    padding:5px;
+    z-index:900;
+    box-shadow:0 -3px 12px rgba(0,0,0,.05);
+    padding:5px 3px;
+    padding-bottom:calc(5px + env(safe-area-inset-bottom));
 }
 
 .bottom-nav a{
-    color:#102a56;
+    flex:1;
+    min-width:0;
+    min-height:60px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
     text-decoration:none;
-    font-size:12px;
-    font-weight:bold;
-    text-align:center;
+    color:#68758a;
+    font-size:11px;
+    font-weight:600;
 }
 
-.bottom-nav a.active{
-    color:#c49a42;
+.bottom-nav a svg{
+    width:22px;
+    height:22px;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
 }
+
+.bottom-nav a.active{color:#c49a45;}
 
 @media(max-width:700px){
 
@@ -347,8 +478,17 @@ footer p{margin-top:8px;}
         padding:25px 15px;
     }
 
-    .card{
-        padding:17px;
+    .card{padding:17px;}
+}
+
+@media(max-width:500px){
+    header{padding:15px 4%;}
+    header h1{font-size:19px;}
+    .container{margin:18px auto;padding:10px;}
+    .bottom-nav a{font-size:10px;}
+    .bottom-nav a svg{
+        width:21px;
+        height:21px;
     }
 }
 </style>
@@ -357,392 +497,540 @@ footer p{margin-top:8px;}
 <body>
 
 <header>
-    <h1>Secure Checkout</h1>
-    <p>Complete your delivery information</p>
+    <div class="header-text">
+        <h1>Secure Checkout</h1>
+        <p>Complete your delivery information</p>
+    </div>
+
+    <button class="menu-button"
+        id="menuButton"
+        type="button"
+        onclick="openMenu()"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="sideMenu">
+        <span></span><span></span><span></span>
+    </button>
 </header>
+
+<div class="menu-overlay"
+     id="menuOverlay"
+     onclick="closeMenu()"></div>
+
+<aside class="side-menu" id="sideMenu" aria-hidden="true">
+
+    <div class="menu-header">
+        <h2>All In One Market</h2>
+        <button class="close-menu"
+            type="button"
+            onclick="closeMenu()"
+            aria-label="Close menu">×</button>
+    </div>
+
+    <div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">All Products</a>
+        <a href="customer.html">Customer Dashboard</a>
+        <a href="seller.html">Seller Dashboard</a>
+        <a href="cart.html">Shopping Cart</a>
+        <a href="profile.html">My Profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="login.html">Login / Sign Up</a>
+    </div>
+
+</aside>
 
 <main class="container">
 
-<div id="emptyCart" class="card empty" style="display:none">
-    <h2>Your Cart is Empty</h2>
-    <p>Please add products before checkout.</p>
+    <div id="emptyCart" class="card empty" style="display:none">
+        <h2>Your Cart is Empty</h2>
+        <p>Please add products before checkout.</p>
 
-    <button type="button"
-    onclick="location.href='products.html'">
-        Continue Shopping
-    </button>
-</div>
+        <button type="button"
+            onclick="location.href='products.html'">
+            Continue Shopping
+        </button>
+    </div>
 
-<form id="checkoutForm" style="display:none">
+    <form id="checkoutForm" style="display:none">
 
-<div class="checkout-layout">
+        <div class="checkout-layout">
 
-<div>
+            <div>
 
-<div class="card">
+                <div class="card">
 
-<h2>Delivery Information</h2>
+                    <h2>Delivery Information</h2>
 
-<div class="form-group">
-<label for="fullName">Full Name *</label>
-<input type="text" id="fullName"
-required maxlength="100"
-autocomplete="name"
-placeholder="Enter your full name">
-</div>
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName"
+                            required maxlength="100"
+                            autocomplete="name"
+                            placeholder="Enter your full name">
+                    </div>
 
-<div class="form-row">
+                    <div class="form-row">
 
-<div class="form-group">
-<label for="mobile">Mobile Number *</label>
-<input type="tel" id="mobile"
-required maxlength="10"
-pattern="[6-9][0-9]{9}"
-inputmode="numeric"
-autocomplete="tel"
-placeholder="10 digit mobile number">
-</div>
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number *</label>
+                            <input type="tel" id="mobile"
+                                required maxlength="10"
+                                pattern="[6-9][0-9]{9}"
+                                inputmode="numeric"
+                                autocomplete="tel"
+                                placeholder="10 digit mobile number">
+                        </div>
 
-<div class="form-group">
-<label for="email">Email Address</label>
-<input type="email" id="email"
-maxlength="150"
-autocomplete="email"
-placeholder="Enter email address">
-</div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email"
+                                maxlength="150"
+                                autocomplete="email"
+                                placeholder="Enter email address">
+                        </div>
 
-</div>
+                    </div>
 
-<div class="form-group">
-<label for="address">Full Address *</label>
-<textarea id="address"
-required maxlength="500"
-autocomplete="street-address"
-placeholder="House number, street, area"></textarea>
-</div>
+                    <div class="form-group">
+                        <label for="address">Full Address *</label>
+                        <textarea id="address"
+                            required maxlength="500"
+                            autocomplete="street-address"
+                            placeholder="House number, street, area"></textarea>
+                    </div>
 
-<div class="form-row">
+                    <div class="form-row">
 
-<div class="form-group">
-<label for="city">City *</label>
-<input type="text" id="city"
-required maxlength="100"
-autocomplete="address-level2"
-placeholder="Enter city">
-</div>
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city"
+                                required maxlength="100"
+                                autocomplete="address-level2"
+                                placeholder="Enter city">
+                        </div>
 
-<div class="form-group">
-<label for="state">State / Union Territory *</label>
+                        <div class="form-group">
+                            <label for="state">State / Union Territory *</label>
 
-<select id="state" required autocomplete="address-level1">
+                            <select id="state" required
+                                autocomplete="address-level1">
 
-<option value="">Select State</option>
+                                <option value="">Select State</option>
 
-<optgroup label="States">
-<option>Andhra Pradesh</option>
-<option>Arunachal Pradesh</option>
-<option>Assam</option>
-<option>Bihar</option>
-<option>Chhattisgarh</option>
-<option>Goa</option>
-<option>Gujarat</option>
-<option>Haryana</option>
-<option>Himachal Pradesh</option>
-<option>Jharkhand</option>
-<option>Karnataka</option>
-<option>Kerala</option>
-<option>Madhya Pradesh</option>
-<option>Maharashtra</option>
-<option>Manipur</option>
-<option>Meghalaya</option>
-<option>Mizoram</option>
-<option>Nagaland</option>
-<option>Odisha</option>
-<option>Punjab</option>
-<option>Rajasthan</option>
-<option>Sikkim</option>
-<option>Tamil Nadu</option>
-<option>Telangana</option>
-<option>Tripura</option>
-<option>Uttar Pradesh</option>
-<option>Uttarakhand</option>
-<option>West Bengal</option>
-</optgroup>
+                                <optgroup label="States">
+                                    <option>Andhra Pradesh</option>
+                                    <option>Arunachal Pradesh</option>
+                                    <option>Assam</option>
+                                    <option>Bihar</option>
+                                    <option>Chhattisgarh</option>
+                                    <option>Goa</option>
+                                    <option>Gujarat</option>
+                                    <option>Haryana</option>
+                                    <option>Himachal Pradesh</option>
+                                    <option>Jharkhand</option>
+                                    <option>Karnataka</option>
+                                    <option>Kerala</option>
+                                    <option>Madhya Pradesh</option>
+                                    <option>Maharashtra</option>
+                                    <option>Manipur</option>
+                                    <option>Meghalaya</option>
+                                    <option>Mizoram</option>
+                                    <option>Nagaland</option>
+                                    <option>Odisha</option>
+                                    <option>Punjab</option>
+                                    <option>Rajasthan</option>
+                                    <option>Sikkim</option>
+                                    <option>Tamil Nadu</option>
+                                    <option>Telangana</option>
+                                    <option>Tripura</option>
+                                    <option>Uttar Pradesh</option>
+                                    <option>Uttarakhand</option>
+                                    <option>West Bengal</option>
+                                </optgroup>
 
-<optgroup label="Union Territories">
-<option>Andaman and Nicobar Islands</option>
-<option>Chandigarh</option>
-<option>Dadra and Nagar Haveli and Daman and Diu</option>
-<option>Delhi</option>
-<option>Jammu and Kashmir</option>
-<option>Ladakh</option>
-<option>Lakshadweep</option>
-<option>Puducherry</option>
-</optgroup>
+                                <optgroup label="Union Territories">
+                                    <option>Andaman and Nicobar Islands</option>
+                                    <option>Chandigarh</option>
+                                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                                    <option>Delhi</option>
+                                    <option>Jammu and Kashmir</option>
+                                    <option>Ladakh</option>
+                                    <option>Lakshadweep</option>
+                                    <option>Puducherry</option>
+                                </optgroup>
 
-</select>
-</div>
+                            </select>
+                        </div>
 
-</div>
+                    </div>
 
-<div class="form-group">
-<label for="pincode">PIN Code *</label>
-<input type="text" id="pincode"
-required maxlength="6"
-pattern="[1-9][0-9]{5}"
-inputmode="numeric"
-autocomplete="postal-code"
-placeholder="6 digit PIN code">
-</div>
+                    <div class="form-group">
+                        <label for="pincode">PIN Code *</label>
+                        <input type="text" id="pincode"
+                            required maxlength="6"
+                            pattern="[1-9][0-9]{5}"
+                            inputmode="numeric"
+                            autocomplete="postal-code"
+                            placeholder="6 digit PIN code">
+                    </div>
 
-</div>
+                </div>
 
-<div class="card">
+                <div class="card">
 
-<h2>Payment Method</h2>
+                    <h2>Payment Method</h2>
 
-<label class="payment-option">
-<input type="radio" name="payment"
-value="COD" required>
-<span>Cash on Delivery (COD)</span>
-</label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                            value="COD" required>
+                        <span>Cash on Delivery (COD)</span>
+                    </label>
 
-<label class="payment-option">
-<input type="radio" name="payment"
-value="UPI" disabled>
-<span>UPI Payment (Coming Soon)</span>
-</label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                            value="UPI" disabled>
+                        <span>UPI Payment (Coming Soon)</span>
+                    </label>
 
-<label class="payment-option">
-<input type="radio" name="payment"
-value="Card" disabled>
-<span>Debit / Credit Card (Coming Soon)</span>
-</label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                            value="Card" disabled>
+                        <span>Debit / Credit Card (Coming Soon)</span>
+                    </label>
 
-<div class="notice">
-अभी केवल Cash on Delivery उपलब्ध है।
-Online Payment Gateway अभी connect नहीं है।
-</div>
+                    <div class="notice">
+                        अभी केवल Cash on Delivery उपलब्ध है।
+                        Online Payment Gateway अभी connect नहीं है।
+                    </div>
 
-</div>
+                </div>
 
-</div>
+            </div>
 
-<div>
+            <div>
 
-<div class="card">
+                <div class="card">
 
-<h2>Order Summary</h2>
+                    <h2>Order Summary</h2>
 
-<div id="orderItems"></div>
+                    <div id="orderItems"></div>
 
-<div class="summary-row">
-<span>Subtotal</span>
-<strong id="subtotal">₹0</strong>
-</div>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">₹0</strong>
+                    </div>
 
-<div class="summary-row">
-<span>Delivery Charges</span>
-<strong id="deliveryCharge">Calculating...</strong>
-</div>
+                    <div class="summary-row">
+                        <span>Delivery Charges</span>
+                        <strong id="deliveryCharge">Calculating...</strong>
+                    </div>
 
-<div class="summary-row grand-total">
-<span>Grand Total</span>
-<span id="grandTotal">₹0</span>
-</div>
+                    <div class="summary-row grand-total">
+                        <span>Grand Total</span>
+                        <span id="grandTotal">₹0</span>
+                    </div>
 
-<div id="deliveryNote" class="delivery-note"
-style="display:none"></div>
+                    <div id="deliveryNote"
+                        class="delivery-note"
+                        style="display:none"></div>
 
-<button type="submit"
-class="place-order"
-id="placeOrderButton"
-disabled>
-Loading Checkout...
-</button>
+                    <button type="submit"
+                        class="place-order"
+                        id="placeOrderButton"
+                        disabled>
+                        Loading Checkout...
+                    </button>
 
-<a href="cart.html" class="back-link">
-Back to Cart
-</a>
+                    <a href="cart.html" class="back-link">
+                        Back to Cart
+                    </a>
 
-</div>
+                </div>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
-</form>
+    </form>
 
-<div id="orderConfirmation" class="confirmation">
+    <div id="orderConfirmation" class="confirmation">
 
-<div class="success-icon">✓</div>
+        <div class="success-icon">✓</div>
 
-<h2>Order Placed Successfully!</h2>
+        <h2>Order Placed Successfully!</h2>
 
-<p>Thank you for shopping with All In One Market.</p>
+        <p>Thank you for shopping with All In One Market.</p>
 
-<div class="order-id-box">
-Your Order ID
-<strong id="confirmedOrderId">#0</strong>
-</div>
+        <div class="order-id-box">
+            Your Order ID
+            <strong id="confirmedOrderId">#0</strong>
+        </div>
 
-<div class="confirmation-details">
+        <div class="confirmation-details">
 
-<p>
-<span>Order Status</span>
-<strong>Pending</strong>
-</p>
+            <p>
+                <span>Order Status</span>
+                <strong>Pending</strong>
+            </p>
 
-<p>
-<span>Payment Method</span>
-<strong>Cash on Delivery</strong>
-</p>
+            <p>
+                <span>Payment Method</span>
+                <strong>Cash on Delivery</strong>
+            </p>
 
-<p>
-<span>Subtotal</span>
-<strong id="confirmedSubtotal">₹0</strong>
-</p>
+            <p>
+                <span>Subtotal</span>
+                <strong id="confirmedSubtotal">₹0</strong>
+            </p>
 
-<p>
-<span>Delivery Charge</span>
-<strong id="confirmedDelivery">₹0</strong>
-</p>
+            <p>
+                <span>Delivery Charge</span>
+                <strong id="confirmedDelivery">₹0</strong>
+            </p>
 
-<p>
-<span>Grand Total</span>
-<strong id="confirmedTotal">₹0</strong>
-</p>
+            <p>
+                <span>Grand Total</span>
+                <strong id="confirmedTotal">₹0</strong>
+            </p>
 
-<p>
-<span>Payment Status</span>
-<strong>Pending</strong>
-</p>
+            <p>
+                <span>Payment Status</span>
+                <strong>Pending</strong>
+            </p>
 
-</div>
+        </div>
 
-<p>
-आपका ऑर्डर सफलतापूर्वक दर्ज हो गया है।
-ऑर्डर की आगे की जानकारी के लिए अपने ऑर्डर विवरण देखें।
-</p>
+        <p id="confirmationNote">
+            आपका ऑर्डर सफलतापूर्वक दर्ज हो गया है।
+            ऑर्डर की आगे की जानकारी के लिए अपने ऑर्डर विवरण देखें।
+        </p>
 
-<button type="button"
-onclick="location.href='customer.html'">
-My Orders
-</button>
+        <button type="button"
+            onclick="location.href='customer.html'">
+            My Orders
+        </button>
 
-<button type="button"
-onclick="location.href='products.html'">
-Continue Shopping
-</button>
+        <button type="button"
+            onclick="location.href='products.html'">
+            Continue Shopping
+        </button>
 
-<button type="button"
-onclick="location.href='index.html'">
-Go to Home
-</button>
+        <button type="button"
+            onclick="location.href='index.html'">
+            Go to Home
+        </button>
 
-</div>
+    </div>
 
 </main>
 
 <footer>
-<h3>ALL IN ONE MARKET</h3>
-<p>Your One-Stop Online Marketplace</p>
-<p>© 2026 All Rights Reserved</p>
+    <h3>ALL IN ONE MARKET</h3>
+    <p>Your One-Stop Online Marketplace</p>
+    <p>© 2026 All Rights Reserved</p>
 </footer>
 
 <nav class="bottom-nav">
-<a href="index.html">⌂<br>Home</a>
-<a href="products.html">▦<br>Products</a>
-<a href="seller.html">♙<br>Seller</a>
-<a href="cart.html">🛒<br>Cart</a>
-<a href="settings.html">⚙<br>Settings</a>
+
+    <a href="index.html">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5.5 9.5V21h13V9.5"/>
+            <path d="M9 21v-7h6v7"/>
+        </svg>
+        <span>Home</span>
+    </a>
+
+    <a href="products.html">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M3 10h18M9 4v6M15 4v6"/>
+        </svg>
+        <span>Products</span>
+    </a>
+
+    <a href="seller.html">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 10l2-6h14l2 6"/>
+            <path d="M4 10v10h16V10"/>
+            <path d="M9 20v-6h6v6"/>
+            <path d="M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"/>
+        </svg>
+        <span>Seller</span>
+    </a>
+
+    <a href="cart.html">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 3h2l2.2 12.5a2 2 0 002 1.5h9.5a2 2 0 002-1.6L22 8H6"/>
+            <circle cx="10" cy="21" r="1"/>
+            <circle cx="18" cy="21" r="1"/>
+        </svg>
+        <span>Cart</span>
+    </a>
+
+    <a href="settings.html">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.7 2.9-.2-.1-1.8.3-.1.1h-3.4l-.1-.2a1.7 1.7 0 00-1.6-1l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 00-.3-1.8l-.1-.1v-3.4l.2-.1a1.7 1.7 0 001-1.6l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 001.8-.3l.1-.1h3.4l.1.2a1.7 1.7 0 001.6 1l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 00.3 1.8l.1.1z"/>
+        </svg>
+        <span>Settings</span>
+    </a>
+
 </nav>
 
-<script type="module">
+<script>
+"use strict";
 
-import { createClient } from
-"https://esm.sh/@supabase/supabase-js@2";
+/* HAMBURGER MENU */
 
-const SUPABASE_URL =
-"https://idbhxadgsqcjhiiuduli.supabase.co";
+function openMenu(){
 
-const SUPABASE_KEY =
-"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+    document.getElementById("sideMenu")
+        .classList.add("open");
 
-const supabase = createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+    document.getElementById("menuOverlay")
+        .classList.add("show");
+
+    document.getElementById("menuButton")
+        .setAttribute("aria-expanded","true");
+
+    document.getElementById("sideMenu")
+        .setAttribute("aria-hidden","false");
+}
+
+function closeMenu(){
+
+    document.getElementById("sideMenu")
+        .classList.remove("open");
+
+    document.getElementById("menuOverlay")
+        .classList.remove("show");
+
+    document.getElementById("menuButton")
+        .setAttribute("aria-expanded","false");
+
+    document.getElementById("sideMenu")
+        .setAttribute("aria-hidden","true");
+}
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key==="Escape"){
+        closeMenu();
+    }
+
+});
+
+/* SUPABASE */
+
+import("https://esm.sh/@supabase/supabase-js@2")
+.then(({createClient})=>{
+
+    const SUPABASE_URL =
+    "https://idbhxadgsqcjhiiuduli.supabase.co";
+
+    const SUPABASE_KEY =
+    "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+
+    const supabase = createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    startCheckout(supabase);
+
+})
+.catch(error=>{
+
+    console.error("Supabase loading error:",error);
+
+    document.getElementById("placeOrderButton").textContent =
+    "Checkout Unavailable";
+
+    alert("Checkout service could not be loaded. Please refresh.");
+
+});
+
+/* CHECKOUT VARIABLES */
 
 let checkoutReady = false;
 let subtotalAmount = 0;
 let deliveryAmount = 0;
+let baseDeliveryCharge = 0;
 let freeDeliveryLimit = null;
+
+/* CART */
 
 function getCart(){
 
-try{
-const cart = JSON.parse(
-localStorage.getItem("shoppingCart")
-)||[];
+    try{
 
-return Array.isArray(cart) ? cart : [];
+        const cart = JSON.parse(
+            localStorage.getItem("shoppingCart") || "[]"
+        );
 
-}catch(error){
-return [];
-}
+        return Array.isArray(cart) ? cart : [];
+
+    }catch(error){
+
+        return [];
+
+    }
 
 }
 
 function formatPrice(amount){
 
-return "₹" + Number(amount).toLocaleString("en-IN",{
-minimumFractionDigits:2,
-maximumFractionDigits:2
-});
+    return "₹" + Number(amount).toLocaleString("en-IN",{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    });
 
 }
 
 function showMessage(message){
-alert(message);
+    alert(message);
 }
 
 /* LOAD DELIVERY SETTINGS */
 
-async function loadDeliverySettings(){
+async function loadDeliverySettings(supabase){
 
-const {data,error} = await supabase
-.from("delivery_settings")
-.select("delivery_charge,free_delivery_above")
-.eq("setting_name","default")
-.eq("is_active",true)
-.maybeSingle();
+    const {data,error} = await supabase
+        .from("delivery_settings")
+        .select("delivery_charge,free_delivery_above")
+        .eq("setting_name","default")
+        .eq("is_active",true)
+        .maybeSingle();
 
-if(error){
-throw error;
-}
+    if(error){
+        throw error;
+    }
 
-if(!data){
-throw new Error("Delivery settings are unavailable.");
-}
+    if(!data){
+        throw new Error("Delivery settings are unavailable.");
+    }
 
-const charge = Number(data.delivery_charge);
-const limit = data.free_delivery_above === null
-? null
-: Number(data.free_delivery_above);
+    const charge = Number(data.delivery_charge);
 
-if(!Number.isFinite(charge) || charge < 0){
-throw new Error("Invalid delivery charge settings.");
-}
+    const limit = data.free_delivery_above === null
+        ? null
+        : Number(data.free_delivery_above);
 
-if(limit !== null && (!Number.isFinite(limit) || limit < 0)){
-throw new Error("Invalid free delivery settings.");
-}
+    if(!Number.isFinite(charge) || charge < 0){
+        throw new Error("Invalid delivery charge settings.");
+    }
 
-return {
-charge:charge,
-limit:limit
-};
+    if(limit !== null &&
+       (!Number.isFinite(limit) || limit < 0)){
+        throw new Error("Invalid free delivery settings.");
+    }
+
+    return {
+        charge:charge,
+        limit:limit
+    };
 
 }
 
@@ -750,55 +1038,61 @@ limit:limit
 
 function renderCart(cart){
 
-const orderItems = document.getElementById("orderItems");
-orderItems.innerHTML = "";
+    const orderItems = document.getElementById("orderItems");
 
-subtotalAmount = 0;
+    orderItems.innerHTML = "";
 
-cart.forEach(product=>{
+    subtotalAmount = 0;
 
-const price = Number(product.price);
-const quantity = Number(product.quantity);
+    cart.forEach(product=>{
 
-if(!Number.isFinite(price) || price < 0 ||
-!Number.isSafeInteger(quantity) ||
-quantity < 1 || quantity > 20){
-throw new Error("Invalid cart product or quantity.");
-}
+        const price = Number(product.price);
+        const quantity = Number(product.quantity);
 
-subtotalAmount += price * quantity;
+        if(!Number.isFinite(price) ||
+           price < 0 ||
+           !Number.isSafeInteger(quantity) ||
+           quantity < 1 ||
+           quantity > 20){
 
-const item = document.createElement("div");
-item.className = "order-item";
+            throw new Error("Invalid cart product or quantity.");
 
-const image = document.createElement("img");
-image.src = product.image_url || "";
-image.alt = product.name || "Product";
+        }
 
-image.onerror = function(){
-image.style.display = "none";
-};
+        subtotalAmount += price * quantity;
 
-const info = document.createElement("div");
-info.className = "item-info";
+        const item = document.createElement("div");
+        item.className = "order-item";
 
-const name = document.createElement("h3");
-name.textContent = product.name || "Product";
+        const image = document.createElement("img");
+        image.src = product.image_url || "";
+        image.alt = product.name || "Product";
 
-const priceText = document.createElement("p");
-priceText.textContent =
-formatPrice(price * quantity) +
-" | Quantity: " + quantity;
+        image.onerror = function(){
+            image.style.display = "none";
+        };
 
-info.appendChild(name);
-info.appendChild(priceText);
+        const info = document.createElement("div");
+        info.className = "item-info";
 
-item.appendChild(image);
-item.appendChild(info);
+        const name = document.createElement("h3");
+        name.textContent = product.name || "Product";
 
-orderItems.appendChild(item);
+        const priceText = document.createElement("p");
 
-});
+        priceText.textContent =
+            formatPrice(price * quantity) +
+            " | Quantity: " + quantity;
+
+        info.appendChild(name);
+        info.appendChild(priceText);
+
+        item.appendChild(image);
+        item.appendChild(info);
+
+        orderItems.appendChild(item);
+
+    });
 
 }
 
@@ -806,300 +1100,395 @@ orderItems.appendChild(item);
 
 function updateTotals(){
 
-const isFree =
-freeDeliveryLimit !== null &&
-subtotalAmount >= freeDeliveryLimit;
+    const isFree =
+        freeDeliveryLimit !== null &&
+        subtotalAmount >= freeDeliveryLimit;
 
-deliveryAmount = isFree ? 0 : deliveryAmount;
+    deliveryAmount = isFree ? 0 : baseDeliveryCharge;
 
-document.getElementById("subtotal").textContent =
-formatPrice(subtotalAmount);
+    document.getElementById("subtotal").textContent =
+        formatPrice(subtotalAmount);
 
-document.getElementById("deliveryCharge").textContent =
-isFree ? "FREE" : formatPrice(deliveryAmount);
+    const chargeBox =
+        document.getElementById("deliveryCharge");
 
-document.getElementById("deliveryCharge").className =
-isFree ? "free-delivery" : "";
+    chargeBox.textContent =
+        isFree ? "FREE" : formatPrice(deliveryAmount);
 
-document.getElementById("grandTotal").textContent =
-formatPrice(subtotalAmount + deliveryAmount);
+    chargeBox.className =
+        isFree ? "free-delivery" : "";
 
-const note = document.getElementById("deliveryNote");
+    document.getElementById("grandTotal").textContent =
+        formatPrice(subtotalAmount + deliveryAmount);
 
-note.style.display = "block";
+    const note = document.getElementById("deliveryNote");
 
-if(isFree){
+    note.style.display = "block";
 
-note.textContent =
-"Congratulations! Your order qualifies for FREE Delivery.";
+    if(isFree){
 
-}else if(freeDeliveryLimit !== null){
+        note.textContent =
+            "Congratulations! Your order qualifies for FREE Delivery.";
 
-const remaining =
-Math.max(0,freeDeliveryLimit-subtotalAmount);
+    }else if(freeDeliveryLimit !== null){
 
-note.textContent =
-"Add " + formatPrice(remaining) +
-" more to get FREE Delivery.";
+        const remaining =
+            Math.max(0,freeDeliveryLimit-subtotalAmount);
 
-}else{
+        note.textContent =
+            "Add " + formatPrice(remaining) +
+            " more to get FREE Delivery.";
 
-note.textContent =
-"Delivery charge is applied according to current settings.";
+    }else{
 
-}
+        note.textContent =
+            "Delivery charge is applied according to current settings.";
+
+    }
 
 }
 
 /* LOAD CHECKOUT */
 
-async function loadCheckout(){
+async function loadCheckout(supabase){
 
-const cart = getCart();
+    const cart = getCart();
 
-const emptyCart = document.getElementById("emptyCart");
-const form = document.getElementById("checkoutForm");
-const button = document.getElementById("placeOrderButton");
+    const emptyCart = document.getElementById("emptyCart");
+    const form = document.getElementById("checkoutForm");
+    const button = document.getElementById("placeOrderButton");
 
-if(cart.length === 0){
+    if(cart.length === 0){
 
-emptyCart.style.display = "block";
-form.style.display = "none";
+        emptyCart.style.display = "block";
+        form.style.display = "none";
 
-return;
+        return;
+
+    }
+
+    emptyCart.style.display = "none";
+    form.style.display = "block";
+
+    try{
+
+        renderCart(cart);
+
+        const settings = await loadDeliverySettings(supabase);
+
+        baseDeliveryCharge = settings.charge;
+        freeDeliveryLimit = settings.limit;
+
+        updateTotals();
+
+        checkoutReady = true;
+
+        button.disabled = false;
+        button.textContent = "Place Order";
+
+    }catch(error){
+
+        console.error("Checkout loading error:",error);
+
+        button.disabled = true;
+        button.textContent = "Checkout Unavailable";
+
+        showMessage(
+            "Checkout settings could not be loaded.\n" +
+            "Please try again later."
+        );
+
+    }
 
 }
 
-emptyCart.style.display = "none";
-form.style.display = "block";
+/* SHOW SUCCESS */
 
-try{
+function showOrderConfirmation(orderId,savedOrder){
 
-renderCart(cart);
+    const fallbackSubtotal = subtotalAmount;
+    const fallbackDelivery = deliveryAmount;
+    const fallbackTotal = fallbackSubtotal + fallbackDelivery;
 
-const settings = await loadDeliverySettings();
+    const finalSubtotal =
+        savedOrder && savedOrder.subtotal !== null
+        ? Number(savedOrder.subtotal)
+        : fallbackSubtotal;
 
-deliveryAmount = settings.charge;
-freeDeliveryLimit = settings.limit;
+    const finalDelivery =
+        savedOrder && savedOrder.shipping_fee !== null
+        ? Number(savedOrder.shipping_fee)
+        : fallbackDelivery;
 
-updateTotals();
+    const finalTotal =
+        savedOrder && savedOrder.total_amount !== null
+        ? Number(savedOrder.total_amount)
+        : fallbackTotal;
 
-checkoutReady = true;
+    document.getElementById("checkoutForm").style.display =
+        "none";
 
-button.disabled = false;
-button.textContent = "Place Order";
+    document.getElementById("emptyCart").style.display =
+        "none";
 
-}catch(error){
+    document.getElementById("confirmedOrderId").textContent =
+        "#" + orderId;
 
-console.error("Checkout loading error:",error);
+    document.getElementById("confirmedSubtotal").textContent =
+        formatPrice(finalSubtotal);
 
-button.disabled = true;
-button.textContent = "Checkout Unavailable";
+    document.getElementById("confirmedDelivery").textContent =
+        finalDelivery === 0
+        ? "FREE"
+        : formatPrice(finalDelivery);
 
-showMessage(
-"Checkout settings could not be loaded.\n" +
-"Please try again later."
-);
+    document.getElementById("confirmedTotal").textContent =
+        formatPrice(finalTotal);
 
-}
+    if(!savedOrder){
+
+        document.getElementById("confirmationNote").textContent =
+        "आपका ऑर्डर दर्ज हो गया है। ऑर्डर की कुल राशि की पुष्टि के लिए My Orders देखें।";
+
+    }
+
+    document.getElementById("orderConfirmation").style.display =
+        "block";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
 
 }
 
 /* PLACE ORDER */
 
-document.getElementById("checkoutForm")
-.addEventListener("submit",async function(event){
+async function placeOrder(event,supabase){
 
-event.preventDefault();
+    event.preventDefault();
 
-if(!this.reportValidity()){
-return;
+    const form = document.getElementById("checkoutForm");
+
+    if(!form.reportValidity()){
+        return;
+    }
+
+    if(!checkoutReady){
+
+        showMessage(
+            "Checkout is not ready. Please refresh the page."
+        );
+
+        return;
+
+    }
+
+    const button =
+        document.getElementById("placeOrderButton");
+
+    const cart = getCart();
+
+    if(cart.length === 0){
+
+        showMessage("Your cart is empty.");
+        return;
+
+    }
+
+    const payment = document.querySelector(
+        'input[name="payment"]:checked'
+    );
+
+    if(!payment || payment.value !== "COD"){
+
+        showMessage("Please select Cash on Delivery.");
+        return;
+
+    }
+
+    const productIds = [];
+    const quantities = [];
+
+    for(const product of cart){
+
+        const id = Number(product.id);
+        const quantity = Number(product.quantity);
+
+        if(!Number.isSafeInteger(id) ||
+           id <= 0 ||
+           !Number.isInteger(quantity) ||
+           quantity < 1 ||
+           quantity > 20){
+
+            showMessage("Invalid product or quantity in cart.");
+            return;
+
+        }
+
+        productIds.push(id);
+        quantities.push(quantity);
+
+    }
+
+    if(productIds.length > 50){
+
+        showMessage("Too many products in cart.");
+        return;
+
+    }
+
+    button.disabled = true;
+    button.textContent = "Placing Order...";
+
+    let orderWasCreated = false;
+    let createdOrderId = null;
+
+    try{
+
+        const {data:sessionData,error:sessionError} =
+            await supabase.auth.getSession();
+
+        if(sessionError){
+            throw sessionError;
+        }
+
+        if(!sessionData.session){
+
+            showMessage("Please login before placing your order.");
+
+            window.location.href = "login.html";
+            return;
+
+        }
+
+        const orderData = {
+
+            p_customer_name:
+                document.getElementById("fullName").value.trim(),
+
+            p_mobile:
+                document.getElementById("mobile").value.trim(),
+
+            p_email:
+                document.getElementById("email").value.trim() || null,
+
+            p_address:
+                document.getElementById("address").value.trim(),
+
+            p_city:
+                document.getElementById("city").value.trim(),
+
+            p_state:
+                document.getElementById("state").value,
+
+            p_pincode:
+                document.getElementById("pincode").value.trim(),
+
+            p_product_ids:productIds,
+
+            p_quantities:quantities
+
+        };
+
+        /* CREATE ORDER IN DATABASE */
+
+        const {data:orderId,error} =
+            await supabase.rpc(
+                "place_marketplace_order",
+                orderData
+            );
+
+        if(error){
+            throw error;
+        }
+
+        if(!orderId){
+            throw new Error("Order ID was not returned.");
+        }
+
+        /* RPC SUCCESS MEANS ORDER WAS CREATED */
+
+        orderWasCreated = true;
+        createdOrderId = orderId;
+
+        /*
+        Fetch saved totals separately.
+        If this read fails, do not report the order as failed.
+        */
+
+        let savedOrder = null;
+
+        const {data:orderDetails,error:orderFetchError} =
+            await supabase
+                .from("orders")
+                .select("subtotal,shipping_fee,total_amount")
+                .eq("id",orderId)
+                .single();
+
+        if(!orderFetchError && orderDetails){
+
+            savedOrder = orderDetails;
+
+        }else{
+
+            console.warn(
+                "Order created, but saved totals could not be fetched:",
+                orderFetchError
+            );
+
+        }
+
+        /* CLEAR CART AFTER SUCCESSFUL ORDER CREATION */
+
+        localStorage.removeItem("shoppingCart");
+
+        showOrderConfirmation(orderId,savedOrder);
+
+    }catch(error){
+
+        console.error("Order Error:",error);
+
+        if(orderWasCreated){
+
+            /*
+            Avoid asking customer to place the same order again.
+            */
+
+            localStorage.removeItem("shoppingCart");
+
+            showOrderConfirmation(createdOrderId,null);
+
+        }else{
+
+            showMessage(
+                "Order could not be placed.\n\n" +
+                (error.message || "Please try again.")
+            );
+
+            button.disabled = false;
+            button.textContent = "Place Order";
+
+        }
+
+    }
+
 }
 
-if(!checkoutReady){
-showMessage("Checkout is not ready. Please refresh the page.");
-return;
-}
+/* START CHECKOUT */
 
-const button =
-document.getElementById("placeOrderButton");
+function startCheckout(supabase){
 
-const cart = getCart();
+    loadCheckout(supabase);
 
-if(cart.length === 0){
-showMessage("Your cart is empty.");
-return;
-}
+    document.getElementById("checkoutForm")
+        .addEventListener("submit",function(event){
 
-const payment = document.querySelector(
-'input[name="payment"]:checked'
-);
+            placeOrder(event,supabase);
 
-if(!payment || payment.value !== "COD"){
-showMessage("Please select Cash on Delivery.");
-return;
-}
-
-const productIds = [];
-const quantities = [];
-
-for(const product of cart){
-
-const id = Number(product.id);
-const quantity = Number(product.quantity);
-
-if(!Number.isSafeInteger(id) || id <= 0 ||
-!Number.isInteger(quantity) ||
-quantity < 1 || quantity > 20){
-
-showMessage("Invalid product or quantity in cart.");
-return;
+        });
 
 }
-
-productIds.push(id);
-quantities.push(quantity);
-
-}
-
-if(productIds.length > 50){
-showMessage("Too many products in cart.");
-return;
-}
-
-button.disabled = true;
-button.textContent = "Placing Order...";
-
-try{
-
-const {data:sessionData,error:sessionError} =
-await supabase.auth.getSession();
-
-if(sessionError){
-throw sessionError;
-}
-
-if(!sessionData.session){
-
-showMessage("Please login before placing your order.");
-
-window.location.href = "login.html";
-return;
-
-}
-
-/* SEND ORDER TO DATABASE */
-
-const orderData = {
-
-p_customer_name:
-document.getElementById("fullName").value.trim(),
-
-p_mobile:
-document.getElementById("mobile").value.trim(),
-
-p_email:
-document.getElementById("email").value.trim() || null,
-
-p_address:
-document.getElementById("address").value.trim(),
-
-p_city:
-document.getElementById("city").value.trim(),
-
-p_state:
-document.getElementById("state").value,
-
-p_pincode:
-document.getElementById("pincode").value.trim(),
-
-p_product_ids:productIds,
-
-p_quantities:quantities
-
-};
-
-const {data:orderId,error} =
-await supabase.rpc(
-"place_marketplace_order",
-orderData
-);
-
-if(error){
-throw error;
-}
-
-if(!orderId){
-throw new Error("Order ID was not returned.");
-}
-
-/* FETCH ACTUAL SAVED TOTALS */
-
-const {data:savedOrder,error:orderFetchError} =
-await supabase
-.from("orders")
-.select("subtotal,shipping_fee,total_amount")
-.eq("id",orderId)
-.single();
-
-if(orderFetchError){
-throw orderFetchError;
-}
-
-/* ORDER SUCCESS */
-
-localStorage.removeItem("shoppingCart");
-
-document.getElementById("checkoutForm").style.display =
-"none";
-
-document.getElementById("emptyCart").style.display =
-"none";
-
-document.getElementById("confirmedOrderId").textContent =
-"#" + orderId;
-
-document.getElementById("confirmedSubtotal").textContent =
-formatPrice(savedOrder.subtotal);
-
-document.getElementById("confirmedDelivery").textContent =
-Number(savedOrder.shipping_fee) === 0
-? "FREE"
-: formatPrice(savedOrder.shipping_fee);
-
-document.getElementById("confirmedTotal").textContent =
-formatPrice(savedOrder.total_amount);
-
-document.getElementById("orderConfirmation").style.display =
-"block";
-
-window.scrollTo({
-top:0,
-behavior:"smooth"
-});
-
-}catch(error){
-
-console.error("Order Error:",error);
-
-showMessage(
-"Order could not be placed.\n\n" +
-(error.message || "Please try again.")
-);
-
-}finally{
-
-button.disabled = false;
-button.textContent = "Place Order";
-
-}
-
-});
-
-/* START */
-
-loadCheckout();
-
 </script>
 
 </body>
