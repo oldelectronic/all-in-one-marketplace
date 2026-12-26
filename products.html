@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a56">
 <title>All Products | ALL IN ONE MARKET</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22,55 +23,68 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
     background: var(--background);
-    color: var(--text);
-    padding-bottom: 80px;
+    color: #202b3c;
+    padding-bottom: 85px;
 }
 
-/* HEADER */
+/* HEADER - SAME AS HOMEPAGE */
 
 header {
-    height: 60px;
-    background: var(--primary);
+    background: #102a56;
     color: white;
-    display: flex;
-    align-items: center;
-    padding: 0 16px;
-    gap: 15px;
+    padding: 10px 5%;
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
+.header-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+}
+
+.header-title {
+    font-size: clamp(17px, 4.5vw, 32px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-align: center;
+}
+
 .menu-btn {
-    width: 28px;
-    height: 30px;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 42px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     gap: 6px;
     background: transparent;
-    border: none;
-    outline: none;
-    box-shadow: none;
+    border: 0;
+    border-radius: 0;
     cursor: pointer;
     padding: 0;
 }
 
 .menu-btn span {
+    display: block;
     width: 25px;
     height: 2.5px;
     background: white;
-    border-radius: 3px;
-}
-
-.header-title {
-    font-size: 18px;
-    font-weight: bold;
+    border-radius: 5px;
+    transition: .2s;
 }
 
 /* SIDE MENU */
@@ -78,31 +92,36 @@ header {
 .menu-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.5);
+    background: rgba(9,22,42,.55);
     z-index: 1998;
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
 }
 
 .menu-overlay.show {
-    display: block;
+    opacity: 1;
+    visibility: visible;
 }
 
 .side-menu {
     position: fixed;
     top: 0;
-    left: -320px;
-    width: 300px;
-    max-width: 85%;
-    height: 100%;
+    right: 0;
+    left: auto;
+    width: min(340px, 88vw);
+    height: 100dvh;
     overflow-y: auto;
     background: white;
     z-index: 1999;
-    transition: left .25s ease;
+    transform: translateX(105%);
+    transition: transform .28s ease;
+    box-shadow: -8px 0 30px #00000025;
     padding-bottom: 25px;
 }
 
 .side-menu.open {
-    left: 0;
+    transform: translateX(0);
 }
 
 .menu-heading {
@@ -191,14 +210,26 @@ header {
     margin-bottom: 22px;
 }
 
+/* PROFESSIONAL SEARCH ICON - CENTERED */
+
+.search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
 .search-input {
     width: 100%;
-    padding: 13px;
+    padding: 13px 13px 13px 42px;
     border: 1px solid var(--border);
     border-radius: 7px;
     font-size: 15px;
     margin-bottom: 12px;
     outline: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+    background-size: 18px 18px;
 }
 
 .search-input:focus {
@@ -285,28 +316,7 @@ header {
     grid-column: 1 / -1;
 }
 
-/* FOOTER */
-
-footer {
-    background: var(--primary);
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-    margin-top: 35px;
-}
-
-footer h3 {
-    font-size: 19px;
-    margin-bottom: 8px;
-}
-
-footer p {
-    font-size: 13px;
-    color: #d5dfed;
-    margin: 5px 0;
-}
-
-/* BOTTOM NAVIGATION */
+/* BOTTOM NAVIGATION - EXACT HOMEPAGE STYLE */
 
 .bottom-nav {
     position: fixed;
@@ -315,39 +325,45 @@ footer p {
     width: 100%;
     height: 68px;
     background: white;
-    border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-around;
     align-items: center;
+    border-top: 1px solid #dce2eb;
+    box-shadow: 0 -2px 10px #00000012;
     z-index: 1500;
     padding-bottom: env(safe-area-inset-bottom);
 }
 
-.nav-item {
+.bottom-nav a {
     flex: 1;
     height: 100%;
-    text-align: center;
-    text-decoration: none;
-    color: #68768a;
-    font-size: 11px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 4px;
+    text-decoration: none;
+    color: #64748b;
 }
 
-.nav-item svg {
+.bottom-nav a svg {
     width: 23px;
     height: 23px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
 }
 
-.nav-item.active {
-    color: var(--active);
-    font-weight: bold;
+.bottom-nav a small {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bottom-nav a.active {
+    color: #193b68;
 }
 
 /* MOBILE */
@@ -360,6 +376,26 @@ footer p {
 
     .product-image {
         height: 145px;
+    }
+}
+
+@media(max-width: 380px) {
+    .header-title {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .menu-btn {
+        width: 32px;
+        height: 36px;
+    }
+
+    .menu-btn span {
+        width: 22px;
+    }
+
+    .bottom-nav a small {
+        font-size: 10px;
     }
 }
 
@@ -380,18 +416,26 @@ footer p {
 <!-- HEADER -->
 
 <header>
-    <button class="menu-btn" onclick="openMenu()" aria-label="Open Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+    <div class="header-top">
 
-    <div class="header-title">ALL IN ONE MARKET</div>
+        <div class="header-title">ALL IN ONE MARKET</div>
+
+        <button class="menu-btn"
+                onclick="openMenu()"
+                aria-label="Open Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
 </header>
 
 <!-- MENU OVERLAY -->
 
-<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<div class="menu-overlay"
+     id="menuOverlay"
+     onclick="closeMenu()"></div>
 
 <!-- SIDE MENU -->
 
@@ -414,9 +458,9 @@ footer p {
     <a class="menu-link" href="products.html?category=Mobiles">Mobiles</a>
     <a class="menu-link" href="products.html?category=Electronics">Electronics</a>
     <a class="menu-link" href="products.html?category=Fashion">Fashion</a>
-    <a class="menu-link" href="products.html?category=Kids Products">Kids Products</a>
+    <a class="menu-link" href="products.html?category=Kids%20Products">Kids Products</a>
     <a class="menu-link" href="products.html?category=Footwear">Footwear</a>
-    <a class="menu-link" href="products.html?category=Home & Kitchen">Home & Kitchen</a>
+    <a class="menu-link" href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a>
     <a class="menu-link" href="products.html?category=Furniture">Furniture</a>
     <a class="menu-link" href="products.html?category=Grocery">Grocery</a>
     <a class="menu-link" href="products.html?category=Beauty">Beauty</a>
@@ -429,7 +473,7 @@ footer p {
     <a class="menu-link" href="products.html?category=Watches">Watches</a>
     <a class="menu-link" href="products.html?category=Jewellery">Jewellery</a>
     <a class="menu-link" href="products.html?category=Gifts">Gifts</a>
-    <a class="menu-link" href="products.html?category=Other Products">Other Products</a>
+    <a class="menu-link" href="products.html?category=Other">Other Products</a>
 
     <div class="menu-section">Seller Center</div>
     <a class="menu-link" href="seller.html">Seller Dashboard</a>
@@ -545,12 +589,14 @@ footer p {
 
     <div class="filter-box">
 
-        <input
-            type="search"
-            id="searchInput"
-            class="search-input"
-            placeholder="Search products..."
-        >
+        <div class="search-wrapper">
+            <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search products..."
+            >
+        </div>
 
         <div class="filter-row">
 
@@ -583,61 +629,52 @@ footer p {
 
 </main>
 
-<!-- FOOTER -->
-
-<footer>
-    <h3>ALL IN ONE MARKET</h3>
-    <p>Your One-Stop Online Marketplace</p>
-    <p>© 2026 All Rights Reserved</p>
-</footer>
-
-<!-- BOTTOM NAVIGATION -->
+<!-- BOTTOM NAVIGATION - EXACT HOMEPAGE ICONS -->
 
 <nav class="bottom-nav">
 
-    <a href="index.html" class="nav-item">
-        <svg viewBox="0 0 24 24">
-            <path d="M3 10.5L12 3l9 7.5"></path>
-            <path d="M5 9.5V21h14V9.5"></path>
-            <path d="M9 21v-7h6v7"></path>
+    <a href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7"/>
+            <path d="M5 9v12h14V9"/>
+            <path d="M9 21v-7h6v7"/>
         </svg>
-        <span>Home</span>
+        <small>Home</small>
     </a>
 
-    <a href="products.html" class="nav-item active">
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+    <a href="products.html" class="active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1"/>
+            <rect x="13" y="3" width="8" height="8" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/>
+            <rect x="13" y="13" width="8" height="8" rx="1"/>
         </svg>
-        <span>Products</span>
+        <small>Products</small>
     </a>
 
-    <a href="seller.html" class="nav-item">
-        <svg viewBox="0 0 24 24">
-            <path d="M3 10h18l-2-7H5z"></path>
-            <path d="M5 10v11h14V10"></path>
-            <path d="M9 21v-7h6v7"></path>
+    <a href="seller.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
         </svg>
-        <span>Seller</span>
+        <small>Seller</small>
     </a>
 
-    <a href="cart.html" class="nav-item">
-        <svg viewBox="0 0 24 24">
-            <path d="M3 3h2l2.5 12h11L21 7H6"></path>
-            <circle cx="9" cy="20" r="1"></circle>
-            <circle cx="18" cy="20" r="1"></circle>
+    <a href="cart.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h2l2.5 12h11L21 7H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
         </svg>
-        <span>Cart</span>
+        <small>Cart</small>
     </a>
 
-    <a href="settings.html" class="nav-item">
-        <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.6v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6.3v-2.6h.2A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2H15v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2v2.6h-.2a1.7 1.7 0 0 0-1.5 1z"></path>
+    <a href="settings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
         </svg>
-        <span>Settings</span>
+        <small>Settings</small>
     </a>
 
 </nav>
@@ -666,6 +703,14 @@ function closeMenu() {
     document.getElementById("sideMenu").classList.remove("open");
     document.getElementById("menuOverlay").classList.remove("show");
 }
+
+/* CLOSE MENU WITH ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
 
 /* LANGUAGE SAVE */
 
