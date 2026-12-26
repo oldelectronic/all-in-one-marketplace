@@ -60,11 +60,13 @@ header{
     border-radius:3px;
 }
 
+/* RIGHT SIDE SLIDE MENU */
+
 .menu-overlay{
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,.45);
-    z-index:1000;
+    background:rgba(0,0,0,.5);
+    z-index:1500;
     opacity:0;
     visibility:hidden;
     transition:.25s;
@@ -78,38 +80,43 @@ header{
 .side-menu{
     position:fixed;
     top:0;
-    right:-290px;
-    width:270px;
-    max-width:85%;
-    height:100%;
-    background:white;
-    z-index:1001;
-    box-shadow:-3px 0 15px rgba(0,0,0,.15);
-    transition:right .25s ease;
+    right:0;
+    width:min(82vw,320px);
+    height:100vh;
+    height:100dvh;
+    background:#102a56;
+    z-index:1600;
+    transform:translateX(105%);
+    transition:transform .28s ease;
     overflow-y:auto;
+    padding-bottom:25px;
+    box-shadow:-5px 0 20px rgba(0,0,0,.2);
 }
 
-.side-menu.open{right:0}
+.side-menu.open{
+    transform:translateX(0);
+}
 
 .menu-header{
-    background:#102a56;
-    color:white;
-    padding:23px 18px;
+    padding:22px 18px;
     display:flex;
     justify-content:space-between;
     align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.2);
 }
 
 .menu-header h2{
     margin:0;
     font-size:19px;
+    color:white;
 }
 
 .close-menu{
     background:transparent;
     color:white;
-    font-size:27px;
-    padding:0 5px;
+    font-size:28px;
+    padding:0 7px;
+    cursor:pointer;
 }
 
 .menu-links{padding:12px}
@@ -117,14 +124,17 @@ header{
 .menu-links a{
     display:block;
     text-decoration:none;
-    color:#24344d;
+    color:white;
     padding:14px 12px;
-    border-bottom:1px solid #edf0f5;
+    border-bottom:1px solid rgba(255,255,255,.12);
     font-size:15px;
     font-weight:600;
+    border-radius:5px;
 }
 
-.menu-links a:hover{background:#f0f4fa}
+.menu-links a:hover{
+    background:#193b68;
+}
 
 .container{
     width:100%;
@@ -330,17 +340,23 @@ button{
     </div>
 
     <button class="menu-button" onclick="openMenu()"
-        aria-label="Open menu" aria-expanded="false" id="menuButton">
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="sideMenu"
+        id="menuButton">
         <span></span><span></span><span></span>
     </button>
 </header>
 
-<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<div class="menu-overlay" id="menuOverlay"
+     onclick="closeMenu()"></div>
 
-<aside class="side-menu" id="sideMenu">
+<aside class="side-menu" id="sideMenu" aria-hidden="true">
     <div class="menu-header">
         <h2>All In One Market</h2>
-        <button class="close-menu" onclick="closeMenu()">×</button>
+        <button class="close-menu"
+            onclick="closeMenu()"
+            aria-label="Close menu">×</button>
     </div>
 
     <div class="menu-links">
@@ -365,6 +381,7 @@ button{
 </main>
 
 <nav class="bottom-nav">
+
     <a href="index.html">
         <svg viewBox="0 0 24 24">
             <path d="M3 10.5L12 3l9 7.5"/>
@@ -392,7 +409,7 @@ button{
         <span>Seller</span>
     </a>
 
-    <a href="cart.html" class="active">
+    <a href="cart.html" class="active" aria-current="page">
         <svg viewBox="0 0 24 24">
             <path d="M3 3h2l2.2 12.5a2 2 0 002 1.5h9.5a2 2 0 002-1.6L22 8H6"/>
             <circle cx="10" cy="21" r="1"/>
@@ -408,12 +425,13 @@ button{
         </svg>
         <span>Settings</span>
     </a>
+
 </nav>
 
 <script>
 "use strict";
 
-/* FIXED WEBSITE PATHS */
+/* WEBSITE PATHS */
 
 const PRODUCTS_PAGE =
 "/all-in-one-marketplace/products.html?from=cart";
@@ -432,26 +450,42 @@ function continueShopping(){
 function openMenu(){
     document.getElementById("sideMenu").classList.add("open");
     document.getElementById("menuOverlay").classList.add("show");
-    document.getElementById("menuButton").setAttribute("aria-expanded","true");
+
+    document.getElementById("menuButton")
+        .setAttribute("aria-expanded","true");
+
+    document.getElementById("sideMenu")
+        .setAttribute("aria-hidden","false");
 }
 
 function closeMenu(){
     document.getElementById("sideMenu").classList.remove("open");
     document.getElementById("menuOverlay").classList.remove("show");
-    document.getElementById("menuButton").setAttribute("aria-expanded","false");
+
+    document.getElementById("menuButton")
+        .setAttribute("aria-expanded","false");
+
+    document.getElementById("sideMenu")
+        .setAttribute("aria-hidden","true");
 }
 
 document.addEventListener("keydown",function(event){
-    if(event.key==="Escape") closeMenu();
+    if(event.key==="Escape"){
+        closeMenu();
+    }
 });
 
 /* CART FUNCTIONS */
 
 function getCart(){
     try{
-        const data=JSON.parse(localStorage.getItem("shoppingCart"))||[];
+        const data=JSON.parse(
+            localStorage.getItem("shoppingCart")||"[]"
+        );
+
         return Array.isArray(data)?data:[];
     }catch(error){
+        console.error("Cart loading error:",error);
         return [];
     }
 }
@@ -479,6 +513,7 @@ function displayCart(){
             <div class="empty">
                 <h3>Your Cart is Empty</h3>
                 <p>Add products to your shopping cart.</p>
+
                 <button type="button" class="shop"
                     onclick="continueShopping()">
                     Continue Shopping
@@ -495,7 +530,10 @@ function displayCart(){
     cart.forEach((product,index)=>{
 
         const price=Math.max(0,Number(product.price)||0);
-        const quantity=Math.max(1,Math.floor(Number(product.quantity)||1));
+        const quantity=Math.max(
+            1,
+            Math.floor(Number(product.quantity)||1)
+        );
 
         total+=price*quantity;
 
@@ -521,7 +559,8 @@ function displayCart(){
         title.textContent=product.name||"Product";
 
         const priceText=document.createElement("p");
-        priceText.textContent="₹"+(price*quantity).toLocaleString("en-IN");
+        priceText.textContent=
+            "₹"+(price*quantity).toLocaleString("en-IN");
 
         const controls=document.createElement("div");
         controls.className="quantity-controls";
@@ -555,19 +594,22 @@ function displayCart(){
         items.appendChild(item);
     });
 
-    totalBox.textContent="Total Amount: ₹"+total.toLocaleString("en-IN");
+    totalBox.textContent=
+        "Total Amount: ₹"+total.toLocaleString("en-IN");
 
-    actions.innerHTML=`
-        <button type="button" class="shop"
-            onclick="continueShopping()">
-            Continue Shopping
-        </button>
+    const shopButton=document.createElement("button");
+    shopButton.type="button";
+    shopButton.className="shop";
+    shopButton.textContent="Continue Shopping";
+    shopButton.onclick=continueShopping;
 
-        <button type="button" class="checkout"
-            onclick="checkoutDemo()">
-            Proceed to Checkout
-        </button>
-    `;
+    const checkoutButton=document.createElement("button");
+    checkoutButton.type="button";
+    checkoutButton.className="checkout";
+    checkoutButton.textContent="Proceed to Checkout";
+    checkoutButton.onclick=checkoutDemo;
+
+    actions.append(shopButton,checkoutButton);
 }
 
 /* UPDATE QUANTITY */
@@ -575,14 +617,20 @@ function displayCart(){
 function updateQuantity(index,change){
 
     const cart=getCart();
+
     if(!cart[index]) return;
 
-    const current=Math.max(1,Math.floor(Number(cart[index].quantity)||1));
+    const current=Math.max(
+        1,
+        Math.floor(Number(cart[index].quantity)||1)
+    );
+
     const next=current+change;
 
     if(next<1) return;
 
     cart[index].quantity=next;
+
     saveCart(cart);
     displayCart();
 }
@@ -592,7 +640,11 @@ function updateQuantity(index,change){
 function removeProduct(index){
 
     const cart=getCart();
+
+    if(index<0||index>=cart.length) return;
+
     cart.splice(index,1);
+
     saveCart(cart);
     displayCart();
 }
