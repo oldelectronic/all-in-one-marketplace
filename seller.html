@@ -4,370 +4,1266 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seller Dashboard | All In One Market</title>
+
 <style>
-:root{--navy:#193b68;--blue:#24558d;--bg:#f4f6fa;--text:#172334;--muted:#68778a;--border:#e2e7ef;--danger:#c62828;--green:#16834a}
+:root{
+  --primary:#174a8b;
+  --primary-dark:#103766;
+  --secondary:#ff9f1c;
+  --bg:#f3f6fb;
+  --white:#ffffff;
+  --text:#172b45;
+  --muted:#718096;
+  --border:#e3eaf3;
+  --green:#159957;
+  --red:#dc3545;
+  --shadow:0 5px 20px rgba(22,55,95,.08);
+  --radius:16px;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif;padding-bottom:76px}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  padding-bottom:85px;
+}
+
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:#fff}
-header{height:62px;background:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;box-shadow:0 2px 8px #152b4512;position:sticky;top:0;z-index:5}
-.brand{font-weight:800;color:var(--navy);font-size:18px;flex:1}
-.hamb{width:40px;height:40px;background:#eef2f8;color:var(--navy);display:grid;place-items:center;font-size:22px;padding:0}
-main{max-width:1100px;margin:20px auto;padding:0 14px}
-.page-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:23px;margin:5px 0 18px}
-h2{font-size:18px;margin:0 0 15px}
-.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
-.card,.panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 2px 9px #152b4508}
-.stat strong{font-size:25px;display:block;margin-top:8px;color:var(--navy)}
-.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}
-.tabs button{white-space:nowrap;background:#e8edf5;color:var(--navy)}
-.tabs button.active{background:var(--navy);color:white}
-.panel{margin:14px 0}
+
+button{cursor:pointer}
+
 .hidden{display:none!important}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:block;font-size:13px;font-weight:700;color:#435267;margin-bottom:6px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ccd5e1;border-radius:8px;background:#fff;color:var(--text)}
-textarea{min-height:90px;resize:vertical}
+
+/* HEADER */
+
+.top-header{
+  height:68px;
+  background:var(--white);
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:0 18px;
+  box-shadow:0 3px 15px rgba(0,0,0,.06);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.menu-button{
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  border:0;
+  border-radius:12px;
+  background:#edf3fb;
+  color:var(--primary);
+  font-size:24px;
+  display:grid;
+  place-items:center;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex:1;
+  min-width:0;
+}
+
+.brand-icon{
+  width:39px;
+  height:39px;
+  background:linear-gradient(135deg,var(--primary),#367bd0);
+  color:white;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  font-weight:bold;
+}
+
+.brand-name{
+  font-size:17px;
+  font-weight:900;
+  color:var(--primary);
+  white-space:nowrap;
+}
+
+.brand-name span{color:var(--secondary)}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.seller-email{
+  font-size:12px;
+  color:var(--muted);
+  max-width:150px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* MAIN */
+
+main{
+  max-width:1180px;
+  margin:22px auto;
+  padding:0 16px;
+}
+
+/* HERO */
+
+.hero{
+  background:linear-gradient(120deg,#123d72,#2869b5);
+  color:white;
+  border-radius:22px;
+  padding:27px 25px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(23,74,139,.18);
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  width:230px;
+  height:230px;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+  right:-55px;
+  top:-90px;
+}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+}
+
+.hero h1{
+  font-size:27px;
+  margin:0 0 9px;
+}
+
+.hero p{
+  margin:0;
+  color:#e1edff;
+  line-height:1.6;
+  max-width:600px;
+  font-size:14px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:19px;
+}
+
+.hero-button{
+  border:0;
+  border-radius:11px;
+  padding:12px 17px;
+  font-weight:700;
+  background:var(--secondary);
+  color:#172b45;
+}
+
+.hero-button.light{
+  background:white;
+  color:var(--primary);
+}
+
+/* PAGE TITLE */
+
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:25px 0 14px;
+}
+
+.section-heading h2{
+  margin:0;
+  font-size:20px;
+  color:var(--text);
+}
+
+.primary-button{
+  border:0;
+  background:linear-gradient(135deg,var(--primary),#3478c7);
+  color:white;
+  border-radius:11px;
+  padding:12px 17px;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(23,74,139,.16);
+}
+
+.primary-button:hover{filter:brightness(1.07)}
+
+.secondary-button{
+  background:#edf3fb;
+  color:var(--primary);
+  border:0;
+  border-radius:10px;
+  padding:10px 14px;
+  font-weight:700;
+}
+
+.danger-button{
+  background:#fff0f0;
+  color:var(--red);
+  border:0;
+  border-radius:10px;
+  padding:10px 14px;
+  font-weight:700;
+}
+
+.success-button{
+  background:#e9f8f0;
+  color:var(--green);
+  border:0;
+  border-radius:10px;
+  padding:10px 14px;
+  font-weight:700;
+}
+
+/* STATS */
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin:17px 0 24px;
+}
+
+.stat-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-width:0;
+}
+
+.stat-icon{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  flex-shrink:0;
+  background:#eaf2ff;
+}
+
+.stat-card:nth-child(2) .stat-icon{background:#e7f8ef}
+.stat-card:nth-child(3) .stat-icon{background:#fff4df}
+.stat-card:nth-child(4) .stat-icon{background:#fff0f0}
+
+.stat-info{min-width:0}
+
+.stat-info span{
+  color:var(--muted);
+  font-size:12px;
+  display:block;
+}
+
+.stat-info strong{
+  display:block;
+  font-size:25px;
+  margin-top:5px;
+  color:var(--primary);
+}
+
+/* TABS */
+
+.tabs-wrap{
+  background:white;
+  padding:8px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  margin:20px 0;
+  box-shadow:var(--shadow);
+}
+
+.tabs-wrap button{
+  white-space:nowrap;
+  border:0;
+  background:transparent;
+  color:#60728a;
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:700;
+}
+
+.tabs-wrap button.active{
+  color:white;
+  background:linear-gradient(135deg,var(--primary),#3478c7);
+}
+
+/* PANELS */
+
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:21px;
+  margin:16px 0;
+  box-shadow:var(--shadow);
+}
+
+.panel h2{
+  font-size:19px;
+  margin:0 0 17px;
+  color:var(--primary);
+}
+
+.panel-subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin:-9px 0 17px;
+}
+
+/* FORMS */
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.field{min-width:0}
+
 .field.full{grid-column:1/-1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.secondary{background:#e9eef5;color:var(--navy)}
-.danger{background:var(--danger)}
-.success{background:var(--green)}
-.list{display:grid;gap:10px}
-.row{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:10px;padding:12px;background:#fff}
-.row img{width:66px;height:66px;object-fit:cover;border-radius:8px;background:#eef1f5}
-.row .grow{flex:1;min-width:0}
-.row strong{display:block;margin-bottom:5px}
-.row-actions{display:flex;gap:6px;flex-wrap:wrap}
-.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf2f8;color:var(--navy);font-size:12px}
-#photoPreview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-#photoPreview img{width:75px;height:75px;object-fit:cover;border-radius:8px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;z-index:6}
-.bottom-nav a{color:#718096;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:20px;flex:1}
-.bottom-nav small{font-size:11px}
-.bottom-nav a.active{color:var(--navy);font-weight:bold}
-.menu-overlay{position:fixed;inset:0;background:#101c2c77;z-index:10;display:none}
-.menu-overlay.show{display:block}
-.settings-menu{position:fixed;z-index:11;top:0;bottom:0;left:0;width:min(360px,88vw);background:white;overflow:auto;padding:18px;transform:translateX(-105%);transition:.25s}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:#40536c;
+  margin-bottom:7px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #d6dfeb;
+  border-radius:10px;
+  outline:none;
+  background:white;
+  color:var(--text);
+  transition:.2s;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:#4383cb;
+  box-shadow:0 0 0 3px rgba(55,120,195,.1);
+}
+
+textarea{
+  min-height:105px;
+  resize:vertical;
+}
+
+.form-actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.form-message{
+  font-size:13px;
+  margin-top:12px;
+  font-weight:600;
+}
+
+/* PHOTO PREVIEW */
+
+.photo-area{
+  border:2px dashed #d3deec;
+  border-radius:13px;
+  padding:15px;
+  background:#f9fbfe;
+}
+
+.photo-help{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+  line-height:1.5;
+}
+
+.photo-preview{
+  display:flex;
+  gap:11px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+
+.photo-item{
+  width:85px;
+  height:85px;
+  position:relative;
+}
+
+.photo-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:10px;
+  border:1px solid var(--border);
+}
+
+.photo-remove{
+  position:absolute;
+  top:-7px;
+  right:-7px;
+  width:23px;
+  height:23px;
+  border:0;
+  border-radius:50%;
+  background:var(--red);
+  color:white;
+  padding:0;
+  font-size:15px;
+}
+
+/* LIST ITEMS */
+
+.list{
+  display:grid;
+  gap:12px;
+}
+
+.row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:13px;
+}
+
+.row img.product-image{
+  width:75px;
+  height:75px;
+  object-fit:cover;
+  border-radius:11px;
+  background:#f0f3f8;
+  flex-shrink:0;
+}
+
+.row-content{
+  flex:1;
+  min-width:0;
+}
+
+.row-content strong{
+  display:block;
+  margin-bottom:6px;
+  font-size:15px;
+  overflow-wrap:anywhere;
+}
+
+.row-content p{
+  color:var(--muted);
+  font-size:12px;
+  margin:5px 0;
+}
+
+.row-actions{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.row-actions select{
+  min-width:130px;
+  max-width:160px;
+  padding:9px;
+  font-size:12px;
+}
+
+.row-actions button{
+  font-size:12px;
+  padding:9px 12px;
+}
+
+.badge{
+  display:inline-block;
+  border-radius:30px;
+  padding:5px 9px;
+  background:#edf3fb;
+  color:var(--primary);
+  font-size:11px;
+  font-weight:700;
+}
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:35px 15px;
+  background:#f8fafd;
+  border:1px dashed #d8e1ec;
+  border-radius:13px;
+  font-size:14px;
+}
+
+.notice{
+  background:#fff8e5;
+  color:#755c12;
+  padding:12px 14px;
+  border-radius:10px;
+  font-size:13px;
+  margin:12px 0;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height:72px;
+  background:white;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  z-index:25;
+  box-shadow:0 -4px 18px rgba(0,0,0,.05);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+
+.bottom-nav a{
+  flex:1;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  text-decoration:none;
+  color:#8794a6;
+  font-size:22px;
+  transition:.2s;
+}
+
+.bottom-nav a small{
+  font-size:11px;
+  font-weight:600;
+}
+
+.bottom-nav a.active{
+  color:var(--primary);
+}
+
+.bottom-nav a.active span{
+  background:#eaf2ff;
+  border-radius:10px;
+  padding:2px 13px;
+}
+
+.bottom-nav a.active small{font-weight:800}
+
+/* SIDE MENU */
+
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(10,25,45,.55);
+  z-index:40;
+  opacity:0;
+  visibility:hidden;
+  transition:.25s;
+}
+
+.menu-overlay.show{
+  opacity:1;
+  visibility:visible;
+}
+
+.settings-menu{
+  position:fixed;
+  z-index:41;
+  top:0;
+  bottom:0;
+  left:0;
+  width:min(350px,88vw);
+  background:white;
+  overflow-y:auto;
+  padding:18px;
+  transform:translateX(-105%);
+  transition:transform .25s ease;
+  box-shadow:8px 0 30px rgba(0,0,0,.12);
+}
+
 .settings-menu.show{transform:translateX(0)}
-.menu-head{display:flex;align-items:center;justify-content:space-between;color:var(--navy);font-weight:800;font-size:17px;padding-bottom:15px;border-bottom:1px solid var(--border)}
-.menu-close{background:#edf1f6;color:var(--navy);font-size:20px;padding:5px 11px}
-.menu-group{padding:14px 0 8px;border-bottom:1px solid var(--border)}
-.menu-group h3{font-size:12px;color:#8290a2;letter-spacing:.8px;margin:0 0 8px}
-.menu-group a,.menu-group button{display:block;width:100%;text-align:left;text-decoration:none;color:#26384d;background:none;padding:9px 5px;border-radius:6px;font-size:14px}
-.menu-group a:hover,.menu-group button:hover{background:#f0f4f9}
-#languageOptions{max-height:190px;overflow:auto}
-#languageOptions button.selected{color:var(--green);font-weight:bold}
-.dialog{position:fixed;inset:0;background:#101c2c88;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}
+
+.menu-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:5px 0 17px;
+  border-bottom:1px solid var(--border);
+  color:var(--primary);
+  font-size:17px;
+  font-weight:900;
+}
+
+.menu-close{
+  width:37px;
+  height:37px;
+  border:0;
+  border-radius:10px;
+  background:#edf3fb;
+  color:var(--primary);
+  font-size:23px;
+}
+
+.menu-group{
+  padding:15px 0 10px;
+  border-bottom:1px solid var(--border);
+}
+
+.menu-group h3{
+  color:#8a98aa;
+  font-size:11px;
+  letter-spacing:1px;
+  margin:0 0 9px;
+}
+
+.menu-group a,
+.menu-group button{
+  display:block;
+  width:100%;
+  text-align:left;
+  text-decoration:none;
+  color:#293e58;
+  background:transparent;
+  border:0;
+  padding:10px 9px;
+  border-radius:8px;
+  font-size:14px;
+}
+
+.menu-group a:hover,
+.menu-group button:hover{
+  background:#edf3fb;
+  color:var(--primary);
+}
+
+#languageOptions{
+  max-height:190px;
+  overflow:auto;
+  margin-top:7px;
+}
+
+#languageOptions button.selected{
+  color:var(--green);
+  font-weight:800;
+}
+
+#selectedLanguage{
+  padding:6px 9px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* DIALOG */
+
+.dialog{
+  position:fixed;
+  inset:0;
+  background:rgba(10,25,45,.65);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  z-index:60;
+}
+
 .dialog.show{display:flex}
-.dialog-box{background:white;border-radius:14px;padding:20px;width:min(440px,100%)}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.notice{padding:10px 12px;background:#fff8df;border-radius:8px;color:#755c12;margin:10px 0}
-@media(max-width:700px){
-.grid{grid-template-columns:repeat(2,1fr)}
-.form-grid{grid-template-columns:1fr}
-.row{align-items:flex-start}
-.row-actions{flex-direction:column}
-.row-actions button{padding:8px}
-.page-title h1{font-size:21px}
+
+.dialog-box{
+  background:white;
+  border-radius:17px;
+  padding:22px;
+  width:min(440px,100%);
+  box-shadow:0 15px 50px rgba(0,0,0,.2);
+}
+
+.dialog-box h2{
+  color:var(--primary);
+  margin:0 0 17px;
+}
+
+.dialog-actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:600px){
+  body{padding-bottom:82px}
+
+  .top-header{
+    height:62px;
+    padding:0 11px;
+    gap:9px;
+  }
+
+  .brand-icon{
+    width:35px;
+    height:35px;
+    font-size:18px;
+  }
+
+  .brand-name{font-size:14px}
+
+  .seller-email{display:none}
+
+  main{
+    margin:14px auto;
+    padding:0 11px;
+  }
+
+  .hero{
+    padding:22px 18px;
+    border-radius:17px;
+  }
+
+  .hero h1{font-size:23px}
+
+  .hero p{font-size:13px}
+
+  .section-heading h2{font-size:18px}
+
+  .stats-grid{gap:9px}
+
+  .stat-card{
+    padding:13px 10px;
+    gap:9px;
+    border-radius:13px;
+  }
+
+  .stat-icon{
+    width:39px;
+    height:39px;
+    font-size:19px;
+  }
+
+  .stat-info span{font-size:11px}
+
+  .stat-info strong{font-size:22px}
+
+  .panel{
+    padding:15px;
+    border-radius:14px;
+  }
+
+  .form-grid{grid-template-columns:1fr}
+
+  .field.full{grid-column:auto}
+
+  .row{
+    align-items:flex-start;
+    gap:10px;
+    padding:11px;
+    flex-wrap:wrap;
+  }
+
+  .row img.product-image{
+    width:61px;
+    height:61px;
+  }
+
+  .row-content{flex:1}
+
+  .row-actions{
+    width:100%;
+    padding-left:0;
+  }
+
+  .row-actions button{flex:1}
+
+  .row-actions select{
+    flex:1;
+    max-width:none;
+  }
+
+  .bottom-nav{height:70px}
+
+  .bottom-nav a{font-size:20px}
+
+  .bottom-nav a small{font-size:10px}
+}
+
+@media(max-width:360px){
+  .brand-name{font-size:12px}
+  .menu-button{width:39px;height:39px}
+  .stat-card{gap:6px}
+  .stat-info strong{font-size:19px}
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<button class="hamb" id="settingsButton" aria-label="Open menu">☰</button>
-<div class="brand">ALL IN ONE MARKET</div>
-<span id="sellerEmail" class="muted" style="font-size:12px"></span>
+<!-- HEADER -->
+
+<header class="top-header">
+
+  <button class="menu-button" id="settingsButton" aria-label="Open menu">☰</button>
+
+  <div class="brand">
+    <div class="brand-icon">A</div>
+    <div class="brand-name">ALL IN ONE <span>MARKET</span></div>
+  </div>
+
+  <div class="header-right">
+    <span id="sellerEmail" class="seller-email"></span>
+  </div>
+
 </header>
+
+<!-- SIDE MENU OVERLAY -->
 
 <div class="menu-overlay" id="menuOverlay"></div>
 
+<!-- SIDE MENU -->
+
 <aside class="settings-menu" id="settingsMenu">
-<div class="menu-head">
-<span>ALL IN ONE MARKET</span>
-<button class="menu-close" id="menuClose">×</button>
-</div>
 
-<div class="menu-group">
-<h3>SHOPPING</h3>
-<a href="index.html">Home</a>
-<a href="products.html">Explore All Products</a>
-<a href="cart.html">My Cart</a>
-<a href="wishlist.html">My Wishlist</a>
-<a href="orders.html">My Orders</a>
-<a href="purchase-history.html">Purchase History</a>
-</div>
+  <div class="menu-head">
+    <span>ALL IN ONE MARKET</span>
+    <button class="menu-close" id="menuClose">×</button>
+  </div>
 
-<div class="menu-group">
-<h3>SHOP BY CATEGORIES</h3>
-<a href="products.html?category=Mobiles">Mobiles</a>
-<a href="products.html?category=Electronics">Electronics</a>
-<a href="products.html?category=Fashion">Fashion</a>
-<a href="products.html?category=Kids">Kids Products</a>
-<a href="products.html?category=Footwear">Footwear</a>
-<a href="products.html?category=Home">Home & Kitchen</a>
-<a href="products.html?category=Furniture">Furniture</a>
-<a href="products.html?category=Grocery">Grocery</a>
-<a href="products.html?category=Beauty">Beauty</a>
-<a href="products.html?category=Health">Health</a>
-<a href="products.html?category=Sports">Sports</a>
-<a href="products.html?category=Toys">Toys</a>
-<a href="products.html?category=Books">Books</a>
-<a href="products.html?category=Automobiles">Automobiles</a>
-<a href="products.html?category=Computers">Computers</a>
-<a href="products.html?category=Watches">Watches</a>
-<a href="products.html?category=Jewellery">Jewellery</a>
-<a href="products.html?category=Gifts">Gifts</a>
-<a href="products.html?category=Other">Other Products</a>
-</div>
+  <div class="menu-group">
+    <h3>SHOPPING</h3>
+    <a href="index.html">⌂ Home</a>
+    <a href="products.html">▦ Explore All Products</a>
+    <a href="cart.html">🛒 My Cart</a>
+    <a href="wishlist.html">♡ My Wishlist</a>
+    <a href="orders.html">▤ My Orders</a>
+    <a href="purchase-history.html">◷ Purchase History</a>
+  </div>
 
-<div class="menu-group">
-<h3>SELLER CENTER</h3>
-<a href="seller.html">Seller Dashboard</a>
-<a href="become-seller.html">Become a Seller</a>
-<a href="selling-history.html">My Selling History</a>
-</div>
+  <div class="menu-group">
+    <h3>SHOP BY CATEGORIES</h3>
+    <a href="products.html?category=Mobiles">Mobiles</a>
+    <a href="products.html?category=Electronics">Electronics</a>
+    <a href="products.html?category=Fashion">Fashion</a>
+    <a href="products.html?category=Kids">Kids Products</a>
+    <a href="products.html?category=Footwear">Footwear</a>
+    <a href="products.html?category=Home">Home & Kitchen</a>
+    <a href="products.html?category=Furniture">Furniture</a>
+    <a href="products.html?category=Grocery">Grocery</a>
+    <a href="products.html?category=Beauty">Beauty</a>
+    <a href="products.html?category=Health">Health</a>
+    <a href="products.html?category=Sports">Sports</a>
+    <a href="products.html?category=Toys">Toys</a>
+    <a href="products.html?category=Books">Books</a>
+    <a href="products.html?category=Automobiles">Automobiles</a>
+    <a href="products.html?category=Computers">Computers</a>
+    <a href="products.html?category=Watches">Watches</a>
+    <a href="products.html?category=Jewellery">Jewellery</a>
+    <a href="products.html?category=Gifts">Gifts</a>
+    <a href="products.html?category=Other">Other Products</a>
+  </div>
 
-<div class="menu-group">
-<h3>CUSTOMER ACCOUNT</h3>
-<a href="customer.html">Customer Dashboard</a>
-<a href="profile.html">My Profile</a>
-<a href="wishlist.html">My Wishlist</a>
-<a href="orders.html">My Orders</a>
-<a href="addresses.html">Saved Addresses</a>
-</div>
+  <div class="menu-group">
+    <h3>SELLER CENTER</h3>
+    <a href="seller.html">♙ Seller Dashboard</a>
+    <a href="become-seller.html">Become a Seller</a>
+    <a href="selling-history.html">My Selling History</a>
+  </div>
 
-<div class="menu-group">
-<h3>ACCOUNT & SETTINGS</h3>
-<a href="account-settings.html">Account Settings</a>
-<a href="privacy.html">Privacy & Security</a>
-</div>
+  <div class="menu-group">
+    <h3>CUSTOMER ACCOUNT</h3>
+    <a href="customer.html">Customer Dashboard</a>
+    <a href="profile.html">My Profile</a>
+    <a href="wishlist.html">My Wishlist</a>
+    <a href="orders.html">My Orders</a>
+    <a href="addresses.html">Saved Addresses</a>
+  </div>
 
-<div class="menu-group hidden" id="adminMenu">
-<h3>ADMINISTRATION</h3>
-<a href="admin.html">Admin Dashboard</a>
-</div>
+  <div class="menu-group">
+    <h3>ACCOUNT & SETTINGS</h3>
+    <a href="account-settings.html">Account Settings</a>
+    <a href="privacy.html">Privacy & Security</a>
+  </div>
 
-<div class="menu-group">
-<h3>LANGUAGE</h3>
-<button id="languageToggle">Select Language　⌄</button>
-<div id="languageOptions" class="hidden"></div>
-<div id="selectedLanguage" class="muted" style="padding:5px;font-size:12px">English</div>
-</div>
+  <div class="menu-group hidden" id="adminMenu">
+    <h3>ADMINISTRATION</h3>
+    <a href="admin.html">Admin Dashboard</a>
+  </div>
 
-<div class="menu-group">
-<h3>ACCOUNT ACCESS</h3>
-<a href="login.html" id="loginLink">Login / Sign Up</a>
-<button id="logoutButton" class="hidden">Logout</button>
-</div>
+  <div class="menu-group">
+    <h3>LANGUAGE</h3>
+    <button id="languageToggle">Select Language　⌄</button>
+    <div id="languageOptions" class="hidden"></div>
+    <div id="selectedLanguage">English</div>
+  </div>
+
+  <div class="menu-group">
+    <h3>ACCOUNT ACCESS</h3>
+    <a href="login.html" id="loginLink">Login / Sign Up</a>
+    <button id="logoutButton" class="hidden">Logout</button>
+  </div>
+
 </aside>
 
+<!-- MAIN CONTENT -->
+
 <main>
-<div class="page-title">
-<h1>Seller Dashboard</h1>
-<button id="addProductTop">＋ Add Product</button>
-</div>
 
-<div class="grid">
-<div class="card stat"><span class="muted">Total Products</span><strong id="statProducts">0</strong></div>
-<div class="card stat"><span class="muted">Active Products</span><strong id="statActive">0</strong></div>
-<div class="card stat"><span class="muted">Orders</span><strong id="statOrders">0</strong></div>
-<div class="card stat"><span class="muted">Return Requests</span><strong id="statReturns">0</strong></div>
-</div>
+  <!-- HERO SECTION -->
 
-<div class="tabs">
-<button class="active" data-tab="productsPanel">My Products</button>
-<button data-tab="productFormPanel">Add / Edit Product</button>
-<button data-tab="ordersPanel">Orders</button>
-<button data-tab="returnsPanel">Returns</button>
-</div>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Seller Dashboard</h1>
+      <p>Manage your products, track orders and handle customer return requests from one place.</p>
 
-<section class="panel" id="productsPanel">
-<h2>My Products</h2>
-<div id="productsList" class="list">
-<div class="empty">Loading products…</div>
-</div>
-</section>
+      <div class="hero-actions">
+        <button class="hero-button" id="addProductTop">＋ Add New Product</button>
+        <button class="hero-button light" id="viewProductsButton">View My Products</button>
+      </div>
+    </div>
+  </section>
 
-<section class="panel hidden" id="productFormPanel">
-<h2 id="formTitle">Add New Product</h2>
+  <!-- STATS -->
 
-<form id="productForm">
-<input type="hidden" id="productId">
+  <div class="section-heading">
+    <h2>Dashboard Overview</h2>
+  </div>
 
-<div class="form-grid">
-<div class="field">
-<label for="productName">Product Name *</label>
-<input id="productName" required maxlength="150">
-</div>
+  <section class="stats-grid">
 
-<div class="field">
-<label for="price">Price (₹) *</label>
-<input id="price" type="number" min="0" step="0.01" required>
-</div>
+    <div class="stat-card">
+      <div class="stat-icon">📦</div>
+      <div class="stat-info">
+        <span>Total Products</span>
+        <strong id="statProducts">0</strong>
+      </div>
+    </div>
 
-<div class="field">
-<label for="category">Category *</label>
-<select id="category" required>
-<option value="">Select category</option>
-<option>Mobiles</option>
-<option>Electronics</option>
-<option>Fashion</option>
-<option>Kids Products</option>
-<option>Footwear</option>
-<option>Home & Kitchen</option>
-<option>Furniture</option>
-<option>Grocery</option>
-<option>Beauty</option>
-<option>Health</option>
-<option>Sports</option>
-<option>Toys</option>
-<option>Books</option>
-<option>Automobiles</option>
-<option>Computers</option>
-<option>Watches</option>
-<option>Jewellery</option>
-<option>Gifts</option>
-<option>Other Products</option>
-</select>
-</div>
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <span>Active Products</span>
+        <strong id="statActive">0</strong>
+      </div>
+    </div>
 
-<div class="field">
-<label for="subcategory">Subcategory</label>
-<input id="subcategory">
-</div>
+    <div class="stat-card">
+      <div class="stat-icon">🛍️</div>
+      <div class="stat-info">
+        <span>Orders</span>
+        <strong id="statOrders">0</strong>
+      </div>
+    </div>
 
-<div class="field">
-<label for="brand">Brand</label>
-<input id="brand">
-</div>
+    <div class="stat-card">
+      <div class="stat-icon">↩️</div>
+      <div class="stat-info">
+        <span>Return Requests</span>
+        <strong id="statReturns">0</strong>
+      </div>
+    </div>
 
-<div class="field">
-<label for="model">Model</label>
-<input id="model">
-</div>
+  </section>
 
-<div class="field">
-<label for="productType">Product Type</label>
-<select id="productType">
-<option value="">Select</option>
-<option>New</option>
-<option>Used</option>
-<option>Refurbished</option>
-</select>
-</div>
+  <!-- TABS -->
 
-<div class="field">
-<label for="condition">Condition</label>
-<select id="condition">
-<option value="">Select</option>
-<option>Excellent</option>
-<option>Good</option>
-<option>Fair</option>
-<option>Needs Repair</option>
-</select>
-</div>
+  <div class="section-heading">
+    <h2>Manage Your Store</h2>
+  </div>
 
-<div class="field">
-<label for="warranty">Warranty</label>
-<input id="warranty" placeholder="e.g. 6 months / No warranty">
-</div>
+  <div class="tabs-wrap">
+    <button class="active" data-tab="productsPanel">📦 My Products</button>
+    <button data-tab="productFormPanel">＋ Add / Edit Product</button>
+    <button data-tab="ordersPanel">🛍️ Orders</button>
+    <button data-tab="returnsPanel">↩️ Returns</button>
+  </div>
 
-<div class="field">
-<label for="bill">Bill Available?</label>
-<select id="bill">
-<option value="">Select</option>
-<option>Yes</option>
-<option>No</option>
-</select>
-</div>
+  <!-- PRODUCTS -->
 
-<div class="field">
-<label for="accessories">Accessories</label>
-<input id="accessories" placeholder="Included accessories">
-</div>
+  <section class="panel" id="productsPanel">
+    <h2>My Products</h2>
+    <p class="panel-subtitle">View and manage the products listed in your store.</p>
 
-<div class="field">
-<label for="stock">Stock Quantity</label>
-<input id="stock" type="number" min="0" value="1">
-</div>
+    <div id="productsList" class="list">
+      <div class="empty">Loading products…</div>
+    </div>
+  </section>
 
-<div class="field full">
-<label for="description">Description *</label>
-<textarea id="description" required></textarea>
-</div>
+  <!-- ADD / EDIT PRODUCT -->
 
-<div class="field full">
-<label for="productPhotos">Product Photos (up to 6)</label>
-<input id="productPhotos" type="file" accept="image/*" multiple>
-<div id="photoPreview"></div>
-<div class="muted" style="font-size:12px;margin-top:6px">
-Images are compressed before upload. Maximum 6 photos.
-</div>
-</div>
-</div>
+  <section class="panel hidden" id="productFormPanel">
 
-<div class="actions">
-<button type="submit" id="saveProductButton">Save Product</button>
-<button type="button" class="secondary" id="resetForm">Clear</button>
-<button type="button" class="secondary" id="cancelEdit">Cancel</button>
-</div>
+    <h2 id="formTitle">Add New Product</h2>
+    <p class="panel-subtitle">Enter your product details below.</p>
 
-<p id="formMessage" class="muted"></p>
-</form>
-</section>
+    <form id="productForm">
 
-<section class="panel hidden" id="ordersPanel">
-<h2>My Orders</h2>
-<div id="ordersList" class="list">
-<div class="empty">Loading orders…</div>
-</div>
-</section>
+      <input type="hidden" id="productId">
 
-<section class="panel hidden" id="returnsPanel">
-<h2>Return Requests</h2>
-<div id="returnsList" class="list">
-<div class="empty">Loading returns…</div>
-</div>
-</section>
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="productName">Product Name *</label>
+          <input id="productName" required maxlength="150" placeholder="Enter product name">
+        </div>
+
+        <div class="field">
+          <label for="price">Price (₹) *</label>
+          <input id="price" type="number" min="0" step="0.01" required placeholder="Enter price">
+        </div>
+
+        <div class="field">
+          <label for="category">Category *</label>
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>Mobiles</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Kids Products</option>
+            <option>Footwear</option>
+            <option>Home & Kitchen</option>
+            <option>Furniture</option>
+            <option>Grocery</option>
+            <option>Beauty</option>
+            <option>Health</option>
+            <option>Sports</option>
+            <option>Toys</option>
+            <option>Books</option>
+            <option>Automobiles</option>
+            <option>Computers</option>
+            <option>Watches</option>
+            <option>Jewellery</option>
+            <option>Gifts</option>
+            <option>Other Products</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="subcategory">Subcategory</label>
+          <input id="subcategory" placeholder="Enter subcategory">
+        </div>
+
+        <div class="field">
+          <label for="brand">Brand</label>
+          <input id="brand" placeholder="Enter brand">
+        </div>
+
+        <div class="field">
+          <label for="model">Model</label>
+          <input id="model" placeholder="Enter model">
+        </div>
+
+        <div class="field">
+          <label for="productType">Product Type</label>
+          <select id="productType">
+            <option value="">Select</option>
+            <option>New</option>
+            <option>Used</option>
+            <option>Refurbished</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="condition">Condition</label>
+          <select id="condition">
+            <option value="">Select</option>
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Needs Repair</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="warranty">Warranty</label>
+          <input id="warranty" placeholder="e.g. 6 months / No warranty">
+        </div>
+
+        <div class="field">
+          <label for="bill">Bill Available?</label>
+          <select id="bill">
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="accessories">Accessories</label>
+          <input id="accessories" placeholder="Included accessories">
+        </div>
+
+        <div class="field">
+          <label for="stock">Stock Quantity</label>
+          <input id="stock" type="number" min="0" value="1">
+        </div>
+
+        <div class="field full">
+          <label for="description">Description *</label>
+          <textarea id="description" required placeholder="Describe your product"></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="productPhotos">Product Photos (up to 6)</label>
+
+          <div class="photo-area">
+            <input id="productPhotos" type="file" accept="image/*" multiple>
+            <div id="photoPreview" class="photo-preview"></div>
+
+            <div class="photo-help">
+              You can add up to 6 product photos. Images are compressed before upload.
+              You can remove selected photos using the × button.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-button" id="saveProductButton">Save Product</button>
+        <button type="button" class="secondary-button" id="resetForm">Clear Form</button>
+        <button type="button" class="secondary-button" id="cancelEdit">Cancel</button>
+      </div>
+
+      <p id="formMessage" class="form-message"></p>
+
+    </form>
+  </section>
+
+  <!-- ORDERS -->
+
+  <section class="panel hidden" id="ordersPanel">
+    <h2>My Orders</h2>
+    <p class="panel-subtitle">View customer orders and update their status.</p>
+
+    <div id="ordersList" class="list">
+      <div class="empty">Loading orders…</div>
+    </div>
+  </section>
+
+  <!-- RETURNS -->
+
+  <section class="panel hidden" id="returnsPanel">
+    <h2>Return Requests</h2>
+    <p class="panel-subtitle">Manage customer return requests.</p>
+
+    <div id="returnsList" class="list">
+      <div class="empty">Loading returns…</div>
+    </div>
+  </section>
+
 </main>
 
+<!-- BOTTOM NAVIGATION: FIVE BUTTONS -->
+
 <nav class="bottom-nav">
-<a href="index.html"><span>⌂</span><small>Home</small></a>
-<a href="products.html"><span>▦</span><small>Products</small></a>
-<a href="seller.html" class="active"><span>♙</span><small>Seller</small></a>
-<a href="cart.html"><span>🛒</span><small>Cart</small></a>
-<a href="account-settings.html"><span>⚙</span><small>Settings</small></a>
+
+  <a href="index.html">
+    <span>⌂</span>
+    <small>Home</small>
+  </a>
+
+  <a href="products.html">
+    <span>▦</span>
+    <small>Products</small>
+  </a>
+
+  <a href="seller.html" class="active">
+    <span>♙</span>
+    <small>Seller</small>
+  </a>
+
+  <a href="cart.html">
+    <span>🛒</span>
+    <small>Cart</small>
+  </a>
+
+  <a href="account-settings.html">
+    <span>⚙</span>
+    <small>Settings</small>
+  </a>
+
 </nav>
 
+<!-- CANCEL ORDER DIALOG -->
+
 <div class="dialog" id="cancelDialog">
-<div class="dialog-box">
-<h2>Cancel Order</h2>
-<label for="cancelReason">Cancellation reason</label>
-<select id="cancelReason">
-<option value="">Select reason</option>
-<option>Out of stock</option>
-<option>Unable to deliver</option>
-<option>Customer requested cancellation</option>
-<option>Other</option>
-</select>
-<textarea id="cancelNote" placeholder="Additional details (optional)" style="margin-top:10px"></textarea>
-<div class="actions">
-<button class="danger" id="confirmCancel">Confirm Cancellation</button>
-<button class="secondary" id="closeCancel">Close</button>
-</div>
-</div>
+
+  <div class="dialog-box">
+
+    <h2>Cancel Order</h2>
+
+    <label for="cancelReason">Cancellation Reason</label>
+
+    <select id="cancelReason">
+      <option value="">Select reason</option>
+      <option>Out of stock</option>
+      <option>Unable to deliver</option>
+      <option>Customer requested cancellation</option>
+      <option>Other</option>
+    </select>
+
+    <textarea id="cancelNote"
+      placeholder="Additional details (optional)"
+      style="margin-top:12px"></textarea>
+
+    <div class="dialog-actions">
+      <button class="danger-button" id="confirmCancel">Confirm Cancellation</button>
+      <button class="secondary-button" id="closeCancel">Close</button>
+    </div>
+
+  </div>
+
 </div>
 
 <script type="module">
+
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+/* SUPABASE CONFIGURATION */
 
 const SUPABASE_URL = "https://idbhxadgsqcjhiiuduli.supabase.co";
 const SUPABASE_KEY = "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 const STORAGE_BUCKET = "product-images";
+
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
@@ -376,7 +1272,9 @@ let currentUser = null;
 let products = [];
 let orders = [];
 let returns = [];
+
 let editingPhotos = [];
+let newPhotoFiles = [];
 let cancelOrderId = null;
 
 const languages = [
@@ -396,616 +1294,1093 @@ const languages = [
 "Swedish","Ukrainian","Uzbek","Yoruba","Zulu"
 ];
 
+/* LANGUAGE MENU */
+
 const languageOptions = $("languageOptions");
 
 languages.forEach(lang => {
-const b = document.createElement("button");
-b.textContent = lang;
-b.type = "button";
-b.addEventListener("click", () => {
-localStorage.setItem("marketplaceLanguage", lang);
-$("selectedLanguage").textContent = lang;
-languageOptions.classList.add("hidden");
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.textContent = lang;
+
+  button.addEventListener("click", () => {
+
+    localStorage.setItem("marketplaceLanguage", lang);
+
+    $("selectedLanguage").textContent = lang;
+
+    languageOptions.classList.add("hidden");
+
+    languageOptions.querySelectorAll("button").forEach(b => {
+      b.classList.toggle("selected", b.textContent === lang);
+    });
+
+  });
+
+  languageOptions.appendChild(button);
+
 });
-languageOptions.appendChild(b);
+
+const savedLanguage =
+  localStorage.getItem("marketplaceLanguage") || "English";
+
+$("selectedLanguage").textContent = savedLanguage;
+
+languageOptions.querySelectorAll("button").forEach(b => {
+  b.classList.toggle("selected", b.textContent === savedLanguage);
 });
 
-$("selectedLanguage").textContent =
-localStorage.getItem("marketplaceLanguage") || "English";
+$("languageToggle").onclick = () => {
+  languageOptions.classList.toggle("hidden");
+};
 
-$("languageToggle").onclick = () =>
-languageOptions.classList.toggle("hidden");
+/* SIDE MENU */
 
-function openMenu() {
-$("settingsMenu").classList.add("show");
-$("menuOverlay").classList.add("show");
+function openMenu(){
+  $("settingsMenu").classList.add("show");
+  $("menuOverlay").classList.add("show");
+  document.body.style.overflow = "hidden";
 }
 
-function closeMenu() {
-$("settingsMenu").classList.remove("show");
-$("menuOverlay").classList.remove("show");
+function closeMenu(){
+  $("settingsMenu").classList.remove("show");
+  $("menuOverlay").classList.remove("show");
+  document.body.style.overflow = "";
 }
 
 $("settingsButton").onclick = openMenu;
 $("menuClose").onclick = closeMenu;
 $("menuOverlay").onclick = closeMenu;
 
-document.querySelectorAll(".tabs button").forEach(btn => {
-btn.addEventListener("click", () => {
-document.querySelectorAll(".tabs button").forEach(b =>
-b.classList.remove("active")
-);
-
-btn.classList.add("active");
-
-[
-"productsPanel",
-"productFormPanel",
-"ordersPanel",
-"returnsPanel"
-].forEach(id => {
-$(id).classList.toggle("hidden", id !== btn.dataset.tab);
-});
-});
+document.addEventListener("keydown",e => {
+  if(e.key === "Escape"){
+    closeMenu();
+    $("cancelDialog").classList.remove("show");
+  }
 });
 
-function showTab(id) {
-document.querySelector(
-`.tabs button[data-tab="${id}"]`
-).click();
+/* TAB NAVIGATION */
 
-window.scrollTo({top:0,behavior:"smooth"});
+document.querySelectorAll(".tabs-wrap button").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".tabs-wrap button").forEach(b => {
+      b.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const target = button.dataset.tab;
+
+    [
+      "productsPanel",
+      "productFormPanel",
+      "ordersPanel",
+      "returnsPanel"
+    ].forEach(id => {
+      $(id).classList.toggle("hidden", id !== target);
+    });
+
+  });
+
+});
+
+function showTab(id){
+
+  const button = document.querySelector(
+    `.tabs-wrap button[data-tab="${id}"]`
+  );
+
+  if(button) button.click();
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
 }
 
 $("addProductTop").onclick = () => {
-resetProductForm();
-showTab("productFormPanel");
+  resetProductForm();
+  showTab("productFormPanel");
 };
 
-$("cancelEdit").onclick = () =>
-showTab("productsPanel");
+$("viewProductsButton").onclick = () => {
+  showTab("productsPanel");
+};
+
+$("cancelEdit").onclick = () => {
+  resetProductForm();
+  showTab("productsPanel");
+};
 
 $("resetForm").onclick = resetProductForm;
 
-function escapeHtml(value) {
-return String(value ?? "").replace(/[&<>"']/g, c => ({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
+/* SECURITY / DISPLAY HELPERS */
+
+function escapeHtml(value){
+
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+
 }
 
-function money(v) {
-return "₹" + Number(v || 0).toLocaleString("en-IN");
+function money(value){
+
+  return "₹" + Number(value || 0).toLocaleString("en-IN",{
+    maximumFractionDigits:2
+  });
+
 }
 
-function setMessage(msg, error = false) {
-$("formMessage").textContent = msg;
-$("formMessage").style.color =
-error ? "#c62828" : "#16834a";
+function setMessage(message,error=false){
+
+  $("formMessage").textContent = message;
+
+  $("formMessage").style.color =
+    error ? "#dc3545" : "#159957";
+
 }
 
-async function loadMyProducts() {
-$("productsList").innerHTML =
-'<div class="empty">Loading products…</div>';
+/* LOAD PRODUCTS */
 
-const {data,error} = await supabase
-.from("products")
-.select("*")
-.eq("seller_id",currentUser.id)
-.order("created_at",{ascending:false});
+async function loadMyProducts(){
 
-if(error) {
-$("productsList").innerHTML =
-`<div class="empty">Could not load products: ${escapeHtml(error.message)}</div>`;
-return;
+  $("productsList").innerHTML =
+    '<div class="empty">Loading products…</div>';
+
+  const {data,error} = await supabase
+    .from("products")
+    .select("*")
+    .eq("seller_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error){
+
+    $("productsList").innerHTML =
+      `<div class="empty">Could not load products: ${escapeHtml(error.message)}</div>`;
+
+    return;
+  }
+
+  products = data || [];
+
+  $("statProducts").textContent = products.length;
+
+  $("statActive").textContent = products.filter(p =>
+    p.status === "active" || !p.status
+  ).length;
+
+  renderProducts();
+
 }
 
-products = data || [];
+/* RENDER PRODUCTS */
 
-$("statProducts").textContent = products.length;
+function renderProducts(){
 
-$("statActive").textContent =
-products.filter(p => p.status === "active" || !p.status).length;
+  if(!products.length){
 
-renderProducts();
+    $("productsList").innerHTML =
+      '<div class="empty">📦 You have not added any products yet.<br><br>Click Add New Product to list your first product.</div>';
+
+    return;
+  }
+
+  $("productsList").innerHTML = products.map(p => {
+
+    const pics = Array.isArray(p.images)
+      ? p.images
+      : (p.image_url ? [p.image_url] : []);
+
+    const image = pics[0] || "";
+
+    return `
+      <div class="row">
+
+        <img class="product-image"
+          src="${escapeHtml(image)}"
+          alt="Product"
+          onerror="this.style.visibility='hidden'">
+
+        <div class="row-content">
+
+          <strong>${escapeHtml(p.name || p.product_name || "Unnamed product")}</strong>
+
+          <div>
+            <strong style="color:#174a8b">${money(p.price)}</strong>
+            <span class="badge">${escapeHtml(p.status || "active")}</span>
+          </div>
+
+          <p>
+            ${escapeHtml(p.category || "No category")}
+            ${p.stock != null ? " · Stock: " + escapeHtml(p.stock) : ""}
+          </p>
+
+        </div>
+
+        <div class="row-actions">
+          <button class="secondary-button" data-edit="${escapeHtml(p.id)}">Edit</button>
+          <button class="danger-button" data-delete="${escapeHtml(p.id)}">Delete</button>
+        </div>
+
+      </div>
+    `;
+
+  }).join("");
+
+  $("productsList").querySelectorAll("[data-edit]").forEach(button => {
+
+    button.onclick = () => editProduct(button.dataset.edit);
+
+  });
+
+  $("productsList").querySelectorAll("[data-delete]").forEach(button => {
+
+    button.onclick = () => deleteProduct(button.dataset.delete);
+
+  });
+
 }
 
-function renderProducts() {
-if(!products.length) {
-$("productsList").innerHTML =
-'<div class="empty">You have not added any products yet.</div>';
-return;
+/* EDIT PRODUCT */
+
+function editProduct(id){
+
+  const p = products.find(x => String(x.id) === String(id));
+
+  if(!p) return;
+
+  $("productId").value = p.id;
+
+  $("productName").value = p.name || p.product_name || "";
+  $("price").value = p.price ?? "";
+  $("category").value = p.category || "";
+  $("subcategory").value = p.subcategory || "";
+  $("brand").value = p.brand || "";
+  $("model").value = p.model || "";
+  $("productType").value = p.product_type || "";
+  $("condition").value = p.condition || "";
+  $("warranty").value = p.warranty || "";
+  $("bill").value = p.bill_available || "";
+  $("accessories").value = p.accessories || "";
+  $("stock").value = p.stock ?? 1;
+  $("description").value = p.description || "";
+
+  editingPhotos = Array.isArray(p.images)
+    ? [...p.images]
+    : (p.image_url ? [p.image_url] : []);
+
+  newPhotoFiles = [];
+
+  $("productPhotos").value = "";
+
+  $("formTitle").textContent = "Edit Product";
+  $("saveProductButton").textContent = "Update Product";
+
+  setMessage("");
+
+  renderPhotoPreview();
+
+  showTab("productFormPanel");
+
 }
 
-$("productsList").innerHTML = products.map(p => {
-const pics = Array.isArray(p.images)
-? p.images
-: (p.image_url ? [p.image_url] : []);
+/* DELETE PRODUCT */
 
-return `
-<div class="row">
-<img src="${escapeHtml(pics[0] || "")}" alt="">
-<div class="grow">
-<strong>${escapeHtml(p.name || p.product_name || "Unnamed product")}</strong>
-<span>${money(p.price)} · <span class="badge">${escapeHtml(p.status || "active")}</span></span>
-<div class="muted">${escapeHtml(p.category || "")} ${p.stock != null ? "· Stock: " + escapeHtml(p.stock) : ""}</div>
-</div>
-<div class="row-actions">
-<button class="secondary" data-edit="${escapeHtml(p.id)}">Edit</button>
-<button class="danger" data-delete="${escapeHtml(p.id)}">Delete</button>
-</div>
-</div>`;
-}).join("");
+async function deleteProduct(id){
 
-$("productsList").querySelectorAll("[data-edit]").forEach(b => {
-b.onclick = () => editProduct(b.dataset.edit);
+  if(!confirm("Are you sure you want to delete this product?")){
+    return;
+  }
+
+  const {error} = await supabase
+    .from("products")
+    .delete()
+    .eq("id",id)
+    .eq("seller_id",currentUser.id);
+
+  if(error){
+
+    alert("Delete failed: " + error.message);
+
+    return;
+  }
+
+  await loadMyProducts();
+
+  alert("Product deleted successfully.");
+
+}
+
+/* RESET FORM */
+
+function resetProductForm(){
+
+  $("productForm").reset();
+
+  $("productId").value = "";
+
+  $("stock").value = 1;
+
+  editingPhotos = [];
+  newPhotoFiles = [];
+
+  $("productPhotos").value = "";
+
+  $("formTitle").textContent = "Add New Product";
+  $("saveProductButton").textContent = "Save Product";
+
+  $("photoPreview").innerHTML = "";
+
+  setMessage("");
+
+}
+
+/* IMAGE COMPRESSION */
+
+async function compressImage(file){
+
+  return new Promise((resolve,reject) => {
+
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+
+    img.onload = () => {
+
+      const max = 1600;
+
+      const scale = Math.min(
+        1,
+        max / Math.max(img.width,img.height)
+      );
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+
+      const context = canvas.getContext("2d");
+
+      if(!context){
+        URL.revokeObjectURL(url);
+        reject(new Error("Image processing is not supported."));
+        return;
+      }
+
+      context.drawImage(
+        img,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      canvas.toBlob(blob => {
+
+        URL.revokeObjectURL(url);
+
+        if(blob){
+
+          resolve(new File(
+            [blob],
+            file.name.replace(/\.[^.]+$/,"") + ".jpg",
+            {type:"image/jpeg"}
+          ));
+
+        }else{
+
+          reject(new Error("Image compression failed"));
+
+        }
+
+      },"image/jpeg",.82);
+
+    };
+
+    img.onerror = () => {
+
+      URL.revokeObjectURL(url);
+
+      reject(new Error("Invalid image"));
+
+    };
+
+    img.src = url;
+
+  });
+
+}
+
+/* PHOTO PREVIEW */
+
+function renderPhotoPreview(){
+
+  const preview = $("photoPreview");
+
+  preview.innerHTML = "";
+
+  editingPhotos.forEach((url,index) => {
+
+    const item = document.createElement("div");
+
+    item.className = "photo-item";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Product photo";
+
+    const remove = document.createElement("button");
+
+    remove.type = "button";
+    remove.className = "photo-remove";
+    remove.textContent = "×";
+
+    remove.onclick = () => {
+
+      editingPhotos.splice(index,1);
+
+      renderPhotoPreview();
+
+    };
+
+    item.appendChild(img);
+    item.appendChild(remove);
+
+    preview.appendChild(item);
+
+  });
+
+  newPhotoFiles.forEach((file,index) => {
+
+    const item = document.createElement("div");
+
+    item.className = "photo-item";
+
+    const img = document.createElement("img");
+
+    const objectUrl = URL.createObjectURL(file);
+
+    img.src = objectUrl;
+    img.alt = "New product photo";
+
+    img.onload = () => URL.revokeObjectURL(objectUrl);
+
+    const remove = document.createElement("button");
+
+    remove.type = "button";
+    remove.className = "photo-remove";
+    remove.textContent = "×";
+
+    remove.onclick = () => {
+
+      newPhotoFiles.splice(index,1);
+
+      renderPhotoPreview();
+
+    };
+
+    item.appendChild(img);
+    item.appendChild(remove);
+
+    preview.appendChild(item);
+
+  });
+
+}
+
+/* SELECT PHOTOS */
+
+$("productPhotos").addEventListener("change",async event => {
+
+  const files = [...event.target.files];
+
+  const total = editingPhotos.length + newPhotoFiles.length + files.length;
+
+  if(total > 6){
+
+    alert("Maximum 6 photos allowed.");
+
+    event.target.value = "";
+
+    return;
+  }
+
+  try{
+
+    for(const file of files){
+
+      if(!file.type.startsWith("image/")){
+        throw new Error("Please select image files only.");
+      }
+
+      const compressed = await compressImage(file);
+
+      newPhotoFiles.push(compressed);
+
+    }
+
+    renderPhotoPreview();
+
+  }catch(error){
+
+    alert(error.message);
+
+  }
+
+  event.target.value = "";
+
 });
 
-$("productsList").querySelectorAll("[data-delete]").forEach(b => {
-b.onclick = () => deleteProduct(b.dataset.delete);
+/* UPLOAD PHOTOS */
+
+async function uploadPhotos(){
+
+  const urls = [...editingPhotos];
+
+  for(const file of newPhotoFiles){
+
+    if(urls.length >= 6) break;
+
+    const path =
+      `${currentUser.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
+
+    const {error} = await supabase.storage
+      .from(STORAGE_BUCKET)
+      .upload(path,file,{
+        contentType:"image/jpeg",
+        upsert:false
+      });
+
+    if(error) throw error;
+
+    const {data} = supabase.storage
+      .from(STORAGE_BUCKET)
+      .getPublicUrl(path);
+
+    urls.push(data.publicUrl);
+
+  }
+
+  return urls;
+
+}
+
+/* SAVE / UPDATE PRODUCT */
+
+$("productForm").addEventListener("submit",async event => {
+
+  event.preventDefault();
+
+  if(!currentUser){
+
+    alert("Please login first.");
+
+    location.href = "login.html";
+
+    return;
+  }
+
+  const button = $("saveProductButton");
+
+  button.disabled = true;
+
+  button.textContent = "Saving…";
+
+  setMessage("Please wait, saving product…");
+
+  try{
+
+    const images = await uploadPhotos();
+
+    const payload = {
+
+      seller_id:currentUser.id,
+
+      name:$("productName").value.trim(),
+
+      product_name:$("productName").value.trim(),
+
+      price:Number($("price").value),
+
+      category:$("category").value,
+
+      subcategory:$("subcategory").value.trim(),
+
+      brand:$("brand").value.trim(),
+
+      model:$("model").value.trim(),
+
+      product_type:$("productType").value,
+
+      condition:$("condition").value,
+
+      warranty:$("warranty").value.trim(),
+
+      bill_available:$("bill").value,
+
+      accessories:$("accessories").value.trim(),
+
+      stock:Number($("stock").value || 0),
+
+      description:$("description").value.trim(),
+
+      images:images,
+
+      image_url:images[0] || null
+
+    };
+
+    const id = $("productId").value;
+
+    let result;
+
+    if(id){
+
+      result = await supabase
+        .from("products")
+        .update(payload)
+        .eq("id",id)
+        .eq("seller_id",currentUser.id);
+
+    }else{
+
+      result = await supabase
+        .from("products")
+        .insert(payload);
+
+    }
+
+    if(result.error) throw result.error;
+
+    resetProductForm();
+
+    await loadMyProducts();
+
+    showTab("productsPanel");
+
+    alert("Product saved successfully!");
+
+  }catch(error){
+
+    setMessage("Error: " + error.message,true);
+
+  }finally{
+
+    button.disabled = false;
+
+    button.textContent =
+      $("productId").value ? "Update Product" : "Save Product";
+
+  }
+
 });
+
+/* LOAD ORDERS */
+
+async function loadOrders(){
+
+  $("ordersList").innerHTML =
+    '<div class="empty">Loading orders…</div>';
+
+  const {data,error} = await supabase.rpc("get_seller_orders");
+
+  if(error){
+
+    $("ordersList").innerHTML =
+      `<div class="empty">Could not load orders: ${escapeHtml(error.message)}</div>`;
+
+    return;
+  }
+
+  orders = data || [];
+
+  $("statOrders").textContent = orders.length;
+
+  renderOrders();
+
 }
 
-async function editProduct(id) {
-const p = products.find(x => String(x.id) === String(id));
-if(!p) return;
+/* RENDER ORDERS */
 
-$("productId").value = p.id;
-$("productName").value = p.name || p.product_name || "";
-$("price").value = p.price ?? "";
-$("category").value = p.category || "";
-$("subcategory").value = p.subcategory || "";
-$("brand").value = p.brand || "";
-$("model").value = p.model || "";
-$("productType").value = p.product_type || "";
-$("condition").value = p.condition || "";
-$("warranty").value = p.warranty || "";
-$("bill").value = p.bill_available || "";
-$("accessories").value = p.accessories || "";
-$("stock").value = p.stock ?? 1;
-$("description").value = p.description || "";
+function renderOrders(){
 
-editingPhotos = Array.isArray(p.images)
-? [...p.images]
-: (p.image_url ? [p.image_url] : []);
+  if(!orders.length){
 
-renderPhotoPreview();
+    $("ordersList").innerHTML =
+      '<div class="empty">🛍️ No orders found.</div>';
 
-$("formTitle").textContent = "Edit Product";
-$("saveProductButton").textContent = "Update Product";
+    return;
+  }
 
-setMessage("");
-showTab("productFormPanel");
+  $("ordersList").innerHTML = orders.map(o => `
+
+    <div class="row">
+
+      <div class="row-content">
+
+        <strong>Order #${escapeHtml(o.order_id || o.id || "")}</strong>
+
+        <p>
+          ${escapeHtml(o.product_name || o.name || "Product")}
+          · ${money(o.amount || o.total_amount || o.price)}
+        </p>
+
+        <p>
+          Status:
+          <span class="badge">${escapeHtml(o.status || "pending")}</span>
+        </p>
+
+      </div>
+
+      <div class="row-actions">
+
+        <select data-status="${escapeHtml(o.id || o.order_id)}">
+
+          <option value="">Update Status</option>
+          <option value="processing">Processing</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+
+        </select>
+
+        <button class="danger-button"
+          data-cancel="${escapeHtml(o.id || o.order_id)}">
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+
+  `).join("");
+
+  $("ordersList").querySelectorAll("[data-status]").forEach(select => {
+
+    select.onchange = async () => {
+
+      if(select.value){
+
+        await updateOrderStatus(
+          select.dataset.status,
+          select.value
+        );
+
+      }
+
+    };
+
+  });
+
+  $("ordersList").querySelectorAll("[data-cancel]").forEach(button => {
+
+    button.onclick = () => {
+
+      cancelOrderId = button.dataset.cancel;
+
+      $("cancelDialog").classList.add("show");
+
+    };
+
+  });
+
 }
 
-async function deleteProduct(id) {
-if(!confirm("Are you sure you want to delete this product?"))
-return;
+/* UPDATE ORDER STATUS */
 
-const {error} = await supabase
-.from("products")
-.delete()
-.eq("id",id)
-.eq("seller_id",currentUser.id);
+async function updateOrderStatus(id,status){
 
-if(error) {
-alert("Delete failed: " + error.message);
-return;
+  const {error} = await supabase.rpc(
+    "update_seller_order_status",
+    {
+      p_order_id:id,
+      p_status:status
+    }
+  );
+
+  if(error){
+
+    alert("Status update failed: " + error.message);
+
+    return;
+  }
+
+  await loadOrders();
+
 }
 
-await loadMyProducts();
-}
+/* CANCEL ORDER */
 
-function resetProductForm() {
-$("productForm").reset();
-$("productId").value = "";
-$("stock").value = 1;
-editingPhotos = [];
-$("productPhotos").value = "";
-
-$("formTitle").textContent = "Add New Product";
-$("saveProductButton").textContent = "Save Product";
-$("photoPreview").innerHTML = "";
-
-setMessage("");
-}
-
-async function compressImage(file) {
-return new Promise((resolve,reject) => {
-const img = new Image();
-const url = URL.createObjectURL(file);
-
-img.onload = () => {
-const max = 1600;
-const scale = Math.min(1,max/Math.max(img.width,img.height));
-
-const canvas = document.createElement("canvas");
-canvas.width = Math.round(img.width * scale);
-canvas.height = Math.round(img.height * scale);
-
-canvas.getContext("2d").drawImage(
-img,0,0,canvas.width,canvas.height
-);
-
-canvas.toBlob(blob => {
-URL.revokeObjectURL(url);
-
-if(blob) {
-resolve(new File(
-[blob],
-file.name.replace(/\.[^.]+$/,"") + ".jpg",
-{type:"image/jpeg"}
-));
-} else {
-reject(new Error("Image compression failed"));
-}
-},"image/jpeg",.82);
+$("closeCancel").onclick = () => {
+  $("cancelDialog").classList.remove("show");
 };
-
-img.onerror = () => {
-URL.revokeObjectURL(url);
-reject(new Error("Invalid image"));
-};
-
-img.src = url;
-});
-}
-
-async function uploadPhotos(files) {
-const urls = [...editingPhotos];
-
-for(const file of files) {
-if(urls.length >= 6) break;
-
-const compressed = await compressImage(file);
-
-const path =
-`${currentUser.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
-
-const {error} = await supabase.storage
-.from(STORAGE_BUCKET)
-.upload(path,compressed,{
-contentType:"image/jpeg",
-upsert:false
-});
-
-if(error) throw error;
-
-const {data} = supabase.storage
-.from(STORAGE_BUCKET)
-.getPublicUrl(path);
-
-urls.push(data.publicUrl);
-}
-
-return urls;
-}
-
-function renderPhotoPreview() {
-$("photoPreview").innerHTML = editingPhotos.map(url =>
-`<img src="${escapeHtml(url)}" alt="Product photo">`
-).join("");
-}
-
-$("productPhotos").addEventListener("change",async e => {
-const files = [...e.target.files];
-
-if(files.length + editingPhotos.length > 6) {
-alert("Maximum 6 photos allowed.");
-e.target.value = "";
-return;
-}
-
-try {
-for(const f of files) {
-const blob = await compressImage(f);
-const url = URL.createObjectURL(blob);
-
-const img = document.createElement("img");
-img.src = url;
-
-$("photoPreview").appendChild(img);
-}
-} catch(err) {
-alert(err.message);
-}
-});
-
-$("productForm").addEventListener("submit",async e => {
-e.preventDefault();
-
-if(!currentUser) return;
-
-const btn = $("saveProductButton");
-btn.disabled = true;
-
-setMessage("Saving product…");
-
-try {
-const files = [...$("productPhotos").files];
-const images = await uploadPhotos(files);
-
-const payload = {
-seller_id:currentUser.id,
-name:$("productName").value.trim(),
-product_name:$("productName").value.trim(),
-price:Number($("price").value),
-category:$("category").value,
-subcategory:$("subcategory").value.trim(),
-brand:$("brand").value.trim(),
-model:$("model").value.trim(),
-product_type:$("productType").value,
-condition:$("condition").value,
-warranty:$("warranty").value.trim(),
-bill_available:$("bill").value,
-accessories:$("accessories").value.trim(),
-stock:Number($("stock").value || 0),
-description:$("description").value.trim(),
-images,
-image_url:images[0] || null
-};
-
-const id = $("productId").value;
-
-const result = id
-? await supabase.from("products")
-.update(payload)
-.eq("id",id)
-.eq("seller_id",currentUser.id)
-: await supabase.from("products").insert(payload);
-
-if(result.error) throw result.error;
-
-setMessage("Product saved successfully.");
-
-resetProductForm();
-
-await loadMyProducts();
-
-showTab("productsPanel");
-
-} catch(err) {
-setMessage("Error: " + err.message,true);
-} finally {
-btn.disabled = false;
-}
-});
-
-async function loadOrders() {
-$("ordersList").innerHTML =
-'<div class="empty">Loading orders…</div>';
-
-const {data,error} = await supabase.rpc("get_seller_orders");
-
-if(error) {
-$("ordersList").innerHTML =
-`<div class="empty">Could not load orders: ${escapeHtml(error.message)}</div>`;
-return;
-}
-
-orders = data || [];
-
-$("statOrders").textContent = orders.length;
-
-renderOrders();
-}
-
-function renderOrders() {
-if(!orders.length) {
-$("ordersList").innerHTML =
-'<div class="empty">No orders found.</div>';
-return;
-}
-
-$("ordersList").innerHTML = orders.map(o => `
-<div class="row">
-<div class="grow">
-<strong>Order #${escapeHtml(o.order_id || o.id || "")}</strong>
-<div>${escapeHtml(o.product_name || o.name || "Product")} · ${money(o.amount || o.total_amount || o.price)}</div>
-<div class="muted">Status: ${escapeHtml(o.status || "pending")}</div>
-</div>
-
-<div class="row-actions">
-<select data-status="${escapeHtml(o.id || o.order_id)}">
-<option value="">Update status</option>
-<option value="processing">Processing</option>
-<option value="shipped">Shipped</option>
-<option value="delivered">Delivered</option>
-<option value="cancelled">Cancelled</option>
-</select>
-
-<button class="danger" data-cancel="${escapeHtml(o.id || o.order_id)}">Cancel</button>
-</div>
-</div>
-`).join("");
-
-$("ordersList").querySelectorAll("[data-status]").forEach(s => {
-s.onchange = async () => {
-if(s.value)
-await updateOrderStatus(s.dataset.status,s.value);
-};
-});
-
-$("ordersList").querySelectorAll("[data-cancel]").forEach(b => {
-b.onclick = () => {
-cancelOrderId = b.dataset.cancel;
-$("cancelDialog").classList.add("show");
-};
-});
-}
-
-async function updateOrderStatus(id,status) {
-const {error} = await supabase.rpc(
-"update_seller_order_status",
-{
-p_order_id:id,
-p_status:status
-}
-);
-
-if(error) {
-alert("Status update failed: " + error.message);
-return;
-}
-
-await loadOrders();
-}
-
-$("closeCancel").onclick = () =>
-$("cancelDialog").classList.remove("show");
 
 $("confirmCancel").onclick = async () => {
-const reason = $("cancelReason").value;
 
-if(!reason) {
-alert("Please select a reason.");
-return;
-}
+  const reason = $("cancelReason").value;
 
-const {error} = await supabase.rpc(
-"update_seller_order_status",
-{
-p_order_id:cancelOrderId,
-p_status:"cancelled",
-p_reason:reason + (
-$("cancelNote").value
-? " - " + $("cancelNote").value
-: ""
-)
-}
-);
+  if(!reason){
 
-if(error) {
-alert("Cancellation failed: " + error.message);
-return;
-}
+    alert("Please select a reason.");
 
-$("cancelDialog").classList.remove("show");
-$("cancelReason").value = "";
-$("cancelNote").value = "";
+    return;
+  }
 
-await loadOrders();
+  const button = $("confirmCancel");
+
+  button.disabled = true;
+
+  try{
+
+    const {error} = await supabase.rpc(
+      "update_seller_order_status",
+      {
+        p_order_id:cancelOrderId,
+        p_status:"cancelled",
+        p_reason:reason + (
+          $("cancelNote").value
+            ? " - " + $("cancelNote").value
+            : ""
+        )
+      }
+    );
+
+    if(error) throw error;
+
+    $("cancelDialog").classList.remove("show");
+
+    $("cancelReason").value = "";
+    $("cancelNote").value = "";
+
+    await loadOrders();
+
+    alert("Order cancelled successfully.");
+
+  }catch(error){
+
+    alert("Cancellation failed: " + error.message);
+
+  }finally{
+
+    button.disabled = false;
+
+  }
+
 };
 
-async function loadReturns() {
-$("returnsList").innerHTML =
-'<div class="empty">Loading returns…</div>';
+/* LOAD RETURNS */
 
-const {data,error} = await supabase
-.from("returns")
-.select("*")
-.eq("seller_id",currentUser.id)
-.order("created_at",{ascending:false});
+async function loadReturns(){
 
-if(error) {
-$("returnsList").innerHTML =
-`<div class="empty">Could not load returns: ${escapeHtml(error.message)}</div>`;
-return;
+  $("returnsList").innerHTML =
+    '<div class="empty">Loading returns…</div>';
+
+  const {data,error} = await supabase
+    .from("returns")
+    .select("*")
+    .eq("seller_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error){
+
+    $("returnsList").innerHTML =
+      `<div class="empty">Could not load returns: ${escapeHtml(error.message)}</div>`;
+
+    return;
+  }
+
+  returns = data || [];
+
+  $("statReturns").textContent = returns.length;
+
+  renderReturns();
+
 }
 
-returns = data || [];
+/* RENDER RETURNS */
 
-$("statReturns").textContent = returns.length;
+function renderReturns(){
 
-renderReturns();
+  if(!returns.length){
+
+    $("returnsList").innerHTML =
+      '<div class="empty">↩️ No return requests found.</div>';
+
+    return;
+  }
+
+  $("returnsList").innerHTML = returns.map(r => `
+
+    <div class="row">
+
+      <div class="row-content">
+
+        <strong>Return #${escapeHtml(r.id)}</strong>
+
+        <p>
+          ${escapeHtml(r.product_name || "Product")}
+          · ${escapeHtml(r.reason || "No reason provided")}
+        </p>
+
+        <p>
+          Status:
+          <span class="badge">${escapeHtml(r.status || "pending")}</span>
+        </p>
+
+      </div>
+
+      <div class="row-actions">
+
+        <select data-return="${escapeHtml(r.id)}">
+
+          <option value="">Update Status</option>
+          <option value="approved">Approve</option>
+          <option value="rejected">Reject</option>
+          <option value="completed">Completed</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+  `).join("");
+
+  $("returnsList").querySelectorAll("[data-return]").forEach(select => {
+
+    select.onchange = async () => {
+
+      if(!select.value) return;
+
+      const {error} = await supabase.rpc(
+        "update_seller_return_status",
+        {
+          p_return_id:select.dataset.return,
+          p_status:select.value
+        }
+      );
+
+      if(error){
+
+        alert("Return update failed: " + error.message);
+
+      }else{
+
+        alert("Return status updated.");
+
+      }
+
+      await loadReturns();
+
+    };
+
+  });
+
 }
 
-function renderReturns() {
-if(!returns.length) {
-$("returnsList").innerHTML =
-'<div class="empty">No return requests.</div>';
-return;
+/* INITIALIZE DASHBOARD */
+
+async function init(){
+
+  $("productsList").innerHTML =
+    '<div class="empty">Checking your account…</div>';
+
+  const {
+    data:{session},
+    error
+  } = await supabase.auth.getSession();
+
+  if(error){
+
+    console.error("Session error:",error);
+
+  }
+
+  if(!session){
+
+    $("productsList").innerHTML =
+      '<div class="empty">Please <a href="login.html">login</a> to access your seller dashboard.</div>';
+
+    $("ordersList").innerHTML =
+      '<div class="empty">Please login to view orders.</div>';
+
+    $("returnsList").innerHTML =
+      '<div class="empty">Please login to view return requests.</div>';
+
+    return;
+  }
+
+  currentUser = session.user;
+
+  $("sellerEmail").textContent =
+    currentUser.email || "";
+
+  $("loginLink").classList.add("hidden");
+
+  $("logoutButton").classList.remove("hidden");
+
+  const {data:admin} = await supabase
+    .from("admin_users")
+    .select("id")
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
+
+  if(admin){
+
+    $("adminMenu").classList.remove("hidden");
+
+  }
+
+  await Promise.all([
+    loadMyProducts(),
+    loadOrders(),
+    loadReturns()
+  ]);
+
 }
 
-$("returnsList").innerHTML = returns.map(r => `
-<div class="row">
-<div class="grow">
-<strong>Return #${escapeHtml(r.id)}</strong>
-<div>${escapeHtml(r.product_name || "Product")} · ${escapeHtml(r.reason || "No reason provided")}</div>
-<div class="muted">Status: ${escapeHtml(r.status || "pending")}</div>
-</div>
-
-<div class="row-actions">
-<select data-return="${escapeHtml(r.id)}">
-<option value="">Update</option>
-<option value="approved">Approve</option>
-<option value="rejected">Reject</option>
-<option value="completed">Completed</option>
-</select>
-</div>
-</div>
-`).join("");
-
-$("returnsList").querySelectorAll("[data-return]").forEach(s => {
-s.onchange = async () => {
-if(!s.value) return;
-
-const {error} = await supabase.rpc(
-"update_seller_return_status",
-{
-p_return_id:s.dataset.return,
-p_status:s.value
-}
-);
-
-if(error) alert(error.message);
-
-await loadReturns();
-};
-});
-}
-
-async function init() {
-const {
-data:{session},
-error
-} = await supabase.auth.getSession();
-
-if(error) console.error(error);
-
-if(!session) {
-$("productsList").innerHTML =
-'<div class="empty">Please <a href="login.html">login</a> to access your seller dashboard.</div>';
-return;
-}
-
-currentUser = session.user;
-
-$("sellerEmail").textContent = currentUser.email || "";
-
-$("loginLink").classList.add("hidden");
-$("logoutButton").classList.remove("hidden");
-
-const {data:admin} = await supabase
-.from("admin_users")
-.select("id")
-.eq("user_id",currentUser.id)
-.maybeSingle();
-
-if(admin)
-$("adminMenu").classList.remove("hidden");
-
-await Promise.all([
-loadMyProducts(),
-loadOrders(),
-loadReturns()
-]);
-}
+/* LOGOUT */
 
 $("logoutButton").onclick = async () => {
-await supabase.auth.signOut();
-location.href = "login.html";
+
+  const {error} = await supabase.auth.signOut();
+
+  if(error){
+
+    alert("Logout failed: " + error.message);
+
+    return;
+  }
+
+  location.href = "login.html";
+
 };
 
+/* AUTH STATE */
+
 supabase.auth.onAuthStateChange((_event,session) => {
-if(!session && currentUser)
-location.href = "login.html";
+
+  if(!session && currentUser){
+
+    location.href = "login.html";
+
+  }
+
 });
 
+/* START */
+
 init();
+
 </script>
 
 </body>
