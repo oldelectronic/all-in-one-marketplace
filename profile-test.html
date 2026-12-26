@@ -31,8 +31,6 @@ header{
 .header-title h1{margin:0 0 5px;font-size:23px}
 .header-title p{margin:0;color:#dce7f5;font-size:13px}
 
-/* HOMEPAGE HAMBURGER BUTTON */
-
 .settings-wrapper{
  position:absolute;
  right:0;
@@ -40,11 +38,15 @@ header{
  transform:translateY(-50%);
 }
 
+/* ONLY THREE LINES - NO BUTTON BOX */
+
 .settings-button{
  width:38px;
  height:42px;
- background:transparent;
- border:0;
+ background:none !important;
+ border:none !important;
+ outline:none !important;
+ box-shadow:none !important;
  display:flex;
  flex-direction:column;
  align-items:center;
@@ -52,17 +54,29 @@ header{
  gap:6px;
  cursor:pointer;
  padding:0;
+ -webkit-appearance:none;
+ appearance:none;
+}
+
+.settings-button:focus,
+.settings-button:active,
+.settings-button:hover{
+ background:none !important;
+ border:none !important;
+ outline:none !important;
+ box-shadow:none !important;
 }
 
 .settings-button span{
+ display:block;
  width:25px;
  height:2.5px;
  background:white;
+ border:0;
  border-radius:3px;
- display:block;
 }
 
-/* HOMEPAGE SLIDE MENU */
+/* SIDE MENU */
 
 .menu-overlay{
  position:fixed;
@@ -90,56 +104,45 @@ header{
  overflow-y:auto;
  transform:translateX(105%);
  transition:transform .28s ease;
- padding-bottom:25px;
  box-shadow:-5px 0 20px #0002;
+ padding-bottom:25px;
 }
 
-.settings-menu.show{
- transform:translateX(0);
-}
+.settings-menu.show{transform:translateX(0)}
 
 .menu-top{
- background:#102a56;
- color:white;
- padding:18px 20px;
- display:flex;
- align-items:center;
- justify-content:space-between;
  position:sticky;
  top:0;
- z-index:5;
+ z-index:2;
+ background:#102a56;
+ color:white;
+ padding:17px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
 
-.menu-top h2{
- margin:0;
- font-size:19px;
-}
+.menu-top strong{font-size:18px}
 
 .menu-close{
  background:transparent;
  border:0;
  color:white;
- font-size:29px;
- cursor:pointer;
+ font-size:28px;
  line-height:1;
- padding:0 4px;
-}
-
-.menu-section{
- padding:13px 0 5px;
+ cursor:pointer;
 }
 
 .menu-section-title{
- padding:8px 18px;
- color:#64748b;
- font-size:12px;
+ padding:17px 18px 8px;
+ color:#718096;
+ font-size:11px;
  font-weight:bold;
- letter-spacing:.7px;
+ letter-spacing:1px;
 }
 
 .settings-menu a{
- display:flex;
- align-items:center;
+ display:block;
  padding:12px 20px;
  color:#193b68;
  text-decoration:none;
@@ -148,22 +151,10 @@ header{
  border-bottom:1px solid #f0f2f5;
 }
 
-.settings-menu a:active{
- background:#edf3fb;
-}
+.settings-menu a:active{background:#edf3fb}
 
-.admin-link{
- display:none!important;
-}
-
-.admin-link.visible{
- display:flex!important;
-}
-
-/* LANGUAGE */
-
-.language-box{
- padding:10px 18px 15px;
+.menu-language{
+ padding:10px 18px 16px;
 }
 
 .language-select{
@@ -174,42 +165,6 @@ header{
  background:#f8fafc;
  color:#193b68;
  font-size:14px;
- font-weight:600;
- cursor:pointer;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-
-.language-options{
- display:none;
- margin-top:8px;
- max-height:230px;
- overflow-y:auto;
- border:1px solid #dce2eb;
- border-radius:8px;
- background:white;
-}
-
-.language-options.show{
- display:block;
-}
-
-.language-options button{
- display:block;
- width:100%;
- padding:10px 12px;
- text-align:left;
- background:white;
- border:0;
- border-bottom:1px solid #f0f2f5;
- color:#193b68;
- font-size:13px;
- cursor:pointer;
-}
-
-.language-options button:active{
- background:#edf3fb;
 }
 
 /* PROFILE */
@@ -284,7 +239,24 @@ header{
 
 .cover-edit{right:10px;bottom:10px}
 
-/* FILE INPUT */
+.account-type{
+ display:inline-block;
+ background:#edf3fb;
+ color:#193b68;
+ padding:6px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+ text-transform:capitalize;
+}
+
+.status{
+ color:#193b68;
+ font-size:14px;
+ line-height:1.5;
+}
+
+/* PHOTO POPUP */
 
 .hidden-file{
  position:fixed;
@@ -299,14 +271,12 @@ header{
  opacity:0;
 }
 
-/* PHOTO POPUP */
-
 .photo-overlay{
  display:none;
  position:fixed;
  inset:0;
  background:#0008;
- z-index:2000;
+ z-index:3000;
  align-items:center;
  justify-content:center;
  padding:20px;
@@ -367,7 +337,49 @@ header{
  cursor:pointer;
 }
 
-/* FORM */
+/* EDIT PROFILE */
+
+.edit-profile-button{
+ width:100%;
+ padding:13px 18px;
+ background:#1769aa;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.edit-profile-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:2500;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ overflow-y:auto;
+}
+
+.edit-profile-overlay.open{display:flex}
+
+.edit-profile-box{
+ width:100%;
+ max-width:480px;
+ max-height:90vh;
+ overflow-y:auto;
+ background:white;
+ border-radius:14px;
+ padding:23px;
+ box-shadow:0 5px 25px #0004;
+}
+
+.edit-profile-box h2{
+ margin:0 0 20px;
+ color:#102a56;
+}
 
 input[type="text"],
 input[type="tel"]{
@@ -396,26 +408,22 @@ label{
  cursor:pointer;
 }
 
+.cancel-edit-button{
+ background:#e9edf3;
+ color:#344054;
+ border:0;
+ border-radius:7px;
+ padding:13px 18px;
+ width:100%;
+ margin-top:10px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
 button:disabled{opacity:.6;cursor:not-allowed}
 
-.status{
- color:#193b68;
- font-size:14px;
- line-height:1.5;
-}
-
-.account-type{
- display:inline-block;
- background:#edf3fb;
- color:#193b68;
- padding:6px 12px;
- border-radius:20px;
- font-size:12px;
- font-weight:bold;
- text-transform:capitalize;
-}
-
-/* EXACT HOMEPAGE BOTTOM NAV */
+/* BOTTOM NAV */
 
 .bottom-nav{
  position:fixed;
@@ -463,12 +471,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 .bottom-nav a.active{color:#193b68}
 
-/* RESPONSIVE */
-
 @media(max-width:380px){
  .header-title h1{font-size:21px}
- .settings-button{width:32px;height:36px}
- .settings-button span{width:22px}
  .card{padding:17px}
  .bottom-nav a small{font-size:10px}
 }
@@ -484,8 +488,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </div>
 
  <div class="settings-wrapper">
-  <button type="button" class="settings-button" id="menuButton"
-   aria-label="Open menu" aria-expanded="false">
+  <button type="button" class="settings-button"
+   id="menuButton" aria-label="Open menu"
+   aria-expanded="false">
    <span></span>
    <span></span>
    <span></span>
@@ -493,182 +498,152 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </div>
 </header>
 
-<!-- MENU OVERLAY -->
-
 <div class="menu-overlay" id="menuOverlay"></div>
-
-<!-- COMPLETE HOMEPAGE MENU -->
 
 <nav class="settings-menu" id="menuPanel">
 
  <div class="menu-top">
-  <h2>All In One Market</h2>
-  <button type="button" class="menu-close" id="menuClose"
-   aria-label="Close menu">&times;</button>
+  <strong>All In One Market</strong>
+  <button type="button" class="menu-close"
+   id="menuClose" aria-label="Close menu">×</button>
  </div>
 
- <div class="menu-section">
-  <div class="menu-section-title">SHOPPING</div>
-  <a href="index.html">Home</a>
-  <a href="products.html">Explore All Products</a>
-  <a href="cart.html">My Cart</a>
-  <a href="profile.html?section=wishlist">My Wishlist</a>
-  <a href="customer.html#ordersSection">My Orders</a>
-  <a href="settings.html?section=purchase-history">Purchase History</a>
+ <div class="menu-section-title">SHOPPING</div>
+ <a href="index.html">Home</a>
+ <a href="products.html">Explore All Products</a>
+ <a href="cart.html">My Cart</a>
+ <a href="profile.html?section=wishlist">My Wishlist</a>
+ <a href="customer.html#ordersSection">My Orders</a>
+ <a href="settings.html?section=purchase-history">Purchase History</a>
+
+ <div class="menu-section-title">SHOP BY CATEGORIES</div>
+ <a href="products.html?category=Mobiles">Mobiles</a>
+ <a href="products.html?category=Electronics">Electronics</a>
+ <a href="products.html?category=Fashion">Fashion</a>
+ <a href="products.html?category=Kids">Kids Products</a>
+ <a href="products.html?category=Footwear">Footwear</a>
+ <a href="products.html?category=Home%20%26%20Kitchen">Home &amp; Kitchen</a>
+ <a href="products.html?category=Furniture">Furniture</a>
+ <a href="products.html?category=Grocery">Grocery</a>
+ <a href="products.html?category=Beauty">Beauty</a>
+ <a href="products.html?category=Health">Health</a>
+ <a href="products.html?category=Sports">Sports</a>
+ <a href="products.html?category=Toys">Toys</a>
+ <a href="products.html?category=Books">Books</a>
+ <a href="products.html?category=Automobiles">Automobiles</a>
+ <a href="products.html?category=Computers">Computers</a>
+ <a href="products.html?category=Watches">Watches</a>
+ <a href="products.html?category=Jewellery">Jewellery</a>
+ <a href="products.html?category=Gifts">Gifts</a>
+ <a href="products.html?category=Other">Other Products</a>
+
+ <div class="menu-section-title">SELLER CENTER</div>
+ <a href="seller.html">Seller Dashboard</a>
+ <a href="seller.html">Become a Seller</a>
+ <a href="settings.html?section=selling-history">My Selling History</a>
+
+ <div class="menu-section-title">CUSTOMER ACCOUNT</div>
+ <a href="customer.html">Customer Dashboard</a>
+ <a href="profile.html">My Profile</a>
+ <a href="profile.html?section=wishlist">My Wishlist</a>
+ <a href="customer.html#ordersSection">My Orders</a>
+ <a href="settings.html?section=addresses">Saved Addresses</a>
+
+ <div class="menu-section-title">ACCOUNT &amp; SETTINGS</div>
+ <a href="settings.html">Account Settings</a>
+ <a href="settings.html?section=privacy">Privacy &amp; Security</a>
+
+ <div class="menu-section-title" id="adminHeading"
+  style="display:none">ADMINISTRATION</div>
+ <a href="admin.html" id="adminLink" style="display:none">
+  Admin Dashboard
+ </a>
+
+ <div class="menu-section-title">LANGUAGE</div>
+ <div class="menu-language">
+  <select class="language-select" id="languageSelect">
+   <option>English</option>
+   <option>Hindi</option>
+   <option>Bengali</option>
+   <option>Gujarati</option>
+   <option>Marathi</option>
+   <option>Tamil</option>
+   <option>Telugu</option>
+   <option>Punjabi</option>
+   <option>Urdu</option>
+   <option>Kannada</option>
+   <option>Malayalam</option>
+   <option>Nepali</option>
+   <option>Assamese</option>
+   <option>Odia</option>
+   <option>Sanskrit</option>
+   <option>Kashmiri</option>
+   <option>Sindhi</option>
+   <option>Konkani</option>
+   <option>Dogri</option>
+   <option>Maithili</option>
+   <option>Santali</option>
+   <option>Bodo</option>
+   <option>Manipuri</option>
+   <option>Arabic</option>
+   <option>Chinese</option>
+   <option>Japanese</option>
+   <option>Korean</option>
+   <option>Thai</option>
+   <option>Vietnamese</option>
+   <option>Indonesian</option>
+   <option>Malay</option>
+   <option>Filipino</option>
+   <option>Burmese</option>
+   <option>Khmer</option>
+   <option>Lao</option>
+   <option>Sinhala</option>
+   <option>Persian</option>
+   <option>Hebrew</option>
+   <option>Turkish</option>
+   <option>Russian</option>
+   <option>Ukrainian</option>
+   <option>Polish</option>
+   <option>Czech</option>
+   <option>Slovak</option>
+   <option>Hungarian</option>
+   <option>Romanian</option>
+   <option>Bulgarian</option>
+   <option>Greek</option>
+   <option>Albanian</option>
+   <option>Serbian</option>
+   <option>Croatian</option>
+   <option>Bosnian</option>
+   <option>Slovenian</option>
+   <option>Macedonian</option>
+   <option>German</option>
+   <option>French</option>
+   <option>Spanish</option>
+   <option>Portuguese</option>
+   <option>Italian</option>
+   <option>Dutch</option>
+   <option>Swedish</option>
+   <option>Norwegian</option>
+   <option>Danish</option>
+   <option>Finnish</option>
+   <option>Icelandic</option>
+   <option>Irish</option>
+   <option>Welsh</option>
+   <option>Swahili</option>
+   <option>Amharic</option>
+  </select>
  </div>
 
- <div class="menu-section">
-  <div class="menu-section-title">SHOP BY CATEGORIES</div>
-  <a href="products.html?category=Mobiles">Mobiles</a>
-  <a href="products.html?category=Electronics">Electronics</a>
-  <a href="products.html?category=Fashion">Fashion</a>
-  <a href="products.html?category=Kids">Kids Products</a>
-  <a href="products.html?category=Footwear">Footwear</a>
-  <a href="products.html?category=Home%20%26%20Kitchen">Home &amp; Kitchen</a>
-  <a href="products.html?category=Furniture">Furniture</a>
-  <a href="products.html?category=Grocery">Grocery</a>
-  <a href="products.html?category=Beauty">Beauty</a>
-  <a href="products.html?category=Health">Health</a>
-  <a href="products.html?category=Sports">Sports</a>
-  <a href="products.html?category=Toys">Toys</a>
-  <a href="products.html?category=Books">Books</a>
-  <a href="products.html?category=Automobiles">Automobiles</a>
-  <a href="products.html?category=Computers">Computers</a>
-  <a href="products.html?category=Watches">Watches</a>
-  <a href="products.html?category=Jewellery">Jewellery</a>
-  <a href="products.html?category=Gifts">Gifts</a>
-  <a href="products.html?category=Other">Other Products</a>
- </div>
-
- <div class="menu-section">
-  <div class="menu-section-title">SELLER CENTER</div>
-  <a href="seller.html">Seller Dashboard</a>
-  <a href="seller.html">Become a Seller</a>
-  <a href="settings.html?section=selling-history">My Selling History</a>
- </div>
-
- <div class="menu-section">
-  <div class="menu-section-title">CUSTOMER ACCOUNT</div>
-  <a href="customer.html">Customer Dashboard</a>
-  <a href="profile.html">My Profile</a>
-  <a href="profile.html?section=wishlist">My Wishlist</a>
-  <a href="customer.html#ordersSection">My Orders</a>
-  <a href="settings.html?section=addresses">Saved Addresses</a>
- </div>
-
- <div class="menu-section">
-  <div class="menu-section-title">ACCOUNT &amp; SETTINGS</div>
-  <a href="settings.html">Account Settings</a>
-  <a href="settings.html?section=privacy">Privacy &amp; Security</a>
- </div>
-
- <div class="menu-section">
-  <div class="menu-section-title">ADMINISTRATION</div>
-  <a href="admin.html" id="adminMenuLink" class="admin-link">
-   Admin Dashboard
-  </a>
- </div>
-
- <div class="menu-section">
-  <div class="menu-section-title">LANGUAGE</div>
-
-  <div class="language-box">
-
-   <button type="button" class="language-select" id="languageSelect">
-    <span id="selectedLanguage">🌐 English</span>
-    <span id="languageArrow">▼</span>
-   </button>
-
-   <div class="language-options" id="languageOptions">
-
-    <button type="button">English</button>
-    <button type="button">Hindi</button>
-    <button type="button">Bengali</button>
-    <button type="button">Gujarati</button>
-    <button type="button">Marathi</button>
-    <button type="button">Tamil</button>
-    <button type="button">Telugu</button>
-    <button type="button">Punjabi</button>
-    <button type="button">Urdu</button>
-    <button type="button">Kannada</button>
-    <button type="button">Malayalam</button>
-    <button type="button">Nepali</button>
-    <button type="button">Assamese</button>
-    <button type="button">Odia</button>
-    <button type="button">Sanskrit</button>
-    <button type="button">Kashmiri</button>
-    <button type="button">Sindhi</button>
-    <button type="button">Konkani</button>
-    <button type="button">Dogri</button>
-    <button type="button">Maithili</button>
-    <button type="button">Santali</button>
-    <button type="button">Bodo</button>
-    <button type="button">Manipuri</button>
-    <button type="button">Arabic</button>
-    <button type="button">Chinese</button>
-    <button type="button">Japanese</button>
-    <button type="button">Korean</button>
-    <button type="button">Thai</button>
-    <button type="button">Vietnamese</button>
-    <button type="button">Indonesian</button>
-    <button type="button">Malay</button>
-    <button type="button">Filipino</button>
-    <button type="button">Burmese</button>
-    <button type="button">Khmer</button>
-    <button type="button">Lao</button>
-    <button type="button">Sinhala</button>
-    <button type="button">Persian</button>
-    <button type="button">Hebrew</button>
-    <button type="button">Turkish</button>
-    <button type="button">Russian</button>
-    <button type="button">Ukrainian</button>
-    <button type="button">Polish</button>
-    <button type="button">Czech</button>
-    <button type="button">Slovak</button>
-    <button type="button">Hungarian</button>
-    <button type="button">Romanian</button>
-    <button type="button">Bulgarian</button>
-    <button type="button">Greek</button>
-    <button type="button">Albanian</button>
-    <button type="button">Serbian</button>
-    <button type="button">Croatian</button>
-    <button type="button">Bosnian</button>
-    <button type="button">Slovenian</button>
-    <button type="button">Macedonian</button>
-    <button type="button">German</button>
-    <button type="button">French</button>
-    <button type="button">Spanish</button>
-    <button type="button">Portuguese</button>
-    <button type="button">Italian</button>
-    <button type="button">Dutch</button>
-    <button type="button">Swedish</button>
-    <button type="button">Norwegian</button>
-    <button type="button">Danish</button>
-    <button type="button">Finnish</button>
-    <button type="button">Icelandic</button>
-    <button type="button">Irish</button>
-    <button type="button">Welsh</button>
-    <button type="button">Swahili</button>
-    <button type="button">Amharic</button>
-
-   </div>
-  </div>
- </div>
-
- <div class="menu-section">
-  <div class="menu-section-title">ACCOUNT ACCESS</div>
-  <a href="login.html" id="loginMenuLink">Login / Sign Up</a>
-  <a href="#" id="logoutMenuLink" class="logout-link"
-   style="display:none">Logout</a>
- </div>
+ <div class="menu-section-title">ACCOUNT ACCESS</div>
+ <a href="login.html" id="loginLink">Login / Sign Up</a>
+ <a href="#" id="logoutLink" style="display:none">Logout</a>
 
 </nav>
 
-<!-- PHOTO POPUP -->
+<!-- PHOTO CHOOSER -->
 
 <div class="photo-overlay" id="photoOverlay">
  <div class="photo-box">
-
   <h3 id="photoTitle">Edit Photo</h3>
 
   <button type="button" class="photo-option" id="cameraOption">
@@ -691,7 +666,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <button type="button" class="cancel-photo" id="cancelPhoto">
    Cancel
   </button>
-
  </div>
 </div>
 
@@ -701,53 +675,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <input type="file" id="galleryFile" class="hidden-file"
  accept="image/jpeg,image/png,image/webp">
 
-<!-- PROFILE CONTENT -->
+<!-- EDIT PROFILE FORM -->
 
-<div class="container">
-
- <section class="card">
-
-  <div class="cover-wrap">
-   <img id="coverPreview" class="cover" alt="Cover Photo">
-
-   <button type="button" class="edit-photo cover-edit"
-    id="editCoverBtn" aria-label="Edit cover photo">
-
-    <svg viewBox="0 0 24 24">
-     <path d="M12 20h9"/>
-     <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
-    </svg>
-
-   </button>
-  </div>
-
-  <div class="avatar-wrap">
-   <img id="avatarPreview" class="avatar" alt="Profile Picture">
-
-   <button type="button" class="edit-photo"
-    id="editAvatarBtn" aria-label="Edit profile picture">
-
-    <svg viewBox="0 0 24 24">
-     <path d="M12 20h9"/>
-     <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
-    </svg>
-
-   </button>
-  </div>
-
-  <h2 id="profileName">Loading...</h2>
-
-  <p>
-   <span class="account-type" id="accountType">Loading...</span>
-  </p>
-
-  <p class="status" id="status">
-   Connecting to your account...
-  </p>
-
- </section>
-
- <section class="card">
+<div class="edit-profile-overlay" id="editProfileOverlay">
+ <div class="edit-profile-box">
 
   <h2>Edit Profile</h2>
 
@@ -763,11 +694,64 @@ button:disabled{opacity:.6;cursor:not-allowed}
    Save Profile
   </button>
 
+  <button type="button" id="cancelEditBtn"
+   class="cancel-edit-button">
+   Cancel
+  </button>
+
+ </div>
+</div>
+
+<!-- PROFILE CONTENT -->
+
+<div class="container">
+
+ <section class="card">
+
+  <div class="cover-wrap">
+   <img id="coverPreview" class="cover" alt="Cover Photo">
+
+   <button type="button" class="edit-photo cover-edit"
+    id="editCoverBtn" aria-label="Edit cover photo">
+    <svg viewBox="0 0 24 24">
+     <path d="M12 20h9"/>
+     <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
+    </svg>
+   </button>
+  </div>
+
+  <div class="avatar-wrap">
+   <img id="avatarPreview" class="avatar" alt="Profile Picture">
+
+   <button type="button" class="edit-photo"
+    id="editAvatarBtn" aria-label="Edit profile picture">
+    <svg viewBox="0 0 24 24">
+     <path d="M12 20h9"/>
+     <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
+    </svg>
+   </button>
+  </div>
+
+  <h2 id="profileName">Loading...</h2>
+
+  <p>
+   <span class="account-type" id="accountType">Loading...</span>
+  </p>
+
+  <p class="status" id="status">
+   Connecting to your account...
+  </p>
+
+  <button type="button" class="edit-profile-button"
+   id="openEditProfile">
+   Edit Profile
+  </button>
+
  </section>
 
 </div>
 
-<!-- EXACT HOMEPAGE BOTTOM NAVIGATION -->
+<!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav">
 
@@ -840,7 +824,7 @@ function message(text){
  $("status").textContent=text;
 }
 
-/* SLIDE MENU */
+/* SIDE MENU */
 
 function openMenu(){
  $("menuPanel").classList.add("show");
@@ -875,118 +859,63 @@ document.addEventListener("keydown",event=>{
  if(event.key==="Escape"){
   closeMenu();
   closePhotoChooser();
-  $("languageOptions").classList.remove("show");
-  $("languageArrow").textContent="▼";
+  closeEditProfile();
  }
 });
 
-/* LANGUAGE DROPDOWN */
+/* LANGUAGE */
 
+const languageSelect=$("languageSelect");
 const savedLanguage=localStorage.getItem("marketplaceLanguage") || "English";
 
-$("selectedLanguage").textContent="🌐 "+savedLanguage;
+if([...languageSelect.options].some(o=>o.value===savedLanguage || o.text===savedLanguage)){
+ languageSelect.value=savedLanguage;
+}
 
-$("languageSelect").addEventListener("click",()=>{
- const options=$("languageOptions");
- const isOpen=options.classList.toggle("show");
- $("languageArrow").textContent=isOpen ? "▲" : "▼";
-});
-
-$("languageOptions").querySelectorAll("button").forEach(button=>{
- button.addEventListener("click",()=>{
-  const language=button.textContent.trim();
-
-  localStorage.setItem("marketplaceLanguage",language);
-
-  $("selectedLanguage").textContent="🌐 "+language;
-
-  $("languageOptions").classList.remove("show");
-  $("languageArrow").textContent="▼";
- });
+languageSelect.addEventListener("change",()=>{
+ localStorage.setItem("marketplaceLanguage",languageSelect.value);
 });
 
 /* LOGIN / LOGOUT / ADMIN MENU */
 
-async function checkLogin(){
+async function updateAccountMenu(){
 
- const {data,error}=await supabase.auth.getSession();
-
- if(error){
-  console.error("Session error:",error);
-  return;
- }
-
+ const {data}=await supabase.auth.getSession();
  const user=data.session?.user;
 
- $("adminMenuLink").classList.remove("visible");
+ $("loginLink").style.display=user ? "none" : "block";
+ $("logoutLink").style.display=user ? "block" : "none";
 
  if(user){
+  const {data:admin}=await supabase
+   .from("admin_users")
+   .select("user_id")
+   .eq("user_id",user.id)
+   .maybeSingle();
 
-  $("loginMenuLink").style.display="none";
-  $("logoutMenuLink").style.display="flex";
+  const isAdmin=!!admin;
 
-  try{
-
-   const {data:admin,error:adminError}=await supabase
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id",user.id)
-    .maybeSingle();
-
-   if(!adminError && admin){
-    $("adminMenuLink").classList.add("visible");
-   }
-
-  }catch(error){
-   console.error("Admin check error:",error);
-  }
-
+  $("adminLink").style.display=isAdmin ? "block" : "none";
+  $("adminHeading").style.display=isAdmin ? "block" : "none";
  }else{
-
-  $("loginMenuLink").style.display="flex";
-  $("logoutMenuLink").style.display="none";
-
+  $("adminLink").style.display="none";
+  $("adminHeading").style.display="none";
  }
-
 }
 
-async function menuLogout(){
-
- if(!confirm("Are you sure you want to logout?")) return;
-
- const {error}=await supabase.auth.signOut();
-
- if(error){
-  message("Logout failed: "+error.message);
-  return;
- }
-
- location.href="login.html";
-}
-
-$("logoutMenuLink").addEventListener("click",async event=>{
+$("logoutLink").addEventListener("click",async event=>{
  event.preventDefault();
  closeMenu();
- await menuLogout();
+ await logout();
 });
 
-supabase.auth.onAuthStateChange((event,session)=>{
- $("loginMenuLink").style.display=session?.user ? "none" : "flex";
- $("logoutMenuLink").style.display=session?.user ? "flex" : "none";
-
- if(event==="SIGNED_IN"){
-  checkLogin();
- }
-
- if(event==="SIGNED_OUT"){
-  $("adminMenuLink").classList.remove("visible");
- }
+supabase.auth.onAuthStateChange(()=>{
+ updateAccountMenu();
 });
 
 /* PHOTO POPUP */
 
 function openPhotoChooser(type){
-
  selectedPhotoType=type;
 
  $("photoTitle").textContent=
@@ -1015,7 +944,7 @@ $("photoOverlay").addEventListener("click",event=>{
  }
 });
 
-/* CAMERA PICKER */
+/* NATIVE FILE PICKER */
 
 function openNativeFilePicker(input){
 
@@ -1140,6 +1069,34 @@ async function loadProfile(){
  message("Your profile is ready.");
 }
 
+/* OPEN / CLOSE EDIT PROFILE */
+
+function openEditProfile(){
+
+ if(!currentUser || !currentProfile){
+  message("Please wait until your profile loads.");
+  return;
+ }
+
+ $("fullName").value=currentProfile.full_name || "";
+ $("mobile").value=currentProfile.mobile_number || "";
+
+ $("editProfileOverlay").classList.add("open");
+}
+
+function closeEditProfile(){
+ $("editProfileOverlay").classList.remove("open");
+}
+
+$("openEditProfile").addEventListener("click",openEditProfile);
+$("cancelEditBtn").addEventListener("click",closeEditProfile);
+
+$("editProfileOverlay").addEventListener("click",event=>{
+ if(event.target===$("editProfileOverlay")){
+  closeEditProfile();
+ }
+});
+
 /* SAVE PROFILE */
 
 async function saveProfile(){
@@ -1150,7 +1107,8 @@ async function saveProfile(){
  const mobile=$("mobile").value.trim();
 
  if(!name){
-  message("Please enter your full name.");
+  alert("Please enter your full name.");
+  $("fullName").focus();
   return;
  }
 
@@ -1183,6 +1141,7 @@ async function saveProfile(){
 
   $("profileName").textContent=name;
 
+  closeEditProfile();
   message("Profile saved successfully!");
 
  }catch(error){
@@ -1282,9 +1241,25 @@ $("galleryFile").addEventListener("change",function(){
  handleSelectedFile(this);
 });
 
-/* INITIALIZE */
+/* LOGOUT */
 
-await checkLogin();
+async function logout(){
+
+ if(!confirm("Are you sure you want to logout?")) return;
+
+ const {error}=await supabase.auth.signOut();
+
+ if(error){
+  message("Logout failed: "+error.message);
+  return;
+ }
+
+ location.href="login.html";
+}
+
+/* START */
+
+await updateAccountMenu();
 await loadProfile();
 
 </script>
