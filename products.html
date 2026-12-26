@@ -51,6 +51,8 @@ header{
  letter-spacing:1px;
 }
 
+/* HAMBURGER - NO BOX OR BORDER */
+
 .menu-button{
  position:absolute;
  right:0;
@@ -63,18 +65,25 @@ header{
  justify-content:center;
  align-items:center;
  gap:5px;
- background:#193b68;
- border:1px solid white;
- border-radius:9px;
+ background:transparent;
+ border:none;
+ outline:none;
+ box-shadow:none;
+ border-radius:0;
+ padding:0;
  cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
 }
 
 .menu-button span{
- width:21px;
+ width:25px;
  height:2.5px;
  background:white;
  border-radius:5px;
+ display:block;
 }
+
+/* MENU */
 
 .menu-overlay{
  position:fixed;
@@ -95,7 +104,7 @@ header{
  position:fixed;
  top:0;
  right:0;
- width:min(320px,85vw);
+ width:min(340px,88vw);
  height:100%;
  background:white;
  z-index:1100;
@@ -103,28 +112,56 @@ header{
  transform:translateX(100%);
  transition:transform .3s ease;
  box-shadow:-5px 0 20px #0002;
- padding:20px 0;
+ padding:0 0 25px;
 }
 
 .dropdown-menu.show{
  transform:translateX(0);
 }
 
+.menu-top{
+ background:#102a56;
+ color:white;
+ padding:20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:2;
+}
+
 .menu-heading{
- padding:12px 20px 18px;
- color:#102a56;
- font-size:20px;
+ font-size:19px;
  font-weight:bold;
- border-bottom:1px solid #eee;
- margin-bottom:8px;
+}
+
+.close-menu{
+ background:transparent;
+ border:none;
+ color:white;
+ font-size:30px;
+ line-height:1;
+ cursor:pointer;
+ padding:0 5px;
+}
+
+.menu-section-title{
+ padding:15px 20px 8px;
+ color:#1769aa;
+ font-size:13px;
+ font-weight:bold;
+ text-transform:uppercase;
+ letter-spacing:.6px;
+ background:#f5f7fb;
 }
 
 .dropdown-menu a{
  display:block;
- padding:15px 20px;
+ padding:13px 20px;
  color:#102a56;
  text-decoration:none;
- font-size:15px;
+ font-size:14px;
  font-weight:bold;
  border-bottom:1px solid #eee;
 }
@@ -132,6 +169,36 @@ header{
 .dropdown-menu a:active{
  background:#f1f5fa;
 }
+
+.language-list{
+ padding:12px 20px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+}
+
+.language-list button{
+ padding:8px 10px;
+ border:1px solid #d5dce8;
+ background:white;
+ color:#102a56;
+ border-radius:5px;
+ font-size:12px;
+ cursor:pointer;
+}
+
+.language-list button:active{
+ background:#eaf2fc;
+}
+
+.menu-note{
+ padding:5px 20px 12px;
+ color:#667085;
+ font-size:12px;
+ line-height:1.5;
+}
+
+/* SEARCH */
 
 .search-area{
  background:white;
@@ -281,6 +348,8 @@ footer{
  line-height:1.8;
 }
 
+/* BOTTOM NAVIGATION */
+
 .bottom-nav{
  position:fixed;
  bottom:0;
@@ -325,12 +394,7 @@ footer{
  color:#1769aa;
 }
 
-.bottom-nav a:active{
- opacity:.7;
-}
-
 @media(max-width:700px){
-
  .products{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
@@ -358,7 +422,6 @@ footer{
 }
 
 @media(max-width:360px){
-
  .logo{
   font-size:17px;
  }
@@ -402,16 +465,85 @@ footer{
 
 <nav class="dropdown-menu" id="dropdownMenu">
 
- <div class="menu-heading">ALL IN ONE MARKET</div>
+ <div class="menu-top">
+  <div class="menu-heading">ALL IN ONE MARKET</div>
+  <button class="close-menu" id="closeMenu" aria-label="Close menu">×</button>
+ </div>
 
+ <div class="menu-section-title">Shopping</div>
  <a href="index.html">Home</a>
- <a href="products.html">Products</a>
- <a href="customer.html">Customer Dashboard</a>
- <a href="seller.html">Seller Dashboard</a>
- <a href="profile.html">My Profile</a>
- <a href="login.html">Login / Signup</a>
+ <a href="products.html">Explore All Products</a>
  <a href="cart.html">My Cart</a>
- <a href="settings.html">Settings</a>
+ <a href="wishlist.html">My Wishlist</a>
+ <a href="orders.html">My Orders</a>
+ <a href="purchase-history.html">Purchase History</a>
+
+ <div class="menu-section-title">Categories</div>
+ <a href="products.html?category=mobiles">Mobiles</a>
+ <a href="products.html?category=electronics">Electronics</a>
+ <a href="products.html?category=fashion">Fashion</a>
+ <a href="products.html?category=kids">Kids Products</a>
+ <a href="products.html?category=footwear">Footwear</a>
+ <a href="products.html?category=homekitchen">Home & Kitchen</a>
+ <a href="products.html?category=furniture">Furniture</a>
+ <a href="products.html?category=grocery">Grocery</a>
+ <a href="products.html?category=beauty">Beauty</a>
+ <a href="products.html?category=health">Health</a>
+ <a href="products.html?category=sports">Sports</a>
+ <a href="products.html?category=toys">Toys</a>
+ <a href="products.html?category=books">Books</a>
+ <a href="products.html?category=automobiles">Automobiles</a>
+ <a href="products.html?category=computers">Computers</a>
+ <a href="products.html?category=watches">Watches</a>
+ <a href="products.html?category=jewellery">Jewellery</a>
+ <a href="products.html?category=gifts">Gifts</a>
+ <a href="products.html?category=other">Other Products</a>
+
+ <div class="menu-section-title">Seller Center</div>
+ <a href="seller.html">Seller Dashboard</a>
+ <a href="seller.html">Become a Seller</a>
+ <a href="seller-history.html">My Selling History</a>
+
+ <div class="menu-section-title">Customer Account</div>
+ <a href="customer.html">Customer Dashboard</a>
+ <a href="profile.html">My Profile</a>
+ <a href="wishlist.html">My Wishlist</a>
+ <a href="orders.html">My Orders</a>
+ <a href="addresses.html">Saved Addresses</a>
+
+ <div class="menu-section-title">Account & Settings</div>
+ <a href="settings.html">Account Settings</a>
+ <a href="settings.html">Privacy & Security</a>
+
+ <div class="menu-section-title" id="adminSection" style="display:none">
+  Administration
+ </div>
+ <a href="admin.html" id="adminLink" style="display:none">
+  Admin Dashboard
+ </a>
+
+ <div class="menu-section-title">Language</div>
+ <div class="language-list">
+  <button type="button" data-language="English">English</button>
+  <button type="button" data-language="Hindi">हिन्दी</button>
+  <button type="button" data-language="Bengali">বাংলা</button>
+  <button type="button" data-language="Gujarati">ગુજરાતી</button>
+  <button type="button" data-language="Marathi">मराठी</button>
+  <button type="button" data-language="Tamil">தமிழ்</button>
+  <button type="button" data-language="Telugu">తెలుగు</button>
+  <button type="button" data-language="Punjabi">ਪੰਜਾਬੀ</button>
+  <button type="button" data-language="Urdu">اردو</button>
+  <button type="button" data-language="Kannada">ಕನ್ನಡ</button>
+  <button type="button" data-language="Malayalam">മലയാളം</button>
+  <button type="button" data-language="Nepali">नेपाली</button>
+ </div>
+ <p class="menu-note">
+  Your language preference will be saved. Full translation is not enabled yet.
+ </p>
+
+ <div class="menu-section-title">Account Access</div>
+ <a href="login.html" id="loginLink">Login / Sign Up</a>
+ <a href="#" id="logoutLink" style="display:none">Logout</a>
 
 </nav>
 
@@ -475,7 +607,7 @@ footer{
 <nav class="bottom-nav">
 
  <a href="index.html">
-  <svg viewBox="0 0 24 24">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="m3 10 9-7 9 7"/>
    <path d="M5 9v12h14V9"/>
    <path d="M9 21v-7h6v7"/>
@@ -484,7 +616,7 @@ footer{
  </a>
 
  <a href="products.html" class="active">
-  <svg viewBox="0 0 24 24">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
    <rect x="3" y="3" width="8" height="8" rx="1"/>
    <rect x="13" y="3" width="8" height="8" rx="1"/>
    <rect x="3" y="13" width="8" height="8" rx="1"/>
@@ -494,7 +626,7 @@ footer{
  </a>
 
  <a href="seller.html">
-  <svg viewBox="0 0 24 24">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
    <circle cx="12" cy="8" r="4"/>
    <path d="M4 21a8 8 0 0 1 16 0"/>
   </svg>
@@ -502,7 +634,7 @@ footer{
  </a>
 
  <a href="cart.html">
-  <svg viewBox="0 0 24 24">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="M3 3h2l2.5 12h11L21 7H6"/>
    <circle cx="9" cy="20" r="1"/>
    <circle cx="18" cy="20" r="1"/>
@@ -511,7 +643,7 @@ footer{
  </a>
 
  <a href="settings.html">
-  <svg viewBox="0 0 24 24">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
    <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
   </svg>
@@ -536,22 +668,25 @@ const supabase=createClient(
  SUPABASE_KEY
 );
 
-/* MENU */
+/* MENU ELEMENTS */
 
 const menuButton=document.getElementById("menuButton");
 const dropdownMenu=document.getElementById("dropdownMenu");
 const menuOverlay=document.getElementById("menuOverlay");
+const closeMenuButton=document.getElementById("closeMenu");
 
 function openMenu(){
  dropdownMenu.classList.add("show");
  menuOverlay.classList.add("open");
  menuButton.setAttribute("aria-expanded","true");
+ document.body.style.overflow="hidden";
 }
 
 function closeMenu(){
  dropdownMenu.classList.remove("show");
  menuOverlay.classList.remove("open");
  menuButton.setAttribute("aria-expanded","false");
+ document.body.style.overflow="";
 }
 
 menuButton.addEventListener("click",()=>{
@@ -562,6 +697,7 @@ menuButton.addEventListener("click",()=>{
  }
 });
 
+closeMenuButton.addEventListener("click",closeMenu);
 menuOverlay.addEventListener("click",closeMenu);
 
 dropdownMenu.querySelectorAll("a").forEach(link=>{
@@ -571,6 +707,72 @@ dropdownMenu.querySelectorAll("a").forEach(link=>{
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape") closeMenu();
 });
+
+/* LANGUAGE */
+
+document.querySelectorAll("[data-language]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const language=button.dataset.language;
+  localStorage.setItem("marketplaceLanguage",language);
+  alert(language+" selected. Full translation is not enabled yet.");
+ });
+});
+
+/* LOGIN / LOGOUT AND ADMIN MENU */
+
+async function updateAccountMenu(){
+
+ const {data:{session}}=await supabase.auth.getSession();
+
+ const loginLink=document.getElementById("loginLink");
+ const logoutLink=document.getElementById("logoutLink");
+ const adminLink=document.getElementById("adminLink");
+ const adminSection=document.getElementById("adminSection");
+
+ if(session){
+
+  loginLink.style.display="none";
+  logoutLink.style.display="block";
+
+  const {data:adminData,error:adminError}=await supabase
+   .from("admin_users")
+   .select("user_id")
+   .eq("user_id",session.user.id)
+   .maybeSingle();
+
+  if(!adminError && adminData){
+   adminLink.style.display="block";
+   adminSection.style.display="block";
+  }
+
+ }else{
+
+  loginLink.style.display="block";
+  logoutLink.style.display="none";
+  adminLink.style.display="none";
+  adminSection.style.display="none";
+
+ }
+}
+
+document.getElementById("logoutLink").addEventListener("click",async event=>{
+ event.preventDefault();
+
+ const {error}=await supabase.auth.signOut();
+
+ if(error){
+  alert("Logout failed. Please try again.");
+  return;
+ }
+
+ window.location.href="index.html";
+});
+
+supabase.auth.onAuthStateChange(()=>{
+ updateAccountMenu();
+});
+
+updateAccountMenu();
 
 /* PAGE ELEMENTS */
 
@@ -732,11 +934,6 @@ function displayProducts(products){
 
   const link=document.createElement("a");
   link.textContent="View Product";
-
-  /*
-   * PRODUCT DETAILS LINK
-   * Version parameter helps avoid old cached page URLs.
-   */
 
   const detailsURL=new URL(
    "product-details.html",
