@@ -50,7 +50,7 @@ header{
     color:#d7e2f3;
 }
 
-/* HOMEPAGE STYLE HAMBURGER - NO BOX */
+/* HAMBURGER MENU */
 
 .settings-wrapper{
     position:absolute;
@@ -277,23 +277,24 @@ header{
 .card{
     background:white;
     padding:22px;
-    border-radius:10px;
+    border-radius:12px;
     border:1px solid #e5eaf2;
-    box-shadow:0 3px 12px rgba(16,42,86,.04);
+    box-shadow:0 3px 12px rgba(16,42,86,.05);
 }
 
 .card h2{
     margin:0 0 15px;
     color:#102a56;
+    font-size:21px;
 }
 
 .cart-item{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:12px;
+    gap:14px;
     border-bottom:1px solid #e5eaf2;
-    padding:17px 0;
+    padding:18px 0;
 }
 
 .product-info{
@@ -309,11 +310,13 @@ header{
     height:85px;
     object-fit:contain;
     background:#edf2f8;
-    border-radius:7px;
+    border-radius:8px;
     flex-shrink:0;
 }
 
-.product-details{min-width:0}
+.product-details{
+    min-width:0;
+}
 
 .cart-item h3{
     margin:0 0 8px;
@@ -326,65 +329,119 @@ header{
     margin:0;
     color:#16804a;
     font-weight:bold;
+    font-size:15px;
 }
+
+/* PROFESSIONAL QUANTITY BUTTONS */
 
 .quantity-controls{
     display:flex;
     align-items:center;
-    gap:10px;
-    margin-top:11px;
+    gap:12px;
+    margin-top:12px;
 }
 
 .quantity-controls button{
-    width:32px;
-    height:30px;
+    width:40px;
+    height:38px;
+    min-width:40px;
     padding:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     background:#102a56;
     color:white;
-    font-size:19px;
+    font-size:20px;
     font-weight:bold;
+    border:0;
+    border-radius:7px;
+    cursor:pointer;
 }
 
 .quantity-controls span{
-    min-width:20px;
+    min-width:24px;
     text-align:center;
+    font-size:15px;
     font-weight:bold;
 }
 
-.remove{
-    background:#102a56;
-    color:white;
-    border:0;
-    padding:9px 12px;
-    border-radius:5px;
-    flex-shrink:0;
-}
+/* ALL BUTTONS */
 
 button{
     cursor:pointer;
     border:0;
-    border-radius:6px;
-    padding:12px 16px;
+    border-radius:8px;
+    padding:12px 18px;
     font-size:14px;
+    font-weight:700;
+    font-family:Arial,sans-serif;
+    transition:background .2s ease,transform .2s ease;
 }
+
+.shop,
+.checkout,
+.remove{
+    background:#102a56;
+    color:#fff;
+}
+
+.shop:hover,
+.checkout:hover,
+.remove:hover,
+.quantity-controls button:hover{
+    background:#193d73;
+}
+
+.shop:active,
+.checkout:active,
+.remove:active,
+.quantity-controls button:active{
+    transform:scale(.98);
+}
+
+/* CONTINUE SHOPPING */
 
 .shop{
-    display:inline-block;
-    background:#102a56;
-    color:white;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    min-height:48px;
+    min-width:190px;
     margin-top:18px;
-    padding:13px 18px;
-    border-radius:6px;
-    font-size:14px;
-    font-weight:bold;
+    padding:12px 22px;
+    text-decoration:none;
 }
 
+/* CHECKOUT */
+
 .checkout{
-    background:#102a56;
-    color:white;
+    min-height:48px;
+    min-width:190px;
     margin-top:18px;
-    margin-left:8px;
+    padding:12px 22px;
 }
+
+/* REMOVE */
+
+.remove{
+    min-height:38px;
+    min-width:82px;
+    padding:9px 13px;
+    border-radius:7px;
+    flex-shrink:0;
+}
+
+/* ACTION BUTTONS */
+
+#cartActions{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:5px;
+}
+
+/* TOTAL */
 
 .total{
     font-size:22px;
@@ -393,14 +450,22 @@ button{
     color:#102a56;
 }
 
+/* EMPTY CART */
+
 .empty{
     text-align:center;
     padding:35px 10px;
 }
 
-.empty h3{color:#102a56}
+.empty h3{
+    color:#102a56;
+}
 
-/* HOMEPAGE MATCHING BOTTOM NAVIGATION */
+.empty .shop{
+    margin-top:18px;
+}
+
+/* BOTTOM NAVIGATION */
 
 .bottom-nav{
     position:fixed;
@@ -450,22 +515,68 @@ button{
     color:#193b68;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media(max-width:500px){
-    .header-text h1{font-size:19px}
-    .container{margin:18px auto;padding:0 10px}
-    .card{padding:16px}
-    .cart-item{align-items:flex-start}
-    .product-image{width:65px;height:65px}
-    .product-info{gap:10px}
-    .cart-item h3{font-size:14px}
-    .remove{padding:8px;font-size:12px}
-    .checkout{margin-left:0}
-    .total{font-size:19px}
+
+    .header-text h1{
+        font-size:19px;
+    }
+
+    .container{
+        margin:18px auto;
+        padding:0 10px;
+    }
+
+    .card{
+        padding:16px;
+    }
+
+    .cart-item{
+        align-items:flex-start;
+        gap:8px;
+    }
+
+    .product-image{
+        width:65px;
+        height:65px;
+    }
+
+    .product-info{
+        gap:10px;
+    }
+
+    .cart-item h3{
+        font-size:14px;
+    }
+
+    .remove{
+        min-width:70px;
+        min-height:36px;
+        padding:8px 10px;
+        font-size:12px;
+    }
+
+    #cartActions{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    #cartActions .shop,
+    #cartActions .checkout{
+        width:100%;
+        min-width:0;
+        min-height:48px;
+        margin:0;
+    }
+
+    .total{
+        font-size:19px;
+    }
 }
 
 @media(max-width:380px){
+
     .settings-button{
         width:32px;
         height:36px;
@@ -477,6 +588,16 @@ button{
 
     .bottom-nav a small{
         font-size:10px;
+    }
+
+    .quantity-controls{
+        gap:8px;
+    }
+
+    .quantity-controls button{
+        width:36px;
+        min-width:36px;
+        height:36px;
     }
 }
 </style>
@@ -630,7 +751,7 @@ button{
     </div>
 </main>
 
-<!-- BOTTOM NAVIGATION - SAME AS HOMEPAGE -->
+<!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav">
 
