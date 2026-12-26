@@ -25,7 +25,7 @@ body {
 header {
     background: #102a56;
     color: white;
-    padding: 12px 5%;
+    padding: 12px 4%;
 }
 
 .header-top {
@@ -34,37 +34,19 @@ header {
 }
 
 .brand-row {
-    position: relative;
-    min-height: 42px;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(100px, 1fr) auto 40px;
     align-items: center;
-    justify-content: center;
-    padding: 0 50px;
+    gap: 8px;
+    min-height: 65px;
 }
 
-.logo {
-    font-size: clamp(17px, 5vw, 26px);
-    font-weight: 900;
-    letter-spacing: 1.2px;
-    text-align: center;
-    line-height: 1.2;
-    white-space: nowrap;
-}
-
-.header-info {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-    min-height: 48px;
-    margin-top: 12px;
-}
+/* USER PROFILE */
 
 .user-area {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     min-width: 0;
 }
 
@@ -98,7 +80,7 @@ header {
     color: #f5d58a;
     font-size: 13px;
     font-weight: bold;
-    max-width: 145px;
+    max-width: 110px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -110,33 +92,47 @@ header {
     margin-top: 4px;
 }
 
-/* CLOCK */
+/* CENTER TITLE AND CLOCK */
 
-.clock-area {
-    text-align: right;
-    flex-shrink: 0;
-    padding-right: 48px;
+.brand-clock {
+    text-align: center;
+    min-width: 0;
+}
+
+.brand-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.logo {
+    font-size: clamp(15px, 3vw, 25px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .clock-time {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: bold;
     color: white;
-    letter-spacing: .5px;
+    white-space: nowrap;
+    letter-spacing: .4px;
 }
 
 .clock-date {
     font-size: 11px;
     color: #f5d58a;
-    margin-top: 5px;
+    margin-top: 6px;
+    text-align: center;
 }
 
 /* RIGHT MENU */
 
 .menu-button {
-    position: absolute;
-    right: 0;
-    top: 21px;
     width: 40px;
     height: 40px;
     background: transparent;
@@ -147,6 +143,7 @@ header {
     align-items: center;
     gap: 5px;
     cursor: pointer;
+    justify-self: end;
 }
 
 .menu-button:hover {
@@ -163,7 +160,7 @@ header {
 .dropdown-menu {
     display: none;
     position: absolute;
-    top: 68px;
+    top: 65px;
     right: 0;
     width: 220px;
     background: white;
@@ -477,7 +474,7 @@ button:disabled {
     min-width: 110px;
 }
 
-/* CANCEL BUTTON - WHITE WITH NAVY TEXT */
+/* CANCEL BUTTON */
 
 .cancel-button {
     background: #ffffff;
@@ -537,58 +534,81 @@ button:disabled {
     color: #193b68;
 }
 
-/* MOBILE */
+/* MOBILE HEADER */
 
-@media(max-width:450px) {
+@media(max-width:600px) {
     header {
-        padding: 12px 4%;
+        padding: 10px 3%;
     }
 
-    .card {
-        padding: 16px;
+    .brand-row {
+        grid-template-columns: minmax(75px, 1fr) minmax(0, 2fr) 36px;
+        gap: 5px;
+    }
+
+    .profile-upload {
+        width: 36px;
+        height: 36px;
+    }
+
+    .user-area {
+        gap: 5px;
     }
 
     .user-name {
-        max-width: 105px;
+        max-width: 75px;
+        font-size: 11px;
+    }
+
+    .profile-hint {
+        font-size: 9px;
+    }
+
+    .logo {
+        font-size: clamp(13px, 3.8vw, 20px);
+        letter-spacing: .3px;
     }
 
     .clock-time {
-        font-size: 14px;
+        font-size: 12px;
     }
 
     .clock-date {
         font-size: 10px;
     }
 
-    .profile-upload {
-        width: 38px;
-        height: 38px;
+    .brand-title {
+        gap: 5px;
     }
 
-    .logo {
-        letter-spacing: .6px;
+    .menu-button {
+        width: 36px;
+    }
+
+    .card {
+        padding: 16px;
     }
 }
 
 @media(max-width:360px) {
-    .bottom-nav a {
-        font-size: 10px;
-    }
-
-    .header-info {
-        gap: 5px;
+    .brand-row {
+        grid-template-columns: minmax(65px, 1fr) minmax(0, 2fr) 32px;
     }
 
     .user-name {
-        max-width: 85px;
+        max-width: 62px;
     }
 
-    .clock-area {
-        padding-right: 42px;
+    .logo {
+        font-size: 12px;
     }
 
     .clock-time {
-        font-size: 12px;
+        font-size: 11px;
+    }
+
+    .bottom-nav a {
+        font-size: 10px;
     }
 }
 </style>
@@ -600,44 +620,71 @@ button:disabled {
     <div class="header-top">
 
         <div class="brand-row">
-            <div class="logo">ALL IN ONE MARKET</div>
+
+            <!-- LEFT: PROFILE AND USERNAME -->
+
+            <div class="user-area">
+
+                <label class="profile-upload"
+                       for="profilePhotoInput"
+                       title="Change profile picture">
+
+                    <img id="profilePhoto"
+                         alt="Profile picture"
+                         style="display:none;">
+
+                    <span id="profilePlaceholder">👤</span>
+
+                </label>
+
+                <input type="file"
+                       id="profilePhotoInput"
+                       accept="image/*"
+                       hidden>
+
+                <div class="user-details">
+                    <div class="user-name" id="headerUsername">
+                        Loading...
+                    </div>
+
+                    <div class="profile-hint">
+                        Tap photo to change
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CENTER: TITLE AND LIVE CLOCK -->
+
+            <div class="brand-clock">
+
+                <div class="brand-title">
+                    <div class="logo">ALL IN ONE MARKET</div>
+
+                    <div class="clock-time" id="liveTime">
+                        --:--:--
+                    </div>
+                </div>
+
+                <div class="clock-date" id="liveDate">
+                    Loading date...
+                </div>
+
+            </div>
+
+            <!-- RIGHT: MENU -->
 
             <button class="menu-button"
                     id="menuButton"
                     type="button"
                     aria-label="Open menu"
                     aria-expanded="false">
+
                 <span></span>
                 <span></span>
                 <span></span>
+
             </button>
-        </div>
-
-        <div class="header-info">
-
-            <div class="user-area">
-                <label class="profile-upload" for="profilePhotoInput"
-                       title="Change profile picture">
-                    <img id="profilePhoto" alt="Profile picture"
-                         style="display:none;">
-                    <span id="profilePlaceholder">👤</span>
-                </label>
-
-                <input type="file" id="profilePhotoInput"
-                       accept="image/*" hidden>
-
-                <div class="user-details">
-                    <div class="user-name" id="headerUsername">
-                        Loading...
-                    </div>
-                    <div class="profile-hint">Tap photo to change</div>
-                </div>
-            </div>
-
-            <div class="clock-area">
-                <div class="clock-time" id="liveTime">--:--:--</div>
-                <div class="clock-date" id="liveDate">Loading date...</div>
-            </div>
 
         </div>
 
