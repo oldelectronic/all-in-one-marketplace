@@ -3,99 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard | Marketplace</title>
+<title>Admin Dashboard | All In One Market</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:#f4f6fa;
-  color:#17243b;
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f5f7fb;color:#263247;padding-bottom:30px}
 header{
-  background:#101d35;
-  color:white;
-  padding:20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
+ background:#102a56;color:white;padding:16px 5%;
+ display:flex;justify-content:space-between;align-items:center;gap:10px
 }
-header h2{font-size:21px}
+header h2{font-size:20px}
 button{
-  border:0;
-  padding:11px 16px;
-  border-radius:7px;
-  cursor:pointer;
-  font-weight:bold;
+ border:0;padding:11px 15px;border-radius:6px;
+ cursor:pointer;font-weight:bold
 }
+button:disabled{opacity:.6;cursor:not-allowed}
 .logout{background:#d6b36a;color:#17243b}
-.container{max-width:1100px;margin:25px auto;padding:0 15px}
+.container{max-width:1100px;margin:24px auto;padding:0 15px}
+.message{
+ background:white;padding:17px;border-radius:8px;
+ margin:15px 0;line-height:1.6;overflow-wrap:anywhere
+}
 .stats{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:15px;
-  margin-bottom:25px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:13px;margin-bottom:25px
 }
 .stat{
-  background:white;
-  padding:20px;
-  border-radius:10px;
-  box-shadow:0 2px 10px #0000000c;
+ background:white;padding:18px;border-radius:9px;
+ box-shadow:0 2px 10px #0000000c
 }
-.stat h3{font-size:14px;color:#667085;margin-bottom:10px}
-.stat p{font-size:27px;font-weight:bold}
-.section-title{margin:25px 0 15px}
-.product{
-  background:white;
-  border-radius:10px;
-  padding:15px;
-  margin-bottom:15px;
-  display:flex;
-  gap:15px;
-  box-shadow:0 2px 10px #0000000c;
+.stat h3{font-size:13px;color:#667085;margin-bottom:9px}
+.stat p{font-size:26px;font-weight:bold;color:#102a56}
+.section-title{margin:27px 0 14px;color:#102a56;font-size:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.tabs button{background:#e3e8f0;color:#17243b}
+.tabs button.selected{background:#102a56;color:white}
+.refresh{background:#1769aa!important;color:white!important}
+.product,.return-card{
+ background:white;border-radius:10px;padding:15px;margin-bottom:14px;
+ box-shadow:0 2px 10px #0000000c
 }
+.product{display:flex;gap:15px}
 .product img{
-  width:120px;
-  height:120px;
-  object-fit:cover;
-  border-radius:8px;
-  background:#eee;
+ width:115px;height:115px;object-fit:cover;
+ border-radius:8px;background:#eee
 }
 .details{flex:1;min-width:0}
-.details h3{margin-bottom:8px;overflow-wrap:anywhere}
-.details p{font-size:14px;color:#596579;margin:5px 0;overflow-wrap:anywhere}
-.badge{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:5px;
-  background:#fff0cf;
-  color:#805800;
-  font-size:12px;
-  margin:5px 0;
+.details h3{margin-bottom:8px;color:#102a56;overflow-wrap:anywhere}
+.details p,.return-card p{
+ font-size:13px;color:#596579;margin:6px 0;
+ line-height:1.5;overflow-wrap:anywhere
 }
+.badge{
+ display:inline-block;padding:5px 9px;border-radius:5px;
+ background:#fff0cf;color:#805800;font-size:12px;margin:5px 0
+}
+.status-active{background:#dcf5e5;color:#16713d}
+.status-rejected{background:#ffe1e1;color:#a32626}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .approve{background:#16834a;color:white}
 .reject{background:#c93636;color:white}
-.refresh{background:#172b4d;color:white}
-.status-active{background:#dcf5e5;color:#16713d}
-.status-rejected{background:#ffe1e1;color:#a32626}
-.message{
-  background:white;
-  padding:20px;
-  border-radius:8px;
-  margin:15px 0;
-  line-height:1.6;
+.return-select{
+ width:100%;max-width:280px;padding:11px;border:1px solid #cbd5e1;
+ border-radius:6px;background:white;margin-top:8px;font-size:14px
 }
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.tabs button{background:#e3e8f0;color:#17243b}
-.tabs button.selected{background:#172b4d;color:white}
+.save-return{background:#1769aa;color:white;margin-top:9px}
+.return-card h3{color:#102a56;margin-bottom:9px;overflow-wrap:anywhere}
+.return-card label{display:block;font-size:13px;font-weight:bold;margin-top:12px}
+.return-note{color:#9a6700;font-size:12px;margin-top:8px;line-height:1.5}
 @media(max-width:550px){
-  .product{flex-direction:column}
-  .product img{width:100%;height:190px}
-  header h2{font-size:17px}
+ header h2{font-size:17px}
+ .product{flex-direction:column}
+ .product img{width:100%;height:190px}
+ .container{padding:0 11px}
+ .stat{padding:14px}
+ .stat p{font-size:23px}
 }
 </style>
 </head>
@@ -103,48 +87,65 @@ button{
 <body>
 
 <header>
-  <h2>Marketplace Admin</h2>
-  <button class="logout" id="logoutBtn">Logout</button>
+ <h2>Marketplace Admin</h2>
+ <button class="logout" id="logoutBtn">Logout</button>
 </header>
 
 <div class="container">
 
-  <div id="message" class="message">Checking admin access...</div>
+ <div id="message" class="message">Checking admin access...</div>
 
-  <div id="dashboard" style="display:none">
+ <div id="dashboard" style="display:none">
 
-    <div class="stats">
-      <div class="stat">
-        <h3>Total Products</h3>
-        <p id="totalCount">0</p>
-      </div>
-      <div class="stat">
-        <h3>Pending</h3>
-        <p id="pendingCount">0</p>
-      </div>
-      <div class="stat">
-        <h3>Approved</h3>
-        <p id="activeCount">0</p>
-      </div>
-      <div class="stat">
-        <h3>Rejected</h3>
-        <p id="rejectedCount">0</p>
-      </div>
-    </div>
-
-    <h2 class="section-title">Product Management</h2>
-
-    <div class="tabs">
-      <button class="selected" data-filter="pending">Pending</button>
-      <button data-filter="active">Approved</button>
-      <button data-filter="rejected">Rejected</button>
-      <button data-filter="all">All Products</button>
-      <button class="refresh" id="refreshBtn">Refresh</button>
-    </div>
-
-    <div id="productList"></div>
-
+  <div class="stats">
+   <div class="stat">
+    <h3>Total Products</h3>
+    <p id="totalCount">0</p>
+   </div>
+   <div class="stat">
+    <h3>Pending</h3>
+    <p id="pendingCount">0</p>
+   </div>
+   <div class="stat">
+    <h3>Approved</h3>
+    <p id="activeCount">0</p>
+   </div>
+   <div class="stat">
+    <h3>Rejected</h3>
+    <p id="rejectedCount">0</p>
+   </div>
+   <div class="stat">
+    <h3>Return Requests</h3>
+    <p id="returnCount">0</p>
+   </div>
   </div>
+
+  <h2 class="section-title">Product Management</h2>
+
+  <div class="tabs" id="productTabs">
+   <button class="selected" data-filter="pending">Pending</button>
+   <button data-filter="active">Approved</button>
+   <button data-filter="rejected">Rejected</button>
+   <button data-filter="all">All Products</button>
+   <button class="refresh" id="refreshBtn">Refresh</button>
+  </div>
+
+  <div id="productList"></div>
+
+  <h2 class="section-title">Return Requests Management</h2>
+
+  <div class="tabs">
+   <button class="selected return-filter" data-return-filter="all">All Returns</button>
+   <button class="return-filter" data-return-filter="open">Pending Review</button>
+   <button class="return-filter" data-return-filter="refund">Refunds</button>
+   <button class="refresh" id="refreshReturnsBtn">Refresh Returns</button>
+  </div>
+
+  <div id="returnList">
+   <div class="message">Loading return requests...</div>
+  </div>
+
+ </div>
 </div>
 
 <script>
@@ -152,193 +153,346 @@ const SUPABASE_URL = "https://idbhxadgsqcjhiiuduli.supabase.co";
 const SUPABASE_KEY = "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
 
 const message = document.getElementById("message");
 const dashboard = document.getElementById("dashboard");
 const productList = document.getElementById("productList");
+const returnList = document.getElementById("returnList");
 
 let allProducts = [];
+let allReturns = [];
 let currentFilter = "pending";
+let currentReturnFilter = "all";
 
 function showMessage(text){
-  message.style.display = "block";
-  message.textContent = text;
+ message.style.display = "block";
+ message.textContent = text;
 }
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
 }
 
 async function checkAdmin(){
 
-  const {data:{user},error} = await db.auth.getUser();
+ const {data:{user},error} = await db.auth.getUser();
 
-  if(error || !user){
-    window.location.href = "login.html";
-    return;
-  }
+ if(error || !user){
+  window.location.href = "login.html";
+  return;
+ }
 
-  const {data:admin,error:adminError} = await db
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id",user.id)
-    .maybeSingle();
+ const {data:admin,error:adminError} = await db
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id",user.id)
+  .maybeSingle();
 
-  if(adminError){
-    showMessage("Admin verification failed: " + adminError.message);
-    return;
-  }
+ if(adminError){
+  showMessage("Admin verification failed: " + adminError.message);
+  return;
+ }
 
-  if(!admin){
-    showMessage("Access denied. Your account is not registered as an admin.");
-    return;
-  }
+ if(!admin){
+  showMessage("Access denied. Your account is not registered as an admin.");
+  return;
+ }
 
-  message.style.display = "none";
-  dashboard.style.display = "block";
+ message.style.display = "none";
+ dashboard.style.display = "block";
 
-  await loadProducts();
+ await Promise.all([
+  loadProducts(),
+  loadReturns()
+ ]);
 }
+
+/* PRODUCT MANAGEMENT */
 
 async function loadProducts(){
 
-  productList.innerHTML = '<div class="message">Loading products...</div>';
+ productList.innerHTML = '<div class="message">Loading products...</div>';
 
-  const {data,error} = await db
-    .from("products")
-    .select("id,name,description,price,condition,image_url,category,status,seller_id,created_at")
-    .order("created_at",{ascending:false});
+ const {data,error} = await db
+  .from("products")
+  .select("id,name,description,price,condition,image_url,category,status,seller_id,created_at")
+  .order("created_at",{ascending:false});
 
-  if(error){
-    productList.innerHTML =
-      '<div class="message">Could not load products: ' +
-      escapeHTML(error.message) + '</div>';
-    return;
-  }
+ if(error){
+  productList.innerHTML =
+   '<div class="message">Could not load products: '+
+   escapeHTML(error.message)+'</div>';
+  return;
+ }
 
-  allProducts = data || [];
+ allProducts = data || [];
 
-  document.getElementById("totalCount").textContent = allProducts.length;
-  document.getElementById("pendingCount").textContent =
-    allProducts.filter(p => p.status === "pending").length;
-  document.getElementById("activeCount").textContent =
-    allProducts.filter(p => p.status === "active").length;
-  document.getElementById("rejectedCount").textContent =
-    allProducts.filter(p => p.status === "rejected").length;
+ document.getElementById("totalCount").textContent = allProducts.length;
+ document.getElementById("pendingCount").textContent =
+  allProducts.filter(p=>p.status==="pending").length;
+ document.getElementById("activeCount").textContent =
+  allProducts.filter(p=>p.status==="active").length;
+ document.getElementById("rejectedCount").textContent =
+  allProducts.filter(p=>p.status==="rejected").length;
 
-  renderProducts();
+ renderProducts();
 }
 
 function renderProducts(){
 
-  const products = currentFilter === "all"
-    ? allProducts
-    : allProducts.filter(p => p.status === currentFilter);
+ const products = currentFilter==="all"
+  ? allProducts
+  : allProducts.filter(p=>p.status===currentFilter);
 
-  if(products.length === 0){
-    productList.innerHTML =
-      '<div class="message">No products found in this section.</div>';
-    return;
-  }
+ if(!products.length){
+  productList.innerHTML='<div class="message">No products found.</div>';
+  return;
+ }
 
-  productList.innerHTML = products.map(p => {
+ productList.innerHTML = products.map(p=>{
 
-    const statusClass = p.status === "active"
-      ? "status-active"
-      : p.status === "rejected"
-      ? "status-rejected"
-      : "";
+  const statusClass = p.status==="active"
+   ? "status-active"
+   : p.status==="rejected"
+   ? "status-rejected"
+   : "";
 
-    const image = p.image_url
-      ? escapeHTML(p.image_url)
-      : "";
+  return `
+   <div class="product">
+    <img src="${escapeHTML(p.image_url || "")}" alt="Product"
+     onerror="this.style.display='none'">
 
-    return `
-      <div class="product">
-        <img src="${image}" alt="Product"
-          onerror="this.style.display='none'">
+    <div class="details">
+     <h3>${escapeHTML(p.name)}</h3>
+     <p><strong>Price:</strong> ₹${escapeHTML(p.price)}</p>
+     <p><strong>Category:</strong> ${escapeHTML(p.category)}</p>
+     <p><strong>Condition:</strong> ${escapeHTML(p.condition)}</p>
+     <p><strong>Description:</strong> ${escapeHTML(p.description)}</p>
+     <p><strong>Seller ID:</strong> ${escapeHTML(p.seller_id)}</p>
+     <span class="badge ${statusClass}">${escapeHTML(p.status)}</span>
 
-        <div class="details">
-          <h3>${escapeHTML(p.name)}</h3>
+     <div class="actions">
+      ${p.status!=="active"?`
+       <button class="approve" onclick="updateStatus(${Number(p.id)},'active')">
+        Approve
+       </button>`:""}
 
-          <p><strong>Price:</strong> ₹${escapeHTML(p.price)}</p>
-          <p><strong>Category:</strong> ${escapeHTML(p.category)}</p>
-          <p><strong>Condition:</strong> ${escapeHTML(p.condition)}</p>
-          <p><strong>Description:</strong> ${escapeHTML(p.description)}</p>
-          <p><strong>Seller ID:</strong> ${escapeHTML(p.seller_id)}</p>
-
-          <span class="badge ${statusClass}">
-            ${escapeHTML(p.status)}
-          </span>
-
-          <div class="actions">
-            ${p.status !== "active" ? `
-              <button class="approve"
-                onclick="updateStatus(${Number(p.id)},'active')">
-                Approve
-              </button>` : ""}
-
-            ${p.status !== "rejected" ? `
-              <button class="reject"
-                onclick="updateStatus(${Number(p.id)},'rejected')">
-                Reject
-              </button>` : ""}
-          </div>
-        </div>
-      </div>
-    `;
-  }).join("");
+      ${p.status!=="rejected"?`
+       <button class="reject" onclick="updateStatus(${Number(p.id)},'rejected')">
+        Reject
+       </button>`:""}
+     </div>
+    </div>
+   </div>
+  `;
+ }).join("");
 }
 
 async function updateStatus(id,status){
 
-  const action = status === "active" ? "approve" : "reject";
+ const action = status==="active" ? "approve" : "reject";
 
-  if(!confirm("Are you sure you want to " + action + " this product?")){
-    return;
-  }
+ if(!confirm("Are you sure you want to "+action+" this product?")) return;
 
-  const {error} = await db
-    .from("products")
-    .update({status:status})
-    .eq("id",id);
+ const {error} = await db
+  .from("products")
+  .update({status})
+  .eq("id",id);
 
-  if(error){
-    alert("Update failed: " + error.message);
-    return;
-  }
+ if(error){
+  alert("Update failed: "+error.message);
+  return;
+ }
 
-  alert("Product " + action + "d successfully!");
-  await loadProducts();
+ alert("Product "+action+"d successfully!");
+ await loadProducts();
 }
 
-document.querySelectorAll("[data-filter]").forEach(button => {
-  button.addEventListener("click",() => {
-    currentFilter = button.dataset.filter;
+/* RETURN REQUEST MANAGEMENT */
 
-    document.querySelectorAll("[data-filter]").forEach(btn =>
-      btn.classList.remove("selected")
-    );
+async function loadReturns(){
 
-    button.classList.add("selected");
-    renderProducts();
-  });
+ returnList.innerHTML='<div class="message">Loading return requests...</div>';
+
+ const {data,error} = await db
+  .from("returns")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  returnList.innerHTML =
+   '<div class="message">Could not load returns: '+
+   escapeHTML(error.message)+'</div>';
+  document.getElementById("returnCount").textContent = "—";
+  return;
+ }
+
+ allReturns = data || [];
+ document.getElementById("returnCount").textContent = allReturns.length;
+
+ renderReturns();
+}
+
+function renderReturns(){
+
+ let records = allReturns;
+
+ if(currentReturnFilter==="open"){
+  records = records.filter(r =>
+   ["Pending","Under Review"].includes(r.status)
+  );
+ }
+
+ if(currentReturnFilter==="refund"){
+  records = records.filter(r =>
+   ["Refund Processing","Refund Completed"].includes(r.status)
+  );
+ }
+
+ if(!records.length){
+  returnList.innerHTML='<div class="message">No return requests found in this section.</div>';
+  return;
+ }
+
+ returnList.innerHTML = records.map(r=>{
+
+  const fields = Object.entries(r)
+   .filter(([key])=>!["id","created_at","updated_at"].includes(key))
+   .map(([key,value])=>`
+    <p><strong>${escapeHTML(key.replace(/_/g," "))}:</strong>
+    ${escapeHTML(value)}</p>
+   `).join("");
+
+  const date = r.created_at
+   ? new Date(r.created_at).toLocaleString()
+   : "Not available";
+
+  return `
+   <div class="return-card">
+    <h3>Return Request #${escapeHTML(r.id)}</h3>
+
+    <p><strong>Request Date:</strong> ${escapeHTML(date)}</p>
+
+    ${fields}
+
+    <label for="return-status-${Number(r.id)}">Update Return / Refund Status</label>
+
+    <select class="return-select" id="return-status-${Number(r.id)}">
+     ${[
+      "Under Review",
+      "Return Approved",
+      "Return Rejected",
+      "Pickup Scheduled",
+      "Product Received",
+      "Refund Processing",
+      "Refund Completed"
+     ].map(status=>`
+      <option value="${status}" ${r.status===status?"selected":""}>
+       ${status}
+      </option>
+     `).join("")}
+    </select>
+
+    <div>
+     <button class="save-return"
+      onclick="updateReturnStatus(${Number(r.id)})">
+      Save Status
+     </button>
+    </div>
+
+    <p class="return-note">
+     Refund status is an administrative record. Updating it does not itself transfer money.
+    </p>
+   </div>
+  `;
+ }).join("");
+}
+
+async function updateReturnStatus(id){
+
+ const select = document.getElementById("return-status-"+id);
+ const newStatus = select.value;
+
+ const oldReturn = allReturns.find(r=>Number(r.id)===id);
+
+ if(!oldReturn) return;
+
+ if(oldReturn.status===newStatus){
+  alert("This return already has this status.");
+  return;
+ }
+
+ if(!confirm("Change return #"+id+" status to "+newStatus+"?")) return;
+
+ const {error} = await db
+  .from("returns")
+  .update({status:newStatus})
+  .eq("id",id);
+
+ if(error){
+  alert("Return status update failed: "+error.message);
+  return;
+ }
+
+ alert("Return status updated successfully.");
+ await loadReturns();
+}
+
+/* PRODUCT FILTERS */
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentFilter = button.dataset.filter;
+
+  document.querySelectorAll("[data-filter]").forEach(btn=>
+   btn.classList.remove("selected")
+  );
+
+  button.classList.add("selected");
+  renderProducts();
+ });
 });
 
 document.getElementById("refreshBtn").addEventListener("click",loadProducts);
 
-document.getElementById("logoutBtn").addEventListener("click",async () => {
-  await db.auth.signOut();
-  window.location.href = "login.html";
+/* RETURN FILTERS */
+
+document.querySelectorAll("[data-return-filter]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentReturnFilter = button.dataset.returnFilter;
+
+  document.querySelectorAll("[data-return-filter]").forEach(btn=>
+   btn.classList.remove("selected")
+  );
+
+  button.classList.add("selected");
+  renderReturns();
+ });
+});
+
+document.getElementById("refreshReturnsBtn")
+ .addEventListener("click",loadReturns);
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+ const {error} = await db.auth.signOut();
+
+ if(error){
+  alert("Logout failed: "+error.message);
+  return;
+ }
+
+ window.location.href = "login.html";
 });
 
 checkAdmin();
