@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102a56">
-<title>ALL IN ONE MARKET | Online Marketplace</title>
+<title>Checkout | All In One Market</title>
 
 <style>
 *{
@@ -19,6 +19,8 @@ body{
  color:#202b3c;
  padding-bottom:85px;
 }
+
+/* HEADER */
 
 header{
  background:#102a56;
@@ -78,7 +80,7 @@ header{
  transition:.2s;
 }
 
-/* SIDE MENU */
+/* SIDE MENU - SAME AS HOMEPAGE */
 
 .menu-overlay{
  position:fixed;
@@ -178,7 +180,7 @@ header{
  margin:8px 14px;
 }
 
-/* PROFESSIONAL LANGUAGE SELECT */
+/* LANGUAGE SELECT */
 
 .language-menu{
  padding:12px 10px;
@@ -203,7 +205,7 @@ header{
  width:100%;
  min-height:48px;
  padding:12px 42px 12px 14px;
- background:#ffffff;
+ background:#fff;
  border:1px solid #d5dce8;
  border-radius:8px;
  color:#102a56;
@@ -251,134 +253,297 @@ header{
  display:flex!important;
 }
 
-/* SEARCH */
+/* CHECKOUT */
 
-.search-area{
+.container{
+ max-width:1050px;
+ margin:30px auto;
+ padding:15px;
+}
+
+.checkout-layout{
+ display:grid;
+ grid-template-columns:1.5fr 1fr;
+ gap:22px;
+}
+
+.card{
  background:white;
- padding:14px 5%;
- display:flex;
- gap:9px;
- border-bottom:1px solid #e5eaf2;
+ padding:22px;
+ border:1px solid #e5eaf2;
+ border-radius:9px;
+ margin-bottom:20px;
 }
 
-.search-area input{
- flex:1;
- min-width:0;
- padding:13px 13px 13px 42px;
- border:1px solid #ccd3dd;
- border-radius:6px;
- font-size:15px;
- outline:none;
-
- /* PROFESSIONAL SEARCH ICON */
-
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
- background-repeat:no-repeat;
- background-position:14px center;
- background-size:18px 18px;
-}
-
-.search-area input:focus{
- border-color:#1769aa;
-}
-
-/* PRODUCTS */
-
-.section{
- padding:22px 5%;
-}
-
-.section h2{
- margin-bottom:18px;
- font-size:22px;
+.card h2{
+ font-size:21px;
+ margin-bottom:20px;
  color:#102a56;
 }
 
-.products{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:17px;
+.form-group{
+ margin-bottom:16px;
 }
 
-.product{
- background:white;
- border:1px solid #e5eaf2;
- border-radius:8px;
- padding:13px;
- overflow:hidden;
- min-width:0;
-}
-
-.product-image{
- width:100%;
- height:175px;
- background:#edf2f8;
- display:flex;
- justify-content:center;
- align-items:center;
- margin-bottom:12px;
- border-radius:6px;
- overflow:hidden;
-}
-
-.product-image img{
- width:100%;
- height:100%;
- object-fit:contain;
-}
-
-.product h3{
- margin-bottom:8px;
- font-size:16px;
- overflow-wrap:anywhere;
-}
-
-.condition,.product-category{
- color:#667085;
- font-size:13px;
- margin-top:5px;
-}
-
-.price{
- color:#16804a;
- font-size:19px;
- font-weight:bold;
- margin:12px 0;
-}
-
-.product a{
+.form-group label{
  display:block;
- background:#1769aa;
- color:white;
- text-align:center;
- padding:11px;
- text-decoration:none;
- border-radius:5px;
+ font-weight:bold;
+ margin-bottom:7px;
  font-size:14px;
 }
 
-.product a:hover{
- background:#102a56;
-}
-
-.empty-products{
- grid-column:1/-1;
+.form-group input,
+.form-group textarea,
+.form-group select{
+ width:100%;
+ padding:13px;
+ border:1px solid #d5dce8;
+ border-radius:5px;
+ font-size:15px;
+ outline:none;
  background:white;
- padding:30px 15px;
- text-align:center;
+ color:#202b3c;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+ border-color:#1769aa;
+}
+
+.form-group textarea{
+ min-height:90px;
+ resize:vertical;
+}
+
+.form-row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.order-item{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px 0;
+ border-bottom:1px solid #e5eaf2;
+}
+
+.order-item img{
+ width:65px;
+ height:65px;
+ object-fit:contain;
+ background:#edf2f8;
+ border-radius:5px;
+}
+
+.item-info{
+ flex:1;
+ min-width:0;
+}
+
+.item-info h3{
+ font-size:15px;
+ margin-bottom:7px;
+ overflow-wrap:anywhere;
+}
+
+.item-info p{
+ color:#16804a;
+ font-weight:bold;
+ font-size:14px;
+}
+
+.summary-row{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin:14px 0;
+ font-size:15px;
+}
+
+.grand-total{
+ border-top:1px solid #e5eaf2;
+ padding-top:17px;
+ margin-top:17px;
+ font-size:21px;
+ font-weight:bold;
+ color:#16804a;
+}
+
+.free-delivery{
+ color:#16804a;
+}
+
+.delivery-note{
+ background:#eaf7ef;
+ color:#16804a;
+ padding:11px;
+ border-radius:5px;
+ font-size:13px;
+ margin-top:12px;
+ line-height:1.5;
+}
+
+.payment-option{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:14px;
  border:1px solid #e5eaf2;
- border-radius:7px;
- color:#667085;
+ border-radius:6px;
+ margin-bottom:12px;
+ cursor:pointer;
 }
 
-.loading{
- grid-column:1/-1;
+.payment-option input{
+ width:17px;
+ height:17px;
+}
+
+.payment-option span{
+ font-weight:bold;
+}
+
+.place-order{
+ width:100%;
+ background:#16804a;
+ color:white;
+ padding:15px;
+ font-size:16px;
+ font-weight:bold;
+ border:0;
+ border-radius:6px;
+ cursor:pointer;
+ margin-top:15px;
+}
+
+.place-order:disabled{
+ background:#999;
+ cursor:not-allowed;
+}
+
+.back-link{
+ display:inline-block;
+ margin-top:18px;
+ color:#1769aa;
+ text-decoration:none;
+}
+
+.empty{
  text-align:center;
- padding:30px;
- color:#667085;
+ padding:35px 15px;
 }
 
-/* BOTTOM NAVIGATION */
+.empty button,
+.confirmation button{
+ background:#1769aa;
+ color:white;
+ border:0;
+ padding:13px 18px;
+ border-radius:5px;
+ margin:8px 5px 0;
+ cursor:pointer;
+}
+
+.notice{
+ background:#fff8e5;
+ border:1px solid #f0d58a;
+ color:#755500;
+ padding:13px;
+ border-radius:6px;
+ line-height:1.5;
+ font-size:13px;
+ margin-top:15px;
+}
+
+/* ORDER CONFIRMATION */
+
+.confirmation{
+ display:none;
+ background:white;
+ border:1px solid #d7eadf;
+ border-radius:10px;
+ padding:35px 22px;
+ text-align:center;
+ max-width:650px;
+ margin:30px auto;
+}
+
+.success-icon{
+ width:75px;
+ height:75px;
+ background:#e5f6eb;
+ color:#16804a;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:42px;
+ font-weight:bold;
+ margin:0 auto 20px;
+}
+
+.confirmation h2{
+ color:#16804a;
+ font-size:25px;
+ margin-bottom:12px;
+}
+
+.confirmation p{
+ line-height:1.7;
+ color:#555;
+ margin:10px 0;
+}
+
+.order-id-box{
+ background:#f5f7fb;
+ padding:17px;
+ border-radius:7px;
+ margin:22px 0;
+ border:1px solid #e5eaf2;
+}
+
+.order-id-box strong{
+ display:block;
+ color:#102a56;
+ font-size:22px;
+ margin-top:8px;
+}
+
+.confirmation-details{
+ text-align:left;
+ background:#f9fafc;
+ padding:16px;
+ border-radius:7px;
+ margin-top:15px;
+}
+
+.confirmation-details p{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ border-bottom:1px solid #e5eaf2;
+ padding:9px 0;
+}
+
+.confirmation-details p:last-child{
+ border-bottom:0;
+}
+
+footer{
+ background:#102a56;
+ color:white;
+ text-align:center;
+ padding:25px;
+}
+
+footer p{
+ margin-top:8px;
+}
+
+/* BOTTOM NAVIGATION - EXACT HOMEPAGE DESIGN */
 
 .bottom-nav{
  position:fixed;
@@ -428,20 +593,36 @@ header{
  color:#193b68;
 }
 
+/* RESPONSIVE */
+
 @media(max-width:700px){
- .products{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
+
+ .checkout-layout{
+  grid-template-columns:1fr;
  }
 
- .product{padding:9px}
- .product-image{height:130px}
- .section{padding:18px 3%}
- .section h2{font-size:20px}
- .search-area{padding:12px 3%}
+ .form-row{
+  grid-template-columns:1fr;
+  gap:0;
+ }
+
+ .confirmation{
+  padding:25px 15px;
+ }
+
+ .card{
+  padding:17px;
+ }
+
+ .container{
+  padding:10px;
+  margin:18px auto;
+ }
+
 }
 
 @media(max-width:380px){
+
  .logo{
   font-size:16px;
   letter-spacing:0;
@@ -456,13 +637,17 @@ header{
   width:22px;
  }
 
- .product-image{height:110px}
- .bottom-nav a small{font-size:10px}
+ .bottom-nav a small{
+  font-size:10px;
+ }
+
 }
 </style>
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
  <div class="header-top">
@@ -489,11 +674,16 @@ header{
 
 <div class="menu-overlay" id="menuOverlay"></div>
 
+<!-- HOMEPAGE SIDE MENU -->
+
 <aside class="settings-menu" id="settingsMenu">
 
  <div class="menu-top">
   <div class="menu-brand">ALL IN ONE MARKET</div>
-  <button class="menu-close" id="menuClose" type="button"
+
+  <button class="menu-close"
+   id="menuClose"
+   type="button"
    aria-label="Close Menu">×</button>
  </div>
 
@@ -603,8 +793,8 @@ header{
     <select id="languageSelect" class="language-select"
      aria-label="Select Your Language">
 
-     <option value="English">🌐 English</option>
-     <option value="Hindi">🇮🇳 हिन्दी</option>
+     <option value="English">English</option>
+     <option value="Hindi">हिन्दी</option>
      <option value="Bengali">বাংলা</option>
      <option value="Gujarati">ગુજરાતી</option>
      <option value="Marathi">मराठी</option>
@@ -676,7 +866,6 @@ header{
     </select>
 
    </div>
-
   </div>
  </div>
 
@@ -688,35 +877,312 @@ header{
   <div class="menu-title">ACCOUNT ACCESS</div>
 
   <a href="login.html" id="loginLink">Login / Sign Up</a>
+
   <a href="#" class="logout-link" id="logoutLink"
    style="display:none">Logout</a>
  </div>
 
 </aside>
 
-<!-- SEARCH -->
+<!-- CHECKOUT CONTENT -->
 
-<div class="search-area">
- <input type="search" id="homeSearch"
-  placeholder="Search products..."
-  aria-label="Search products">
-</div>
+<main class="container">
 
-<!-- AVAILABLE PRODUCTS -->
+ <div id="emptyCart" class="card empty" style="display:none">
+  <h2>Your Cart is Empty</h2>
+  <p>Please add products before checkout.</p>
 
-<section class="section">
- <h2>Available Products</h2>
-
- <div class="products" id="featuredProducts">
-  <div class="loading">Loading products...</div>
+  <button type="button"
+   onclick="location.href='products.html'">
+   Continue Shopping
+  </button>
  </div>
-</section>
 
-<!-- BOTTOM NAVIGATION -->
+ <form id="checkoutForm" style="display:none">
+
+  <div class="checkout-layout">
+
+   <div>
+
+    <div class="card">
+
+     <h2>Delivery Information</h2>
+
+     <div class="form-group">
+      <label for="fullName">Full Name *</label>
+      <input type="text" id="fullName"
+       required maxlength="100"
+       autocomplete="name"
+       placeholder="Enter your full name">
+     </div>
+
+     <div class="form-row">
+
+      <div class="form-group">
+       <label for="mobile">Mobile Number *</label>
+       <input type="tel" id="mobile"
+        required maxlength="10"
+        pattern="[6-9][0-9]{9}"
+        inputmode="numeric"
+        autocomplete="tel"
+        placeholder="10 digit mobile number">
+      </div>
+
+      <div class="form-group">
+       <label for="email">Email Address</label>
+       <input type="email" id="email"
+        maxlength="150"
+        autocomplete="email"
+        placeholder="Enter email address">
+      </div>
+
+     </div>
+
+     <div class="form-group">
+      <label for="address">Full Address *</label>
+      <textarea id="address"
+       required maxlength="500"
+       autocomplete="street-address"
+       placeholder="House number, street, area"></textarea>
+     </div>
+
+     <div class="form-row">
+
+      <div class="form-group">
+       <label for="city">City *</label>
+       <input type="text" id="city"
+        required maxlength="100"
+        autocomplete="address-level2"
+        placeholder="Enter city">
+      </div>
+
+      <div class="form-group">
+       <label for="state">State / Union Territory *</label>
+
+       <select id="state" required autocomplete="address-level1">
+
+        <option value="">Select State</option>
+
+        <optgroup label="States">
+         <option>Andhra Pradesh</option>
+         <option>Arunachal Pradesh</option>
+         <option>Assam</option>
+         <option>Bihar</option>
+         <option>Chhattisgarh</option>
+         <option>Goa</option>
+         <option>Gujarat</option>
+         <option>Haryana</option>
+         <option>Himachal Pradesh</option>
+         <option>Jharkhand</option>
+         <option>Karnataka</option>
+         <option>Kerala</option>
+         <option>Madhya Pradesh</option>
+         <option>Maharashtra</option>
+         <option>Manipur</option>
+         <option>Meghalaya</option>
+         <option>Mizoram</option>
+         <option>Nagaland</option>
+         <option>Odisha</option>
+         <option>Punjab</option>
+         <option>Rajasthan</option>
+         <option>Sikkim</option>
+         <option>Tamil Nadu</option>
+         <option>Telangana</option>
+         <option>Tripura</option>
+         <option>Uttar Pradesh</option>
+         <option>Uttarakhand</option>
+         <option>West Bengal</option>
+        </optgroup>
+
+        <optgroup label="Union Territories">
+         <option>Andaman and Nicobar Islands</option>
+         <option>Chandigarh</option>
+         <option>Dadra and Nagar Haveli and Daman and Diu</option>
+         <option>Delhi</option>
+         <option>Jammu and Kashmir</option>
+         <option>Ladakh</option>
+         <option>Lakshadweep</option>
+         <option>Puducherry</option>
+        </optgroup>
+
+       </select>
+      </div>
+
+     </div>
+
+     <div class="form-group">
+      <label for="pincode">PIN Code *</label>
+      <input type="text" id="pincode"
+       required maxlength="6"
+       pattern="[1-9][0-9]{5}"
+       inputmode="numeric"
+       autocomplete="postal-code"
+       placeholder="6 digit PIN code">
+     </div>
+
+    </div>
+
+    <div class="card">
+
+     <h2>Payment Method</h2>
+
+     <label class="payment-option">
+      <input type="radio" name="payment"
+       value="COD" required>
+      <span>Cash on Delivery (COD)</span>
+     </label>
+
+     <label class="payment-option">
+      <input type="radio" name="payment"
+       value="UPI" disabled>
+      <span>UPI Payment (Coming Soon)</span>
+     </label>
+
+     <label class="payment-option">
+      <input type="radio" name="payment"
+       value="Card" disabled>
+      <span>Debit / Credit Card (Coming Soon)</span>
+     </label>
+
+     <div class="notice">
+      अभी केवल Cash on Delivery उपलब्ध है।
+      Online Payment Gateway अभी connect नहीं है।
+     </div>
+
+    </div>
+
+   </div>
+
+   <div>
+
+    <div class="card">
+
+     <h2>Order Summary</h2>
+
+     <div id="orderItems"></div>
+
+     <div class="summary-row">
+      <span>Subtotal</span>
+      <strong id="subtotal">₹0</strong>
+     </div>
+
+     <div class="summary-row">
+      <span>Delivery Charges</span>
+      <strong id="deliveryCharge">Calculating...</strong>
+     </div>
+
+     <div class="summary-row grand-total">
+      <span>Grand Total</span>
+      <span id="grandTotal">₹0</span>
+     </div>
+
+     <div id="deliveryNote"
+      class="delivery-note"
+      style="display:none"></div>
+
+     <button type="submit"
+      class="place-order"
+      id="placeOrderButton"
+      disabled>
+      Loading Checkout...
+     </button>
+
+     <a href="cart.html" class="back-link">
+      Back to Cart
+     </a>
+
+    </div>
+
+   </div>
+
+  </div>
+
+ </form>
+
+ <!-- ORDER CONFIRMATION -->
+
+ <div id="orderConfirmation" class="confirmation">
+
+  <div class="success-icon">✓</div>
+
+  <h2>Order Placed Successfully!</h2>
+
+  <p>Thank you for shopping with All In One Market.</p>
+
+  <div class="order-id-box">
+   Your Order ID
+   <strong id="confirmedOrderId">#0</strong>
+  </div>
+
+  <div class="confirmation-details">
+
+   <p>
+    <span>Order Status</span>
+    <strong>Pending</strong>
+   </p>
+
+   <p>
+    <span>Payment Method</span>
+    <strong>Cash on Delivery</strong>
+   </p>
+
+   <p>
+    <span>Subtotal</span>
+    <strong id="confirmedSubtotal">₹0</strong>
+   </p>
+
+   <p>
+    <span>Delivery Charge</span>
+    <strong id="confirmedDelivery">₹0</strong>
+   </p>
+
+   <p>
+    <span>Grand Total</span>
+    <strong id="confirmedTotal">₹0</strong>
+   </p>
+
+   <p>
+    <span>Payment Status</span>
+    <strong>Pending</strong>
+   </p>
+
+  </div>
+
+  <p id="confirmationNote">
+   आपका ऑर्डर सफलतापूर्वक दर्ज हो गया है।
+   ऑर्डर की आगे की जानकारी के लिए अपने ऑर्डर विवरण देखें।
+  </p>
+
+  <button type="button"
+   onclick="location.href='customer.html'">
+   My Orders
+  </button>
+
+  <button type="button"
+   onclick="location.href='products.html'">
+   Continue Shopping
+  </button>
+
+  <button type="button"
+   onclick="location.href='index.html'">
+   Go to Home
+  </button>
+
+ </div>
+
+</main>
+
+<footer>
+ <h3>ALL IN ONE MARKET</h3>
+ <p>Your One-Stop Online Marketplace</p>
+ <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<!-- BOTTOM NAVIGATION - EXACT HOMEPAGE ICONS -->
 
 <nav class="bottom-nav">
 
- <a href="index.html" class="active">
+ <a href="index.html">
 
   <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="m3 10 9-7 9 7"/>
@@ -772,21 +1238,8 @@ header{
 
 </nav>
 
-<script type="module">
-
-import {createClient} from
-"https://esm.sh/@supabase/supabase-js@2";
-
-const SUPABASE_URL =
-"https://idbhxadgsqcjhiiuduli.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
-
-const supabase = createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+<script>
+"use strict";
 
 /* MENU */
 
@@ -796,16 +1249,22 @@ const menuClose=document.getElementById("menuClose");
 const menuOverlay=document.getElementById("menuOverlay");
 
 function openMenu(){
+
  menu.classList.add("show");
  menuOverlay.classList.add("show");
+
  menuButton.setAttribute("aria-expanded","true");
+
  document.body.style.overflow="hidden";
 }
 
 function closeMenu(){
+
  menu.classList.remove("show");
  menuOverlay.classList.remove("show");
+
  menuButton.setAttribute("aria-expanded","false");
+
  document.body.style.overflow="";
 }
 
@@ -835,8 +1294,6 @@ const languageSelect=document.getElementById("languageSelect");
 const savedLanguage=
  localStorage.getItem("marketplaceLanguage")||"English";
 
-/* Restore previously selected language */
-
 if(
  [...languageSelect.options].some(
   option=>option.value===savedLanguage
@@ -847,30 +1304,39 @@ if(
  languageSelect.value="English";
 }
 
-/* Save selected language */
-
 languageSelect.addEventListener("change",()=>{
-
- const language=languageSelect.value;
-
- localStorage.setItem("marketplaceLanguage",language);
-
+ localStorage.setItem("marketplaceLanguage",languageSelect.value);
 });
 
-/* SEARCH */
+/* SUPABASE */
 
-function searchProducts(){
+import("https://esm.sh/@supabase/supabase-js@2")
+.then(({createClient})=>{
 
- const search=document.getElementById("homeSearch").value.trim();
+ const SUPABASE_URL =
+ "https://idbhxadgsqcjhiiuduli.supabase.co";
 
- location.href="products.html?search="+encodeURIComponent(search);
+ const SUPABASE_KEY =
+ "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
-}
+ const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+ );
 
-document.getElementById("homeSearch")
-.addEventListener("keydown",event=>{
+ startCheckout(supabase);
 
- if(event.key==="Enter") searchProducts();
+ checkLogin(supabase);
+
+})
+.catch(error=>{
+
+ console.error("Supabase loading error:",error);
+
+ document.getElementById("placeOrderButton").textContent =
+ "Checkout Unavailable";
+
+ alert("Checkout service could not be loaded. Please refresh.");
 
 });
 
@@ -880,7 +1346,7 @@ const loginLink=document.getElementById("loginLink");
 const logoutLink=document.getElementById("logoutLink");
 const adminLink=document.getElementById("adminLink");
 
-async function checkLogin(){
+async function checkLogin(supabase){
 
  const {data,error}=await supabase.auth.getSession();
 
@@ -898,8 +1364,6 @@ async function checkLogin(){
  adminLink.classList.remove("visible");
 
  if(!user) return;
-
- /* SHOW ADMIN LINK ONLY FOR REGISTERED ADMIN */
 
  try{
 
@@ -921,207 +1385,564 @@ async function checkLogin(){
 
 }
 
-checkLogin();
-
-supabase.auth.onAuthStateChange((event,session)=>{
-
- const loggedIn=!!session;
-
- loginLink.style.display=loggedIn?"none":"flex";
- logoutLink.style.display=loggedIn?"flex":"none";
-
- if(!loggedIn){
-  adminLink.classList.remove("visible");
- }else{
-  checkLogin();
- }
-
-});
-
-/* LOGOUT */
-
 logoutLink.addEventListener("click",async event=>{
 
  event.preventDefault();
 
  if(!confirm("Are you sure you want to logout?")) return;
 
- const {error}=await supabase.auth.signOut();
+ try{
 
- if(error){
-  alert("Logout failed: "+error.message);
-  return;
+  const {createClient}=await import(
+   "https://esm.sh/@supabase/supabase-js@2"
+  );
+
+  const supabase=createClient(
+   "https://idbhxadgsqcjhiiuduli.supabase.co",
+   "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq"
+  );
+
+  const {error}=await supabase.auth.signOut();
+
+  if(error){
+   alert("Logout failed: "+error.message);
+   return;
+  }
+
+  location.href="login.html";
+
+ }catch(error){
+
+  alert("Logout failed. Please try again.");
+
  }
-
- location.href="login.html";
 
 });
 
-/* HTML SAFETY */
+/* CHECKOUT VARIABLES */
 
-function escapeHTML(value){
+let checkoutReady = false;
+let subtotalAmount = 0;
+let deliveryAmount = 0;
+let baseDeliveryCharge = 0;
+let freeDeliveryLimit = null;
 
- return String(value??"").replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- }[char]));
+/* CART */
 
-}
-
-/* CONDITION LABELS */
-
-function getCondition(condition){
-
- const labels={
-  new:"Brand New",
-  brand_new:"Brand New",
-  used:"Second Hand",
-  like_new:"Like New",
-  excellent:"Excellent",
-  good:"Good",
-  fair:"Fair",
-  refurbished:"Refurbished",
-  damaged:"Damaged",
-  for_parts:"For Parts",
-  non_working:"Non Working",
-  open_box:"Open Box"
- };
-
- return labels[condition]||condition||"Not specified";
-
-}
-
-/* LOAD PRODUCTS */
-
-let loadingProducts=false;
-
-async function loadFeaturedProducts(){
-
- if(loadingProducts) return;
-
- loadingProducts=true;
-
- const container=document.getElementById("featuredProducts");
-
- container.innerHTML='<div class="loading">Loading products...</div>';
+function getCart(){
 
  try{
 
-  const {data:products,error}=await supabase
-   .from("products")
-   .select("id,name,description,price,condition,image_url,image_urls,category,status,created_at")
-   .eq("status","active")
-   .order("created_at",{ascending:false})
-   .limit(12);
+  const cart=JSON.parse(
+   localStorage.getItem("shoppingCart")||"[]"
+  );
 
-  if(error) throw error;
+  return Array.isArray(cart)?cart:[];
 
-  if(!products||products.length===0){
+ }catch(error){
 
-   container.innerHTML=
-    '<div class="empty-products">No approved products available right now.</div>';
+  return [];
 
+ }
+
+}
+
+function formatPrice(amount){
+
+ return "₹"+Number(amount).toLocaleString("en-IN",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+
+}
+
+function showMessage(message){
+ alert(message);
+}
+
+/* LOAD DELIVERY SETTINGS */
+
+async function loadDeliverySettings(supabase){
+
+ const {data,error}=await supabase
+  .from("delivery_settings")
+  .select("delivery_charge,free_delivery_above")
+  .eq("setting_name","default")
+  .eq("is_active",true)
+  .maybeSingle();
+
+ if(error){
+  throw error;
+ }
+
+ if(!data){
+  throw new Error("Delivery settings are unavailable.");
+ }
+
+ const charge=Number(data.delivery_charge);
+
+ const limit=data.free_delivery_above===null
+  ?null
+  :Number(data.free_delivery_above);
+
+ if(!Number.isFinite(charge)||charge<0){
+  throw new Error("Invalid delivery charge settings.");
+ }
+
+ if(limit!==null&&
+    (!Number.isFinite(limit)||limit<0)){
+  throw new Error("Invalid free delivery settings.");
+ }
+
+ return {
+  charge:charge,
+  limit:limit
+ };
+
+}
+
+/* DISPLAY CART */
+
+function renderCart(cart){
+
+ const orderItems=document.getElementById("orderItems");
+
+ orderItems.innerHTML="";
+
+ subtotalAmount=0;
+
+ cart.forEach(product=>{
+
+  const price=Number(product.price);
+  const quantity=Number(product.quantity);
+
+  if(!Number.isFinite(price)||
+     price<0||
+     !Number.isSafeInteger(quantity)||
+     quantity<1||
+     quantity>20){
+
+   throw new Error("Invalid cart product or quantity.");
+
+  }
+
+  subtotalAmount+=price*quantity;
+
+  const item=document.createElement("div");
+  item.className="order-item";
+
+  const image=document.createElement("img");
+  image.src=product.image_url||"";
+  image.alt=product.name||"Product";
+
+  image.onerror=function(){
+   image.style.display="none";
+  };
+
+  const info=document.createElement("div");
+  info.className="item-info";
+
+  const name=document.createElement("h3");
+  name.textContent=product.name||"Product";
+
+  const priceText=document.createElement("p");
+
+  priceText.textContent=
+   formatPrice(price*quantity)+
+   " | Quantity: "+quantity;
+
+  info.appendChild(name);
+  info.appendChild(priceText);
+
+  item.appendChild(image);
+  item.appendChild(info);
+
+  orderItems.appendChild(item);
+
+ });
+
+}
+
+/* UPDATE TOTALS */
+
+function updateTotals(){
+
+ const isFree=
+  freeDeliveryLimit!==null&&
+  subtotalAmount>=freeDeliveryLimit;
+
+ deliveryAmount=isFree?0:baseDeliveryCharge;
+
+ document.getElementById("subtotal").textContent=
+  formatPrice(subtotalAmount);
+
+ const chargeBox=
+  document.getElementById("deliveryCharge");
+
+ chargeBox.textContent=
+  isFree?"FREE":formatPrice(deliveryAmount);
+
+ chargeBox.className=
+  isFree?"free-delivery":"";
+
+ document.getElementById("grandTotal").textContent=
+  formatPrice(subtotalAmount+deliveryAmount);
+
+ const note=document.getElementById("deliveryNote");
+
+ note.style.display="block";
+
+ if(isFree){
+
+  note.textContent=
+   "Congratulations! Your order qualifies for FREE Delivery.";
+
+ }else if(freeDeliveryLimit!==null){
+
+  const remaining=
+   Math.max(0,freeDeliveryLimit-subtotalAmount);
+
+  note.textContent=
+   "Add "+formatPrice(remaining)+
+   " more to get FREE Delivery.";
+
+ }else{
+
+  note.textContent=
+   "Delivery charge is applied according to current settings.";
+
+ }
+
+}
+
+/* LOAD CHECKOUT */
+
+async function loadCheckout(supabase){
+
+ const cart=getCart();
+
+ const emptyCart=document.getElementById("emptyCart");
+ const form=document.getElementById("checkoutForm");
+ const button=document.getElementById("placeOrderButton");
+
+ if(cart.length===0){
+
+  emptyCart.style.display="block";
+  form.style.display="none";
+
+  return;
+
+ }
+
+ emptyCart.style.display="none";
+ form.style.display="block";
+
+ try{
+
+  renderCart(cart);
+
+  const settings=await loadDeliverySettings(supabase);
+
+  baseDeliveryCharge=settings.charge;
+  freeDeliveryLimit=settings.limit;
+
+  updateTotals();
+
+  checkoutReady=true;
+
+  button.disabled=false;
+  button.textContent="Place Order";
+
+ }catch(error){
+
+  console.error("Checkout loading error:",error);
+
+  button.disabled=true;
+  button.textContent="Checkout Unavailable";
+
+  showMessage(
+   "Checkout settings could not be loaded.\n"+
+   "Please try again later."
+  );
+
+ }
+
+}
+
+/* SHOW SUCCESS */
+
+function showOrderConfirmation(orderId,savedOrder){
+
+ const fallbackSubtotal=subtotalAmount;
+ const fallbackDelivery=deliveryAmount;
+ const fallbackTotal=fallbackSubtotal+fallbackDelivery;
+
+ const finalSubtotal=
+  savedOrder&&savedOrder.subtotal!==null
+  ?Number(savedOrder.subtotal)
+  :fallbackSubtotal;
+
+ const finalDelivery=
+  savedOrder&&savedOrder.shipping_fee!==null
+  ?Number(savedOrder.shipping_fee)
+  :fallbackDelivery;
+
+ const finalTotal=
+  savedOrder&&savedOrder.total_amount!==null
+  ?Number(savedOrder.total_amount)
+  :fallbackTotal;
+
+ document.getElementById("checkoutForm").style.display="none";
+
+ document.getElementById("emptyCart").style.display="none";
+
+ document.getElementById("confirmedOrderId").textContent=
+  "#"+orderId;
+
+ document.getElementById("confirmedSubtotal").textContent=
+  formatPrice(finalSubtotal);
+
+ document.getElementById("confirmedDelivery").textContent=
+  finalDelivery===0?"FREE":formatPrice(finalDelivery);
+
+ document.getElementById("confirmedTotal").textContent=
+  formatPrice(finalTotal);
+
+ if(!savedOrder){
+
+  document.getElementById("confirmationNote").textContent=
+   "आपका ऑर्डर दर्ज हो गया है। ऑर्डर की कुल राशि की पुष्टि के लिए My Orders देखें।";
+
+ }
+
+ document.getElementById("orderConfirmation").style.display=
+  "block";
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
+
+}
+
+/* PLACE ORDER */
+
+async function placeOrder(event,supabase){
+
+ event.preventDefault();
+
+ const form=document.getElementById("checkoutForm");
+
+ if(!form.reportValidity()){
+  return;
+ }
+
+ if(!checkoutReady){
+
+  showMessage(
+   "Checkout is not ready. Please refresh the page."
+  );
+
+  return;
+
+ }
+
+ const button=
+  document.getElementById("placeOrderButton");
+
+ const cart=getCart();
+
+ if(cart.length===0){
+
+  showMessage("Your cart is empty.");
+  return;
+
+ }
+
+ const payment=document.querySelector(
+  'input[name="payment"]:checked'
+ );
+
+ if(!payment||payment.value!=="COD"){
+
+  showMessage("Please select Cash on Delivery.");
+  return;
+
+ }
+
+ const productIds=[];
+ const quantities=[];
+
+ for(const product of cart){
+
+  const id=Number(product.id);
+  const quantity=Number(product.quantity);
+
+  if(!Number.isSafeInteger(id)||
+     id<=0||
+     !Number.isInteger(quantity)||
+     quantity<1||
+     quantity>20){
+
+   showMessage("Invalid product or quantity in cart.");
    return;
 
   }
 
-  container.innerHTML="";
+  productIds.push(id);
+  quantities.push(quantity);
 
-  products.forEach(product=>{
+ }
 
-   const card=document.createElement("div");
-   card.className="product";
+ if(productIds.length>50){
 
-   let image="";
+  showMessage("Too many products in cart.");
+  return;
 
-   if(Array.isArray(product.image_urls)&&product.image_urls.length){
-    image=product.image_urls[0];
-   }else if(product.image_url){
-    image=product.image_url;
-   }
+ }
 
-   const imageHTML=image
-    ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">`
-    : '<span style="font-size:42px">📦</span>';
+ button.disabled=true;
+ button.textContent="Placing Order...";
 
-   const numericPrice=Number(product.price);
+ let orderWasCreated=false;
+ let createdOrderId=null;
 
-   const price=Number.isFinite(numericPrice)
-    ? numericPrice.toLocaleString("en-IN")
-    : "Price unavailable";
+ try{
 
-   card.innerHTML=`
-    <div class="product-image">${imageHTML}</div>
-    <h3>${escapeHTML(product.name)}</h3>
-    <p class="condition">${escapeHTML(getCondition(product.condition))}</p>
-    <p class="product-category">${escapeHTML(product.category||"Other")}</p>
-    <p class="price">₹${price}</p>
-    <a href="product-details.html?id=${encodeURIComponent(product.id)}">View Product</a>
-   `;
+  const {data:sessionData,error:sessionError}=
+   await supabase.auth.getSession();
 
-   const img=card.querySelector("img");
+  if(sessionError){
+   throw sessionError;
+  }
 
-   if(img){
+  if(!sessionData.session){
 
-    img.addEventListener("error",function(){
-     this.style.display="none";
-     this.parentElement.innerHTML='<span style="font-size:42px">📦</span>';
-    });
+   showMessage("Please login before placing your order.");
 
-   }
+   window.location.href="login.html";
+   return;
 
-   container.appendChild(card);
+  }
 
-  });
+  const orderData={
+
+   p_customer_name:
+    document.getElementById("fullName").value.trim(),
+
+   p_mobile:
+    document.getElementById("mobile").value.trim(),
+
+   p_email:
+    document.getElementById("email").value.trim()||null,
+
+   p_address:
+    document.getElementById("address").value.trim(),
+
+   p_city:
+    document.getElementById("city").value.trim(),
+
+   p_state:
+    document.getElementById("state").value,
+
+   p_pincode:
+    document.getElementById("pincode").value.trim(),
+
+   p_product_ids:productIds,
+
+   p_quantities:quantities
+
+  };
+
+  /* CREATE ORDER IN DATABASE */
+
+  const {data:orderId,error}=
+   await supabase.rpc(
+    "place_marketplace_order",
+    orderData
+   );
+
+  if(error){
+   throw error;
+  }
+
+  if(!orderId){
+   throw new Error("Order ID was not returned.");
+  }
+
+  orderWasCreated=true;
+  createdOrderId=orderId;
+
+  /* FETCH SAVED TOTALS */
+
+  let savedOrder=null;
+
+  const {data:orderDetails,error:orderFetchError}=
+   await supabase
+    .from("orders")
+    .select("subtotal,shipping_fee,total_amount")
+    .eq("id",orderId)
+    .single();
+
+  if(!orderFetchError&&orderDetails){
+
+   savedOrder=orderDetails;
+
+  }else{
+
+   console.warn(
+    "Order created, but saved totals could not be fetched:",
+    orderFetchError
+   );
+
+  }
+
+  /* CLEAR CART AFTER SUCCESS */
+
+  localStorage.removeItem("shoppingCart");
+
+  showOrderConfirmation(orderId,savedOrder);
 
  }catch(error){
 
-  console.error("Product loading error:",error);
+  console.error("Order Error:",error);
 
-  container.innerHTML=`
-   <div class="empty-products">
-    Products could not be loaded. Please refresh the page.
-   </div>
-  `;
+  if(orderWasCreated){
 
- }finally{
+   localStorage.removeItem("shoppingCart");
 
-  loadingProducts=false;
+   showOrderConfirmation(createdOrderId,null);
+
+  }else{
+
+   showMessage(
+    "Order could not be placed.\n\n"+
+    (error.message||"Please try again.")
+   );
+
+   button.disabled=false;
+   button.textContent="Place Order";
+
+  }
 
  }
 
 }
 
-/* INITIAL LOAD */
+/* START CHECKOUT */
 
-loadFeaturedProducts();
+function startCheckout(supabase){
 
-/* REALTIME UPDATES */
+ loadCheckout(supabase);
 
-const productChannel=supabase
- .channel("homepage-products-live")
- .on(
-  "postgres_changes",
-  {
-   event:"*",
-   schema:"public",
-   table:"products"
-  },
-  ()=>{
-   loadFeaturedProducts();
-  }
- )
- .subscribe(status=>{
-  console.log("Product realtime status:",status);
- });
+ document.getElementById("checkoutForm")
+  .addEventListener("submit",function(event){
 
-window.addEventListener("beforeunload",()=>{
- supabase.removeChannel(productChannel);
-});
+   placeOrder(event,supabase);
 
+  });
+
+}
 </script>
 
 </body>
