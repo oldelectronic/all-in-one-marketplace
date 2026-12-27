@@ -658,8 +658,6 @@ button:disabled{
 
 <div class="menu-overlay" id="menuOverlay"></div>
 
-<!-- SAME MENU OPTIONS AS HOMEPAGE -->
-
 <nav class="dropdown-menu" id="dropdownMenu" aria-label="Main menu">
 
     <div class="menu-top">
@@ -1054,6 +1052,7 @@ function formatDate(value){
         hour:"2-digit",
         minute:"2-digit"
     });
+
 }
 
 /* SAFE TEXT */
@@ -1302,6 +1301,7 @@ async function loadOrderItems(orderId){
     }
 
     return data||[];
+
 }
 
 /* DISPLAY ORDER ITEMS */
@@ -1426,6 +1426,7 @@ async function renderOrderItems(items,orderStatus){
     html+="</div>";
 
     return html;
+
 }
 
 /* LOAD CUSTOMER ORDERS */
