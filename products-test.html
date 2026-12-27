@@ -162,7 +162,7 @@ header {
     line-height: 1.2;
 }
 
-/* CLOSE BUTTON - FIXED */
+/* PROFESSIONAL SQUARE CLOSE BUTTON */
 
 .menu-close {
     width: 38px;
@@ -175,10 +175,12 @@ header {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    background: rgba(255,255,255,.12);
+
+    background: transparent;
     color: white;
     border: 1px solid rgba(255,255,255,.45);
-    border-radius: 50%;
+    border-radius: 0;
+
     font-family: Arial, sans-serif;
     font-size: 27px;
     font-weight: 400;
@@ -191,7 +193,7 @@ header {
 
 .menu-close:hover,
 .menu-close:focus {
-    background: rgba(255,255,255,.25);
+    background: rgba(255,255,255,.12);
     color: white;
     border-color: white;
     outline: none;
@@ -199,7 +201,13 @@ header {
 }
 
 .menu-close:active {
-    transform: scale(.94);
+    transform: scale(.96);
+}
+
+.menu-close span {
+    display: block;
+    line-height: 1;
+    transform: translateY(-1px);
 }
 
 .menu-section {
@@ -641,12 +649,9 @@ button:disabled {
 
 <body>
 
-<!-- HEADER -->
-
 <header>
     <div class="header-top">
         <div class="brand-row">
-
             <div class="logo">CUSTOMER DASHBOARD</div>
 
             <button
@@ -661,16 +666,11 @@ button:disabled {
                 <span></span>
                 <span></span>
             </button>
-
         </div>
     </div>
 </header>
 
-<!-- MENU OVERLAY -->
-
 <div class="menu-overlay" id="menuOverlay"></div>
-
-<!-- RIGHT SIDE MENU -->
 
 <nav class="dropdown-menu" id="dropdownMenu" aria-label="Main menu">
 
@@ -713,10 +713,7 @@ button:disabled {
 
 </nav>
 
-<!-- MAIN CONTENT -->
-
 <main class="container">
-
     <section class="card" id="ordersSection">
 
         <div class="order-top">
@@ -736,19 +733,14 @@ button:disabled {
         <div id="ordersList"></div>
 
     </section>
-
 </main>
-
-<!-- RETURN MODAL -->
 
 <div class="return-panel" id="returnPanel">
     <div class="return-content">
 
         <h2>Return Order</h2>
 
-        <p class="return-product-name" id="returnProductName">
-            Product
-        </p>
+        <p class="return-product-name" id="returnProductName">Product</p>
 
         <div id="returnMessage" class="return-message"></div>
 
@@ -791,8 +783,6 @@ button:disabled {
         </form>
     </div>
 </div>
-
-<!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav">
 
@@ -932,7 +922,6 @@ async function checkLogin() {
     if (!user) return;
 
     try {
-
         const { data: adminRecord, error: adminError } =
             await supabase
                 .from("admin_users")
