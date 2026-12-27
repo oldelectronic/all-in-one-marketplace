@@ -7,649 +7,625 @@
 <title>Customer Dashboard | All In One Market</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
 }
 
-body {
-    background: #f5f7fb;
-    color: #202b3c;
-    padding-bottom: 85px;
+body{
+    background:#f5f7fb;
+    color:#202b3c;
+    padding-bottom:85px;
 }
 
 /* HEADER */
 
-header {
-    background: #102a56;
-    color: white;
-    padding: 10px 3%;
-    box-shadow: 0 3px 12px #0002;
-    position: relative;
-    z-index: 2000;
+header{
+    background:#102a56;
+    color:white;
+    padding:10px 3%;
+    box-shadow:0 3px 12px #0002;
+    position:relative;
+    z-index:2000;
 }
 
-.header-top {
-    width: 100%;
-    min-height: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+.header-top,.brand-row{
+    width:100%;
+    min-height:55px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
 }
 
-.brand-row {
-    width: 100%;
-    min-height: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+.logo{
+    font-size:clamp(19px,4.5vw,30px);
+    font-weight:900;
+    letter-spacing:1px;
+    line-height:1.2;
+    white-space:nowrap;
+    color:white;
+    text-shadow:0 2px 5px #0003;
+    text-align:center;
 }
 
-.logo {
-    font-size: clamp(19px, 4.5vw, 30px);
-    font-weight: 900;
-    letter-spacing: 1px;
-    line-height: 1.2;
-    white-space: nowrap;
-    color: white;
-    text-shadow: 0 2px 5px #0003;
-    text-align: center;
-}
+/* HOMEPAGE HAMBURGER BUTTON */
 
-/* TOP HAMBURGER - HOMEPAGE STYLE */
-
-.menu-button {
-    all: unset;
-    box-sizing: border-box;
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 38px;
-    height: 42px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    margin: 0;
-    box-shadow: none !important;
-    outline: none !important;
-    appearance: none;
-    -webkit-appearance: none;
-    cursor: pointer;
+.menu-button{
+    all:unset;
+    box-sizing:border-box;
+    position:absolute;
+    right:0;
+    top:50%;
+    transform:translateY(-50%);
+    width:38px;
+    height:42px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:6px;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    padding:0!important;
+    margin:0;
+    box-shadow:none!important;
+    outline:none!important;
+    appearance:none;
+    -webkit-appearance:none;
+    cursor:pointer;
 }
 
 .menu-button:hover,
 .menu-button:focus,
-.menu-button:active {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    outline: none !important;
+.menu-button:active{
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    outline:none!important;
 }
 
-.menu-button span {
-    display: block;
-    width: 25px;
-    height: 2.5px;
-    min-height: 2.5px;
-    background: white;
-    border-radius: 5px;
-    flex-shrink: 0;
-    transition: .2s;
+.menu-button span{
+    display:block;
+    width:25px;
+    height:2.5px;
+    min-height:2.5px;
+    background:white;
+    border-radius:5px;
+    flex-shrink:0;
+    transition:.2s;
 }
 
 /* MENU OVERLAY */
 
-.menu-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(9,22,42,.55);
-    z-index: 3000;
-    opacity: 0;
-    visibility: hidden;
-    transition: .25s;
+.menu-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(9,22,42,.55);
+    z-index:3000;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .25s,visibility .25s;
 }
 
-.menu-overlay.show {
-    opacity: 1;
-    visibility: visible;
+.menu-overlay.show{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
 }
 
 /* RIGHT SIDE MENU */
 
-.dropdown-menu {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: min(340px, 88vw);
-    height: 100vh;
-    height: 100dvh;
-    background: white;
-    z-index: 3001;
-    overflow-y: auto;
-    transform: translateX(105%);
-    transition: transform .28s ease;
-    box-shadow: -8px 0 30px #00000025;
-    padding-bottom: 25px;
-    visibility: hidden;
+.dropdown-menu{
+    position:fixed;
+    top:0;
+    right:0;
+    width:min(340px,88vw);
+    height:100vh;
+    height:100dvh;
+    background:white;
+    z-index:3001;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    transform:translateX(105%);
+    transition:transform .28s ease,visibility .28s;
+    box-shadow:-8px 0 30px #00000025;
+    padding-bottom:25px;
+    visibility:hidden;
+    pointer-events:none;
 }
 
-.dropdown-menu.show {
-    transform: translateX(0);
-    visibility: visible;
+.dropdown-menu.show{
+    transform:translateX(0);
+    visibility:visible;
+    pointer-events:auto;
 }
 
 /* MENU HEADER */
 
-.menu-top {
-    background: #102a56;
-    color: white;
-    min-height: 68px;
-    padding: 12px 16px 12px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 2;
+.menu-top{
+    background:#102a56;
+    color:white;
+    min-height:68px;
+    padding:12px 16px 12px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:2;
 }
 
-.menu-brand {
-    font-size: 19px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    line-height: 1.2;
+.menu-brand{
+    font-size:19px;
+    font-weight:900;
+    letter-spacing:1px;
+    line-height:1.2;
 }
 
-/* MENU CLOSE BUTTON - SQUARE */
+/* SQUARE CLOSE BUTTON */
 
-.menu-close {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    min-height: 38px;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: transparent;
-    color: white;
-    border: 1px solid rgba(255,255,255,.45);
-    border-radius: 0;
-    font-family: Arial, sans-serif;
-    font-size: 27px;
-    font-weight: 400;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: none;
-    appearance: none;
-    -webkit-appearance: none;
+.menu-close{
+    width:38px;
+    height:38px;
+    min-width:38px;
+    min-height:38px;
+    padding:0;
+    margin:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:transparent;
+    color:white;
+    border:1px solid rgba(255,255,255,.45);
+    border-radius:0;
+    font-family:Arial,sans-serif;
+    font-size:27px;
+    font-weight:400;
+    line-height:1;
+    cursor:pointer;
+    box-shadow:none;
+    appearance:none;
+    -webkit-appearance:none;
 }
 
 .menu-close:hover,
-.menu-close:focus {
-    background: rgba(255,255,255,.12);
-    color: white;
-    border-color: white;
-    outline: none;
-    box-shadow: none;
+.menu-close:focus{
+    background:rgba(255,255,255,.12);
+    color:white;
+    border-color:white;
+    outline:none;
+    box-shadow:none;
 }
 
-.menu-close:active {
-    transform: scale(.96);
+.menu-close:active{
+    transform:scale(.96);
 }
 
-.menu-close span {
-    display: block;
-    line-height: 1;
-    transform: translateY(-1px);
+.menu-close span{
+    display:block;
+    line-height:1;
+    transform:translateY(-1px);
 }
 
-.menu-section {
-    padding: 15px 14px 5px;
+.menu-section{
+    padding:15px 14px 5px;
 }
 
-.menu-title {
-    color: #7b8798;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    padding: 0 10px 8px;
+.menu-title{
+    color:#7b8798;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    padding:0 10px 8px;
 }
 
-.dropdown-menu a {
-    min-height: 43px;
-    display: flex;
-    align-items: center;
-    padding: 10px;
-    color: #26364d;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    border-radius: 7px;
-    margin-bottom: 3px;
+.dropdown-menu a{
+    min-height:43px;
+    display:flex;
+    align-items:center;
+    padding:10px;
+    color:#26364d;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    border-radius:7px;
+    margin-bottom:3px;
 }
 
-.dropdown-menu a:hover {
-    background: #edf3fa;
-    color: #1769aa;
+.dropdown-menu a:hover{
+    background:#edf3fa;
+    color:#1769aa;
 }
 
-.menu-divider {
-    height: 1px;
-    background: #e9edf3;
-    margin: 8px 14px;
+.menu-divider{
+    height:1px;
+    background:#e9edf3;
+    margin:8px 14px;
 }
 
-.logout-link {
-    color: #c0392b !important;
+.logout-link{
+    color:#c0392b!important;
 }
 
-.admin-link {
-    display: none !important;
+.admin-link{
+    display:none!important;
 }
 
-.admin-link.visible {
-    display: flex !important;
+.admin-link.visible{
+    display:flex!important;
 }
 
 /* MAIN */
 
-.container {
-    max-width: 950px;
-    margin: 20px auto;
-    padding: 14px;
+.container{
+    max-width:950px;
+    margin:20px auto;
+    padding:14px;
 }
 
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 13px;
-    margin-bottom: 18px;
-    box-shadow: 0 3px 14px #102a5610;
+.card{
+    background:white;
+    padding:20px;
+    border-radius:13px;
+    margin-bottom:18px;
+    box-shadow:0 3px 14px #102a5610;
 }
 
-h2 {
-    color: #102a56;
-    font-size: 20px;
-    margin-bottom: 15px;
+h2{
+    color:#102a56;
+    font-size:20px;
+    margin-bottom:15px;
 }
 
 /* GENERAL BUTTONS */
 
-button {
-    background: #1769aa;
-    color: white;
-    border: 1px solid #1769aa;
-    border-radius: 8px;
-    padding: 11px 15px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
+button{
+    background:#1769aa;
+    color:white;
+    border:1px solid #1769aa;
+    border-radius:8px;
+    padding:11px 15px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
 }
 
-button:hover {
-    background: #102a56;
+button:hover{
+    background:#102a56;
 }
 
-button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
+button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
 }
 
 /* ORDERS */
 
-.order-card {
-    border: 1px solid #e1e6ee;
-    border-radius: 11px;
-    padding: 16px;
-    margin: 14px 0;
-    background: white;
+.order-card{
+    border:1px solid #e1e6ee;
+    border-radius:11px;
+    padding:16px;
+    margin:14px 0;
+    background:white;
 }
 
-.order-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+.order-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
 }
 
-.order-id {
-    font-weight: bold;
-    color: #193b68;
+.order-id{
+    font-weight:bold;
+    color:#193b68;
 }
 
-.order-date {
-    color: #667085;
-    font-size: 13px;
-    margin-top: 7px;
+.order-date{
+    color:#667085;
+    font-size:13px;
+    margin-top:7px;
 }
 
-.order-status {
-    display: inline-block;
-    padding: 7px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    background: #eef2f7;
-    color: #475467;
+.order-status{
+    display:inline-block;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    background:#eef2f7;
+    color:#475467;
 }
 
-.status-pending {
-    background: #fff4d6;
-    color: #946200;
+.status-pending{background:#fff4d6;color:#946200}
+.status-confirmed{background:#e5f0ff;color:#1756a9}
+.status-shipped{background:#eee8ff;color:#6841a5}
+.status-delivered{background:#e2f7e9;color:#16733b}
+.status-cancelled{background:#ffe7e7;color:#b42318}
+
+.order-detail{
+    border-top:1px solid #edf0f4;
+    margin-top:13px;
+    padding-top:12px;
+    font-size:14px;
+    line-height:1.8;
+    overflow-wrap:anywhere;
 }
 
-.status-confirmed {
-    background: #e5f0ff;
-    color: #1756a9;
+.order-total{
+    font-size:17px;
+    font-weight:bold;
+    color:#193b68;
+    margin-top:10px;
 }
 
-.status-shipped {
-    background: #eee8ff;
-    color: #6841a5;
+.order-items{
+    margin-top:10px;
+    padding:12px;
+    background:#f4f6fa;
+    border-radius:8px;
+    font-size:14px;
 }
 
-.status-delivered {
-    background: #e2f7e9;
-    color: #16733b;
+.order-product{
+    border-bottom:1px solid #e1e6ee;
+    padding:12px 0;
 }
 
-.status-cancelled {
-    background: #ffe7e7;
-    color: #b42318;
-}
-
-.order-detail {
-    border-top: 1px solid #edf0f4;
-    margin-top: 13px;
-    padding-top: 12px;
-    font-size: 14px;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
-
-.order-total {
-    font-size: 17px;
-    font-weight: bold;
-    color: #193b68;
-    margin-top: 10px;
-}
-
-.order-items {
-    margin-top: 10px;
-    padding: 12px;
-    background: #f4f6fa;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-.order-product {
-    border-bottom: 1px solid #e1e6ee;
-    padding: 12px 0;
-}
-
-.order-product:last-child {
-    border-bottom: none;
+.order-product:last-child{
+    border-bottom:0;
 }
 
 /* RETURN */
 
-.return-button {
-    margin-top: 10px;
-    width: 100%;
-    background: #193b68;
-    color: white;
+.return-button{
+    margin-top:10px;
+    width:100%;
+    background:#193b68;
+    color:white;
 }
 
-.return-status {
-    display: block;
-    margin-top: 10px;
-    padding: 10px;
-    background: #fff4d6;
-    color: #946200;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: bold;
+.return-status{
+    display:block;
+    margin-top:10px;
+    padding:10px;
+    background:#fff4d6;
+    color:#946200;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
 }
 
-.return-status.completed {
-    background: #e2f7e9;
-    color: #16733b;
+.return-status.completed{
+    background:#e2f7e9;
+    color:#16733b;
 }
 
-.return-status.rejected {
-    background: #ffe7e7;
-    color: #b42318;
+.return-status.rejected{
+    background:#ffe7e7;
+    color:#b42318;
 }
 
-.message {
-    padding: 12px;
-    border-radius: 8px;
-    background: #f4f6fa;
-    color: #475467;
-    font-size: 14px;
-    margin-top: 12px;
-    line-height: 1.5;
+.message{
+    padding:12px;
+    border-radius:8px;
+    background:#f4f6fa;
+    color:#475467;
+    font-size:14px;
+    margin-top:12px;
+    line-height:1.5;
 }
 
-.note {
-    font-size: 13px;
-    color: #667085;
-    line-height: 1.5;
+.note{
+    font-size:13px;
+    color:#667085;
+    line-height:1.5;
 }
 
 /* RETURN MODAL */
 
-.return-panel {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #0009;
-    z-index: 6000;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
+.return-panel{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#0009;
+    z-index:6000;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
 }
 
-.return-panel.show {
-    display: flex;
+.return-panel.show{
+    display:flex;
 }
 
-.return-content {
-    background: white;
-    width: 100%;
-    max-width: 430px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 15px;
-    padding: 22px;
+.return-content{
+    background:white;
+    width:100%;
+    max-width:430px;
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:15px;
+    padding:22px;
 }
 
-.return-content h2 {
-    margin-bottom: 8px;
+.return-content h2{
+    margin-bottom:8px;
 }
 
-.return-product-name {
-    color: #667085;
-    font-size: 14px;
-    margin-bottom: 18px;
+.return-product-name{
+    color:#667085;
+    font-size:14px;
+    margin-bottom:18px;
 }
 
-.return-message {
-    display: none;
-    padding: 12px;
-    border-radius: 8px;
-    margin-bottom: 14px;
-    font-size: 14px;
-    line-height: 1.5;
+.return-message{
+    display:none;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:14px;
+    font-size:14px;
+    line-height:1.5;
 }
 
-.return-message.error {
-    display: block;
-    background: #ffe7e7;
-    color: #b42318;
+.return-message.error{
+    display:block;
+    background:#ffe7e7;
+    color:#b42318;
 }
 
-.return-message.success {
-    display: block;
-    background: #e5f7eb;
-    color: #16733b;
+.return-message.success{
+    display:block;
+    background:#e5f7eb;
+    color:#16733b;
 }
 
-.form-group {
-    text-align: left;
-    margin-bottom: 16px;
+.form-group{
+    text-align:left;
+    margin-bottom:16px;
 }
 
-.form-group label {
-    display: block;
-    color: #344054;
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 7px;
+.form-group label{
+    display:block;
+    color:#344054;
+    font-weight:600;
+    font-size:14px;
+    margin-bottom:7px;
 }
 
 .form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ccd3dd;
-    border-radius: 8px;
-    font-size: 15px;
+.form-group textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #ccd3dd;
+    border-radius:8px;
+    font-size:15px;
 }
 
-.form-group textarea {
-    min-height: 110px;
-    resize: vertical;
+.form-group textarea{
+    min-height:110px;
+    resize:vertical;
 }
 
-.form-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+.form-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
 }
 
-.form-actions button {
-    flex: 1;
-    min-width: 110px;
+.form-actions button{
+    flex:1;
+    min-width:110px;
 }
 
-.cancel-button {
-    background: white;
-    color: #193b68;
-    border: 1px solid #193b68;
+.cancel-button{
+    background:white;
+    color:#193b68;
+    border:1px solid #193b68;
 }
 
-/* BOTTOM NAVIGATION - HOMEPAGE STYLE */
+/* BOTTOM NAVIGATION - HOMEPAGE ICONS AND STYLE */
 
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 68px;
-    background: white;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    border-top: 1px solid #dce2eb;
-    box-shadow: 0 -2px 10px #00000012;
-    z-index: 1500;
-    padding-bottom: env(safe-area-inset-bottom);
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:68px;
+    background:white;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    border-top:1px solid #dce2eb;
+    box-shadow:0 -2px 10px #00000012;
+    z-index:1500;
+    padding-bottom:env(safe-area-inset-bottom);
 }
 
-.bottom-nav a {
-    flex: 1;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    text-decoration: none;
-    color: #64748b;
+.bottom-nav a{
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    text-decoration:none;
+    color:#64748b;
 }
 
-.bottom-nav a svg {
-    width: 23px;
-    height: 23px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
+.bottom-nav a svg{
+    width:23px;
+    height:23px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    flex-shrink:0;
 }
 
-.bottom-nav a small {
-    font-size: 11px;
-    font-weight: 600;
+.bottom-nav a small{
+    font-size:11px;
+    font-weight:600;
 }
 
 /* MOBILE */
 
-@media(max-width:600px) {
-    header {
-        padding: 10px 2%;
+@media(max-width:600px){
+    header{
+        padding:10px 2%;
     }
 
-    .header-top,
-    .brand-row {
-        min-height: 55px;
+    .header-top,.brand-row{
+        min-height:55px;
     }
 
-    .logo {
-        font-size: clamp(17px, 4.5vw, 25px);
-        letter-spacing: 0;
+    .logo{
+        font-size:clamp(17px,4.5vw,25px);
+        letter-spacing:0;
     }
 
-    .menu-button {
-        width: 38px;
-        height: 42px;
+    .menu-button{
+        width:38px;
+        height:42px;
     }
 
-    .card {
-        padding: 16px;
+    .card{
+        padding:16px;
     }
 }
 
-@media(max-width:380px) {
-    .logo {
-        font-size: 16px;
-        letter-spacing: 0;
+@media(max-width:380px){
+    .logo{
+        font-size:16px;
+        letter-spacing:0;
     }
 
-    .menu-button {
-        width: 32px;
-        height: 36px;
+    .menu-button{
+        width:32px;
+        height:36px;
     }
 
-    .menu-button span {
-        width: 22px;
+    .menu-button span{
+        width:22px;
     }
 
-    .bottom-nav a small {
-        font-size: 10px;
+    .bottom-nav a small{
+        font-size:10px;
     }
 
-    .bottom-nav a svg {
-        width: 23px;
-        height: 23px;
+    .bottom-nav a svg{
+        width:23px;
+        height:23px;
     }
 }
 </style>
@@ -681,6 +657,8 @@ button:disabled {
 </header>
 
 <div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- SAME MENU OPTIONS AS HOMEPAGE -->
 
 <nav class="dropdown-menu" id="dropdownMenu" aria-label="Main menu">
 
@@ -751,6 +729,8 @@ button:disabled {
 
 </main>
 
+<!-- RETURN FORM -->
+
 <div class="return-panel" id="returnPanel">
 
     <div class="return-content">
@@ -767,9 +747,7 @@ button:disabled {
 
             <div class="form-group">
 
-                <label for="returnReason">
-                    Select Return Reason
-                </label>
+                <label for="returnReason">Select Return Reason</label>
 
                 <select id="returnReason" required>
                     <option value="">Select a reason</option>
@@ -785,9 +763,7 @@ button:disabled {
 
             <div class="form-group">
 
-                <label for="returnDescription">
-                    Describe the Problem
-                </label>
+                <label for="returnDescription">Describe the Problem</label>
 
                 <textarea
                     id="returnDescription"
@@ -818,11 +794,10 @@ button:disabled {
     </div>
 </div>
 
-<!-- BOTTOM FIVE BUTTONS: MATCHED WITH HOMEPAGE -->
+<!-- BOTTOM NAVIGATION: SAME FIVE BUTTONS AS HOMEPAGE -->
 
 <nav class="bottom-nav">
 
-    <!-- HOME -->
     <a href="index.html">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m3 10 9-7 9 7"/>
@@ -832,7 +807,6 @@ button:disabled {
         <small>Home</small>
     </a>
 
-    <!-- PRODUCTS -->
     <a href="products.html">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="8" height="8" rx="1"/>
@@ -843,7 +817,6 @@ button:disabled {
         <small>Products</small>
     </a>
 
-    <!-- SELLER -->
     <a href="seller.html">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="8" r="4"/>
@@ -852,7 +825,6 @@ button:disabled {
         <small>Seller</small>
     </a>
 
-    <!-- CART -->
     <a href="cart.html">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 3h2l2.5 12h11L21 7H6"/>
@@ -862,7 +834,6 @@ button:disabled {
         <small>Cart</small>
     </a>
 
-    <!-- SETTINGS: CORRECT HOMEPAGE ICON -->
     <a href="settings.html">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
@@ -894,226 +865,236 @@ const $ = id => document.getElementById(id);
 let currentUser = null;
 let selectedReturnItem = null;
 
-/* RIGHT MENU */
+/* MENU OPEN AND CLOSE */
 
 const menuButton = $("menuButton");
 const dropdownMenu = $("dropdownMenu");
 const menuOverlay = $("menuOverlay");
 const menuClose = $("menuClose");
 
-function openMenu() {
+function openMenu(){
+
     dropdownMenu.classList.add("show");
     menuOverlay.classList.add("show");
-    menuButton.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
+
+    menuButton.setAttribute("aria-expanded","true");
+    menuButton.setAttribute("aria-label","Close menu");
+
+    document.body.style.overflow="hidden";
 }
 
-function closeMenu() {
+function closeMenu(){
+
     dropdownMenu.classList.remove("show");
     menuOverlay.classList.remove("show");
-    menuButton.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
+
+    menuButton.setAttribute("aria-expanded","false");
+    menuButton.setAttribute("aria-label","Open menu");
+
+    document.body.style.overflow="";
 }
 
-menuButton.addEventListener("click", function() {
+menuButton.addEventListener("click",function(){
 
-    if (dropdownMenu.classList.contains("show")) {
+    if(dropdownMenu.classList.contains("show")){
         closeMenu();
-    } else {
+    }else{
         openMenu();
     }
 
 });
 
-menuClose.addEventListener("click", closeMenu);
-menuOverlay.addEventListener("click", closeMenu);
+menuClose.addEventListener("click",closeMenu);
+menuOverlay.addEventListener("click",closeMenu);
 
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown",function(event){
 
-    if (event.key === "Escape") {
+    if(event.key==="Escape"){
         closeMenu();
         closeReturnForm();
     }
 
 });
 
-dropdownMenu.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeMenu);
+dropdownMenu.querySelectorAll("a").forEach(link=>{
+
+    link.addEventListener("click",closeMenu);
+
 });
 
 /* LOGIN AND ADMIN STATUS */
 
-const loginLink = $("loginLink");
-const logoutLink = $("logoutLink");
-const adminLink = $("adminLink");
+const loginLink=$("loginLink");
+const logoutLink=$("logoutLink");
+const adminLink=$("adminLink");
 
-async function checkLogin() {
+async function checkLogin(){
 
-    const { data, error } = await supabase.auth.getSession();
+    const {data,error}=await supabase.auth.getSession();
 
-    if (error) {
-        console.error("Login check error:", error.message);
+    if(error){
+        console.error("Login check error:",error.message);
         return;
     }
 
-    const user = data.session?.user;
-    const loggedIn = !!user;
+    const user=data.session?.user;
+    const loggedIn=!!user;
 
-    loginLink.style.display = loggedIn ? "none" : "flex";
-    logoutLink.style.display = loggedIn ? "flex" : "none";
+    loginLink.style.display=loggedIn?"none":"flex";
+    logoutLink.style.display=loggedIn?"flex":"none";
 
     adminLink.classList.remove("visible");
 
-    if (!user) return;
+    if(!user)return;
 
-    try {
+    try{
 
-        const { data: adminRecord, error: adminError } =
-            await supabase
-                .from("admin_users")
-                .select("user_id")
-                .eq("user_id", user.id)
-                .maybeSingle();
+        const {data:adminRecord,error:adminError}=await supabase
+            .from("admin_users")
+            .select("user_id")
+            .eq("user_id",user.id)
+            .maybeSingle();
 
-        if (!adminError && adminRecord) {
+        if(!adminError && adminRecord){
             adminLink.classList.add("visible");
         }
 
-    } catch (error) {
+    }catch(error){
 
-        console.error("Admin verification error:", error);
+        console.error("Admin verification error:",error);
 
     }
 }
 
 checkLogin();
 
-supabase.auth.onAuthStateChange(() => {
+supabase.auth.onAuthStateChange(()=>{
+
     checkLogin();
+
 });
 
 /* LOGOUT */
 
-logoutLink.addEventListener("click", async function(event) {
+logoutLink.addEventListener("click",async function(event){
 
     event.preventDefault();
 
-    if (!confirm("Are you sure you want to logout?")) return;
+    if(!confirm("Are you sure you want to logout?"))return;
 
-    const { error } = await supabase.auth.signOut();
+    const {error}=await supabase.auth.signOut();
 
-    if (error) {
-        alert("Logout failed: " + error.message);
+    if(error){
+        alert("Logout failed: "+error.message);
         return;
     }
 
-    location.href = "login.html";
+    location.href="login.html";
 
 });
 
 /* STATUS */
 
-function getStatus(status) {
+function getStatus(status){
 
-    const value = String(status || "pending")
+    const value=String(status||"pending")
         .toLowerCase()
-        .replaceAll(" ", "_");
+        .replaceAll(" ","_");
 
-    const labels = {
-        pending: "Pending",
-        confirmed: "Confirmed",
-        accepted: "Accepted",
-        processing: "Processing",
-        shipped: "Shipped",
-        out_for_delivery: "Out for Delivery",
-        delivered: "Delivered",
-        cancelled: "Cancelled",
-        rejected: "Rejected",
-        order_placed: "Order Placed",
-        order_confirmed: "Order Confirmed"
+    const labels={
+        pending:"Pending",
+        confirmed:"Confirmed",
+        accepted:"Accepted",
+        processing:"Processing",
+        shipped:"Shipped",
+        out_for_delivery:"Out for Delivery",
+        delivered:"Delivered",
+        cancelled:"Cancelled",
+        rejected:"Rejected",
+        order_placed:"Order Placed",
+        order_confirmed:"Order Confirmed"
     };
 
-    const classes = {
-        pending: "status-pending",
-        confirmed: "status-confirmed",
-        accepted: "status-confirmed",
-        processing: "status-confirmed",
-        shipped: "status-shipped",
-        out_for_delivery: "status-shipped",
-        delivered: "status-delivered",
-        cancelled: "status-cancelled",
-        rejected: "status-cancelled",
-        order_placed: "status-pending",
-        order_confirmed: "status-confirmed"
+    const classes={
+        pending:"status-pending",
+        confirmed:"status-confirmed",
+        accepted:"status-confirmed",
+        processing:"status-confirmed",
+        shipped:"status-shipped",
+        out_for_delivery:"status-shipped",
+        delivered:"status-delivered",
+        cancelled:"status-cancelled",
+        rejected:"status-cancelled",
+        order_placed:"status-pending",
+        order_confirmed:"status-confirmed"
     };
 
-    return {
-        label: labels[value] || value.replaceAll("_", " "),
-        className: classes[value] || ""
+    return{
+        label:labels[value]||value.replaceAll("_"," "),
+        className:classes[value]||""
     };
 }
 
 /* DATE */
 
-function formatDate(value) {
+function formatDate(value){
 
-    if (!value) return "Date not available";
+    if(!value)return "Date not available";
 
-    const date = new Date(value);
+    const date=new Date(value);
 
-    if (Number.isNaN(date.getTime())) {
+    if(Number.isNaN(date.getTime())){
         return "Date not available";
     }
 
-    return date.toLocaleString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
+    return date.toLocaleString("en-IN",{
+        day:"2-digit",
+        month:"short",
+        year:"numeric",
+        hour:"2-digit",
+        minute:"2-digit"
     });
 }
 
 /* SAFE TEXT */
 
-function safeText(value) {
+function safeText(value){
 
-    return String(value ?? "")
-        .replace(/[&<>"']/g, function(character) {
+    return String(value??"").replace(/[&<>"']/g,function(character){
 
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
-            }[character];
+        return{
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        }[character];
 
-        });
+    });
 
 }
 
 /* RETURN STATUS */
 
-function returnStatusClass(status) {
+function returnStatusClass(status){
 
-    if (
-        status === "Refund Completed" ||
-        status === "Product Received"
-    ) {
+    if(
+        status==="Refund Completed"||
+        status==="Product Received"
+    ){
         return "completed";
     }
 
-    if (status === "Return Rejected") {
+    if(status==="Return Rejected"){
         return "rejected";
     }
 
     return "";
 }
 
-function renderReturnStatus(request) {
+function renderReturnStatus(request){
 
-    return `
+    return`
         <div class="return-status ${returnStatusClass(request.status)}">
             Return Request: ${safeText(request.status)}
             <br>
@@ -1124,75 +1105,77 @@ function renderReturnStatus(request) {
 
 /* LOAD RETURNS */
 
-async function loadReturnsForItem(itemId) {
+async function loadReturnsForItem(itemId){
 
-    const { data, error } = await supabase
+    const {data,error}=await supabase
         .from("returns")
         .select("id, order_item_id, reason, status, created_at")
-        .eq("order_item_id", itemId)
-        .order("created_at", { ascending: false });
+        .eq("order_item_id",itemId)
+        .order("created_at",{ascending:false});
 
-    if (error) {
-        console.error("Return requests loading error:", error);
+    if(error){
+        console.error("Return requests loading error:",error);
         return [];
     }
 
-    return data || [];
+    return data||[];
 }
 
 /* DELIVERY STATUS */
 
-async function getItemDeliveryStatus(itemId, orderStatus) {
+async function getItemDeliveryStatus(itemId,orderStatus){
 
-    const { data, error } = await supabase
+    const {data,error}=await supabase
         .from("order_tracking")
         .select("status, created_at")
-        .eq("order_item_id", itemId)
-        .order("created_at", { ascending: false })
+        .eq("order_item_id",itemId)
+        .order("created_at",{ascending:false})
         .limit(1);
 
-    if (error) {
-        console.error("Tracking status error:", error);
-        return orderStatus || "";
+    if(error){
+        console.error("Tracking status error:",error);
+        return orderStatus||"";
     }
 
-    if (data && data.length > 0) {
-        return data[0].status || orderStatus || "";
+    if(data&&data.length>0){
+        return data[0].status||orderStatus||"";
     }
 
-    return orderStatus || "";
+    return orderStatus||"";
 }
 
 /* RETURN FORM */
 
-window.openReturnForm = function(itemId, productName) {
+window.openReturnForm=function(itemId,productName){
 
-    selectedReturnItem = {
-        id: itemId,
-        name: productName
+    selectedReturnItem={
+        id:itemId,
+        name:productName
     };
 
-    $("returnProductName").textContent = productName;
-    $("returnReason").value = "";
-    $("returnDescription").value = "";
+    $("returnProductName").textContent=productName;
+    $("returnReason").value="";
+    $("returnDescription").value="";
 
-    const message = $("returnMessage");
+    const message=$("returnMessage");
 
-    message.className = "return-message";
-    message.textContent = "";
+    message.className="return-message";
+    message.textContent="";
 
     $("returnPanel").classList.add("show");
+
 };
 
-window.closeReturnForm = function() {
+window.closeReturnForm=function(){
 
     $("returnPanel").classList.remove("show");
-    selectedReturnItem = null;
+    selectedReturnItem=null;
+
 };
 
-$("returnPanel").addEventListener("click", function(event) {
+$("returnPanel").addEventListener("click",function(event){
 
-    if (event.target === $("returnPanel")) {
+    if(event.target===$("returnPanel")){
         closeReturnForm();
     }
 
@@ -1200,48 +1183,47 @@ $("returnPanel").addEventListener("click", function(event) {
 
 /* SUBMIT RETURN */
 
-$("returnForm").addEventListener("submit", async function(event) {
+$("returnForm").addEventListener("submit",async function(event){
 
     event.preventDefault();
 
-    if (!currentUser) {
+    if(!currentUser){
         alert("Please log in first.");
         return;
     }
 
-    if (!selectedReturnItem) return;
+    if(!selectedReturnItem)return;
 
-    const reason = $("returnReason").value;
-    const description = $("returnDescription").value.trim();
+    const reason=$("returnReason").value;
+    const description=$("returnDescription").value.trim();
 
-    const button = $("submitReturnBtn");
-    const message = $("returnMessage");
+    const button=$("submitReturnBtn");
+    const message=$("returnMessage");
 
-    if (!reason) {
+    if(!reason){
 
-        message.textContent = "Please select a return reason.";
-        message.className = "return-message error";
-
+        message.textContent="Please select a return reason.";
+        message.className="return-message error";
         return;
+
     }
 
-    button.disabled = true;
-    button.textContent = "Submitting...";
+    button.disabled=true;
+    button.textContent="Submitting...";
 
-    message.className = "return-message";
-    message.textContent = "";
+    message.className="return-message";
+    message.textContent="";
 
-    try {
+    try{
 
-        const { data: existing, error: existingError } =
-            await supabase
-                .from("returns")
-                .select("id, status")
-                .eq("order_item_id", selectedReturnItem.id);
+        const {data:existing,error:existingError}=await supabase
+            .from("returns")
+            .select("id, status")
+            .eq("order_item_id",selectedReturnItem.id);
 
-        if (existingError) throw existingError;
+        if(existingError)throw existingError;
 
-        const activeStatuses = [
+        const activeStatuses=[
             "Return Requested",
             "Under Review",
             "Return Approved",
@@ -1251,55 +1233,55 @@ $("returnForm").addEventListener("submit", async function(event) {
             "Refund Completed"
         ];
 
-        const activeRequest = (existing || []).find(
-            item => activeStatuses.includes(item.status)
+        const activeRequest=(existing||[]).find(
+            item=>activeStatuses.includes(item.status)
         );
 
-        if (activeRequest) {
+        if(activeRequest){
 
-            message.textContent =
+            message.textContent=
                 "A return request already exists for this product.";
 
-            message.className = "return-message error";
-
+            message.className="return-message error";
             return;
+
         }
 
-        const { error } = await supabase
+        const {error}=await supabase
             .from("returns")
             .insert({
-                order_item_id: selectedReturnItem.id,
-                customer_id: currentUser.id,
-                reason: reason,
-                description: description
+                order_item_id:selectedReturnItem.id,
+                customer_id:currentUser.id,
+                reason:reason,
+                description:description
             });
 
-        if (error) throw error;
+        if(error)throw error;
 
-        message.textContent =
+        message.textContent=
             "Your return request has been submitted successfully.";
 
-        message.className = "return-message success";
+        message.className="return-message success";
 
         await loadOrders();
 
-        setTimeout(function() {
+        setTimeout(function(){
             closeReturnForm();
-        }, 1500);
+        },1500);
 
-    } catch (error) {
+    }catch(error){
 
-        console.error("Return request error:", error);
+        console.error("Return request error:",error);
 
-        message.textContent =
-            "Could not submit request: " + error.message;
+        message.textContent=
+            "Could not submit request: "+error.message;
 
-        message.className = "return-message error";
+        message.className="return-message error";
 
-    } finally {
+    }finally{
 
-        button.disabled = false;
-        button.textContent = "Submit Request";
+        button.disabled=false;
+        button.textContent="Submit Request";
 
     }
 
@@ -1307,28 +1289,28 @@ $("returnForm").addEventListener("submit", async function(event) {
 
 /* LOAD ORDER ITEMS */
 
-async function loadOrderItems(orderId) {
+async function loadOrderItems(orderId){
 
-    const { data, error } = await supabase
+    const {data,error}=await supabase
         .from("order_items")
         .select("*")
-        .eq("order_id", orderId);
+        .eq("order_id",orderId);
 
-    if (error) {
-        console.error("Order items error:", error);
+    if(error){
+        console.error("Order items error:",error);
         return null;
     }
 
-    return data || [];
+    return data||[];
 }
 
 /* DISPLAY ORDER ITEMS */
 
-async function renderOrderItems(items, orderStatus) {
+async function renderOrderItems(items,orderStatus){
 
-    if (!items || !items.length) {
+    if(!items||!items.length){
 
-        return `
+        return`
             <div class="order-items">
                 Product details are not available.
             </div>
@@ -1336,45 +1318,44 @@ async function renderOrderItems(items, orderStatus) {
 
     }
 
-    let html = `
+    let html=`
         <div class="order-items">
             <strong>Products:</strong>
     `;
 
-    for (const item of items) {
+    for(const item of items){
 
-        const name =
-            item.product_name ||
-            item.name ||
-            item.title ||
+        const name=
+            item.product_name||
+            item.name||
+            item.title||
             "Product";
 
-        const quantity = item.quantity ?? 1;
+        const quantity=item.quantity??1;
 
-        const price =
-            item.unit_price ??
-            item.price ??
+        const price=
+            item.unit_price??
+            item.price??
             item.product_price;
 
-        const deliveryStatus = await getItemDeliveryStatus(
+        const deliveryStatus=await getItemDeliveryStatus(
             item.id,
             orderStatus
         );
 
-        const normalizedStatus =
-            String(deliveryStatus || "")
-                .trim()
-                .toLowerCase();
+        const normalizedStatus=String(deliveryStatus||"")
+            .trim()
+            .toLowerCase();
 
-        const isDelivered = normalizedStatus === "delivered";
+        const isDelivered=normalizedStatus==="delivered";
 
-        const isCancelled =
-            normalizedStatus === "cancelled" ||
-            normalizedStatus === "rejected";
+        const isCancelled=
+            normalizedStatus==="cancelled"||
+            normalizedStatus==="rejected";
 
-        const returnRequests = await loadReturnsForItem(item.id);
+        const returnRequests=await loadReturnsForItem(item.id);
 
-        const activeStatuses = [
+        const activeStatuses=[
             "Return Requested",
             "Under Review",
             "Return Approved",
@@ -1384,11 +1365,11 @@ async function renderOrderItems(items, orderStatus) {
             "Refund Completed"
         ];
 
-        const activeRequest = returnRequests.find(
-            request => activeStatuses.includes(request.status)
+        const activeRequest=returnRequests.find(
+            request=>activeStatuses.includes(request.status)
         );
 
-        html += `
+        html+=`
             <div class="order-product">
 
                 <div>
@@ -1398,24 +1379,24 @@ async function renderOrderItems(items, orderStatus) {
                 <div>
                     Qty: ${safeText(quantity)}
                     ${
-                        price !== undefined && price !== null
-                            ? " — ₹" + safeText(price)
-                            : ""
+                        price!==undefined&&price!==null
+                            ?" — ₹"+safeText(price)
+                            :""
                     }
                 </div>
 
                 <div>
                     Delivery Status:
                     <strong>
-                        ${safeText(deliveryStatus || "Not available")}
+                        ${safeText(deliveryStatus||"Not available")}
                     </strong>
                 </div>
 
                 ${
                     activeRequest
-                        ? renderReturnStatus(activeRequest)
-                        : isDelivered
-                            ? `
+                        ?renderReturnStatus(activeRequest)
+                        :isDelivered
+                            ?`
                                 <button
                                     class="return-button"
                                     type="button"
@@ -1424,13 +1405,13 @@ async function renderOrderItems(items, orderStatus) {
                                     Return Order
                                 </button>
                             `
-                            : isCancelled
-                                ? `
+                            :isCancelled
+                                ?`
                                     <p class="note" style="margin-top:8px;">
                                         Return is not available for cancelled or rejected orders.
                                     </p>
                                 `
-                                : `
+                                :`
                                     <p class="note" style="margin-top:8px;">
                                         Return option will be available after delivery.
                                     </p>
@@ -1442,116 +1423,116 @@ async function renderOrderItems(items, orderStatus) {
 
     }
 
-    html += "</div>";
+    html+="</div>";
 
     return html;
 }
 
 /* LOAD CUSTOMER ORDERS */
 
-window.loadOrders = async function() {
+window.loadOrders=async function(){
 
-    const button = $("refreshOrdersBtn");
+    const button=$("refreshOrdersBtn");
 
-    button.disabled = true;
-    button.textContent = "Loading...";
+    button.disabled=true;
+    button.textContent="Loading...";
 
-    const ordersList = $("ordersList");
-    const ordersMessage = $("ordersMessage");
+    const ordersList=$("ordersList");
+    const ordersMessage=$("ordersMessage");
 
-    ordersList.innerHTML = "";
+    ordersList.innerHTML="";
 
-    ordersMessage.style.display = "block";
-    ordersMessage.textContent = "Loading your orders...";
+    ordersMessage.style.display="block";
+    ordersMessage.textContent="Loading your orders...";
 
-    try {
+    try{
 
-        const { data: authData, error: authError } =
+        const {data:authData,error:authError}=
             await supabase.auth.getUser();
 
-        if (authError || !authData.user) {
+        if(authError||!authData.user){
 
-            currentUser = null;
+            currentUser=null;
 
-            ordersMessage.textContent =
+            ordersMessage.textContent=
                 "Please log in to view your orders.";
 
             return;
         }
 
-        currentUser = authData.user;
+        currentUser=authData.user;
 
-        const { data: orders, error } = await supabase
+        const {data:orders,error}=await supabase
             .from("orders")
             .select("*")
-            .order("created_at", { ascending: false });
+            .order("created_at",{ascending:false});
 
-        if (error) {
+        if(error){
 
-            console.error("Orders loading error:", error);
+            console.error("Orders loading error:",error);
 
-            ordersMessage.textContent =
-                "Could not load orders: " + error.message;
+            ordersMessage.textContent=
+                "Could not load orders: "+error.message;
 
             return;
         }
 
-        if (!orders || orders.length === 0) {
+        if(!orders||orders.length===0){
 
-            ordersMessage.textContent =
+            ordersMessage.textContent=
                 "You have not placed any orders yet.";
 
             return;
         }
 
-        ordersMessage.style.display = "none";
+        ordersMessage.style.display="none";
 
-        for (const order of orders) {
+        for(const order of orders){
 
-            const orderId = order.id;
+            const orderId=order.id;
 
-            const status = getStatus(
-                order.order_status || order.status
+            const status=getStatus(
+                order.order_status||order.status
             );
 
-            const orderDate =
-                order.created_at ||
+            const orderDate=
+                order.created_at||
                 order.order_date;
 
-            const total =
-                order.total_amount ??
-                order.total ??
-                order.grand_total ??
+            const total=
+                order.total_amount??
+                order.total??
+                order.grand_total??
                 order.amount;
 
-            const payment =
-                order.payment_method ||
+            const payment=
+                order.payment_method||
                 "Not available";
 
-            const addressParts = [
+            const addressParts=[
                 order.address,
                 order.city,
                 order.state,
                 order.pincode
             ].filter(Boolean);
 
-            const address =
-                addressParts.join(", ") ||
-                order.delivery_address ||
+            const address=
+                addressParts.join(", ")||
+                order.delivery_address||
                 "";
 
-            const items = await loadOrderItems(orderId);
+            const items=await loadOrderItems(orderId);
 
-            const renderedItems = await renderOrderItems(
+            const renderedItems=await renderOrderItems(
                 items,
-                order.order_status || order.status
+                order.order_status||order.status
             );
 
-            const card = document.createElement("div");
+            const card=document.createElement("div");
 
-            card.className = "order-card";
+            card.className="order-card";
 
-            card.innerHTML = `
+            card.innerHTML=`
                 <div class="order-top">
 
                     <div class="order-id">
@@ -1577,30 +1558,30 @@ window.loadOrders = async function() {
 
                     <div>
                         <strong>Payment Status:</strong>
-                        ${safeText(order.payment_status || "Not available")}
+                        ${safeText(order.payment_status||"Not available")}
                     </div>
 
                     ${
                         address
-                            ? `
+                            ?`
                                 <div>
                                     <strong>Delivery Address:</strong>
                                     ${safeText(address)}
                                 </div>
                             `
-                            : ""
+                            :""
                     }
 
                     ${renderedItems}
 
                     ${
-                        total !== undefined && total !== null
-                            ? `
+                        total!==undefined&&total!==null
+                            ?`
                                 <div class="order-total">
                                     Total: ₹${safeText(total)}
                                 </div>
                             `
-                            : ""
+                            :""
                     }
 
                 </div>
@@ -1610,19 +1591,19 @@ window.loadOrders = async function() {
 
         }
 
-    } catch (error) {
+    }catch(error){
 
         console.error(error);
 
-        ordersMessage.style.display = "block";
+        ordersMessage.style.display="block";
 
-        ordersMessage.textContent =
+        ordersMessage.textContent=
             "Something went wrong while loading orders.";
 
-    } finally {
+    }finally{
 
-        button.disabled = false;
-        button.textContent = "Refresh Orders";
+        button.disabled=false;
+        button.textContent="Refresh Orders";
 
     }
 
@@ -1630,11 +1611,11 @@ window.loadOrders = async function() {
 
 /* RETURN BUTTON EVENTS */
 
-$("ordersList").addEventListener("click", function(event) {
+$("ordersList").addEventListener("click",function(event){
 
-    const button = event.target.closest(".return-button");
+    const button=event.target.closest(".return-button");
 
-    if (!button) return;
+    if(!button)return;
 
     openReturnForm(
         button.dataset.itemId,
