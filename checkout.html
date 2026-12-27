@@ -102,6 +102,7 @@ header{
  top:0;
  right:0;
  width:min(340px,88vw);
+ height:100vh;
  height:100dvh;
  background:white;
  z-index:1999;
@@ -178,67 +179,6 @@ header{
  height:1px;
  background:#e9edf3;
  margin:8px 14px;
-}
-
-/* LANGUAGE SELECT */
-
-.language-menu{
- padding:12px 10px;
-}
-
-.language-menu label{
- display:block;
- font-size:13px;
- font-weight:700;
- margin-bottom:9px;
- color:#102a56;
-}
-
-.language-select-wrapper{
- position:relative;
- width:100%;
-}
-
-.language-select{
- appearance:none;
- -webkit-appearance:none;
- width:100%;
- min-height:48px;
- padding:12px 42px 12px 14px;
- background:#fff;
- border:1px solid #d5dce8;
- border-radius:8px;
- color:#102a56;
- font-size:15px;
- font-weight:600;
- outline:none;
- cursor:pointer;
- transition:border-color .2s,box-shadow .2s;
-}
-
-.language-select:focus{
- border-color:#1769aa;
- box-shadow:0 0 0 3px rgba(23,105,170,.12);
-}
-
-.language-select-wrapper::after{
- content:"";
- position:absolute;
- right:16px;
- top:50%;
- width:9px;
- height:9px;
- border-right:2px solid #64748b;
- border-bottom:2px solid #64748b;
- transform:translateY(-70%) rotate(45deg);
- pointer-events:none;
-}
-
-.language-select option{
- padding:10px;
- font-size:15px;
- color:#102a56;
- background:white;
 }
 
 .logout-link{
@@ -406,7 +346,7 @@ header{
  font-weight:bold;
 }
 
-/* PLACE ORDER BUTTON - SAME HEADER BLUE */
+/* PLACE ORDER BUTTON */
 
 .place-order{
  width:100%;
@@ -675,7 +615,7 @@ header{
 
 <div class="menu-overlay" id="menuOverlay"></div>
 
-<!-- SIDE MENU -->
+<!-- SIDE MENU - SAME AS HOMEPAGE -->
 
 <aside class="settings-menu" id="settingsMenu">
 
@@ -689,182 +629,44 @@ header{
  </div>
 
  <div class="menu-section">
-  <div class="menu-title">SHOPPING</div>
+
+  <div class="menu-title">MAIN MENU</div>
 
   <a href="index.html">Home</a>
+
   <a href="products.html">Explore All Products</a>
+
+  <a href="products.html?category=Second%20Hand">
+   Second-Hand Products
+  </a>
+
   <a href="cart.html">My Cart</a>
-  <a href="profile.html?section=wishlist">My Wishlist</a>
-  <a href="customer.html#ordersSection">My Orders</a>
-  <a href="settings.html?section=purchase-history">Purchase History</a>
- </div>
 
- <div class="menu-divider"></div>
-
- <div class="menu-section">
-  <div class="menu-title">SHOP BY CATEGORIES</div>
-
-  <a href="products.html?category=Mobiles">Mobiles</a>
-  <a href="products.html?category=Electronics">Electronics</a>
-  <a href="products.html?category=Fashion">Fashion</a>
-  <a href="products.html?category=Kids">Kids Products</a>
-  <a href="products.html?category=Footwear">Footwear</a>
-  <a href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a>
-  <a href="products.html?category=Furniture">Furniture</a>
-  <a href="products.html?category=Grocery">Grocery</a>
-  <a href="products.html?category=Beauty">Beauty</a>
-  <a href="products.html?category=Health">Health</a>
-  <a href="products.html?category=Sports">Sports</a>
-  <a href="products.html?category=Toys">Toys</a>
-  <a href="products.html?category=Books">Books</a>
-  <a href="products.html?category=Automobiles">Automobiles</a>
-  <a href="products.html?category=Computers">Computers</a>
-  <a href="products.html?category=Watches">Watches</a>
-  <a href="products.html?category=Jewellery">Jewellery</a>
-  <a href="products.html?category=Gifts">Gifts</a>
-  <a href="products.html?category=Other">Other Products</a>
- </div>
-
- <div class="menu-divider"></div>
-
- <div class="menu-section">
-  <div class="menu-title">SELLER CENTER</div>
-
-  <a href="seller.html">Seller Dashboard</a>
-  <a href="seller.html">Become a Seller</a>
-  <a href="settings.html?section=selling-history">My Selling History</a>
- </div>
-
- <div class="menu-divider"></div>
-
- <div class="menu-section">
-  <div class="menu-title">CUSTOMER ACCOUNT</div>
-
-  <a href="customer.html">Customer Dashboard</a>
-  <a href="profile.html">My Profile</a>
-  <a href="profile.html?section=wishlist">My Wishlist</a>
-  <a href="customer.html#ordersSection">My Orders</a>
-  <a href="settings.html?section=addresses">Saved Addresses</a>
- </div>
-
- <div class="menu-divider"></div>
-
- <div class="menu-section">
-  <div class="menu-title">ACCOUNT & SETTINGS</div>
-
-  <a href="settings.html">Account Settings</a>
-  <a href="settings.html?section=privacy">Privacy & Security</a>
- </div>
-
- <div class="menu-divider"></div>
-
- <div class="menu-section">
-  <div class="menu-title">ADMINISTRATION</div>
+  <a href="seller.html">Seller Center</a>
 
   <a href="admin.html" id="adminLink" class="admin-link">
    Admin Dashboard
   </a>
+
  </div>
 
  <div class="menu-divider"></div>
 
  <div class="menu-section">
-  <div class="menu-title">LANGUAGE</div>
 
-  <div class="language-menu">
+  <div class="menu-title">ACCOUNT</div>
 
-   <label for="languageSelect">Select Your Language / भाषा चुनें</label>
+  <a href="settings.html">Settings</a>
 
-   <div class="language-select-wrapper">
-
-    <select id="languageSelect" class="language-select"
-     aria-label="Select Your Language">
-
-     <option value="English">English</option>
-     <option value="Hindi">हिन्दी</option>
-     <option value="Bengali">বাংলা</option>
-     <option value="Gujarati">ગુજરાતી</option>
-     <option value="Marathi">मराठी</option>
-     <option value="Tamil">தமிழ்</option>
-     <option value="Telugu">తెలుగు</option>
-     <option value="Punjabi">ਪੰਜਾਬੀ</option>
-     <option value="Urdu">اردو</option>
-     <option value="Kannada">ಕನ್ನಡ</option>
-     <option value="Malayalam">മലയാളം</option>
-     <option value="Nepali">नेपाली</option>
-     <option value="Assamese">অসমীয়া</option>
-     <option value="Odia">ଓଡ଼ିଆ</option>
-     <option value="Sanskrit">संस्कृतम्</option>
-     <option value="Kashmiri">कॉशुर</option>
-     <option value="Sindhi">سنڌي</option>
-     <option value="Konkani">कोंकणी</option>
-     <option value="Dogri">डोगरी</option>
-     <option value="Maithili">मैथिली</option>
-     <option value="Santali">ᱥᱟᱱᱛᱟᱲᱤ</option>
-     <option value="Bodo">बड़ो</option>
-     <option value="Manipuri">মৈতৈলোন্</option>
-     <option value="Arabic">العربية</option>
-     <option value="Chinese">中文</option>
-     <option value="Japanese">日本語</option>
-     <option value="Korean">한국어</option>
-     <option value="Thai">ภาษาไทย</option>
-     <option value="Vietnamese">Tiếng Việt</option>
-     <option value="Indonesian">Bahasa Indonesia</option>
-     <option value="Malay">Bahasa Melayu</option>
-     <option value="Filipino">Filipino</option>
-     <option value="Burmese">မြန်မာဘာသာ</option>
-     <option value="Khmer">ភាសាខ្មែរ</option>
-     <option value="Lao">ພາສາລາວ</option>
-     <option value="Sinhala">සිංහල</option>
-     <option value="Persian">فارسی</option>
-     <option value="Hebrew">עברית</option>
-     <option value="Turkish">Türkçe</option>
-     <option value="Russian">Русский</option>
-     <option value="Ukrainian">Українська</option>
-     <option value="Polish">Polski</option>
-     <option value="Czech">Čeština</option>
-     <option value="Slovak">Slovenčina</option>
-     <option value="Hungarian">Magyar</option>
-     <option value="Romanian">Română</option>
-     <option value="Bulgarian">Български</option>
-     <option value="Greek">Ελληνικά</option>
-     <option value="Albanian">Shqip</option>
-     <option value="Serbian">Српски</option>
-     <option value="Croatian">Hrvatski</option>
-     <option value="Bosnian">Bosanski</option>
-     <option value="Slovenian">Slovenščina</option>
-     <option value="Macedonian">Македонски</option>
-     <option value="German">Deutsch</option>
-     <option value="French">Français</option>
-     <option value="Spanish">Español</option>
-     <option value="Portuguese">Português</option>
-     <option value="Italian">Italiano</option>
-     <option value="Dutch">Nederlands</option>
-     <option value="Swedish">Svenska</option>
-     <option value="Norwegian">Norsk</option>
-     <option value="Danish">Dansk</option>
-     <option value="Finnish">Suomi</option>
-     <option value="Icelandic">Íslenska</option>
-     <option value="Irish">Gaeilge</option>
-     <option value="Welsh">Cymraeg</option>
-     <option value="Swahili">Kiswahili</option>
-     <option value="Amharic">አማርኛ</option>
-
-    </select>
-
-   </div>
-  </div>
- </div>
-
- <div class="menu-divider"></div>
-
- <div class="menu-section">
-  <div class="menu-title">ACCOUNT ACCESS</div>
-
-  <a href="login.html" id="loginLink">Login / Sign Up</a>
+  <a href="login.html" id="loginLink">
+   Login / Sign Up
+  </a>
 
   <a href="#" class="logout-link" id="logoutLink"
-   style="display:none">Logout</a>
+   style="display:none">
+   Logout
+  </a>
+
  </div>
 
 </aside>
@@ -1157,8 +959,6 @@ header{
 
 </main>
 
-<!-- FOOTER REMOVED -->
-
 <!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav">
@@ -1208,6 +1008,8 @@ header{
  </a>
 
  <a href="settings.html">
+
+  <!-- HOMEPAGE SETTINGS ICON -->
 
   <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
@@ -1266,27 +1068,6 @@ document.addEventListener("keydown",event=>{
 
 menu.querySelectorAll("a").forEach(link=>{
  link.addEventListener("click",closeMenu);
-});
-
-/* LANGUAGE SELECT */
-
-const languageSelect=document.getElementById("languageSelect");
-
-const savedLanguage=
- localStorage.getItem("marketplaceLanguage")||"English";
-
-if(
- [...languageSelect.options].some(
-  option=>option.value===savedLanguage
- )
-){
- languageSelect.value=savedLanguage;
-}else{
- languageSelect.value="English";
-}
-
-languageSelect.addEventListener("change",()=>{
- localStorage.setItem("marketplaceLanguage",languageSelect.value);
 });
 
 /* SUPABASE */
