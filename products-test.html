@@ -60,42 +60,59 @@ header {
     text-align: center;
 }
 
-/* HAMBURGER BUTTON */
+/* HOMEPAGE MATCHING HAMBURGER BUTTON */
 
 .menu-button {
+    all: unset;
+    box-sizing: border-box;
+
     position: absolute;
     right: 0;
     top: 50%;
     transform: translateY(-50%);
+
     width: 38px;
     height: 42px;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 6px;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0;
+
+    box-shadow: none !important;
+    outline: none !important;
+
+    appearance: none;
+    -webkit-appearance: none;
+
     cursor: pointer;
-    padding: 0;
-    outline: none;
-    box-shadow: none;
 }
 
 .menu-button:hover,
-.menu-button:focus {
-    background: transparent;
-    border: 0;
-    box-shadow: none;
+.menu-button:focus,
+.menu-button:active {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
 }
 
 .menu-button span {
     display: block;
     width: 25px;
     height: 2.5px;
+    min-height: 2.5px;
     background: white;
     border-radius: 5px;
+    flex-shrink: 0;
     transition: .2s;
 }
 
@@ -162,7 +179,7 @@ header {
     line-height: 1.2;
 }
 
-/* PROFESSIONAL SQUARE CLOSE BUTTON */
+/* SQUARE CLOSE BUTTON */
 
 .menu-close {
     width: 38px;
@@ -825,7 +842,7 @@ button:disabled {
     <a href="settings.html">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l-2-1.5 2-3.5-2.4-1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
         </svg>
         <small>Settings</small>
     </a>
