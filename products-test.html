@@ -1,625 +1,838 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102a56">
-<title>Account Settings | All In One Market</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | All In One Market</title>
+  <meta name="theme-color" content="#102a56">
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  <style>
+    :root {
+      --navy: #102a56;
+      --blue: #1769aa;
+      --bg: #f5f7fb;
+      --line: #e3eaf3;
+      --text: #172b4d;
+      --muted: #61718a;
+      --white: #fff;
+    }
 
-body{background:#f5f7fb;color:#263247;padding-bottom:85px}
+    * {
+      box-sizing: border-box;
+    }
 
-.header{
- background:#102a56;color:white;padding:10px 5%;
- position:sticky;top:0;z-index:1000
-}
-.header-inner{
- max-width:1100px;margin:auto;position:relative;
- display:flex;justify-content:center;align-items:center;min-height:55px
-}
-.header-title{font-size:clamp(20px,5vw,32px);font-weight:900;text-align:center}
-.settings-wrapper{position:absolute;right:0;top:50%;transform:translateY(-50%)}
-.menu-button{
- width:38px;height:42px;display:flex;flex-direction:column;
- justify-content:center;align-items:center;gap:6px;
- background:transparent;border:0;padding:0;cursor:pointer
-}
-.menu-button span{display:block;width:25px;height:2.5px;background:white;border-radius:5px}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      padding-bottom: 82px;
+    }
 
-.menu-overlay{
- position:fixed;inset:0;background:rgba(9,22,42,.55);
- z-index:1998;opacity:0;visibility:hidden;transition:.25s
-}
-.menu-overlay.show{opacity:1;visibility:visible}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-.settings-menu{
- position:fixed;top:0;right:0;width:min(340px,88vw);
- height:100vh;height:100dvh;background:white;z-index:1999;
- overflow-y:auto;transform:translateX(105%);transition:transform .28s ease;
- box-shadow:-8px 0 30px #00000025;padding-bottom:25px
-}
-.settings-menu.show{transform:translateX(0)}
-.menu-top{
- background:#102a56;color:white;padding:22px 18px;
- display:flex;align-items:center;justify-content:space-between;
- position:sticky;top:0;z-index:2
-}
-.menu-brand{font-size:17px;font-weight:900}
-.menu-close{
- width:35px;height:35px;border:1px solid #ffffff55;border-radius:8px;
- background:#ffffff12;color:white;font-size:23px;cursor:pointer
-}
-.menu-section{padding:15px 14px 5px}
-.menu-title{color:#7b8798;font-size:11px;font-weight:800;letter-spacing:1.2px;padding:0 10px 8px}
-.settings-menu a{
- min-height:43px;display:flex;align-items:center;padding:10px;
- color:#26364d;text-decoration:none;font-size:14px;font-weight:600;
- border-radius:7px;margin-bottom:3px
-}
-.settings-menu a:hover{background:#edf3fa;color:#1769aa}
-.menu-divider{height:1px;background:#e9edf3;margin:8px 14px}
-.logout-link{color:#c0392b!important}
-.admin-link,.seller-link{display:none!important}
-.admin-link.visible,.seller-link.visible{display:flex!important}
+    header {
+      height: 62px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 16px;
+      box-shadow: 0 2px 10px #102a5612;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
 
-.page-heading{background:#173d70;color:white;padding:30px 5%}
-.page-heading-inner{max-width:1100px;margin:auto}
-.page-heading h1{font-size:26px;margin-bottom:9px}
-.page-heading p{color:#dbe5f5;font-size:14px;line-height:1.6}
+    .menu-btn {
+      border: 0;
+      background: none;
+      color: var(--navy);
+      font-size: 27px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
 
-.container{max-width:900px;margin:26px auto;padding:0 15px}
-.welcome-card,.setting-card{
- background:white;border:1px solid #e5eaf2;border-radius:10px;
- padding:19px;margin-bottom:13px
-}
-.welcome-card h2{color:#102a56;font-size:20px;margin-bottom:10px}
-.welcome-card p{color:#667085;font-size:14px;line-height:1.7}
-.settings-heading{color:#102a56;font-size:18px;margin:25px 0 13px}
-.setting-card{
- display:flex;justify-content:space-between;align-items:center;
- gap:14px;transition:.2s
-}
-.setting-card:hover{border-color:#c49a45;box-shadow:0 3px 12px #102a560f}
-.setting-info{flex:1;min-width:0}
-.setting-info h3{color:#102a56;font-size:16px;margin-bottom:7px}
-.setting-info p{color:#667085;font-size:13px;line-height:1.6}
-.setting-button{
- display:flex;align-items:center;justify-content:center;flex-shrink:0;
- width:132px;min-width:132px;height:38px;padding:0 8px;
- background:#1769aa;color:white;border-radius:5px;text-decoration:none;
- text-align:center;font-size:12px;font-weight:bold;border:0;cursor:pointer;
- white-space:nowrap
-}
-.setting-button:hover{background:#102a56}
-.setting-button.danger{background:#c0392b}
-.setting-button:disabled{opacity:.6;cursor:not-allowed}
-.status-note{color:#9a6700!important;margin-top:7px;font-size:12px!important}
-.role-note{font-size:12px;color:#667085;margin:8px 0 15px;line-height:1.5}
-.history-box{
- background:#f7f9fc;border:1px dashed #cbd5e1;border-radius:7px;
- padding:12px;margin-top:10px;color:#475467;font-size:13px;line-height:1.6
-}
-.hidden-role{display:none!important}
+    .brand {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 19px;
+    }
 
-footer{background:#102a56;color:white;text-align:center;padding:25px 15px;margin-top:35px}
-footer p{color:#dbe5f5;font-size:13px;margin-top:8px}
+    .page {
+      max-width: 1100px;
+      margin: 22px auto;
+      padding: 0 15px;
+    }
 
-.bottom-nav{
- position:fixed;bottom:0;left:0;width:100%;height:68px;background:white;
- display:flex;justify-content:space-around;align-items:center;
- border-top:1px solid #dce2eb;box-shadow:0 -2px 10px #00000012;
- z-index:1500;padding-bottom:env(safe-area-inset-bottom)
-}
-.bottom-nav a{
- flex:1;height:100%;display:flex;flex-direction:column;
- align-items:center;justify-content:center;gap:4px;
- text-decoration:none;color:#64748b
-}
-.bottom-nav a svg{
- width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;
- stroke-linecap:round;stroke-linejoin:round;flex-shrink:0
-}
-.bottom-nav a small{font-size:11px;font-weight:600}
-.bottom-nav a.active{color:#193b68}
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 15px;
+    }
 
-@media(max-width:550px){
- .header{padding:12px 4%}
- .header-title{font-size:20px}
- .page-heading{padding:25px 5%}
- .page-heading h1{font-size:23px}
- .container{margin:18px auto;padding:0 11px}
- .setting-card{padding:14px 12px;gap:9px}
- .setting-info h3{font-size:14px}
- .setting-info p{font-size:12px}
- .setting-button{width:120px;min-width:120px;height:38px;padding:0 6px;font-size:11px}
- .bottom-nav a small{font-size:10px}
- .bottom-nav a svg{width:23px;height:23px}
-}
-@media(max-width:380px){
- .header-title{font-size:19px}
- .menu-button{width:32px;height:36px}
- .menu-button span{width:22px}
-}
-@media(max-width:350px){
- .setting-card{align-items:flex-start;flex-direction:column}
- .setting-button{margin-top:4px}
-}
-</style>
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 17px;
+      box-shadow: 0 3px 12px #102a5608;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      color: var(--navy);
+      margin: 0 0 13px;
+    }
+
+    .links {
+      display: grid;
+      gap: 9px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .item:after {
+      content: "›";
+      font-size: 20px;
+      color: var(--blue);
+    }
+
+    .item:hover {
+      border-color: var(--blue);
+      background: #f7fbff;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 9px;
+    }
+
+    .select {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .drawer-bg {
+      position: fixed;
+      inset: 0;
+      background: #0006;
+      z-index: 29;
+      display: none;
+    }
+
+    .drawer {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: min(310px, 86vw);
+      background: #fff;
+      z-index: 30;
+      padding: 18px;
+      overflow: auto;
+      transform: translateX(-105%);
+      transition: .2s;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-bg.show {
+      display: block;
+    }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .close {
+      border: 0;
+      background: none;
+      font-size: 25px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .drawer a {
+      display: block;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .drawer-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 18px 10px 5px;
+    }
+
+    .bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 66px;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 18;
+    }
+
+    .bottom a {
+      font-size: 12px;
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 55px;
+    }
+
+    .bottom svg {
+      width: 23px;
+      height: 23px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    @media(max-width: 520px) {
+      .page {
+        margin: 15px auto;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        font-size: 17px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header class="header">
- <div class="header-inner">
-  <div class="header-title">Account Settings</div>
-  <div class="settings-wrapper">
-   <button class="menu-button" id="menuButton" type="button"
-    aria-label="Open Menu" aria-expanded="false" aria-controls="settingsMenu">
-    <span></span><span></span><span></span>
-   </button>
-  </div>
- </div>
-</header>
-
-<div class="menu-overlay" id="menuOverlay"></div>
-
-<!-- COMPACT MENU: HOMEPAGE MATCH -->
-<aside class="settings-menu" id="settingsMenu">
- <div class="menu-top">
-  <div class="menu-brand">ALL IN ONE MARKET</div>
-  <button class="menu-close" id="menuClose" type="button" aria-label="Close Menu">×</button>
- </div>
-
- <div class="menu-section">
-  <div class="menu-title">MAIN MENU</div>
-  <a href="index.html">Home</a>
-  <a href="products.html">Explore All Products</a>
-  <a href="products.html">Categories</a>
-  <a href="second-hand.html">Second-Hand Products</a>
-  <a href="cart.html">My Cart</a>
-  <a href="seller.html">Seller Center</a>
-  <a href="admin.html" id="adminLink" class="admin-link">Admin Dashboard</a>
- </div>
-
- <div class="menu-divider"></div>
-
- <div class="menu-section">
-  <div class="menu-title">ACCOUNT</div>
-  <a href="settings.html">Settings</a>
-  <a href="login.html" id="loginLink">Login / Sign Up</a>
-  <a href="#" id="logoutLink" class="logout-link" style="display:none">Logout</a>
- </div>
-</aside>
-
-<section class="page-heading">
- <div class="page-heading-inner">
-  <h1>Account Settings</h1>
-  <p>Manage your customer account, seller account, preferences and marketplace services from one place.</p>
- </div>
-</section>
-
-<main class="container">
-
- <div class="welcome-card">
-  <h2>Welcome to All In One Market</h2>
-  <p>यहाँ से अपने Customer Account, Seller Account, Orders, Products, Payments, Notifications और Support से जुड़े विकल्प खोल सकते हैं। कुछ सुविधाएँ अलग पेज या Backend तैयार होने के बाद ही काम करेंगी।</p>
- </div>
-
- <!-- CUSTOMER ACCOUNT -->
- <h2 class="settings-heading">MY ACCOUNT</h2>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>My Profile</h3><p>अपनी व्यक्तिगत जानकारी और प्रोफाइल फोटो देखें और अपडेट करें।</p></div>
-  <a href="profile.html" class="setting-button">Manage Profile</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>Edit Profile</h3><p>नाम, संपर्क जानकारी और प्रोफाइल विवरण बदलें।</p></div>
-  <a href="profile.html" class="setting-button">Edit Profile</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>Customer Dashboard</h3><p>अपने Customer Account के विकल्प खोलें।</p></div>
-  <a href="customer.html" class="setting-button">Open Dashboard</a>
- </div>
-
- <h2 class="settings-heading">CUSTOMER SERVICES</h2>
-
- <div class="setting-card" id="purchase-history">
-  <div class="setting-info"><h3>My Orders</h3><p>अपने ऑर्डर और उनकी स्थिति देखें।</p></div>
-  <a href="customer.html#ordersSection" class="setting-button">My Orders</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>Order Tracking</h3><p>ऑर्डर की डिलीवरी स्थिति देखें।</p></div>
-  <a href="customer.html#ordersSection" class="setting-button">Track Order</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>Wishlist</h3><p>अपने पसंदीदा उत्पाद देखें।</p></div>
-  <a href="profile.html?section=wishlist" class="setting-button">Open Wishlist</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>My Cart</h3><p>कार्ट में जोड़े गए उत्पाद देखें।</p></div>
-  <a href="cart.html" class="setting-button">Open Cart</a>
- </div>
-
- <div class="setting-card" id="addresses">
-  <div class="setting-info"><h3>Saved Addresses</h3><p>डिलीवरी के पते देखने और प्रबंधित करने के लिए।</p></div>
-  <a href="profile.html" class="setting-button">Manage Address</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>My Reviews</h3><p>अपने उत्पाद रिव्यू और रेटिंग देखें।</p><p class="status-note">Review page की उपलब्धता जाँचनी बाकी है।</p></div>
-  <a href="customer.html#reviewsSection" class="setting-button">My Reviews</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>My Payments</h3><p>भुगतान और Payment History देखें।</p><p class="status-note">Payment History पेज की उपलब्धता जाँचनी बाकी है।</p></div>
-  <a href="customer.html#paymentsSection" class="setting-button">Payments</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>My Coupons</h3><p>उपलब्ध कूपन और ऑफर देखें।</p></div>
-  <a href="customer.html#couponsSection" class="setting-button">My Coupons</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>Notifications</h3><p>अपने अकाउंट और ऑर्डर के नोटिफिकेशन देखें।</p></div>
-  <a href="notifications.html" class="setting-button">Notifications</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>Customer Support</h3><p>ऑर्डर या अकाउंट से जुड़ी सहायता प्राप्त करें।</p></div>
-  <a href="support.html" class="setting-button">Get Support</a>
- </div>
-
- <!-- SELLER ACCOUNT -->
- <section id="sellerSettings" class="hidden-role">
-  <h2 class="settings-heading">SELLER ACCOUNT</h2>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Seller Registration</h3><p>अपने अकाउंट को Seller के रूप में रजिस्टर करें।</p></div>
-   <a href="seller.html" class="setting-button">Registration</a>
-  </div>
-
-  <div class="setting-card" id="selling-history">
-   <div class="setting-info"><h3>Seller Dashboard</h3><p>अपने Seller Account और बिक्री का प्रबंधन करें।</p></div>
-   <a href="seller.html" class="setting-button">Dashboard</a>
-  </div>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Shop Profile</h3><p>अपनी दुकान की जानकारी प्रबंधित करें।</p></div>
-   <a href="seller.html" class="setting-button">Shop Profile</a>
-  </div>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Add Product</h3><p>बेचने के लिए नया उत्पाद जोड़ें।</p></div>
-   <a href="seller.html" class="setting-button">Add Product</a>
-  </div>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Manage Products</h3><p>अपने उत्पादों को एडिट और प्रबंधित करें।</p></div>
-   <a href="seller.html" class="setting-button">Manage Products</a>
-  </div>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Seller Orders</h3><p>अपने ग्राहकों के ऑर्डर देखें।</p></div>
-   <a href="seller.html" class="setting-button">My Orders</a>
-  </div>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Return Requests</h3><p>ग्राहकों की Return Requests देखें।</p></div>
-   <a href="seller.html" class="setting-button">Returns</a>
-  </div>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Earnings</h3><p>अपनी बिक्री और कमाई का विवरण देखें।</p></div>
-   <a href="seller.html" class="setting-button">Earnings</a>
-  </div>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Seller Payments</h3><p>Seller Payments का विवरण देखें।</p></div>
-   <a href="seller.html" class="setting-button">Payments</a>
-  </div>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Payouts</h3><p>अपने बैंक भुगतान और Payouts देखें।</p></div>
-   <a href="seller.html" class="setting-button">Payouts</a>
-  </div>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Customer Messages</h3><p>ग्राहकों के संदेशों का प्रबंधन करें।</p></div>
-   <a href="seller.html" class="setting-button">Messages</a>
-  </div>
-
-  <div class="setting-card">
-   <div class="setting-info"><h3>Seller Support</h3><p>Seller Account के लिए सहायता प्राप्त करें।</p></div>
-   <a href="support.html" class="setting-button">Seller Support</a>
-  </div>
- </section>
-
- <div class="setting-card" id="becomeSeller">
-  <div class="setting-info"><h3>Become a Seller</h3><p>अपने मौजूदा अकाउंट से Seller बनने की प्रक्रिया शुरू करें।</p></div>
-  <a href="seller.html" class="setting-button">Become Seller</a>
- </div>
-
- <!-- SECOND HAND -->
- <h2 class="settings-heading">SECOND-HAND MARKETPLACE</h2>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>Second-Hand Products</h3><p>पुराने और इस्तेमाल किए गए उत्पाद देखें।</p></div>
-  <a href="second-hand.html" class="setting-button">Browse Products</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>Sell Used Product</h3><p>अपना इस्तेमाल किया हुआ उत्पाद बेचने के लिए सूचीबद्ध करें।</p></div>
-  <a href="sell-used.html" class="setting-button">Sell Product</a>
- </div>
-
- <!-- PREFERENCES -->
- <h2 class="settings-heading">ACCOUNT PREFERENCES</h2>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>Account Security</h3><p>लॉगिन और अकाउंट सुरक्षा से जुड़े विकल्प।</p></div>
-  <a href="login.html" class="setting-button">Security</a>
- </div>
-
- <div class="setting-card" id="privacy">
-  <div class="setting-info"><h3>Privacy Settings</h3><p>अपनी निजी जानकारी और प्रोफाइल सेटिंग देखें।</p></div>
-  <a href="profile.html" class="setting-button">Privacy</a>
- </div>
-
- <div class="setting-card">
-  <div class="setting-info"><h3>Language Preferences</h3><p>वेबसाइट की भाषा चुनें। भाषा का चयन इस डिवाइस में सेव होगा।</p>
-   <select id="languageSelect" class="setting-button" style="width:100%;margin-top:10px">
-    <option value="English">English</option>
-    <option value="Hindi">हिन्दी</option>
-    <option value="Bengali">বাংলা</option>
-    <option value="Gujarati">ગુજરાતી</option>
-    <option value="Marathi">मराठी</option>
-    <option value="Tamil">தமிழ்</option>
-    <option value="Telugu">తెలుగు</option>
-    <option value="Punjabi">ਪੰਜਾਬੀ</option>
-    <option value="Urdu">اردو</option>
-    <option value="Kannada">ಕನ್ನಡ</option>
-    <option value="Malayalam">മലയാളം</option>
-    <option value="Nepali">नेपाली</option>
-    <option value="Odia">ଓଡ଼ିଆ</option>
-    <option value="Arabic">العربية</option>
-    <option value="Chinese">中文</option>
-    <option value="Japanese">日本語</option>
-    <option value="Korean">한국어</option>
-    <option value="French">Français</option>
-    <option value="German">Deutsch</option>
-    <option value="Spanish">Español</option>
-   </select>
-  </div>
- </div>
-
- <!-- ADMIN -->
- <section id="adminSettings" class="hidden-role">
-  <h2 class="settings-heading">ADMINISTRATION</h2>
-
-  <div class="setting-card"><div class="setting-info"><h3>Admin Dashboard</h3><p>Marketplace का प्रशासनिक डैशबोर्ड।</p></div><a href="admin.html" class="setting-button">Dashboard</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>User Management</h3><p>यूजर अकाउंट प्रबंधित करें।</p></div><a href="admin.html" class="setting-button">Manage Users</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Seller Management</h3><p>Seller अकाउंट और वेरिफिकेशन प्रबंधित करें।</p></div><a href="admin.html" class="setting-button">Manage Sellers</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Product Management</h3><p>Marketplace के उत्पादों का प्रबंधन करें।</p></div><a href="admin.html" class="setting-button">Products</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Pending Products</h3><p>अनुमोदन की प्रतीक्षा कर रहे उत्पाद।</p></div><a href="admin.html" class="setting-button">Pending</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Approved Products</h3><p>स्वीकृत उत्पाद देखें।</p></div><a href="admin.html" class="setting-button">Approved</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Rejected Products</h3><p>अस्वीकृत उत्पाद देखें।</p></div><a href="admin.html" class="setting-button">Rejected</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Categories Management</h3><p>उत्पाद श्रेणियों का प्रबंधन करें।</p></div><a href="admin.html" class="setting-button">Categories</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Brands Management</h3><p>ब्रांड सूची का प्रबंधन करें।</p></div><a href="admin.html" class="setting-button">Brands</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Orders Management</h3><p>Marketplace के ऑर्डर प्रबंधित करें।</p></div><a href="admin.html" class="setting-button">Orders</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Return Requests</h3><p>ग्राहकों की वापसी रिक्वेस्ट देखें।</p></div><a href="admin.html" class="setting-button">Returns</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Refund Management</h3><p>Refund Requests का प्रबंधन करें।</p></div><a href="admin.html" class="setting-button">Refunds</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Payments Management</h3><p>भुगतान रिकॉर्ड देखें।</p></div><a href="admin.html" class="setting-button">Payments</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Transactions</h3><p>लेन-देन का विवरण देखें।</p></div><a href="admin.html" class="setting-button">Transactions</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Commission Management</h3><p>Marketplace Commission का प्रबंधन करें।</p></div><a href="admin.html" class="setting-button">Commission</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Seller Payouts</h3><p>Seller भुगतान प्रबंधित करें।</p></div><a href="admin.html" class="setting-button">Payouts</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Coupons Management</h3><p>कूपन और डिस्काउंट प्रबंधित करें।</p></div><a href="admin.html" class="setting-button">Coupons</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Offers Management</h3><p>Marketplace ऑफर प्रबंधित करें।</p></div><a href="admin.html" class="setting-button">Offers</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Homepage Banners</h3><p>Homepage बैनर प्रबंधित करें।</p></div><a href="admin.html" class="setting-button">Banners</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Admin Notifications</h3><p>प्रशासनिक नोटिफिकेशन देखें।</p></div><a href="admin.html" class="setting-button">Notifications</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Reports</h3><p>Marketplace रिपोर्ट और आंकड़े देखें।</p></div><a href="admin.html" class="setting-button">Reports</a></div>
-  <div class="setting-card"><div class="setting-info"><h3>Website Settings</h3><p>वेबसाइट कॉन्फ़िगरेशन प्रबंधित करें।</p></div><a href="admin.html" class="setting-button">Website Settings</a></div>
- </section>
-
- <!-- SUPPORT AND INFORMATION -->
- <h2 class="settings-heading">HELP & INFORMATION</h2>
-
- <div class="setting-card"><div class="setting-info"><h3>About Us</h3><p>All In One Market के बारे में जानकारी।</p></div><a href="about.html" class="setting-button">About Us</a></div>
- <div class="setting-card"><div class="setting-info"><h3>Contact Us</h3><p>हमसे संपर्क करें।</p></div><a href="contact.html" class="setting-button">Contact Us</a></div>
- <div class="setting-card"><div class="setting-info"><h3>Privacy Policy</h3><p>गोपनीयता नीति पढ़ें।</p></div><a href="privacy.html" class="setting-button">Read Policy</a></div>
- <div class="setting-card"><div class="setting-info"><h3>Terms & Conditions</h3><p>वेबसाइट की शर्तें पढ़ें।</p></div><a href="terms.html" class="setting-button">Read Terms</a></div>
- <div class="setting-card"><div class="setting-info"><h3>Return & Refund Policy</h3><p>रिटर्न और रिफंड नीति पढ़ें।</p></div><a href="return-policy.html" class="setting-button">Read Policy</a></div>
- <div class="setting-card"><div class="setting-info"><h3>Shipping Policy</h3><p>शिपिंग नीति पढ़ें।</p></div><a href="shipping.html" class="setting-button">Read Policy</a></div>
- <div class="setting-card"><div class="setting-info"><h3>Cancellation Policy</h3><p>कैंसलेशन नीति पढ़ें।</p></div><a href="cancellation.html" class="setting-button">Read Policy</a></div>
-
- <h2 class="settings-heading">ACCOUNT ACCESS</h2>
- <div class="setting-card">
-  <div class="setting-info"><h3>Logout</h3><p>अपने Marketplace अकाउंट से सुरक्षित रूप से बाहर निकलें।</p></div>
-  <button type="button" id="logoutButton" class="setting-button danger">Logout</button>
- </div>
- <p id="accountMessage" class="status-note" role="status"></p>
-
-</main>
-
-<footer>
- <h3>ALL IN ONE MARKET</h3>
- <p>Your One-Stop Online Marketplace</p>
- <p>© 2026 All Rights Reserved</p>
-</footer>
-
-<nav class="bottom-nav">
- <a href="index.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
-  <small>Home</small>
- </a>
- <a href="products.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
-  <small>Products</small>
- </a>
- <a href="seller.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-  <small>Seller</small>
- </a>
- <a href="cart.html">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
-  <small>Cart</small>
- </a>
- <a href="settings.html" class="active" aria-current="page">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/></svg>
-  <small>Settings</small>
- </a>
-</nav>
-
-<script type="module">
-import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-
-const SUPABASE_URL="https://idbhxadgsqcjhiiuduli.supabase.co";
-const SUPABASE_KEY="sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
-const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-
-/* MENU */
-const menu=document.getElementById("settingsMenu");
-const menuButton=document.getElementById("menuButton");
-const menuClose=document.getElementById("menuClose");
-const menuOverlay=document.getElementById("menuOverlay");
-
-function openMenu(){
- menu.classList.add("show");
- menuOverlay.classList.add("show");
- menuButton.setAttribute("aria-expanded","true");
- document.body.style.overflow="hidden";
-}
-function closeMenu(){
- menu.classList.remove("show");
- menuOverlay.classList.remove("show");
- menuButton.setAttribute("aria-expanded","false");
- document.body.style.overflow="";
-}
-menuButton.addEventListener("click",()=>{
- menu.classList.contains("show")?closeMenu():openMenu();
-});
-menuClose.addEventListener("click",closeMenu);
-menuOverlay.addEventListener("click",closeMenu);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
-menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
-
-/* LANGUAGE */
-const languageSelect=document.getElementById("languageSelect");
-const savedLanguage=localStorage.getItem("marketplaceLanguage")||"English";
-if([...languageSelect.options].some(o=>o.value===savedLanguage)){
- languageSelect.value=savedLanguage;
-}
-languageSelect.addEventListener("change",()=>{
- localStorage.setItem("marketplaceLanguage",languageSelect.value);
-});
-
-/* AUTH AND ROLE VISIBILITY */
-const loginLink=document.getElementById("loginLink");
-const logoutLink=document.getElementById("logoutLink");
-const adminLink=document.getElementById("adminLink");
-const adminSettings=document.getElementById("adminSettings");
-const sellerSettings=document.getElementById("sellerSettings");
-
-async function checkLogin(){
- const {data,error}=await supabase.auth.getSession();
- if(error){
-  console.error("Login check error:",error.message);
-  return;
- }
-
- const user=data.session?.user;
- const loggedIn=!!user;
- loginLink.style.display=loggedIn?"none":"flex";
- logoutLink.style.display=loggedIn?"flex":"none";
-
- adminLink.classList.remove("visible");
- adminSettings.classList.add("hidden-role");
- sellerSettings.classList.add("hidden-role");
-
- if(!user)return;
-
- try{
-  const {data:adminRecord,error:adminError}=await supabase
-   .from("admin_users").select("user_id")
-   .eq("user_id",user.id).maybeSingle();
-
-  if(!adminError&&adminRecord){
-   adminLink.classList.add("visible");
-   adminSettings.classList.remove("hidden-role");
-  }
- }catch(e){
-  console.error("Admin verification error:",e);
- }
-
- try{
-  const {data:sellerRecord,error:sellerError}=await supabase
-   .from("sellers").select("user_id")
-   .eq("user_id",user.id).maybeSingle();
-
-  if(!sellerError&&sellerRecord){
-   sellerSettings.classList.remove("hidden-role");
-  }
- }catch(e){
-  console.error("Seller verification error:",e);
- }
-}
-
-await checkLogin();
-
-supabase.auth.onAuthStateChange(()=>{
- checkLogin();
-});
-
-/* LOGOUT */
-async function performLogout(button){
- if(!confirm("Are you sure you want to logout?"))return;
- if(button){
-  button.disabled=true;
-  button.textContent="Logging out...";
- }
- const {error}=await supabase.auth.signOut();
- if(error){
-  document.getElementById("accountMessage").textContent="Logout failed: "+error.message;
-  if(button){
-   button.disabled=false;
-   button.textContent="Logout";
-  }
-  return;
- }
- window.location.href="login.html";
-}
-
-logoutLink.addEventListener("click",e=>{
- e.preventDefault();
- performLogout(null);
-});
-document.getElementById("logoutButton").addEventListener("click",e=>{
- performLogout(e.currentTarget);
-});
-
-/* OPEN REQUESTED SETTINGS SECTION */
-const params=new URLSearchParams(location.search);
-const section=params.get("section");
-const sectionMap={
- "purchase-history":"purchase-history",
- "selling-history":"selling-history",
- "addresses":"addresses",
- "privacy":"privacy"
-};
-if(section&&sectionMap[section]){
- window.addEventListener("load",()=>{
-  const target=document.getElementById(sectionMap[section]);
-  if(target)setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"center"}),200);
- });
-}
-</script>
+  <!-- HEADER -->
+  <header>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="brand">ALL IN ONE MARKET</div>
+  </header>
+
+  <!-- DRAWER BACKGROUND -->
+  <div class="drawer-bg" id="drawerBg"></div>
+
+  <!-- HAMBURGER MENU -->
+  <aside class="drawer" id="drawer">
+
+    <div class="drawer-top">
+      <span>MENU</span>
+      <button class="close" id="closeMenu" aria-label="Close menu">×</button>
+    </div>
+
+    <div class="drawer-label">MAIN</div>
+
+    <a href="index.html">Home</a>
+    <a href="products.html">Explore All Products</a>
+    <a href="index.html#categories">Categories</a>
+    <a href="second-hand.html">Second-Hand Products</a>
+    <a href="cart.html">My Cart</a>
+    <a href="seller.html">Seller Center</a>
+
+    <a href="admin.html" id="drawerAdmin" class="hidden">
+      Admin Dashboard
+    </a>
+
+    <!-- Settings link intentionally removed from this menu -->
+
+    <div class="drawer-label">ACCOUNT</div>
+
+    <a href="login.html" id="drawerLogin">
+      Login / Sign Up
+    </a>
+
+    <a href="#" id="drawerLogout" class="hidden">
+      Logout
+    </a>
+
+  </aside>
+
+  <!-- SETTINGS CONTENT -->
+  <main class="page">
+
+    <p class="status" id="accountStatus">
+      Account options and marketplace services
+    </p>
+
+    <div class="grid">
+
+      <!-- CUSTOMER ACCOUNT -->
+      <section class="card">
+
+        <h2>Customer Account</h2>
+
+        <div class="links">
+
+          <a class="item" href="profile.html">My Profile</a>
+
+          <a class="item" href="customer-dashboard.html">
+            Customer Dashboard
+          </a>
+
+          <a class="item" href="orders.html">My Orders</a>
+
+          <a class="item" href="wishlist.html">Wishlist</a>
+
+          <a class="item" href="cart.html">My Cart</a>
+
+          <a class="item" href="addresses.html">Saved Addresses</a>
+
+          <a class="item" href="reviews.html">My Reviews</a>
+
+          <a class="item" href="payments.html">My Payments</a>
+
+          <a class="item" href="coupons.html">My Coupons</a>
+
+          <a class="item" href="notifications.html">Notifications</a>
+
+          <a class="item" href="support.html">Customer Support</a>
+
+        </div>
+
+      </section>
+
+      <!-- SELLER ACCOUNT -->
+      <section class="card">
+
+        <h2>Seller Account</h2>
+
+        <div class="links">
+
+          <a class="item" href="seller.html">
+            Become a Seller / Seller Registration
+          </a>
+
+          <a class="item" href="seller.html">Seller Dashboard</a>
+
+          <a class="item" href="seller.html">Shop Profile</a>
+
+          <a class="item" href="seller.html">Add Product</a>
+
+          <a class="item" href="seller.html">Manage Products</a>
+
+          <a class="item" href="seller.html">Seller Orders</a>
+
+          <a class="item" href="seller.html">Return Requests</a>
+
+          <a class="item" href="seller.html">Earnings</a>
+
+          <a class="item" href="seller.html">
+            Payments &amp; Payouts
+          </a>
+
+          <a class="item" href="seller.html">Customer Messages</a>
+
+          <a class="item" href="support.html">Seller Support</a>
+
+        </div>
+
+        <p class="note">
+          Seller tools open the seller area. Individual seller modules must
+          be available on that page to work.
+        </p>
+
+      </section>
+
+      <!-- SECOND HAND MARKETPLACE -->
+      <section class="card">
+
+        <h2>Second-Hand Marketplace</h2>
+
+        <div class="links">
+
+          <a class="item" href="second-hand.html">
+            Second-Hand Products
+          </a>
+
+          <a class="item" href="sell-used.html">
+            Sell Used Product
+          </a>
+
+          <a class="item" href="sell-used.html">
+            Add Used Product
+          </a>
+
+          <a class="item" href="sell-used.html">
+            Edit Used Product
+          </a>
+
+          <a class="item" href="sell-used.html">
+            Manage Used Listings
+          </a>
+
+          <a class="item" href="support.html">
+            Listing Help &amp; Support
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- ORDERS AND PAYMENTS -->
+      <section class="card">
+
+        <h2>Orders &amp; Payments</h2>
+
+        <div class="links">
+
+          <a class="item" href="orders.html">Order History</a>
+
+          <a class="item" href="orders.html">Order Tracking</a>
+
+          <a class="item" href="orders.html">
+            Returns &amp; Exchanges
+          </a>
+
+          <a class="item" href="orders.html">
+            Download Invoices
+          </a>
+
+          <a class="item" href="payments.html">
+            Payment History
+          </a>
+
+          <a class="item" href="payments.html">
+            Refund Status
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- PREFERENCES -->
+      <section class="card">
+
+        <h2>Preferences</h2>
+
+        <div class="links">
+
+          <a class="item" href="profile.html">Edit Profile</a>
+
+          <a class="item" href="addresses.html">
+            Manage Addresses
+          </a>
+
+          <a class="item" href="account-security.html">
+            Account Security
+          </a>
+
+          <a class="item" href="privacy.html">
+            Privacy Settings
+          </a>
+
+        </div>
+
+        <label
+          for="languageSelect"
+          style="display:block;font-size:14px;margin:15px 0 7px"
+        >
+          Preferred Language
+        </label>
+
+        <select id="languageSelect" class="select">
+
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="bn">Bengali</option>
+          <option value="ta">Tamil</option>
+          <option value="te">Telugu</option>
+          <option value="mr">Marathi</option>
+          <option value="gu">Gujarati</option>
+          <option value="kn">Kannada</option>
+          <option value="ml">Malayalam</option>
+          <option value="pa">Punjabi</option>
+          <option value="ur">Urdu</option>
+          <option value="or">Odia</option>
+          <option value="as">Assamese</option>
+          <option value="ne">Nepali</option>
+
+        </select>
+
+        <p class="note">
+          The selected language preference is saved on this device.
+          Page translations depend on language support being implemented.
+        </p>
+
+      </section>
+
+      <!-- HELP AND INFORMATION -->
+      <section class="card">
+
+        <h2>Help &amp; Information</h2>
+
+        <div class="links">
+
+          <a class="item" href="support.html">
+            Customer Support
+          </a>
+
+          <a class="item" href="contact.html">Contact Us</a>
+
+          <a class="item" href="about.html">About Us</a>
+
+          <a class="item" href="privacy.html">Privacy Policy</a>
+
+          <a class="item" href="terms.html">
+            Terms &amp; Conditions
+          </a>
+
+          <a class="item" href="return-policy.html">
+            Return &amp; Refund Policy
+          </a>
+
+          <a class="item" href="shipping.html">
+            Shipping Policy
+          </a>
+
+          <a class="item" href="cancellation.html">
+            Cancellation Policy
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- ADMIN ACCOUNT -->
+      <section class="card hidden" id="adminCard">
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="links">
+
+          <a class="item" href="admin.html">Admin Dashboard</a>
+
+          <a class="item" href="admin.html">User Management</a>
+
+          <a class="item" href="admin.html">Seller Management</a>
+
+          <a class="item" href="admin.html">Product Management</a>
+
+          <a class="item" href="admin.html">Pending Products</a>
+
+          <a class="item" href="admin.html">Approved Products</a>
+
+          <a class="item" href="admin.html">Rejected Products</a>
+
+          <a class="item" href="admin.html">
+            Orders &amp; Returns
+          </a>
+
+          <a class="item" href="admin.html">
+            Refund Management
+          </a>
+
+          <a class="item" href="admin.html">
+            Payments &amp; Transactions
+          </a>
+
+          <a class="item" href="admin.html">
+            Commission &amp; Seller Payouts
+          </a>
+
+          <a class="item" href="admin.html">
+            Coupons &amp; Offers
+          </a>
+
+          <a class="item" href="admin.html">
+            Homepage Banners
+          </a>
+
+          <a class="item" href="admin.html">
+            Notifications &amp; Reports
+          </a>
+
+          <a class="item" href="admin.html">
+            Website Settings
+          </a>
+
+        </div>
+
+        <p class="note">
+          Admin options are visible only when the signed-in account
+          is listed in the admin_users table.
+        </p>
+
+      </section>
+
+      <!-- ACCOUNT LOGIN AND LOGOUT -->
+      <section class="card">
+
+        <h2>Account</h2>
+
+        <div class="links">
+
+          <a class="item" href="login.html" id="loginLink">
+            Login / Sign Up
+          </a>
+
+          <a class="item hidden" href="#" id="logoutLink">
+            Logout
+          </a>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom" aria-label="Bottom navigation">
+
+    <a href="index.html">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>
+      </svg>
+      <span>Home</span>
+    </a>
+
+    <a href="products.html">
+      <svg viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-4-4"/>
+      </svg>
+      <span>Search</span>
+    </a>
+
+    <a href="cart.html">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 4h2l2.2 11.2h10.9L21 8H6"/>
+        <circle cx="9" cy="19" r="1"/>
+        <circle cx="18" cy="19" r="1"/>
+      </svg>
+      <span>Cart</span>
+    </a>
+
+    <a href="wishlist.html">
+      <svg viewBox="0 0 24 24">
+        <path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/>
+      </svg>
+      <span>Wishlist</span>
+    </a>
+
+    <a href="settings.html">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4L7.1 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2Z"/>
+      </svg>
+      <span>Settings</span>
+    </a>
+
+  </nav>
+
+  <!-- JAVASCRIPT AND SUPABASE -->
+  <script type="module">
+
+    import {
+      createClient
+    } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const SUPABASE_URL =
+      "https://idbhxadgsqcjhiiuduli.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    // HAMBURGER MENU
+
+    const drawer = document.getElementById("drawer");
+    const drawerBg = document.getElementById("drawerBg");
+
+    const openDrawer = () => {
+      drawer.classList.add("open");
+      drawerBg.classList.add("show");
+    };
+
+    const closeDrawer = () => {
+      drawer.classList.remove("open");
+      drawerBg.classList.remove("show");
+    };
+
+    document
+      .getElementById("menuBtn")
+      .addEventListener("click", openDrawer);
+
+    document
+      .getElementById("closeMenu")
+      .addEventListener("click", closeDrawer);
+
+    drawerBg.addEventListener("click", closeDrawer);
+
+    // LANGUAGE PREFERENCE
+
+    const languageSelect =
+      document.getElementById("languageSelect");
+
+    languageSelect.value =
+      localStorage.getItem("marketplaceLanguage") || "en";
+
+    languageSelect.addEventListener("change", () => {
+      localStorage.setItem(
+        "marketplaceLanguage",
+        languageSelect.value
+      );
+    });
+
+    // LOGOUT FUNCTION
+
+    async function signOut() {
+
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        alert("Unable to logout. Please try again.");
+        return;
+      }
+
+      location.href = "login.html";
+    }
+
+    document
+      .getElementById("logoutLink")
+      .addEventListener("click", (event) => {
+        event.preventDefault();
+        signOut();
+      });
+
+    document
+      .getElementById("drawerLogout")
+      .addEventListener("click", (event) => {
+        event.preventDefault();
+        signOut();
+      });
+
+    // LOGIN SESSION AND ADMIN VISIBILITY
+
+    async function loadAccount() {
+
+      const {
+        data: { session },
+        error
+      } = await supabase.auth.getSession();
+
+      if (error) {
+        console.error("Session error:", error.message);
+      }
+
+      const loggedIn = !!session;
+
+      document
+        .getElementById("loginLink")
+        .classList.toggle("hidden", loggedIn);
+
+      document
+        .getElementById("logoutLink")
+        .classList.toggle("hidden", !loggedIn);
+
+      document
+        .getElementById("drawerLogin")
+        .classList.toggle("hidden", loggedIn);
+
+      document
+        .getElementById("drawerLogout")
+        .classList.toggle("hidden", !loggedIn);
+
+      document
+        .getElementById("accountStatus")
+        .textContent = loggedIn
+          ? "Signed in account settings"
+          : "Guest settings and marketplace links";
+
+      // ADMIN ACCESS CHECK
+
+      if (session && session.user && session.user.id) {
+
+        const {
+          data: adminRecord,
+          error: adminError
+        } = await supabase
+          .from("admin_users")
+          .select("user_id")
+          .eq("user_id", session.user.id)
+          .maybeSingle();
+
+        if (adminError) {
+          console.error(
+            "Admin access check failed:",
+            adminError.message
+          );
+        }
+
+        if (adminRecord) {
+
+          document
+            .getElementById("adminCard")
+            .classList.remove("hidden");
+
+          document
+            .getElementById("drawerAdmin")
+            .classList.remove("hidden");
+
+        }
+
+      }
+
+    }
+
+    loadAccount();
+
+  </script>
 
 </body>
 </html>
