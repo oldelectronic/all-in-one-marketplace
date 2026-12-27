@@ -261,29 +261,36 @@ button{
 /* PASSWORD FIELD AND EYE BUTTON */
 
 .password-box{
+ position:relative;
  display:flex;
- gap:7px;
  align-items:center;
+ width:100%;
 }
 
 .password-box input{
  flex:1;
  min-width:0;
+ width:100%;
+ padding-right:58px;
 }
 
 .password-box .eye-toggle{
- width:48px;
- height:48px;
+ position:absolute;
+ right:1px;
+ top:8px;
+ width:46px;
+ height:43px;
  flex-shrink:0;
  display:flex;
  align-items:center;
  justify-content:center;
  padding:0;
- border:1px solid #ccd3df;
- border-radius:6px;
- background:#f5f7fb;
+ border:0;
+ border-radius:5px;
+ background:transparent;
  color:#102a56;
  transition:background .2s ease, color .2s ease;
+ z-index:2;
 }
 
 .password-box .eye-toggle:hover{
