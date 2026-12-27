@@ -7,10 +7,6 @@
 <title>Shopping Cart | All In One Market</title>
 
 <style>
-:root{
-    --header-color:#102a56;
-}
-
 *{box-sizing:border-box}
 
 body{
@@ -22,9 +18,9 @@ body{
 }
 
 header{
-    background:var(--header-color);
+    background:#102a56;
     color:white;
-    padding:14px 5%;
+    padding:10px 5%;
     position:sticky;
     top:0;
     z-index:1000;
@@ -35,7 +31,7 @@ header{
     display:flex;
     align-items:center;
     justify-content:center;
-    min-height:65px;
+    min-height:55px;
 }
 
 .header-text{
@@ -44,8 +40,8 @@ header{
 }
 
 .header-text h1{
-    margin:0 0 6px;
-    font-size:23px;
+    margin:0 0 5px;
+    font-size:22px;
 }
 
 .header-text p{
@@ -53,8 +49,6 @@ header{
     font-size:13px;
     color:#d7e2f3;
 }
-
-/* HAMBURGER MENU */
 
 .settings-wrapper{
     position:absolute;
@@ -125,7 +119,7 @@ header{
 }
 
 .menu-top{
-    background:var(--header-color);
+    background:#102a56;
     color:white;
     padding:22px 18px;
     display:flex;
@@ -200,7 +194,7 @@ header{
     font-size:13px;
     font-weight:bold;
     margin-bottom:8px;
-    color:var(--header-color);
+    color:#102a56;
 }
 
 .language-toggle{
@@ -209,7 +203,7 @@ header{
     background:white;
     border:1px solid #d5dce8;
     border-radius:7px;
-    color:var(--header-color);
+    color:#102a56;
     font-size:15px;
     font-weight:bold;
     text-align:left;
@@ -242,7 +236,7 @@ header{
     border:0;
     border-bottom:1px solid #eee;
     background:white;
-    color:var(--header-color);
+    color:#102a56;
     border-radius:0;
     font-size:14px;
     text-align:left;
@@ -281,24 +275,23 @@ header{
 .card{
     background:white;
     padding:22px;
-    border-radius:12px;
+    border-radius:10px;
     border:1px solid #e5eaf2;
-    box-shadow:0 3px 12px rgba(16,42,86,.05);
+    box-shadow:0 3px 12px rgba(16,42,86,.04);
 }
 
 .card h2{
     margin:0 0 15px;
-    color:var(--header-color);
-    font-size:21px;
+    color:#102a56;
 }
 
 .cart-item{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:14px;
+    gap:12px;
     border-bottom:1px solid #e5eaf2;
-    padding:18px 0;
+    padding:17px 0;
 }
 
 .product-info{
@@ -314,161 +307,121 @@ header{
     height:85px;
     object-fit:contain;
     background:#edf2f8;
-    border-radius:8px;
+    border-radius:7px;
     flex-shrink:0;
 }
 
-.product-details{
-    min-width:0;
-}
+.product-details{min-width:0}
 
 .cart-item h3{
     margin:0 0 8px;
     font-size:16px;
     overflow-wrap:anywhere;
-    color:var(--header-color);
+    color:#102a56;
 }
 
 .cart-item p{
     margin:0;
-    color:#16804a;
+    color:#102a56;
     font-weight:bold;
-    font-size:15px;
 }
-
-/* QUANTITY BUTTONS */
 
 .quantity-controls{
     display:flex;
     align-items:center;
-    gap:12px;
-    margin-top:12px;
+    gap:10px;
+    margin-top:11px;
 }
 
 .quantity-controls button{
-    width:40px;
-    height:38px;
-    min-width:40px;
+    width:32px;
+    height:30px;
     padding:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--header-color);
-    color:white;
-    font-size:20px;
+    background:#edf2f8;
+    color:#102a56;
+    font-size:19px;
     font-weight:bold;
-    border:0;
-    border-radius:7px;
-    cursor:pointer;
 }
 
 .quantity-controls span{
-    min-width:24px;
+    min-width:20px;
     text-align:center;
-    font-size:15px;
     font-weight:bold;
 }
 
-/* ALL BUTTONS */
+.remove{
+    background:#244574;
+    color:white;
+    border:0;
+    padding:9px 12px;
+    border-radius:5px;
+    flex-shrink:0;
+}
 
 button{
     cursor:pointer;
     border:0;
-    border-radius:8px;
-    padding:12px 18px;
+    border-radius:6px;
+    padding:12px 16px;
     font-size:14px;
-    font-weight:700;
-    font-family:Arial,sans-serif;
-    transition:background .2s ease,transform .2s ease;
 }
-
-.shop,
-.checkout,
-.remove{
-    background:var(--header-color);
-    color:#fff;
-}
-
-.shop:hover,
-.checkout:hover,
-.remove:hover,
-.quantity-controls button:hover{
-    background:var(--header-color);
-    filter:brightness(1.12);
-}
-
-.shop:active,
-.checkout:active,
-.remove:active,
-.quantity-controls button:active{
-    transform:scale(.98);
-}
-
-/* CONTINUE SHOPPING */
 
 .shop{
-    display:inline-flex;
-    justify-content:center;
-    align-items:center;
-    min-height:48px;
-    min-width:190px;
+    display:inline-block;
+    background:#244574;
+    color:white;
     margin-top:18px;
-    padding:12px 22px;
-    text-decoration:none;
+    padding:13px 18px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:bold;
 }
-
-/* CHECKOUT */
 
 .checkout{
-    min-height:48px;
-    min-width:190px;
+    background:#244574;
+    color:white;
     margin-top:18px;
-    padding:12px 22px;
+    margin-left:8px;
 }
 
-/* REMOVE */
+/* NAVY BLUE BUTTONS */
 
-.remove{
-    min-height:38px;
-    min-width:82px;
-    padding:9px 13px;
-    border-radius:7px;
-    flex-shrink:0;
+.remove,
+.shop,
+.checkout{
+    background:#244574;
+    color:#ffffff;
+    border:0;
+    transition:background .2s ease, transform .2s ease;
 }
 
-/* ACTION BUTTONS */
-
-#cartActions{
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:5px;
+.remove:hover,
+.shop:hover,
+.checkout:hover{
+    background:#19365f;
 }
 
-/* TOTAL */
+.remove:focus-visible,
+.shop:focus-visible,
+.checkout:focus-visible,
+.quantity-controls button:focus-visible{
+    outline:3px solid #9bb8df;
+    outline-offset:2px;
+}
 
 .total{
     font-size:22px;
     font-weight:bold;
     margin-top:22px;
-    color:var(--header-color);
+    color:#102a56;
 }
-
-/* EMPTY CART */
 
 .empty{
     text-align:center;
     padding:35px 10px;
 }
 
-.empty h3{
-    color:var(--header-color);
-}
-
-.empty .shop{
-    margin-top:18px;
-}
+.empty h3{color:#102a56}
 
 /* BOTTOM NAVIGATION */
 
@@ -520,76 +473,22 @@ button{
     color:#193b68;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media(max-width:500px){
-
-    .header-text h1{
-        font-size:20px;
-    }
-
-    .header-top{
-        min-height:62px;
-    }
-
-    header{
-        padding:12px 5%;
-    }
-
-    .container{
-        margin:18px auto;
-        padding:0 10px;
-    }
-
-    .card{
-        padding:16px;
-    }
-
-    .cart-item{
-        align-items:flex-start;
-        gap:8px;
-    }
-
-    .product-image{
-        width:65px;
-        height:65px;
-    }
-
-    .product-info{
-        gap:10px;
-    }
-
-    .cart-item h3{
-        font-size:14px;
-    }
-
-    .remove{
-        min-width:70px;
-        min-height:36px;
-        padding:8px 10px;
-        font-size:12px;
-    }
-
-    #cartActions{
-        flex-direction:column;
-        align-items:stretch;
-    }
-
-    #cartActions .shop,
-    #cartActions .checkout{
-        width:100%;
-        min-width:0;
-        min-height:48px;
-        margin:0;
-    }
-
-    .total{
-        font-size:19px;
-    }
+    .header-text h1{font-size:19px}
+    .container{margin:18px auto;padding:0 10px}
+    .card{padding:16px}
+    .cart-item{align-items:flex-start}
+    .product-image{width:65px;height:65px}
+    .product-info{gap:10px}
+    .cart-item h3{font-size:14px}
+    .remove{padding:8px;font-size:12px}
+    .checkout{margin-left:0}
+    .total{font-size:19px}
 }
 
 @media(max-width:380px){
-
     .settings-button{
         width:32px;
         height:36px;
@@ -602,16 +501,6 @@ button{
     .bottom-nav a small{
         font-size:10px;
     }
-
-    .quantity-controls{
-        gap:8px;
-    }
-
-    .quantity-controls button{
-        width:36px;
-        min-width:36px;
-        height:36px;
-    }
 }
 </style>
 </head>
@@ -620,7 +509,6 @@ button{
 
 <header>
     <div class="header-top">
-
         <div class="header-text">
             <h1>Shopping Cart</h1>
             <p>Review your selected products</p>
@@ -638,7 +526,6 @@ button{
                 <span></span>
             </button>
         </div>
-
     </div>
 </header>
 
@@ -764,8 +651,6 @@ button{
     </div>
 </main>
 
-<!-- BOTTOM NAVIGATION -->
-
 <nav class="bottom-nav">
 
     <a href="index.html">
@@ -827,8 +712,6 @@ const SUPABASE_KEY =
 "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
 const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
-
-/* WEBSITE PATHS */
 
 const PRODUCTS_PAGE =
 "/all-in-one-marketplace/products.html?from=cart";
@@ -1189,8 +1072,6 @@ function checkoutDemo(){
 /* INITIAL LOAD */
 
 displayCart();
-
-/* MAKE CART FUNCTIONS AVAILABLE TO HTML */
 
 window.continueShopping=continueShopping;
 
