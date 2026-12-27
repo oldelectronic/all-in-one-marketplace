@@ -62,6 +62,7 @@ header{
  gap:6px;
  background:transparent;
  border:0;
+ border-radius:0;
  cursor:pointer;
  padding:0;
 }
@@ -95,6 +96,7 @@ header{
  top:0;
  right:0;
  width:min(340px,88vw);
+ height:100vh;
  height:100dvh;
  background:white;
  z-index:1999;
@@ -198,12 +200,15 @@ header{
 .search-area input{
  flex:1;
  min-width:0;
- padding:13px;
+ padding:13px 13px 13px 42px;
  border:1px solid #ccd3dd;
  border-radius:6px;
  font-size:15px;
  outline:none;
- background:white;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;
+ background-position:14px center;
+ background-size:18px 18px;
 }
 
 .search-area input:focus{
@@ -253,13 +258,6 @@ header{
  width:100%;
  height:100%;
  object-fit:contain;
-}
-
-.image-placeholder{
- color:#667085;
- font-size:13px;
- text-align:center;
- padding:10px;
 }
 
 .product h3{
@@ -313,7 +311,7 @@ header{
  color:#667085;
 }
 
-/* BOTTOM NAVIGATION */
+/* BOTTOM NAVIGATION - ORIGINAL FIVE ICONS */
 
 .bottom-nav{
  position:fixed;
@@ -335,17 +333,35 @@ header{
  flex:1;
  height:100%;
  display:flex;
+ flex-direction:column;
  align-items:center;
  justify-content:center;
+ gap:4px;
  text-decoration:none;
  color:#64748b;
- font-size:12px;
+}
+
+.bottom-nav a svg{
+ width:23px;
+ height:23px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ flex-shrink:0;
+}
+
+.bottom-nav a small{
+ font-size:11px;
  font-weight:600;
 }
 
 .bottom-nav a.active{
  color:#193b68;
 }
+
+/* RESPONSIVE */
 
 @media(max-width:700px){
  .products{
@@ -376,15 +392,23 @@ header{
  }
 
  .product-image{height:110px}
- .bottom-nav a{font-size:11px}
+ .bottom-nav a small{font-size:10px}
+
+ .bottom-nav a svg{
+  width:23px;
+  height:23px;
+ }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
  <div class="header-top">
+
   <div class="logo">ALL IN ONE MARKET</div>
 
   <div class="settings-wrapper">
@@ -394,34 +418,46 @@ header{
     aria-label="Open Menu"
     aria-expanded="false"
     aria-controls="settingsMenu">
+
     <span></span>
     <span></span>
     <span></span>
+
    </button>
   </div>
+
  </div>
 </header>
 
+<!-- MENU OVERLAY -->
+
 <div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- COMPACT MENU -->
 
 <aside class="settings-menu" id="settingsMenu">
 
  <div class="menu-top">
   <div class="menu-brand">ALL IN ONE MARKET</div>
-  <button class="menu-close" id="menuClose"
-   type="button" aria-label="Close Menu">×</button>
+
+  <button class="menu-close"
+   id="menuClose"
+   type="button"
+   aria-label="Close Menu">×</button>
  </div>
 
  <div class="menu-section">
   <div class="menu-title">MAIN MENU</div>
 
   <a href="index.html">Home</a>
-  <a href="products.html">Products</a>
-  <a href="products.html">Categories</a>
+  <a href="products.html">Explore All Products</a>
   <a href="products.html?category=Second%20Hand">Second-Hand Products</a>
   <a href="cart.html">My Cart</a>
   <a href="seller.html">Seller Center</a>
-  <a href="admin.html" id="adminLink" class="admin-link">Admin Dashboard</a>
+
+  <a href="admin.html" id="adminLink" class="admin-link">
+   Admin Dashboard
+  </a>
  </div>
 
  <div class="menu-divider"></div>
@@ -431,6 +467,7 @@ header{
 
   <a href="settings.html">Settings</a>
   <a href="login.html" id="loginLink">Login / Sign Up</a>
+
   <a href="#" class="logout-link" id="logoutLink"
    style="display:none">Logout</a>
  </div>
@@ -455,15 +492,57 @@ header{
  </div>
 </section>
 
-<!-- BOTTOM NAVIGATION -->
+<!-- BOTTOM NAVIGATION - FIVE ORIGINAL ICONS -->
 
 <nav class="bottom-nav">
- <a href="index.html" class="active">Home</a>
- <a href="products.html">Products</a>
- <a href="seller.html">Seller</a>
- <a href="cart.html">Cart</a>
- <a href="settings.html">Settings</a>
+
+ <a href="index.html" class="active" aria-current="page">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="m3 10 9-7 9 7"/>
+   <path d="M5 9v12h14V9"/>
+   <path d="M9 21v-7h6v7"/>
+  </svg>
+  <small>Home</small>
+ </a>
+
+ <a href="products.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <rect x="3" y="3" width="8" height="8" rx="1"/>
+   <rect x="13" y="3" width="8" height="8" rx="1"/>
+   <rect x="3" y="13" width="8" height="8" rx="1"/>
+   <rect x="13" y="13" width="8" height="8" rx="1"/>
+  </svg>
+  <small>Products</small>
+ </a>
+
+ <a href="seller.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <circle cx="12" cy="8" r="4"/>
+   <path d="M4 21a8 8 0 0 1 16 0"/>
+  </svg>
+  <small>Seller</small>
+ </a>
+
+ <a href="cart.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M3 3h2l2.5 12h11L21 7H6"/>
+   <circle cx="9" cy="20" r="1"/>
+   <circle cx="18" cy="20" r="1"/>
+  </svg>
+  <small>Cart</small>
+ </a>
+
+ <a href="settings.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+   <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+  </svg>
+  <small>Settings</small>
+ </a>
+
 </nav>
+
+<!-- JAVASCRIPT -->
 
 <script type="module">
 
@@ -526,6 +605,8 @@ menu.querySelectorAll("a").forEach(link=>{
 function searchProducts(){
  const search=document.getElementById("homeSearch").value.trim();
 
+ if(!search) return;
+
  location.href="products.html?search="+encodeURIComponent(search);
 }
 
@@ -534,7 +615,7 @@ document.getElementById("homeSearch")
  if(event.key==="Enter") searchProducts();
 });
 
-/* LOGIN AND ROLE STATUS */
+/* LOGIN AND ADMIN STATUS */
 
 const loginLink=document.getElementById("loginLink");
 const logoutLink=document.getElementById("logoutLink");
@@ -560,6 +641,7 @@ async function checkLogin(){
  if(!user) return;
 
  try{
+
   const {data:adminRecord,error:adminError}=await supabase
    .from("admin_users")
    .select("user_id")
@@ -571,7 +653,9 @@ async function checkLogin(){
   }
 
  }catch(error){
+
   console.error("Admin verification error:",error);
+
  }
 
 }
@@ -686,7 +770,7 @@ async function loadFeaturedProducts(){
 
    const imageHTML=image
     ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">`
-    : '<span class="image-placeholder">Image unavailable</span>';
+    : '<span style="font-size:14px;color:#667085">Image unavailable</span>';
 
    const numericPrice=Number(product.price);
 
@@ -709,7 +793,7 @@ async function loadFeaturedProducts(){
     img.addEventListener("error",function(){
      this.style.display="none";
      this.parentElement.innerHTML=
-      '<span class="image-placeholder">Image unavailable</span>';
+      '<span style="font-size:14px;color:#667085">Image unavailable</span>';
     });
    }
 
