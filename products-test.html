@@ -66,25 +66,25 @@ header{
 .menu-overlay{
  position:fixed;
  inset:0;
- background:rgba(0,0,0,.45);
+ background:rgba(9,22,42,.55);
  z-index:1998;
  display:none;
 }
 
-/* SIDE MENU - WHITE BACKGROUND */
 .side-menu{
  position:fixed;
  top:0;
  right:-290px;
  width:270px;
- max-width:85%;
+ max-width:88vw;
  height:100%;
  background:#ffffff;
- color:#263247;
+ color:#26364d;
  z-index:1999;
- padding:20px;
+ padding:0 0 25px;
  transition:right .3s ease;
  overflow-y:auto;
+ box-shadow:-8px 0 30px #00000025;
 }
 
 .side-menu.open{
@@ -95,44 +95,62 @@ header{
  display:block;
 }
 
+/* MENU HEADER - HOMEPAGE STYLE */
+
 .menu-header{
+ background:#102a56;
+ color:white;
+ padding:22px 18px;
  display:flex;
- justify-content:space-between;
  align-items:center;
- margin-bottom:25px;
- padding-bottom:15px;
- border-bottom:1px solid #e2e8f0;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:2;
+ margin-bottom:10px;
 }
 
 .menu-header h3{
- font-size:19px;
- color:#263247;
+ font-size:17px;
+ font-weight:900;
+ color:white;
 }
 
 .close-menu{
- background:transparent;
- color:#263247;
- font-size:26px;
- padding:0 5px;
+ width:35px;
+ height:35px;
+ border:1px solid #ffffff55;
+ border-radius:8px;
+ background:#ffffff12;
+ color:white;
+ font-size:23px;
+ padding:0;
+ cursor:pointer;
 }
 
+/* MENU LINKS */
+
 .side-menu a{
- display:block;
- color:#263247;
+ min-height:43px;
+ display:flex;
+ align-items:center;
+ padding:10px;
+ color:#26364d;
  text-decoration:none;
- padding:13px 10px;
- border-radius:6px;
- margin-bottom:5px;
- font-size:15px;
+ font-size:14px;
+ font-weight:600;
+ border-radius:7px;
+ margin:0 14px 3px;
 }
 
 .side-menu a:hover{
- background:#f0f2f5;
+ background:#edf3fa;
+ color:#1769aa;
 }
 
 .menu-logout{
- color:#9a6700!important;
- font-weight:bold;
+ color:#c0392b!important;
+ font-weight:700;
 }
 
 button{
@@ -259,7 +277,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <nav class="side-menu" id="sideMenu">
 
  <div class="menu-header">
-  <h3>Menu</h3>
+  <h3>Marketplace Admin</h3>
   <button class="close-menu" id="closeMenu" aria-label="Close Menu">×</button>
  </div>
 
@@ -402,9 +420,9 @@ async function updateMenuLogin(){
 
  if(user){
   loginMenuLink.style.display = "none";
-  logoutMenuLink.style.display = "block";
+  logoutMenuLink.style.display = "flex";
  }else{
-  loginMenuLink.style.display = "block";
+  loginMenuLink.style.display = "flex";
   logoutMenuLink.style.display = "none";
  }
 }
@@ -472,7 +490,7 @@ async function checkAdmin(){
   return;
  }
 
- adminMenuLink.style.display = "block";
+ adminMenuLink.style.display = "flex";
 
  message.style.display = "none";
  dashboard.style.display = "block";
