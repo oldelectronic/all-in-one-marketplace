@@ -168,50 +168,17 @@ header{
     line-height:1.2;
 }
 
-/* SQUARE CLOSE BUTTON */
+/* CLOSE BUTTON - SAME AS INDEX.HTML */
 
 .menu-close{
-    width:38px;
-    height:38px;
-    min-width:38px;
-    min-height:38px;
-    padding:0;
-    margin:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-    background:transparent;
+    width:35px;
+    height:35px;
+    border:1px solid #ffffff55;
+    border-radius:8px;
+    background:#ffffff12;
     color:white;
-    border:1px solid rgba(255,255,255,.45);
-    border-radius:0;
-    font-family:Arial,sans-serif;
-    font-size:27px;
-    font-weight:400;
-    line-height:1;
+    font-size:23px;
     cursor:pointer;
-    box-shadow:none;
-    appearance:none;
-    -webkit-appearance:none;
-}
-
-.menu-close:hover,
-.menu-close:focus{
-    background:rgba(255,255,255,.12);
-    color:white;
-    border-color:white;
-    outline:none;
-    box-shadow:none;
-}
-
-.menu-close:active{
-    transform:scale(.96);
-}
-
-.menu-close span{
-    display:block;
-    line-height:1;
-    transform:translateY(-1px);
 }
 
 .menu-section{
@@ -532,7 +499,7 @@ button:disabled{
     border:1px solid #193b68;
 }
 
-/* BOTTOM NAVIGATION - HOMEPAGE ICONS AND STYLE */
+/* BOTTOM NAVIGATION - SAME AS INDEX.HTML */
 
 .bottom-nav{
     position:fixed;
@@ -668,7 +635,7 @@ button:disabled{
             id="menuClose"
             type="button"
             aria-label="Close Menu"
-        ><span aria-hidden="true">×</span></button>
+        >×</button>
     </div>
 
     <div class="menu-section">
@@ -835,7 +802,7 @@ button:disabled{
     <a href="settings.html">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l-2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
         </svg>
         <small>Settings</small>
     </a>
@@ -1171,6 +1138,8 @@ window.closeReturnForm=function(){
     selectedReturnItem=null;
 
 };
+
+/* RETURN PANEL CLICK */
 
 $("returnPanel").addEventListener("click",function(event){
 
