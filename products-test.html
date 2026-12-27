@@ -3,15 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard | Marketplace Admin </title>
+<title>Admin Dashboard | All In One Market</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f5f7fb;color:#263247;padding-bottom:39px}
 
-/* HEADER - HOMEPAGE STYLE */
+body{background:#f5f7fb;color:#263247;padding-bottom:30px}
 
 header{
  background:#102a56;
@@ -27,7 +26,7 @@ header{
  display:flex;
  align-items:center;
  justify-content:center;
- min-height:69px;
+ min-height:65px;
 }
 
 .logo{
@@ -36,6 +35,102 @@ header{
  letter-spacing:1px;
  white-space:nowrap;
  text-align:center;
+}
+
+.settings-button{
+ position:absolute;
+ right:0;
+ top:50%;
+ transform:translateY(-50%);
+ width:38px;
+ height:42px;
+ background:transparent;
+ border:0;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:6px;
+ cursor:pointer;
+ padding:5px;
+}
+
+.settings-button span{
+ display:block;
+ width:25px;
+ height:2.5px;
+ background:white;
+ border-radius:3px;
+}
+
+.menu-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.45);
+ z-index:1998;
+ display:none;
+}
+
+.side-menu{
+ position:fixed;
+ top:0;
+ right:-290px;
+ width:270px;
+ max-width:85%;
+ height:100%;
+ background:#102a56;
+ color:white;
+ z-index:1999;
+ padding:20px;
+ transition:right .3s ease;
+ overflow-y:auto;
+}
+
+.side-menu.open{
+ right:0;
+}
+
+.menu-overlay.show{
+ display:block;
+}
+
+.menu-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:25px;
+ padding-bottom:15px;
+ border-bottom:1px solid #ffffff35;
+}
+
+.menu-header h3{
+ font-size:19px;
+}
+
+.close-menu{
+ background:transparent;
+ color:white;
+ font-size:26px;
+ padding:0 5px;
+}
+
+.side-menu a{
+ display:block;
+ color:white;
+ text-decoration:none;
+ padding:13px 10px;
+ border-radius:6px;
+ margin-bottom:5px;
+ font-size:15px;
+}
+
+.side-menu a:hover{
+ background:#ffffff20;
+}
+
+.menu-logout{
+ color:#d6b36a!important;
+ font-weight:bold;
 }
 
 button{
@@ -49,146 +144,6 @@ button{
 button:disabled{opacity:.6;cursor:not-allowed}
 
 .logout{background:#d6b36a;color:#17243b}
-
-/* THREE LINE MENU */
-
-.settings-button{
- position:absolute;
- right:0;
- top:50%;
- transform:translateY(-50%);
- width:38px;
- height:42px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- gap:6px;
- background:transparent;
- border:0;
- border-radius:0;
- cursor:pointer;
- padding:0;
-}
-
-.settings-button span{
- display:block;
- width:25px;
- height:2.5px;
- background:white;
- border-radius:5px;
- transition:.2s;
-}
-
-/* MENU OVERLAY */
-
-.menu-overlay{
- position:fixed;
- inset:0;
- background:rgba(9,22,42,.55);
- z-index:1998;
- opacity:0;
- visibility:hidden;
- transition:.25s;
-}
-
-.menu-overlay.show{
- opacity:1;
- visibility:visible;
-}
-
-/* SIDE MENU */
-
-.settings-menu{
- position:fixed;
- top:0;
- right:0;
- width:min(340px,88vw);
- height:100vh;
- height:100dvh;
- background:white;
- z-index:1999;
- overflow-y:auto;
- transform:translateX(105%);
- transition:transform .28s ease;
- box-shadow:-8px 0 30px #00000025;
- padding-bottom:25px;
-}
-
-.settings-menu.show{
- transform:translateX(0);
-}
-
-.menu-top{
- background:#102a56;
- color:white;
- padding:22px 18px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- position:sticky;
- top:0;
- z-index:2;
-}
-
-.menu-brand{
- font-size:17px;
- font-weight:900;
-}
-
-.menu-close{
- width:35px;
- height:35px;
- border:1px solid #ffffff55;
- border-radius:8px;
- background:#ffffff12;
- color:white;
- font-size:23px;
- cursor:pointer;
- padding:0;
-}
-
-.menu-section{
- padding:15px 14px 5px;
-}
-
-.menu-title{
- color:#7b8798;
- font-size:11px;
- font-weight:800;
- letter-spacing:1.2px;
- padding:0 10px 8px;
-}
-
-.settings-menu a{
- min-height:43px;
- display:flex;
- align-items:center;
- padding:10px;
- color:#26364d;
- text-decoration:none;
- font-size:14px;
- font-weight:600;
- border-radius:7px;
- margin-bottom:3px;
-}
-
-.settings-menu a:hover{
- background:#edf3fa;
- color:#1769aa;
-}
-
-.menu-divider{
- height:1px;
- background:#e9edf3;
- margin:8px 14px;
-}
-
-.menu-logout{
- color:#c0392b!important;
-}
-
-/* ORIGINAL ADMIN DASHBOARD CSS */
 
 .container{max-width:1100px;margin:24px auto;padding:0 15px}
 
@@ -215,7 +170,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
 
 .tabs button{background:#e3e8f0;color:#17243b}
+
 .tabs button.selected{background:#102a56;color:white}
+
 .refresh{background:#1769aa!important;color:white!important}
 
 .product,.return-card{
@@ -245,11 +202,13 @@ button:disabled{opacity:.6;cursor:not-allowed}
 }
 
 .status-active{background:#dcf5e5;color:#16713d}
+
 .status-rejected{background:#ffe1e1;color:#a32626}
 
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 .approve{background:#16834a;color:white}
+
 .reject{background:#c93636;color:white}
 
 .return-select{
@@ -266,123 +225,68 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .return-note{color:#9a6700;font-size:12px;margin-top:8px;line-height:1.5}
 
 @media(max-width:550px){
- .logo{
-  font-size:clamp(17px,4.5vw,26px);
-  letter-spacing:0;
- }
-
- .header-top{
-  min-height:60px;
- }
-
- header{
-  padding:12px 5%;
- }
-
+ .logo{font-size:clamp(17px,4.5vw,25px)}
  .product{flex-direction:column}
  .product img{width:100%;height:190px}
  .container{padding:0 11px}
  .stat{padding:14px}
  .stat p{font-size:23px}
 }
-
-@media(max-width:380px){
- .logo{
-  font-size:16px;
- }
-
- .settings-button{
-  width:32px;
-  height:36px;
- }
-
- .settings-button span{
-  width:22px;
- }
-}
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
-
  <div class="header-top">
 
-  <div class="logo">ALL IN ONE MARKET</div>
+  <div class="logo">Marketplace Admin</div>
 
-  <button class="settings-button"
-   id="settingsButton"
-   type="button"
-   aria-label="Open Menu"
-   aria-expanded="false"
-   aria-controls="settingsMenu">
-
+  <button class="settings-button" id="settingsButton"
+   aria-label="Open Menu">
    <span></span>
    <span></span>
    <span></span>
-
   </button>
 
  </div>
-
 </header>
-
-<!-- MENU OVERLAY -->
 
 <div class="menu-overlay" id="menuOverlay"></div>
 
-<!-- SIDE MENU -->
+<nav class="side-menu" id="sideMenu">
 
-<aside class="settings-menu" id="settingsMenu">
-
- <div class="menu-top">
-
-  <div class="menu-brand">ALL IN ONE MARKET</div>
-
-  <button class="menu-close"
-   id="menuClose"
-   type="button"
-   aria-label="Close Menu">×</button>
-
+ <div class="menu-header">
+  <h3>Menu</h3>
+  <button class="close-menu" id="closeMenu" aria-label="Close Menu">×</button>
  </div>
 
- <div class="menu-section">
+ <a href="index.html">Home</a>
 
-  <div class="menu-title">MAIN MENU</div>
+ <a href="products.html">Explore All Products</a>
 
-  <a href="index.html">Home</a>
+ <a href="products.html?category=Second%20Hand">
+  Second-Hand Products
+ </a>
 
-  <a href="products.html">Explore All Products</a>
+ <a href="cart.html">My Cart</a>
 
-  <a href="products.html?category=Second%20Hand">Second-Hand Products</a>
+ <a href="seller.html">Seller Center</a>
 
-  <a href="cart.html">My Cart</a>
+ <a href="admin.html" id="adminMenuLink" style="display:none">
+  Admin Dashboard
+ </a>
 
-  <a href="seller.html">Seller Center</a>
+ <a href="settings.html">Settings</a>
 
-  <a href="admin.html" id="adminLink">Admin Dashboard</a>
+ <a href="login.html" id="loginMenuLink">Login / Sign Up</a>
 
- </div>
+ <a href="#" id="menuLogoutLink" class="menu-logout"
+  style="display:none">
+  Logout
+ </a>
 
- <div class="menu-divider"></div>
-
- <div class="menu-section">
-
-  <div class="menu-title">ACCOUNT</div>
-
-  <a href="settings.html">Settings</a>
-
-  <a href="login.html" id="loginLink">Login / Sign Up</a>
-
-  <a href="#" class="menu-logout" id="menuLogoutLink"
-   style="display:none">Logout</a>
-
- </div>
-
-</aside>
+</nav>
 
 <div class="container">
 
@@ -391,7 +295,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
  <div id="dashboard" style="display:none">
 
   <div class="stats">
-
    <div class="stat">
     <h3>Total Products</h3>
     <p id="totalCount">0</p>
@@ -416,23 +319,16 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <h3>Return Requests</h3>
     <p id="returnCount">0</p>
    </div>
-
   </div>
 
   <h2 class="section-title">Product Management</h2>
 
   <div class="tabs" id="productTabs">
-
    <button class="selected" data-filter="pending">Pending</button>
-
    <button data-filter="active">Approved</button>
-
    <button data-filter="rejected">Rejected</button>
-
    <button data-filter="all">All Products</button>
-
    <button class="refresh" id="refreshBtn">Refresh</button>
-
   </div>
 
   <div id="productList"></div>
@@ -440,23 +336,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <h2 class="section-title">Return Requests Management</h2>
 
   <div class="tabs">
-
-   <button class="selected return-filter" data-return-filter="all">
-    All Returns
-   </button>
-
-   <button class="return-filter" data-return-filter="open">
-    Pending Review
-   </button>
-
-   <button class="return-filter" data-return-filter="refund">
-    Refunds
-   </button>
-
-   <button class="refresh" id="refreshReturnsBtn">
-    Refresh Returns
-   </button>
-
+   <button class="selected return-filter" data-return-filter="all">All Returns</button>
+   <button class="return-filter" data-return-filter="open">Pending Review</button>
+   <button class="return-filter" data-return-filter="refund">Refunds</button>
+   <button class="refresh" id="refreshReturnsBtn">Refresh Returns</button>
   </div>
 
   <div id="returnList">
@@ -464,13 +347,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
 
  </div>
-
 </div>
 
 <script>
-
 const SUPABASE_URL = "https://idbhxadgsqcjhiiuduli.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
 const db = window.supabase.createClient(
@@ -483,113 +363,81 @@ const dashboard = document.getElementById("dashboard");
 const productList = document.getElementById("productList");
 const returnList = document.getElementById("returnList");
 
-/* MENU */
-
-const menu = document.getElementById("settingsMenu");
-const menuButton = document.getElementById("settingsButton");
-const menuClose = document.getElementById("menuClose");
+const settingsButton = document.getElementById("settingsButton");
+const sideMenu = document.getElementById("sideMenu");
 const menuOverlay = document.getElementById("menuOverlay");
-
-function openMenu(){
-
- menu.classList.add("show");
- menuOverlay.classList.add("show");
-
- menuButton.setAttribute("aria-expanded","true");
-
- document.body.style.overflow="hidden";
-
-}
-
-function closeMenu(){
-
- menu.classList.remove("show");
- menuOverlay.classList.remove("show");
-
- menuButton.setAttribute("aria-expanded","false");
-
- document.body.style.overflow="";
-
-}
-
-menuButton.addEventListener("click",()=>{
-
- if(menu.classList.contains("show")){
-  closeMenu();
- }else{
-  openMenu();
- }
-
-});
-
-menuClose.addEventListener("click",closeMenu);
-
-menuOverlay.addEventListener("click",closeMenu);
-
-document.addEventListener("keydown",event=>{
-
- if(event.key==="Escape"){
-  closeMenu();
- }
-
-});
-
-menu.querySelectorAll("a").forEach(link=>{
-
- link.addEventListener("click",closeMenu);
-
-});
-
-/* LOGIN MENU */
-
-const loginLink = document.getElementById("loginLink");
-const menuLogoutLink = document.getElementById("menuLogoutLink");
-
-async function updateMenuLogin(){
-
- const {data:{user},error} = await db.auth.getUser();
-
- if(error || !user){
-
-  loginLink.style.display="flex";
-  menuLogoutLink.style.display="none";
-
-  return;
-
- }
-
- loginLink.style.display="none";
- menuLogoutLink.style.display="flex";
-
-}
-
-/* EXISTING VARIABLES */
+const closeMenuButton = document.getElementById("closeMenu");
+const loginMenuLink = document.getElementById("loginMenuLink");
+const logoutMenuLink = document.getElementById("menuLogoutLink");
+const adminMenuLink = document.getElementById("adminMenuLink");
 
 let allProducts = [];
 let allReturns = [];
-
 let currentFilter = "pending";
 let currentReturnFilter = "all";
 
-function showMessage(text){
+/* MENU */
 
+function openMenu(){
+ sideMenu.classList.add("open");
+ menuOverlay.classList.add("show");
+}
+
+function closeMenu(){
+ sideMenu.classList.remove("open");
+ menuOverlay.classList.remove("show");
+}
+
+settingsButton.addEventListener("click",openMenu);
+closeMenuButton.addEventListener("click",closeMenu);
+menuOverlay.addEventListener("click",closeMenu);
+
+/* LOGIN / LOGOUT MENU */
+
+async function updateMenuLogin(){
+
+ const {data:{user}} = await db.auth.getUser();
+
+ if(user){
+  loginMenuLink.style.display = "none";
+  logoutMenuLink.style.display = "block";
+ }else{
+  loginMenuLink.style.display = "block";
+  logoutMenuLink.style.display = "none";
+ }
+}
+
+async function logoutUser(){
+
+ const {error} = await db.auth.signOut();
+
+ if(error){
+  alert("Logout failed: "+error.message);
+  return;
+ }
+
+ window.location.href = "login.html";
+}
+
+logoutMenuLink.addEventListener("click",async event=>{
+ event.preventDefault();
+ closeMenu();
+ await logoutUser();
+});
+
+function showMessage(text){
  message.style.display = "block";
  message.textContent = text;
-
 }
 
 function escapeHTML(value){
-
  return String(value ?? "").replace(/[&<>"']/g,char=>({
-
   "&":"&amp;",
   "<":"&lt;",
   ">":"&gt;",
   '"':"&quot;",
   "'":"&#39;"
-
  })[char]);
-
 }
 
 /* ADMIN VERIFICATION */
@@ -599,14 +447,12 @@ async function checkAdmin(){
  const {data:{user},error} = await db.auth.getUser();
 
  if(error || !user){
-
+  await updateMenuLogin();
   window.location.href = "login.html";
-
   return;
-
  }
 
- updateMenuLogin();
+ await updateMenuLogin();
 
  const {data:admin,error:adminError} = await db
   .from("admin_users")
@@ -615,38 +461,31 @@ async function checkAdmin(){
   .maybeSingle();
 
  if(adminError){
-
   showMessage("Admin verification failed: " + adminError.message);
-
   return;
-
  }
 
  if(!admin){
-
   showMessage("Access denied. Your account is not registered as an admin.");
-
   return;
-
  }
 
- message.style.display = "none";
+ adminMenuLink.style.display = "block";
 
+ message.style.display = "none";
  dashboard.style.display = "block";
 
  await Promise.all([
   loadProducts(),
   loadReturns()
  ]);
-
 }
 
 /* PRODUCT MANAGEMENT */
 
 async function loadProducts(){
 
- productList.innerHTML =
-  '<div class="message">Loading products...</div>';
+ productList.innerHTML = '<div class="message">Loading products...</div>';
 
  const {data,error} = await db
   .from("products")
@@ -654,19 +493,15 @@ async function loadProducts(){
   .order("created_at",{ascending:false});
 
  if(error){
-
   productList.innerHTML =
    '<div class="message">Could not load products: '+
    escapeHTML(error.message)+'</div>';
-
   return;
-
  }
 
  allProducts = data || [];
 
- document.getElementById("totalCount").textContent =
-  allProducts.length;
+ document.getElementById("totalCount").textContent = allProducts.length;
 
  document.getElementById("pendingCount").textContent =
   allProducts.filter(p=>p.status==="pending").length;
@@ -678,7 +513,6 @@ async function loadProducts(){
   allProducts.filter(p=>p.status==="rejected").length;
 
  renderProducts();
-
 }
 
 function renderProducts(){
@@ -688,12 +522,8 @@ function renderProducts(){
   : allProducts.filter(p=>p.status===currentFilter);
 
  if(!products.length){
-
-  productList.innerHTML =
-   '<div class="message">No products found.</div>';
-
+  productList.innerHTML='<div class="message">No products found.</div>';
   return;
-
  }
 
  productList.innerHTML = products.map(p=>{
@@ -705,70 +535,41 @@ function renderProducts(){
    : "";
 
   return `
-
    <div class="product">
-
-    <img src="${escapeHTML(p.image_url || "")}"
-     alt="Product"
+    <img src="${escapeHTML(p.image_url || "")}" alt="Product"
      onerror="this.style.display='none'">
 
     <div class="details">
-
      <h3>${escapeHTML(p.name)}</h3>
-
      <p><strong>Price:</strong> ₹${escapeHTML(p.price)}</p>
-
      <p><strong>Category:</strong> ${escapeHTML(p.category)}</p>
-
      <p><strong>Condition:</strong> ${escapeHTML(p.condition)}</p>
-
      <p><strong>Description:</strong> ${escapeHTML(p.description)}</p>
-
      <p><strong>Seller ID:</strong> ${escapeHTML(p.seller_id)}</p>
-
-     <span class="badge ${statusClass}">
-      ${escapeHTML(p.status)}
-     </span>
+     <span class="badge ${statusClass}">${escapeHTML(p.status)}</span>
 
      <div class="actions">
-
       ${p.status!=="active"?`
-
-       <button class="approve"
-        onclick="updateStatus(${Number(p.id)},'active')">
+       <button class="approve" onclick="updateStatus(${Number(p.id)},'active')">
         Approve
-       </button>
-
-      `:""}
+       </button>`:""}
 
       ${p.status!=="rejected"?`
-
-       <button class="reject"
-        onclick="updateStatus(${Number(p.id)},'rejected')">
+       <button class="reject" onclick="updateStatus(${Number(p.id)},'rejected')">
         Reject
-       </button>
-
-      `:""}
-
+       </button>`:""}
      </div>
-
     </div>
-
    </div>
-
   `;
-
  }).join("");
-
 }
 
 async function updateStatus(id,status){
 
  const action = status==="active" ? "approve" : "reject";
 
- if(!confirm("Are you sure you want to "+action+" this product?")){
-  return;
- }
+ if(!confirm("Are you sure you want to "+action+" this product?")) return;
 
  const {error} = await db
   .from("products")
@@ -776,25 +577,19 @@ async function updateStatus(id,status){
   .eq("id",id);
 
  if(error){
-
   alert("Update failed: "+error.message);
-
   return;
-
  }
 
  alert("Product "+action+"d successfully!");
-
  await loadProducts();
-
 }
 
 /* RETURN REQUEST MANAGEMENT */
 
 async function loadReturns(){
 
- returnList.innerHTML =
-  '<div class="message">Loading return requests...</div>';
+ returnList.innerHTML='<div class="message">Loading return requests...</div>';
 
  const {data,error} = await db
   .from("returns")
@@ -802,24 +597,19 @@ async function loadReturns(){
   .order("created_at",{ascending:false});
 
  if(error){
-
   returnList.innerHTML =
    '<div class="message">Could not load returns: '+
    escapeHTML(error.message)+'</div>';
 
   document.getElementById("returnCount").textContent = "—";
-
   return;
-
  }
 
  allReturns = data || [];
 
- document.getElementById("returnCount").textContent =
-  allReturns.length;
+ document.getElementById("returnCount").textContent = allReturns.length;
 
  renderReturns();
-
 }
 
 function renderReturns(){
@@ -827,45 +617,29 @@ function renderReturns(){
  let records = allReturns;
 
  if(currentReturnFilter==="open"){
-
   records = records.filter(r =>
    ["Pending","Under Review"].includes(r.status)
   );
-
  }
 
  if(currentReturnFilter==="refund"){
-
   records = records.filter(r =>
    ["Refund Processing","Refund Completed"].includes(r.status)
   );
-
  }
 
  if(!records.length){
-
-  returnList.innerHTML =
-   '<div class="message">No return requests found in this section.</div>';
-
+  returnList.innerHTML='<div class="message">No return requests found in this section.</div>';
   return;
-
  }
 
  returnList.innerHTML = records.map(r=>{
 
   const fields = Object.entries(r)
-
-   .filter(([key])=>
-    !["id","created_at","updated_at"].includes(key)
-   )
-
+   .filter(([key])=>!["id","created_at","updated_at"].includes(key))
    .map(([key,value])=>`
-
-    <p>
-     <strong>${escapeHTML(key.replace(/_/g," "))}:</strong>
-     ${escapeHTML(value)}
-    </p>
-
+    <p><strong>${escapeHTML(key.replace(/_/g," "))}:</strong>
+    ${escapeHTML(value)}</p>
    `).join("");
 
   const date = r.created_at
@@ -873,27 +647,17 @@ function renderReturns(){
    : "Not available";
 
   return `
-
    <div class="return-card">
-
     <h3>Return Request #${escapeHTML(r.id)}</h3>
 
-    <p>
-     <strong>Request Date:</strong>
-     ${escapeHTML(date)}
-    </p>
+    <p><strong>Request Date:</strong> ${escapeHTML(date)}</p>
 
     ${fields}
 
-    <label for="return-status-${Number(r.id)}">
-     Update Return / Refund Status
-    </label>
+    <label for="return-status-${Number(r.id)}">Update Return / Refund Status</label>
 
-    <select class="return-select"
-     id="return-status-${Number(r.id)}">
-
+    <select class="return-select" id="return-status-${Number(r.id)}">
      ${[
-
       "Under Review",
       "Return Approved",
       "Return Rejected",
@@ -901,43 +665,31 @@ function renderReturns(){
       "Product Received",
       "Refund Processing",
       "Refund Completed"
-
      ].map(status=>`
-
-      <option value="${status}"
-       ${r.status===status?"selected":""}>
+      <option value="${status}" ${r.status===status?"selected":""}>
        ${status}
       </option>
-
      `).join("")}
-
     </select>
 
     <div>
-
      <button class="save-return"
       onclick="updateReturnStatus(${Number(r.id)})">
       Save Status
      </button>
-
     </div>
 
     <p class="return-note">
      Refund status is an administrative record. Updating it does not itself transfer money.
     </p>
-
    </div>
-
   `;
-
  }).join("");
-
 }
 
 async function updateReturnStatus(id){
 
  const select = document.getElementById("return-status-"+id);
-
  const newStatus = select.value;
 
  const oldReturn = allReturns.find(r=>Number(r.id)===id);
@@ -945,16 +697,11 @@ async function updateReturnStatus(id){
  if(!oldReturn) return;
 
  if(oldReturn.status===newStatus){
-
   alert("This return already has this status.");
-
-  return;
-
- }
-
- if(!confirm("Change return #"+id+" status to "+newStatus+"?")){
   return;
  }
+
+ if(!confirm("Change return #"+id+" status to "+newStatus+"?")) return;
 
  const {error} = await db
   .from("returns")
@@ -962,25 +709,18 @@ async function updateReturnStatus(id){
   .eq("id",id);
 
  if(error){
-
   alert("Return status update failed: "+error.message);
-
   return;
-
  }
 
  alert("Return status updated successfully.");
-
  await loadReturns();
-
 }
 
 /* PRODUCT FILTERS */
 
 document.querySelectorAll("[data-filter]").forEach(button=>{
-
  button.addEventListener("click",()=>{
-
   currentFilter = button.dataset.filter;
 
   document.querySelectorAll("[data-filter]").forEach(btn=>
@@ -988,22 +728,16 @@ document.querySelectorAll("[data-filter]").forEach(button=>{
   );
 
   button.classList.add("selected");
-
   renderProducts();
-
  });
-
 });
 
-document.getElementById("refreshBtn")
- .addEventListener("click",loadProducts);
+document.getElementById("refreshBtn").addEventListener("click",loadProducts);
 
 /* RETURN FILTERS */
 
 document.querySelectorAll("[data-return-filter]").forEach(button=>{
-
  button.addEventListener("click",()=>{
-
   currentReturnFilter = button.dataset.returnFilter;
 
   document.querySelectorAll("[data-return-filter]").forEach(btn=>
@@ -1011,60 +745,15 @@ document.querySelectorAll("[data-return-filter]").forEach(button=>{
   );
 
   button.classList.add("selected");
-
   renderReturns();
-
  });
-
 });
 
 document.getElementById("refreshReturnsBtn")
  .addEventListener("click",loadReturns);
 
-/* LOGOUT */
-
-async function logoutUser(){
-
- if(!confirm("Are you sure you want to logout?")){
-  return;
- }
-
- const {error} = await db.auth.signOut();
-
- if(error){
-
-  alert("Logout failed: "+error.message);
-
-  return;
-
- }
-
- window.location.href = "login.html";
-
-}
-
-document.getElementById("logoutBtn")
- .addEventListener("click",logoutUser);
-
-menuLogoutLink.addEventListener("click",async event=>{
-
- event.preventDefault();
-
- closeMenu();
-
- await logoutUser();
-
-});
-
-/* INITIAL LOAD */
-
 checkAdmin();
-
 </script>
 
 </body>
 </html>
-
-
-
-इस कोड में ये बदलाव करके दो। पूरा कोड फिर से दो। 
