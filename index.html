@@ -96,6 +96,7 @@ header{
  top:0;
  right:0;
  width:min(340px,88vw);
+ height:100vh;
  height:100dvh;
  background:white;
  z-index:1999;
@@ -174,78 +175,15 @@ header{
  margin:8px 14px;
 }
 
-.language-menu{
- padding:12px 10px;
-}
-
-.language-menu label{
- display:block;
- font-size:13px;
- font-weight:700;
- margin-bottom:9px;
- color:#102a56;
-}
-
-.language-select-wrapper{
- position:relative;
- width:100%;
-}
-
-.language-select{
- appearance:none;
- -webkit-appearance:none;
- width:100%;
- min-height:48px;
- padding:12px 42px 12px 14px;
- background:#ffffff;
- border:1px solid #d5dce8;
- border-radius:8px;
- color:#102a56;
- font-size:15px;
- font-weight:600;
- outline:none;
- cursor:pointer;
- transition:border-color .2s,box-shadow .2s;
-}
-
-.language-select:focus{
- border-color:#1769aa;
- box-shadow:0 0 0 3px rgba(23,105,170,.12);
-}
-
-.language-select-wrapper::after{
- content:"";
- position:absolute;
- right:16px;
- top:50%;
- width:9px;
- height:9px;
- border-right:2px solid #64748b;
- border-bottom:2px solid #64748b;
- transform:translateY(-70%) rotate(45deg);
- pointer-events:none;
-}
-
-.language-select option{
- padding:10px;
- font-size:15px;
- color:#102a56;
- background:white;
-}
-
 .logout-link{
  color:#c0392b!important;
 }
 
-.admin-link,
-.seller-only,
-.customer-only{
+.admin-link{
  display:none!important;
 }
 
-.admin-link.visible,
-.seller-only.visible,
-.customer-only.visible{
+.admin-link.visible{
  display:flex!important;
 }
 
@@ -373,7 +311,7 @@ header{
  color:#667085;
 }
 
-/* BOTTOM NAVIGATION */
+/* BOTTOM NAVIGATION - ORIGINAL FIVE ICONS */
 
 .bottom-nav{
  position:fixed;
@@ -423,6 +361,8 @@ header{
  color:#193b68;
 }
 
+/* RESPONSIVE */
+
 @media(max-width:700px){
  .products{
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -453,14 +393,22 @@ header{
 
  .product-image{height:110px}
  .bottom-nav a small{font-size:10px}
+
+ .bottom-nav a svg{
+  width:23px;
+  height:23px;
+ }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
  <div class="header-top">
+
   <div class="logo">ALL IN ONE MARKET</div>
 
   <div class="settings-wrapper">
@@ -470,239 +418,56 @@ header{
     aria-label="Open Menu"
     aria-expanded="false"
     aria-controls="settingsMenu">
+
     <span></span>
     <span></span>
     <span></span>
+
    </button>
   </div>
+
  </div>
 </header>
 
+<!-- MENU OVERLAY -->
+
 <div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- COMPACT MENU -->
 
 <aside class="settings-menu" id="settingsMenu">
 
  <div class="menu-top">
   <div class="menu-brand">ALL IN ONE MARKET</div>
-  <button class="menu-close" id="menuClose"
-   type="button" aria-label="Close Menu">×</button>
+
+  <button class="menu-close"
+   id="menuClose"
+   type="button"
+   aria-label="Close Menu">×</button>
  </div>
 
- <!-- HOME AND SHOPPING -->
-
  <div class="menu-section">
-  <div class="menu-title">HOME & SHOPPING</div>
+  <div class="menu-title">MAIN MENU</div>
 
   <a href="index.html">Home</a>
   <a href="products.html">Explore All Products</a>
-  <a href="products.html">Categories</a>
   <a href="products.html?category=Second%20Hand">Second-Hand Products</a>
   <a href="cart.html">My Cart</a>
-  <a href="checkout.html">Checkout</a>
-  <a href="product-details.html">Product Details</a>
- </div>
-
- <div class="menu-divider"></div>
-
- <!-- CUSTOMER ACCOUNT -->
-
- <div class="menu-section">
-  <div class="menu-title">CUSTOMER ACCOUNT</div>
-
-  <a href="customer.html">Customer Dashboard</a>
-  <a href="profile.html">My Profile</a>
-  <a href="profile.html?section=wishlist">My Wishlist</a>
-  <a href="customer.html#ordersSection">My Orders</a>
-  <a href="customer.html#ordersSection">Order Tracking</a>
-  <a href="settings.html?section=addresses">Saved Addresses</a>
-  <a href="settings.html?section=reviews">My Reviews</a>
-  <a href="settings.html?section=payments">My Payments</a>
-  <a href="settings.html?section=coupons">My Coupons</a>
-  <a href="settings.html?section=notifications">Notifications</a>
-  <a href="settings.html?section=support">Customer Support</a>
- </div>
-
- <div class="menu-divider"></div>
-
- <!-- SELLER CENTER -->
-
- <div class="menu-section">
-  <div class="menu-title">SELLER CENTER</div>
-
-  <a href="seller.html">Become a Seller / Seller Dashboard</a>
-  <a href="seller.html" class="seller-only">Seller Registration</a>
-  <a href="seller.html" class="seller-only">Shop Profile</a>
-  <a href="seller.html" class="seller-only">Add Product</a>
-  <a href="seller.html" class="seller-only">Manage Products</a>
-  <a href="seller.html" class="seller-only">My Selling Orders</a>
-  <a href="seller.html" class="seller-only">Return Requests</a>
-  <a href="seller.html" class="seller-only">Earnings</a>
-  <a href="seller.html" class="seller-only">Payments & Payouts</a>
-  <a href="seller.html" class="seller-only">Customer Messages</a>
-  <a href="seller.html" class="seller-only">Seller Support</a>
-  <a href="settings.html?section=selling-history">My Selling History</a>
- </div>
-
- <div class="menu-divider"></div>
-
- <!-- ADMINISTRATION -->
-
- <div class="menu-section">
-  <div class="menu-title">ADMINISTRATION</div>
+  <a href="seller.html">Seller Center</a>
 
   <a href="admin.html" id="adminLink" class="admin-link">
    Admin Dashboard
   </a>
-
-  <a href="admin.html" class="admin-link">User Management</a>
-  <a href="admin.html" class="admin-link">Seller Management</a>
-  <a href="admin.html" class="admin-link">Product Management</a>
-  <a href="admin.html" class="admin-link">Pending Products</a>
-  <a href="admin.html" class="admin-link">Approved Products</a>
-  <a href="admin.html" class="admin-link">Rejected Products</a>
-  <a href="admin.html" class="admin-link">Categories Management</a>
-  <a href="admin.html" class="admin-link">Brands Management</a>
-  <a href="admin.html" class="admin-link">Orders Management</a>
-  <a href="admin.html" class="admin-link">Return Requests</a>
-  <a href="admin.html" class="admin-link">Refund Management</a>
-  <a href="admin.html" class="admin-link">Payments & Transactions</a>
-  <a href="admin.html" class="admin-link">Commission Management</a>
-  <a href="admin.html" class="admin-link">Seller Payouts</a>
-  <a href="admin.html" class="admin-link">Coupons & Offers</a>
-  <a href="admin.html" class="admin-link">Homepage Banners</a>
-  <a href="admin.html" class="admin-link">Reports</a>
-  <a href="admin.html" class="admin-link">Website Settings</a>
  </div>
 
  <div class="menu-divider"></div>
 
- <!-- ACCOUNT SETTINGS -->
-
  <div class="menu-section">
-  <div class="menu-title">ACCOUNT & SETTINGS</div>
+  <div class="menu-title">ACCOUNT</div>
 
-  <a href="settings.html">Account Settings</a>
-  <a href="settings.html?section=privacy">Privacy & Security</a>
-  <a href="settings.html?section=addresses">Manage Addresses</a>
-  <a href="settings.html?section=notifications">Notification Settings</a>
-  <a href="settings.html?section=purchase-history">Purchase History</a>
-  <a href="settings.html?section=selling-history">Selling History</a>
- </div>
-
- <div class="menu-divider"></div>
-
- <!-- INFORMATION -->
-
- <div class="menu-section">
-  <div class="menu-title">INFORMATION & SUPPORT</div>
-
-  <a href="settings.html?section=support">Customer Support</a>
-  <a href="settings.html">About Us</a>
-  <a href="settings.html">Contact Us</a>
-  <a href="settings.html">Privacy Policy</a>
-  <a href="settings.html">Terms & Conditions</a>
-  <a href="settings.html">Return & Refund Policy</a>
-  <a href="settings.html">Shipping Policy</a>
-  <a href="settings.html">Cancellation Policy</a>
- </div>
-
- <div class="menu-divider"></div>
-
- <!-- LANGUAGE -->
-
- <div class="menu-section">
-  <div class="menu-title">LANGUAGE</div>
-
-  <div class="language-menu">
-   <label for="languageSelect">Select Your Language / भाषा चुनें</label>
-
-   <div class="language-select-wrapper">
-    <select id="languageSelect" class="language-select"
-     aria-label="Select Your Language">
-
-     <option value="English">English</option>
-     <option value="Hindi">हिन्दी</option>
-     <option value="Bengali">বাংলা</option>
-     <option value="Gujarati">ગુજરાતી</option>
-     <option value="Marathi">मराठी</option>
-     <option value="Tamil">தமிழ்</option>
-     <option value="Telugu">తెలుగు</option>
-     <option value="Punjabi">ਪੰਜਾਬੀ</option>
-     <option value="Urdu">اردو</option>
-     <option value="Kannada">ಕನ್ನಡ</option>
-     <option value="Malayalam">മലയാളം</option>
-     <option value="Nepali">नेपाली</option>
-     <option value="Assamese">অসমীয়া</option>
-     <option value="Odia">ଓଡ଼ିଆ</option>
-     <option value="Sanskrit">संस्कृतम्</option>
-     <option value="Kashmiri">कॉशुर</option>
-     <option value="Sindhi">سنڌي</option>
-     <option value="Konkani">कोंकणी</option>
-     <option value="Dogri">डोगरी</option>
-     <option value="Maithili">मैथिली</option>
-     <option value="Santali">ᱥᱟᱱᱛᱟᱲᱤ</option>
-     <option value="Bodo">बड़ो</option>
-     <option value="Manipuri">মৈতৈলোন্</option>
-     <option value="Arabic">العربية</option>
-     <option value="Chinese">中文</option>
-     <option value="Japanese">日本語</option>
-     <option value="Korean">한국어</option>
-     <option value="Thai">ภาษาไทย</option>
-     <option value="Vietnamese">Tiếng Việt</option>
-     <option value="Indonesian">Bahasa Indonesia</option>
-     <option value="Malay">Bahasa Melayu</option>
-     <option value="Filipino">Filipino</option>
-     <option value="Burmese">မြန်မာဘာသာ</option>
-     <option value="Khmer">ភាសាខ្មែរ</option>
-     <option value="Lao">ພາສາລາວ</option>
-     <option value="Sinhala">සිංහල</option>
-     <option value="Persian">فارسی</option>
-     <option value="Hebrew">עברית</option>
-     <option value="Turkish">Türkçe</option>
-     <option value="Russian">Русский</option>
-     <option value="Ukrainian">Українська</option>
-     <option value="Polish">Polski</option>
-     <option value="Czech">Čeština</option>
-     <option value="Slovak">Slovenčina</option>
-     <option value="Hungarian">Magyar</option>
-     <option value="Romanian">Română</option>
-     <option value="Bulgarian">Български</option>
-     <option value="Greek">Ελληνικά</option>
-     <option value="Albanian">Shqip</option>
-     <option value="Serbian">Српски</option>
-     <option value="Croatian">Hrvatski</option>
-     <option value="Bosnian">Bosanski</option>
-     <option value="Slovenian">Slovenščina</option>
-     <option value="Macedonian">Македонски</option>
-     <option value="German">Deutsch</option>
-     <option value="French">Français</option>
-     <option value="Spanish">Español</option>
-     <option value="Portuguese">Português</option>
-     <option value="Italian">Italiano</option>
-     <option value="Dutch">Nederlands</option>
-     <option value="Swedish">Svenska</option>
-     <option value="Norwegian">Norsk</option>
-     <option value="Danish">Dansk</option>
-     <option value="Finnish">Suomi</option>
-     <option value="Icelandic">Íslenska</option>
-     <option value="Irish">Gaeilge</option>
-     <option value="Welsh">Cymraeg</option>
-     <option value="Swahili">Kiswahili</option>
-     <option value="Amharic">አማርኛ</option>
-
-    </select>
-   </div>
-  </div>
- </div>
-
- <div class="menu-divider"></div>
-
- <!-- LOGIN AND LOGOUT -->
-
- <div class="menu-section">
-  <div class="menu-title">ACCOUNT ACCESS</div>
-
+  <a href="settings.html">Settings</a>
   <a href="login.html" id="loginLink">Login / Sign Up</a>
+
   <a href="#" class="logout-link" id="logoutLink"
    style="display:none">Logout</a>
  </div>
@@ -727,11 +492,11 @@ header{
  </div>
 </section>
 
-<!-- BOTTOM NAVIGATION -->
+<!-- BOTTOM NAVIGATION - FIVE ORIGINAL ICONS -->
 
 <nav class="bottom-nav">
 
- <a href="index.html" class="active">
+ <a href="index.html" class="active" aria-current="page">
   <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="m3 10 9-7 9 7"/>
    <path d="M5 9v12h14V9"/>
@@ -776,6 +541,8 @@ header{
  </a>
 
 </nav>
+
+<!-- JAVASCRIPT -->
 
 <script type="module">
 
@@ -833,34 +600,13 @@ menu.querySelectorAll("a").forEach(link=>{
  link.addEventListener("click",closeMenu);
 });
 
-/* LANGUAGE SELECT */
-
-const languageSelect=document.getElementById("languageSelect");
-
-const savedLanguage=
- localStorage.getItem("marketplaceLanguage")||"English";
-
-if(
- [...languageSelect.options].some(
-  option=>option.value===savedLanguage
- )
-){
- languageSelect.value=savedLanguage;
-}else{
- languageSelect.value="English";
-}
-
-languageSelect.addEventListener("change",()=>{
- localStorage.setItem(
-  "marketplaceLanguage",
-  languageSelect.value
- );
-});
-
 /* SEARCH */
 
 function searchProducts(){
  const search=document.getElementById("homeSearch").value.trim();
+
+ if(!search) return;
+
  location.href="products.html?search="+encodeURIComponent(search);
 }
 
@@ -869,19 +615,11 @@ document.getElementById("homeSearch")
  if(event.key==="Enter") searchProducts();
 });
 
-/* LOGIN AND ROLE STATUS */
+/* LOGIN AND ADMIN STATUS */
 
 const loginLink=document.getElementById("loginLink");
 const logoutLink=document.getElementById("logoutLink");
-const adminLinks=document.querySelectorAll(".admin-link");
-const sellerLinks=document.querySelectorAll(".seller-only");
-const customerLinks=document.querySelectorAll(".customer-only");
-
-function setVisible(elements,visible){
- elements.forEach(element=>{
-  element.classList.toggle("visible",visible);
- });
-}
+const adminLink=document.getElementById("adminLink");
 
 async function checkLogin(){
 
@@ -898,15 +636,12 @@ async function checkLogin(){
  loginLink.style.display=loggedIn?"none":"flex";
  logoutLink.style.display=loggedIn?"flex":"none";
 
- setVisible(adminLinks,false);
- setVisible(sellerLinks,false);
- setVisible(customerLinks,loggedIn);
+ adminLink.classList.remove("visible");
 
  if(!user) return;
 
- /* ADMIN CHECK */
-
  try{
+
   const {data:adminRecord,error:adminError}=await supabase
    .from("admin_users")
    .select("user_id")
@@ -914,27 +649,13 @@ async function checkLogin(){
    .maybeSingle();
 
   if(!adminError && adminRecord){
-   setVisible(adminLinks,true);
-   return;
+   adminLink.classList.add("visible");
   }
+
  }catch(error){
+
   console.error("Admin verification error:",error);
- }
 
- /* SELLER STATUS CHECK */
-
- try{
-  const {data:sellerRecord,error:sellerError}=await supabase
-   .from("sellers")
-   .select("*")
-   .eq("user_id",user.id)
-   .maybeSingle();
-
-  if(!sellerError && sellerRecord){
-   setVisible(sellerLinks,true);
-  }
- }catch(error){
-  console.log("Seller status could not be checked:",error);
  }
 
 }
@@ -1049,7 +770,7 @@ async function loadFeaturedProducts(){
 
    const imageHTML=image
     ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">`
-    : '<span style="font-size:42px">📦</span>';
+    : '<span style="font-size:14px;color:#667085">Image unavailable</span>';
 
    const numericPrice=Number(product.price);
 
@@ -1072,7 +793,7 @@ async function loadFeaturedProducts(){
     img.addEventListener("error",function(){
      this.style.display="none";
      this.parentElement.innerHTML=
-      '<span style="font-size:42px">📦</span>';
+      '<span style="font-size:14px;color:#667085">Image unavailable</span>';
     });
    }
 
