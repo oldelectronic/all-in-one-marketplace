@@ -15,7 +15,7 @@ body{
  padding-bottom:85px;
 }
 
-/* HEADER - HOMEPAGE STYLE */
+/* HEADER */
 
 .header{
  background:#102a56;
@@ -42,6 +42,16 @@ body{
  letter-spacing:1px;
  text-align:center;
  white-space:nowrap;
+}
+
+.header-title{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ font-size:clamp(20px,5vw,32px);
+ font-weight:900;
+ text-align:center;
 }
 
 /* HAMBURGER WITHOUT BOX */
@@ -487,6 +497,10 @@ footer p{
   font-size:17px;
  }
 
+ .header-title{
+  font-size:20px;
+ }
+
  .page-heading{
   padding:25px 5%;
  }
@@ -542,6 +556,11 @@ footer p{
   letter-spacing:0;
  }
 
+ .header-title{
+  font-size:19px;
+  gap:6px;
+ }
+
  .menu-button{
   width:32px;
   height:36px;
@@ -577,7 +596,9 @@ footer p{
 <header class="header">
  <div class="header-inner">
 
-  <div class="logo">ALL IN ONE MARKET</div>
+  <div class="header-title">
+   <span>Account Settings</span>
+  </div>
 
   <div class="settings-wrapper">
    <button class="menu-button"
@@ -811,23 +832,9 @@ footer p{
 
 </aside>
 
-<!-- PAGE HEADING -->
-
-<section class="page-heading">
- <div class="page-heading-inner">
-  <h1>Account Settings</h1>
-  <p>Manage your profile, purchases, sales and account preferences.</p>
- </div>
-</section>
-
 <!-- SETTINGS CONTENT -->
 
 <main class="container">
-
- <div class="welcome-card">
-  <h2>Welcome to Your Account</h2>
-  <p>Manage your marketplace account from one place. You can use the same account for shopping and selling.</p>
- </div>
 
  <h2 class="settings-heading">MY ACCOUNT</h2>
 
