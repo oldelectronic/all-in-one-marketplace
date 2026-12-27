@@ -528,19 +528,79 @@ footer p{
     <div class="menu-divider"></div>
 
     <div class="menu-section">Language</div>
+
     <select class="language-menu" id="languageSelect" aria-label="Select language">
+
         <option value="en">English</option>
-        <option value="hi">Hindi</option>
-        <option value="bn">Bengali</option>
-        <option value="gu">Gujarati</option>
-        <option value="mr">Marathi</option>
-        <option value="ta">Tamil</option>
-        <option value="te">Telugu</option>
-        <option value="pa">Punjabi</option>
-        <option value="ur">Urdu</option>
-        <option value="kn">Kannada</option>
-        <option value="ml">Malayalam</option>
-        <option value="ne">Nepali</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="gu">ગુજરાતી (Gujarati)</option>
+        <option value="mr">मराठी (Marathi)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="ur">اردو (Urdu)</option>
+        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        <option value="ml">മലയാളം (Malayalam)</option>
+        <option value="ne">नेपाली (Nepali)</option>
+        <option value="as">অসমীয়া (Assamese)</option>
+        <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        <option value="sa">संस्कृतम् (Sanskrit)</option>
+        <option value="ks">कॉशुर (Kashmiri)</option>
+        <option value="sd">سنڌي (Sindhi)</option>
+        <option value="doi">डोगरी (Dogri)</option>
+        <option value="kok">कोंकणी (Konkani)</option>
+        <option value="mai">मैथिली (Maithili)</option>
+        <option value="mni">মৈতৈলোন্ (Manipuri)</option>
+        <option value="brx">बड़ो (Bodo)</option>
+        <option value="sat">संताली (Santali)</option>
+        <option value="es">Español (Spanish)</option>
+        <option value="fr">Français (French)</option>
+        <option value="de">Deutsch (German)</option>
+        <option value="it">Italiano (Italian)</option>
+        <option value="pt">Português (Portuguese)</option>
+        <option value="ru">Русский (Russian)</option>
+        <option value="zh">中文 (Chinese)</option>
+        <option value="ja">日本語 (Japanese)</option>
+        <option value="ko">한국어 (Korean)</option>
+        <option value="ar">العربية (Arabic)</option>
+        <option value="fa">فارسی (Persian)</option>
+        <option value="tr">Türkçe (Turkish)</option>
+        <option value="nl">Nederlands (Dutch)</option>
+        <option value="sv">Svenska (Swedish)</option>
+        <option value="no">Norsk (Norwegian)</option>
+        <option value="da">Dansk (Danish)</option>
+        <option value="fi">Suomi (Finnish)</option>
+        <option value="pl">Polski (Polish)</option>
+        <option value="uk">Українська (Ukrainian)</option>
+        <option value="el">Ελληνικά (Greek)</option>
+        <option value="he">עברית (Hebrew)</option>
+        <option value="th">ไทย (Thai)</option>
+        <option value="vi">Tiếng Việt (Vietnamese)</option>
+        <option value="id">Bahasa Indonesia (Indonesian)</option>
+        <option value="ms">Bahasa Melayu (Malay)</option>
+        <option value="tl">Filipino (Filipino)</option>
+        <option value="sw">Kiswahili (Swahili)</option>
+        <option value="am">አማርኛ (Amharic)</option>
+        <option value="ha">Hausa</option>
+        <option value="yo">Yorùbá (Yoruba)</option>
+        <option value="ig">Igbo</option>
+        <option value="zu">isiZulu (Zulu)</option>
+        <option value="af">Afrikaans</option>
+        <option value="sq">Shqip (Albanian)</option>
+        <option value="hy">Հայերեն (Armenian)</option>
+        <option value="az">Azərbaycanca (Azerbaijani)</option>
+        <option value="be">Беларуская (Belarusian)</option>
+        <option value="bg">Български (Bulgarian)</option>
+        <option value="hr">Hrvatski (Croatian)</option>
+        <option value="cs">Čeština (Czech)</option>
+        <option value="et">Eesti (Estonian)</option>
+        <option value="hu">Magyar (Hungarian)</option>
+        <option value="ro">Română (Romanian)</option>
+        <option value="sr">Српски (Serbian)</option>
+        <option value="sk">Slovenčina (Slovak)</option>
+        <option value="ca">Català (Catalan)</option>
+
     </select>
 
     <div class="menu-divider"></div>
@@ -754,6 +814,10 @@ const savedLanguage = localStorage.getItem("marketplaceLanguage");
 
 if(savedLanguage){
     languageSelect.value = savedLanguage;
+
+    if(!languageSelect.value){
+        languageSelect.value = "en";
+    }
 }
 
 languageSelect.addEventListener("change",function(){
