@@ -33,64 +33,24 @@ header {
 
 .header-top {
     width: 100%;
+    min-height: 55px;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 55px;
     position: relative;
 }
 
 .brand-row {
     width: 100%;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 5px;
-    min-height: 88px;
-}
-
-/* PROFILE */
-
-.user-area {
+    min-height: 55px;
     display: flex;
     align-items: center;
-    justify-self: start;
-    gap: 8px;
-    min-width: 0;
-    max-width: 100%;
-    text-decoration: none;
-    color: white;
-    overflow: hidden;
-}
-
-.profile-picture {
-    width: 68px;
-    height: 68px;
-    min-width: 68px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #e7edf7;
-    border: 2px solid #f5d58a;
-}
-
-.user-name {
-    color: #fff0c2;
-    font-size: 16px;
-    font-weight: bold;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-/* CENTER TITLE */
-
-.brand-clock {
-    text-align: center;
-    min-width: 0;
+    justify-content: center;
+    position: relative;
 }
 
 .logo {
-    font-size: clamp(17px, 4.5vw, 32px);
+    font-size: clamp(19px, 4.5vw, 30px);
     font-weight: 900;
     letter-spacing: 1px;
     line-height: 1.2;
@@ -100,18 +60,13 @@ header {
     text-align: center;
 }
 
-.brand-time {
-    margin-top: 6px;
-    color: #f5d58a;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* MENU BUTTON - SAME STYLE AS HOMEPAGE */
+/* MENU BUTTON - HOMEPAGE STYLE */
 
 .menu-button {
-    justify-self: end;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
     width: 38px;
     height: 42px;
     display: flex;
@@ -124,6 +79,15 @@ header {
     border-radius: 0;
     cursor: pointer;
     padding: 0;
+    outline: none;
+    box-shadow: none;
+}
+
+.menu-button:hover,
+.menu-button:focus {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
 }
 
 .menu-button span {
@@ -152,7 +116,7 @@ header {
     visibility: visible;
 }
 
-/* RIGHT SIDE MENU - SAME AS HOMEPAGE */
+/* RIGHT SIDE MENU */
 
 .dropdown-menu {
     position: fixed;
@@ -541,7 +505,7 @@ button:disabled {
     border: 1px solid #193b68;
 }
 
-/* BOTTOM NAVIGATION - SAME FIVE ICONS AS HOMEPAGE */
+/* BOTTOM NAVIGATION - HOMEPAGE STYLE */
 
 .bottom-nav {
     position: fixed;
@@ -587,10 +551,6 @@ button:disabled {
     font-weight: 600;
 }
 
-.bottom-nav a.active {
-    color: #193b68;
-}
-
 /* MOBILE */
 
 @media(max-width:600px) {
@@ -598,33 +558,14 @@ button:disabled {
         padding: 10px 2%;
     }
 
+    .header-top,
     .brand-row {
-        min-height: 84px;
-        gap: 3px;
-    }
-
-    .user-area {
-        gap: 6px;
-    }
-
-    .profile-picture {
-        width: 60px;
-        height: 60px;
-        min-width: 60px;
-    }
-
-    .user-name {
-        font-size: 14px;
+        min-height: 55px;
     }
 
     .logo {
-        font-size: clamp(15px, 4.2vw, 25px);
+        font-size: clamp(17px, 4.5vw, 25px);
         letter-spacing: 0;
-    }
-
-    .brand-time {
-        font-size: 10px;
-        margin-top: 5px;
     }
 
     .menu-button {
@@ -638,27 +579,9 @@ button:disabled {
 }
 
 @media(max-width:380px) {
-    .brand-row {
-        gap: 2px;
-    }
-
-    .profile-picture {
-        width: 48px;
-        height: 48px;
-        min-width: 48px;
-    }
-
-    .user-name {
-        font-size: 11px;
-    }
-
     .logo {
-        font-size: 14px;
+        font-size: 16px;
         letter-spacing: 0;
-    }
-
-    .brand-time {
-        font-size: 9px;
     }
 
     .menu-button {
@@ -688,25 +611,9 @@ button:disabled {
 
 <header>
     <div class="header-top">
-
         <div class="brand-row">
 
-            <a href="profile.html" class="user-area">
-                <img
-                    id="headerProfilePicture"
-                    class="profile-picture"
-                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e7edf7'/%3E%3Ccircle cx='50' cy='37' r='18' fill='%23102a56'/%3E%3Cpath d='M15 95c2-25 17-37 35-37s33 12 35 37' fill='%23102a56'/%3E%3C/svg%3E"
-                    alt="Profile"
-                >
-                <span class="user-name" id="headerUsername">Loading...</span>
-            </a>
-
-            <div class="brand-clock">
-                <div class="logo">CUSTOMER DASHBOARD</div>
-                <div class="brand-time" id="headerTime">
-                    Loading time...
-                </div>
-            </div>
+            <div class="logo">CUSTOMER DASHBOARD</div>
 
             <button
                 class="menu-button"
@@ -729,7 +636,7 @@ button:disabled {
 
 <div class="menu-overlay" id="menuOverlay"></div>
 
-<!-- RIGHT SIDE MENU - SAME OPTIONS AS HOMEPAGE -->
+<!-- RIGHT SIDE MENU -->
 
 <nav class="dropdown-menu" id="dropdownMenu" aria-label="Main menu">
 
@@ -771,6 +678,8 @@ button:disabled {
     </div>
 
 </nav>
+
+<!-- MAIN CONTENT -->
 
 <main class="container">
 
@@ -892,7 +801,7 @@ button:disabled {
     <a href="settings.html">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l-2-1.5 2-3.5-2.4-1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
         </svg>
         <small>Settings</small>
     </a>
@@ -920,7 +829,7 @@ const $ = id => document.getElementById(id);
 let currentUser = null;
 let selectedReturnItem = null;
 
-/* RIGHT MENU - SAME FUNCTIONALITY AS HOMEPAGE */
+/* RIGHT MENU */
 
 const menuButton = $("menuButton");
 const dropdownMenu = $("dropdownMenu");
@@ -963,7 +872,7 @@ dropdownMenu.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", closeMenu);
 });
 
-/* LOGIN AND ADMIN STATUS - SAME AS HOMEPAGE */
+/* LOGIN AND ADMIN STATUS */
 
 const loginLink = $("loginLink");
 const logoutLink = $("logoutLink");
@@ -1029,83 +938,6 @@ logoutLink.addEventListener("click", async function(event) {
 
     location.href = "login.html";
 });
-
-/* LIVE TIME */
-
-function updateHeaderTime() {
-    const now = new Date();
-
-    $("headerTime").textContent = now.toLocaleString("en-IN", {
-        weekday: "short",
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true
-    });
-}
-
-updateHeaderTime();
-setInterval(updateHeaderTime, 1000);
-
-/* PROFILE */
-
-async function loadUsername() {
-
-    const { data, error } = await supabase.auth.getUser();
-
-    if (error || !data.user) {
-        currentUser = null;
-        $("headerUsername").textContent = "Please Login";
-        return;
-    }
-
-    currentUser = data.user;
-
-    const { data: profile, error: profileError } =
-        await supabase
-            .from("profiles")
-            .select("full_name, profile_picture")
-            .eq("id", currentUser.id)
-            .maybeSingle();
-
-    if (profileError) {
-        console.error("Profile loading error:", profileError);
-    }
-
-    const username =
-        profile?.full_name ||
-        currentUser.user_metadata?.full_name ||
-        currentUser.email?.split("@")[0] ||
-        "Customer";
-
-    $("headerUsername").textContent = username;
-
-    if (profile?.profile_picture) {
-
-        let pictureUrl = profile.profile_picture;
-
-        if (!/^https?:\/\//i.test(pictureUrl)) {
-
-            const { data: signedImage, error: imageError } =
-                await supabase.storage
-                    .from("profile-pictures")
-                    .createSignedUrl(pictureUrl, 3600);
-
-            if (imageError) {
-                console.error("Profile picture error:", imageError);
-            } else {
-                pictureUrl = signedImage?.signedUrl;
-            }
-        }
-
-        if (pictureUrl) {
-            $("headerProfilePicture").src = pictureUrl;
-        }
-    }
-}
 
 /* STATUS */
 
@@ -1715,7 +1547,6 @@ $("ordersList").addEventListener("click", function(event) {
 
 /* START */
 
-await loadUsername();
 await loadOrders();
 
 </script>
