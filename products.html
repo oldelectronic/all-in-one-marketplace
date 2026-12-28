@@ -32,7 +32,7 @@ body {
     padding-bottom: 85px;
 }
 
-/* HEADER - SAME AS HOMEPAGE */
+/* HEADER */
 
 header {
     background: #102a56;
@@ -136,8 +136,17 @@ header {
 }
 
 .close-menu {
-    background: transparent;
-    border: none;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+    background: #ffffff12;
+    border: 1px solid #ffffff55;
+    border-radius: 8px;
     color: white;
     font-size: 27px;
     cursor: pointer;
@@ -162,22 +171,6 @@ header {
 .menu-link:hover {
     background: #edf3fa;
     color: var(--accent);
-}
-
-.language-select {
-    width: calc(100% - 30px);
-    margin: 10px 15px;
-    padding: 11px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: white;
-    font-size: 14px;
-}
-
-.language-note {
-    padding: 5px 15px;
-    font-size: 12px;
-    color: #64748b;
 }
 
 /* MAIN CONTENT */
@@ -210,7 +203,7 @@ header {
     margin-bottom: 22px;
 }
 
-/* PROFESSIONAL SEARCH ICON - CENTERED */
+/* SEARCH ICON */
 
 .search-wrapper {
     position: relative;
@@ -316,7 +309,7 @@ header {
     grid-column: 1 / -1;
 }
 
-/* BOTTOM NAVIGATION - EXACT HOMEPAGE STYLE */
+/* BOTTOM NAVIGATION */
 
 .bottom-nav {
     position: fixed;
@@ -418,11 +411,13 @@ header {
 <header>
     <div class="header-top">
 
-        <div class="header-title">ALL IN ONE MARKET</div>
+        <div class="header-title">PRODUCTS</div>
 
         <button class="menu-btn"
                 onclick="openMenu()"
-                aria-label="Open Menu">
+                aria-label="Open Menu"
+                aria-expanded="false"
+                aria-controls="sideMenu">
             <span></span>
             <span></span>
             <span></span>
@@ -437,144 +432,33 @@ header {
      id="menuOverlay"
      onclick="closeMenu()"></div>
 
-<!-- SIDE MENU -->
+<!-- SIDE MENU: SAME OPTIONS AS HOMEPAGE -->
 
 <aside class="side-menu" id="sideMenu">
 
     <div class="menu-heading">
-        <span>ALL IN ONE MARKET</span>
-        <button class="close-menu" onclick="closeMenu()">×</button>
+        <span>MENU</span>
+        <button class="close-menu"
+                onclick="closeMenu()"
+                aria-label="Close Menu">×</button>
     </div>
 
-    <div class="menu-section">Shopping</div>
+    <div class="menu-section">Main Menu</div>
+
     <a class="menu-link" href="index.html">Home</a>
     <a class="menu-link" href="products.html">Explore All Products</a>
+    <a class="menu-link" href="products.html?condition=used">Second-Hand Products</a>
     <a class="menu-link" href="cart.html">My Cart</a>
-    <a class="menu-link" href="wishlist.html">My Wishlist</a>
-    <a class="menu-link" href="orders.html">My Orders</a>
-    <a class="menu-link" href="purchase-history.html">Purchase History</a>
+    <a class="menu-link" href="seller.html">Seller Center</a>
 
-    <div class="menu-section">Shop By Categories</div>
-    <a class="menu-link" href="products.html?category=Mobiles">Mobiles</a>
-    <a class="menu-link" href="products.html?category=Electronics">Electronics</a>
-    <a class="menu-link" href="products.html?category=Fashion">Fashion</a>
-    <a class="menu-link" href="products.html?category=Kids%20Products">Kids Products</a>
-    <a class="menu-link" href="products.html?category=Footwear">Footwear</a>
-    <a class="menu-link" href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a>
-    <a class="menu-link" href="products.html?category=Furniture">Furniture</a>
-    <a class="menu-link" href="products.html?category=Grocery">Grocery</a>
-    <a class="menu-link" href="products.html?category=Beauty">Beauty</a>
-    <a class="menu-link" href="products.html?category=Health">Health</a>
-    <a class="menu-link" href="products.html?category=Sports">Sports</a>
-    <a class="menu-link" href="products.html?category=Toys">Toys</a>
-    <a class="menu-link" href="products.html?category=Books">Books</a>
-    <a class="menu-link" href="products.html?category=Automobiles">Automobiles</a>
-    <a class="menu-link" href="products.html?category=Computers">Computers</a>
-    <a class="menu-link" href="products.html?category=Watches">Watches</a>
-    <a class="menu-link" href="products.html?category=Jewellery">Jewellery</a>
-    <a class="menu-link" href="products.html?category=Gifts">Gifts</a>
-    <a class="menu-link" href="products.html?category=Other">Other Products</a>
+    <a class="menu-link"
+       href="admin.html"
+       id="adminLink"
+       style="display:none;">Admin Dashboard</a>
 
-    <div class="menu-section">Seller Center</div>
-    <a class="menu-link" href="seller.html">Seller Dashboard</a>
-    <a class="menu-link" href="seller.html">Become a Seller</a>
-    <a class="menu-link" href="selling-history.html">My Selling History</a>
+    <div class="menu-section">Account</div>
 
-    <div class="menu-section">Customer Account</div>
-    <a class="menu-link" href="customer-dashboard.html">Customer Dashboard</a>
-    <a class="menu-link" href="profile.html">My Profile</a>
-    <a class="menu-link" href="wishlist.html">My Wishlist</a>
-    <a class="menu-link" href="orders.html">My Orders</a>
-    <a class="menu-link" href="addresses.html">Saved Addresses</a>
-
-    <div class="menu-section">Account & Settings</div>
-    <a class="menu-link" href="settings.html">Account Settings</a>
-    <a class="menu-link" href="settings.html">Privacy & Security</a>
-
-    <div id="adminSection" style="display:none;">
-        <div class="menu-section">Administration</div>
-        <a class="menu-link" href="admin.html">Admin Dashboard</a>
-    </div>
-
-    <div class="menu-section">Language</div>
-
-    <select class="language-select" id="languageSelect">
-        <option value="English"> English</option>
-        <option value="हिन्दी">हिन्दी</option>
-        <option value="বাংলা">বাংলা</option>
-        <option value="ગુજરાતી">ગુજરાતી</option>
-        <option value="मराठी">मराठी</option>
-        <option value="தமிழ்">தமிழ்</option>
-        <option value="తెలుగు">తెలుగు</option>
-        <option value="ਪੰਜਾਬੀ">ਪੰਜਾਬੀ</option>
-        <option value="اردو">اردو</option>
-        <option value="ಕನ್ನಡ">ಕನ್ನಡ</option>
-        <option value="മലയാളം">മലയാളം</option>
-        <option value="नेपाली">नेपाली</option>
-        <option value="অসমীয়া">অসমীয়া</option>
-        <option value="ଓଡ଼ିଆ">ଓଡ଼ିଆ</option>
-        <option value="संस्कृतम्">संस्कृतम्</option>
-        <option value="कॉशुर">कॉशुर</option>
-        <option value="سنڌي">سنڌي</option>
-        <option value="कोंकणी">कोंकणी</option>
-        <option value="डोगरी">डोगरी</option>
-        <option value="मैथिली">मैथिली</option>
-        <option value="ᱥᱟᱱᱛᱟᱲᱤ">ᱥᱟᱱᱛᱟᱲᱤ</option>
-        <option value="बड़ो">बड़ो</option>
-        <option value="মৈতৈলোন্">মৈতৈলোন্</option>
-        <option value="العربية">العربية</option>
-        <option value="中文">中文</option>
-        <option value="日本語">日本語</option>
-        <option value="한국어">한국어</option>
-        <option value="ไทย">ไทย</option>
-        <option value="Tiếng Việt">Tiếng Việt</option>
-        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
-        <option value="Bahasa Melayu">Bahasa Melayu</option>
-        <option value="Filipino">Filipino</option>
-        <option value="မြန်မာ">မြန်မာ</option>
-        <option value="ខ្មែរ">ខ្មែរ</option>
-        <option value="ລາວ">ລາວ</option>
-        <option value="සිංහල">සිංහල</option>
-        <option value="فارسی">فارسی</option>
-        <option value="עברית">עברית</option>
-        <option value="Türkçe">Türkçe</option>
-        <option value="Русский">Русский</option>
-        <option value="Українська">Українська</option>
-        <option value="Polski">Polski</option>
-        <option value="Čeština">Čeština</option>
-        <option value="Slovenčina">Slovenčina</option>
-        <option value="Magyar">Magyar</option>
-        <option value="Română">Română</option>
-        <option value="Български">Български</option>
-        <option value="Ελληνικά">Ελληνικά</option>
-        <option value="Shqip">Shqip</option>
-        <option value="Српски">Српски</option>
-        <option value="Hrvatski">Hrvatski</option>
-        <option value="Bosanski">Bosanski</option>
-        <option value="Slovenščina">Slovenščina</option>
-        <option value="Македонски">Македонски</option>
-        <option value="Deutsch">Deutsch</option>
-        <option value="Français">Français</option>
-        <option value="Español">Español</option>
-        <option value="Português">Português</option>
-        <option value="Italiano">Italiano</option>
-        <option value="Nederlands">Nederlands</option>
-        <option value="Svenska">Svenska</option>
-        <option value="Norsk">Norsk</option>
-        <option value="Dansk">Dansk</option>
-        <option value="Suomi">Suomi</option>
-        <option value="Íslenska">Íslenska</option>
-        <option value="Gaeilge">Gaeilge</option>
-        <option value="Cymraeg">Cymraeg</option>
-        <option value="Kiswahili">Kiswahili</option>
-        <option value="አማርኛ">አማርኛ</option>
-    </select>
-
-    <p class="language-note">
-        Your language preference will be saved. Full translation is not enabled yet.
-    </p>
-
-    <div class="menu-section">Account Access</div>
+    <a class="menu-link" href="settings.html">Settings</a>
     <a class="menu-link" href="login.html" id="loginLink">Login / Sign Up</a>
     <a class="menu-link" href="#" id="logoutLink" style="display:none;">Logout</a>
 
@@ -629,7 +513,7 @@ header {
 
 </main>
 
-<!-- BOTTOM NAVIGATION - EXACT HOMEPAGE ICONS -->
+<!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav">
 
@@ -697,11 +581,15 @@ const supabaseClient = window.supabase.createClient(
 function openMenu() {
     document.getElementById("sideMenu").classList.add("open");
     document.getElementById("menuOverlay").classList.add("show");
+    document.querySelector(".menu-btn").setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
 }
 
 function closeMenu() {
     document.getElementById("sideMenu").classList.remove("open");
     document.getElementById("menuOverlay").classList.remove("show");
+    document.querySelector(".menu-btn").setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
 }
 
 /* CLOSE MENU WITH ESCAPE KEY */
@@ -712,18 +600,14 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
-/* LANGUAGE SAVE */
+/* CLOSE MENU WHEN A MENU LINK IS CLICKED */
 
-const languageSelect = document.getElementById("languageSelect");
-
-const savedLanguage = localStorage.getItem("marketplaceLanguage");
-
-if (savedLanguage) {
-    languageSelect.value = savedLanguage;
-}
-
-languageSelect.addEventListener("change", function() {
-    localStorage.setItem("marketplaceLanguage", this.value);
+document.querySelectorAll("#sideMenu a").forEach(link => {
+    link.addEventListener("click", function() {
+        if (this.getAttribute("href") !== "#") {
+            closeMenu();
+        }
+    });
 });
 
 /* ACCOUNT CHECK */
@@ -732,32 +616,36 @@ async function checkAccount() {
 
     try {
 
-        const { data: { user } } = await supabaseClient.auth.getUser();
+        const { data: { user }, error } = await supabaseClient.auth.getUser();
+
+        if (error) throw error;
 
         const loginLink = document.getElementById("loginLink");
         const logoutLink = document.getElementById("logoutLink");
-        const adminSection = document.getElementById("adminSection");
+        const adminLink = document.getElementById("adminLink");
 
         if (user) {
 
             loginLink.style.display = "none";
             logoutLink.style.display = "block";
 
-            const { data: adminData } = await supabaseClient
+            const { data: adminData, error: adminError } = await supabaseClient
                 .from("admin_users")
                 .select("user_id")
                 .eq("user_id", user.id)
                 .maybeSingle();
 
-            if (adminData) {
-                adminSection.style.display = "block";
+            if (!adminError && adminData) {
+                adminLink.style.display = "block";
+            } else {
+                adminLink.style.display = "none";
             }
 
         } else {
 
             loginLink.style.display = "block";
             logoutLink.style.display = "none";
-            adminSection.style.display = "none";
+            adminLink.style.display = "none";
         }
 
     } catch (error) {
@@ -771,10 +659,21 @@ document.getElementById("logoutLink").addEventListener("click", async function(e
 
     e.preventDefault();
 
-    await supabaseClient.auth.signOut();
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert("Unable to logout. Please try again.");
+        return;
+    }
 
     window.location.reload();
 
+});
+
+/* UPDATE ACCOUNT MENU ON AUTH CHANGE */
+
+supabaseClient.auth.onAuthStateChange(function() {
+    checkAccount();
 });
 
 /* HTML SAFE TEXT */
@@ -962,9 +861,7 @@ const urlParams = new URLSearchParams(window.location.search);
 const requestedCategory = urlParams.get("category");
 
 if (requestedCategory) {
-
     document.getElementById("categoryFilter").value = requestedCategory;
-
 }
 
 /* START */
