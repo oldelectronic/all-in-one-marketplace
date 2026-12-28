@@ -197,12 +197,12 @@ main{
  display:flex;
  justify-content:flex-end;
  align-items:center;
- gap:12px;
+ gap:10px;
  flex-wrap:wrap;
  margin-bottom:18px;
 }
 
-.notification-heading button{
+.action-button{
  background:#1769aa;
  color:white;
  border:0;
@@ -210,6 +210,10 @@ main{
  padding:10px 13px;
  font-size:14px;
  cursor:pointer;
+}
+
+.delete-all-button{
+ background:#c0392b;
 }
 
 button:disabled{
@@ -260,6 +264,32 @@ button:disabled{
  color:#7b8798;
  margin-top:12px;
  margin-bottom:10px;
+}
+
+.card-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+.read-button{
+ background:#1769aa;
+ color:white;
+ border:0;
+ border-radius:5px;
+ padding:9px 12px;
+ font-size:13px;
+ cursor:pointer;
+}
+
+.delete-button{
+ background:#c0392b;
+ color:white;
+ border:0;
+ border-radius:5px;
+ padding:9px 12px;
+ font-size:13px;
+ cursor:pointer;
 }
 
 .empty{
@@ -402,9 +432,17 @@ button:disabled{
 <main>
 
  <div class="notification-heading">
-  <button id="markAll" type="button">
+
+  <button class="action-button"
+   id="markAll" type="button">
    Mark All as Read
   </button>
+
+  <button class="action-button delete-all-button"
+   id="deleteAll" type="button">
+   Delete All
+  </button>
+
  </div>
 
  <div id="message">Loading notifications...</div>
@@ -571,6 +609,7 @@ logoutLink.addEventListener("click",async event=>{
 const message=document.getElementById("message");
 const container=document.getElementById("notifications");
 const markAll=document.getElementById("markAll");
+const deleteAll=document.getElementById("deleteAll");
 
 let currentUser=null;
 
@@ -592,8 +631,10 @@ async function loadNotifications(){
  const auth=await supabase.auth.getUser();
 
  if(auth.error || !auth.data.user){
+  currentUser=null;
   message.textContent="Please login to see notifications.";
   markAll.disabled=true;
+  deleteAll.disabled=true;
   return;
  }
 
@@ -608,6 +649,8 @@ async function loadNotifications(){
 
  if(error){
   message.textContent="Unable to load notifications.";
+  markAll.disabled=true;
+  deleteAll.disabled=true;
   console.error(error);
   return;
  }
@@ -620,6 +663,7 @@ async function loadNotifications(){
   :"No notifications available.";
 
  markAll.disabled=unread===0;
+ deleteAll.disabled=rows.length===0;
 
  if(rows.length===0){
   container.innerHTML='<div class="empty">No notifications yet.</div>';
@@ -638,36 +682,75 @@ async function loadNotifications(){
    <div class="date">
     ${escapeHTML(new Date(n.created_at).toLocaleString())}
    </div>
-   ${!n.is_read?'<button class="readBtn">Mark as Read</button>':''}
+
+   <div class="card-actions">
+
+    ${!n.is_read?
+     '<button class="read-button" type="button">Mark as Read</button>'
+     :''}
+
+    <button class="delete-button" type="button">
+     Delete
+    </button>
+
+   </div>
   `;
 
   container.appendChild(card);
 
-  const btn=card.querySelector(".readBtn");
+  const readBtn=card.querySelector(".read-button");
+  const deleteBtn=card.querySelector(".delete-button");
 
-  if(btn){
+  /* MARK SINGLE READ */
 
-   btn.addEventListener("click",async()=>{
+  if(readBtn){
 
-    btn.disabled=true;
+   readBtn.addEventListener("click",async()=>{
 
-    const result=await supabase
+    readBtn.disabled=true;
+
+    const {error}=await supabase
      .from("notifications")
      .update({is_read:true})
      .eq("id",n.id)
      .eq("user_id",currentUser.id);
 
-    if(result.error){
-     btn.disabled=false;
-     message.textContent="Could not update notification.";
+    if(error){
+     readBtn.disabled=false;
+     alert("Could not update notification.");
      return;
     }
 
-    loadNotifications();
+    await loadNotifications();
 
    });
 
   }
+
+  /* DELETE SINGLE */
+
+  deleteBtn.addEventListener("click",async()=>{
+
+   if(!confirm("Delete this notification?"))return;
+
+   deleteBtn.disabled=true;
+
+   const {error}=await supabase
+    .from("notifications")
+    .delete()
+    .eq("id",n.id)
+    .eq("user_id",currentUser.id);
+
+   if(error){
+    deleteBtn.disabled=false;
+    alert("Could not delete notification.");
+    console.error(error);
+    return;
+   }
+
+   await loadNotifications();
+
+  });
 
  });
 
@@ -688,12 +771,42 @@ markAll.addEventListener("click",async()=>{
   .eq("is_read",false);
 
  if(error){
-  message.textContent="Could not update notifications.";
+  alert("Could not update notifications.");
   markAll.disabled=false;
   return;
  }
 
- loadNotifications();
+ await loadNotifications();
+
+});
+
+/* DELETE ALL */
+
+deleteAll.addEventListener("click",async()=>{
+
+ if(!currentUser)return;
+
+ const confirmed=confirm(
+  "Are you sure you want to delete all your notifications? This cannot be undone."
+ );
+
+ if(!confirmed)return;
+
+ deleteAll.disabled=true;
+
+ const {error}=await supabase
+  .from("notifications")
+  .delete()
+  .eq("user_id",currentUser.id);
+
+ if(error){
+  alert("Could not delete notifications.");
+  console.error(error);
+  deleteAll.disabled=false;
+  return;
+ }
+
+ await loadNotifications();
 
 });
 
