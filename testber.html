@@ -107,7 +107,7 @@ header{
 
 .menu-panel.open{transform:translateX(0)}
 
-/* UPDATED BLUE MENU HEADER */
+/* BLUE MENU HEADER */
 
 .menu-top{
  display:flex;
@@ -536,13 +536,11 @@ button:disabled{opacity:.6;cursor:not-allowed}
  width:23px;
  height:23px;
  display:block;
- overflow:visible;
  fill:none;
  stroke:currentColor;
  stroke-width:1.8;
  stroke-linecap:round;
  stroke-linejoin:round;
- shape-rendering:geometricPrecision;
  flex-shrink:0;
 }
 
@@ -552,23 +550,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 }
 
 .bottom-nav a.active{color:#193b68}
-
-/* SETTINGS GEAR ICON */
-
-.bottom-nav a.settings-link svg{
- width:23px;
- height:23px;
- min-width:23px;
- min-height:23px;
- display:block;
- overflow:visible;
- fill:none;
- stroke:currentColor;
- stroke-width:1.8;
- stroke-linecap:round;
- stroke-linejoin:round;
- shape-rendering:geometricPrecision;
-}
 
 @media(max-width:380px){
  .header-title h1{font-size:21px}
@@ -863,8 +844,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <small>Cart</small>
  </a>
 
- <a href="settings.html" class="active settings-link">
-  <!-- SETTINGS ICON -->
+ <a href="settings.html" class="active">
   <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
    <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4-1 2-3.5-2-1.5Z"/>
