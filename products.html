@@ -173,6 +173,10 @@ header {
     color: var(--accent);
 }
 
+    #logoutLink {
+    color: #dc2626;
+    }
+    
 /* MAIN CONTENT */
 
 .container {
@@ -432,7 +436,7 @@ header {
      id="menuOverlay"
      onclick="closeMenu()"></div>
 
-<!-- SIDE MENU: SAME OPTIONS AS HOMEPAGE -->
+<!-- SIDE MENU -->
 
 <aside class="side-menu" id="sideMenu">
 
@@ -449,6 +453,7 @@ header {
     <a class="menu-link" href="products.html">Explore All Products</a>
     <a class="menu-link" href="products.html?condition=used">Second-Hand Products</a>
     <a class="menu-link" href="cart.html">My Cart</a>
+    <a class="menu-link" href="notifications.html">Notifications</a>
     <a class="menu-link" href="seller.html">Seller Center</a>
 
     <a class="menu-link"
@@ -832,10 +837,14 @@ function applyFilters() {
             productCategory === category;
 
         const matchesCondition =
-    !condition ||
-    (condition === "second hand"
-        ? ["used", "second hand", "like_new", "excellent", "good", "fair", "refurbished", "damaged", "for_parts", "non_working"].includes(productCondition)
-        : ["new", "brand_new", "brand new", "open_box"].includes(productCondition));
+            !condition ||
+            (condition === "second hand"
+                ? ["used", "second hand", "like_new", "excellent", "good", "fair", "refurbished", "damaged", "for_parts", "non_working"].includes(productCondition)
+                : ["new", "brand_new", "brand new", "open_box"].includes(productCondition));
+
+        return matchesSearch && matchesCategory && matchesCondition;
+
+    });
 
     renderProducts(filtered);
 
@@ -870,6 +879,14 @@ if (requestedCategory) {
     if (matchingOption) {
         categoryFilter.value = matchingOption.value;
     }
+}
+
+/* CONDITION FROM URL */
+
+const requestedCondition = urlParams.get("condition");
+
+if (requestedCondition === "used") {
+    document.getElementById("conditionFilter").value = "Second Hand";
 }
 
 /* START */
