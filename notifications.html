@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications - All In One Market</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f7fb;
+ color:#202b3c;
+}
+header{
+ background:#102a56;
+ color:white;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:25px auto;padding:15px}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+button{
+ background:#1769aa;
+ color:white;
+ border:0;
+ padding:10px 14px;
+ border-radius:5px;
+ cursor:pointer;
+}
+#message{
+ background:white;
+ padding:15px;
+ border-radius:6px;
+ margin:15px 0;
+}
+.card{
+ background:white;
+ padding:16px;
+ border-radius:7px;
+ margin-bottom:12px;
+ border:1px solid #e5eaf2;
+}
+.card.unread{border-left:4px solid #1769aa}
+.card h3{color:#102a56;margin-top:0}
+.card p{line-height:1.5}
+.date{font-size:12px;color:#777}
+</style>
+</head>
+
+<body>
+
+<header>
+<h3>ALL IN ONE MARKET</h3>
+<a href="index.html">Home</a>
+</header>
+
+<main>
+
+<div class="top">
+<h2>Notifications</h2>
+<button id="markAll">Mark All as Read</button>
+</div>
+
+<div id="message">Loading notifications...</div>
+<div id="notifications"></div>
+
+</main>
+
+<script type="module">
+
+import {createClient} from
+"https://esm.sh/@supabase/supabase-js@2";
+
+const supabase=createClient(
+"https://idbhxadgsqcjhiiuduli.supabase.co",
+"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq"
+);
+
+const message=document.getElementById("message");
+const container=document.getElementById("notifications");
+const markAll=document.getElementById("markAll");
+
+let user=null;
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,function(c){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[c];
+});
+}
+
+async function loadNotifications(){
+
+message.textContent="Loading notifications...";
+container.innerHTML="";
+
+const auth=await supabase.auth.getUser();
+
+if(auth.error || !auth.data.user){
+message.textContent="Please login to see notifications.";
+markAll.disabled=true;
+return;
+}
+
+user=auth.data.user;
+
+const result=await supabase
+.from("notifications")
+.select("id,title,message,is_read,created_at,link")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false})
+.limit(100);
+
+if(result.error){
+message.textContent="Unable to load notifications.";
+console.error(result.error);
+return;
+}
+
+const rows=result.data||[];
+
+const unread=rows.filter(n=>!n.is_read).length;
+
+message.textContent=rows.length
+? rows.length+" Notifications | "+unread+" Unread"
+:"No notifications available.";
+
+markAll.disabled=unread===0;
+
+if(rows.length===0)return;
+
+rows.forEach(n=>{
+
+const card=document.createElement("div");
+
+card.className="card "+(!n.is_read?"unread":"");
+
+card.innerHTML=`
+<h3>${escapeHTML(n.title)}</h3>
+<p>${escapeHTML(n.message)}</p>
+<div class="date">${escapeHTML(new Date(n.created_at).toLocaleString())}</div>
+${!n.is_read?'<button class="readBtn">Mark as Read</button>':''}
+`;
+
+container.appendChild(card);
+
+const btn=card.querySelector(".readBtn");
+
+if(btn){
+btn.addEventListener("click",async()=>{
+
+btn.disabled=true;
+
+const update=await supabase
+.from("notifications")
+.update({is_read:true})
+.eq("id",n.id)
+.eq("user_id",user.id);
+
+if(update.error){
+btn.disabled=false;
+message.textContent="Could not update notification.";
+return;
+}
+
+loadNotifications();
+
+});
+}
+
+});
+
+}
+
+markAll.addEventListener("click",async()=>{
+
+if(!user)return;
+
+markAll.disabled=true;
+
+const result=await supabase
+.from("notifications")
+.update({is_read:true})
+.eq("user_id",user.id)
+.eq("is_read",false);
+
+if(result.error){
+message.textContent="Could not update notifications.";
+markAll.disabled=false;
+return;
+}
+
+loadNotifications();
+
+});
+
+loadNotifications();
+
+</script>
+
+</body>
+</html>
