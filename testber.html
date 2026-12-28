@@ -451,6 +451,34 @@ textarea{min-height:100px;resize:vertical}
   flex:1 1 auto;
 }
 
+/* REJECTION REASON BOX */
+
+.reject-reason-help{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+  margin:7px 0 14px;
+}
+
+.reject-write-label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-top:15px;
+}
+
+.reject-write-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:27px;
+  height:27px;
+  border-radius:7px;
+  background:#eaf2fc;
+  color:#102a56;
+  font-size:16px;
+}
+
 .bottom-nav{
   position:fixed;
   bottom:0;
@@ -932,6 +960,50 @@ Images are compressed before upload. Maximum 6 photos.
 
 </nav>
 
+<!-- REJECT ORDER REASON DIALOG -->
+
+<div class="dialog" id="rejectDialog">
+  <div class="dialog-box">
+    <h2>Reject Order</h2>
+
+    <label for="rejectReason">Select rejection reason</label>
+    <select id="rejectReason">
+      <option value="">Select a reason</option>
+      <option value="Product is out of stock">Product is out of stock</option>
+      <option value="Product is unavailable">Product is unavailable</option>
+      <option value="Unable to deliver to this location">Unable to deliver to this location</option>
+      <option value="Product price or details have changed">Product price or details have changed</option>
+      <option value="Order cannot be fulfilled at this time">Order cannot be fulfilled at this time</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <p class="reject-reason-help">
+      Select a reason from the list, or write your own reason below.
+      The selected or written reason will be shared with the buyer.
+    </p>
+
+    <label for="rejectCustomReason" class="reject-write-label">
+      <span class="reject-write-icon" aria-hidden="true">✏️</span>
+      Write your own reason (optional)
+    </label>
+
+    <textarea
+      id="rejectCustomReason"
+      placeholder="Write your rejection reason here..."
+      style="margin-top:8px"
+      maxlength="500"></textarea>
+
+    <div class="actions">
+      <button class="order-action" id="confirmReject" type="button">
+        Confirm Reject
+      </button>
+      <button class="secondary" id="closeReject" type="button">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
 <div class="dialog" id="cancelDialog">
 <div class="dialog-box">
 <h2>Cancel Order</h2>
@@ -967,6 +1039,7 @@ let orders = [];
 let returns = [];
 let editingPhotos = [];
 let cancelOrderId = null;
+let rejectOrderItemId = null;
 
 let knownOrderItems = new Set();
 let orderBaselineLoaded = false;
@@ -993,6 +1066,7 @@ document.addEventListener("keydown", e => {
   if(e.key === "Escape") {
     closeMenu();
     $("cancelDialog").classList.remove("show");
+    $("rejectDialog").classList.remove("show");
   }
 });
 
@@ -1582,10 +1656,75 @@ function renderOrders() {
   });
 }
 
-async function updateOrderStatus(orderItemId,status,note = null,extra = {}) {
+/* OPEN REJECT DIALOG */
+
+function rejectOrder(orderItemId) {
   if(!orderItemId) {
     alert("Order item ID is missing.");
     return;
+  }
+
+  rejectOrderItemId = orderItemId;
+  $("rejectReason").value = "";
+  $("rejectCustomReason").value = "";
+  $("rejectDialog").classList.add("show");
+}
+
+/* CONFIRM REJECTION WITH SELECTED OR CUSTOM REASON */
+
+$("confirmReject").onclick = async () => {
+  if(!rejectOrderItemId) {
+    alert("Order item ID is missing.");
+    return;
+  }
+
+  const selectedReason = $("rejectReason").value.trim();
+  const customReason = $("rejectCustomReason").value.trim();
+
+  let finalReason = "";
+
+  if(customReason) {
+    finalReason = customReason;
+  } else if(selectedReason && selectedReason !== "Other") {
+    finalReason = selectedReason;
+  } else {
+    alert("Please select a rejection reason or write your own reason.");
+    return;
+  }
+
+  const button = $("confirmReject");
+  button.disabled = true;
+  button.textContent = "Please wait…";
+
+  try {
+    await updateOrderStatus(
+      rejectOrderItemId,
+      "Rejected",
+      finalReason
+    );
+
+    $("rejectDialog").classList.remove("show");
+    $("rejectReason").value = "";
+    $("rejectCustomReason").value = "";
+    rejectOrderItemId = null;
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Confirm Reject";
+  }
+};
+
+$("closeReject").onclick = () => {
+  $("rejectDialog").classList.remove("show");
+  $("rejectReason").value = "";
+  $("rejectCustomReason").value = "";
+  rejectOrderItemId = null;
+};
+
+async function updateOrderStatus(orderItemId,status,note = null,extra = {}) {
+  if(!orderItemId) {
+    alert("Order item ID is missing.");
+    return false;
   }
 
   const params = {
@@ -1604,7 +1743,7 @@ async function updateOrderStatus(orderItemId,status,note = null,extra = {}) {
 
   if(error) {
     alert("Status update failed: " + error.message);
-    return;
+    return false;
   }
 
   newOrderItems.delete(String(orderItemId));
@@ -1612,23 +1751,7 @@ async function updateOrderStatus(orderItemId,status,note = null,extra = {}) {
 
   alert("Order status updated to " + status + ".");
   await loadOrders(false);
-}
-
-async function rejectOrder(orderItemId) {
-  const reason = prompt("Please enter the reason for rejecting this order:");
-
-  if(reason === null) return;
-
-  if(!reason.trim()) {
-    alert("Rejection reason is required.");
-    return;
-  }
-
-  await updateOrderStatus(
-    orderItemId,
-    "Rejected",
-    reason.trim()
-  );
+  return true;
 }
 
 $("closeCancel").onclick = () => {
@@ -1654,16 +1777,18 @@ $("confirmCancel").onclick = async () => {
       : ""
   );
 
-  await updateOrderStatus(
+  const success = await updateOrderStatus(
     cancelOrderId,
     "Cancelled",
     note
   );
 
-  $("cancelDialog").classList.remove("show");
-  $("cancelReason").value = "";
-  $("cancelNote").value = "";
-  cancelOrderId = null;
+  if(success) {
+    $("cancelDialog").classList.remove("show");
+    $("cancelReason").value = "";
+    $("cancelNote").value = "";
+    cancelOrderId = null;
+  }
 };
 
 async function loadReturns() {
