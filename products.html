@@ -832,12 +832,10 @@ function applyFilters() {
             productCategory === category;
 
         const matchesCondition =
-            !condition ||
-            productCondition === condition;
-
-        return matchesSearch && matchesCategory && matchesCondition;
-
-    });
+    !condition ||
+    (condition === "second hand"
+        ? ["used", "second hand", "like_new", "excellent", "good", "fair", "refurbished", "damaged", "for_parts", "non_working"].includes(productCondition)
+        : ["new", "brand_new", "brand new", "open_box"].includes(productCondition));
 
     renderProducts(filtered);
 
@@ -854,14 +852,24 @@ document.getElementById("categoryFilter")
 document.getElementById("conditionFilter")
     .addEventListener("change", applyFilters);
 
-/* CATEGORY FROM URL */
+/* SEARCH AND CATEGORY FROM URL */
 
 const urlParams = new URLSearchParams(window.location.search);
 
-const requestedCategory = urlParams.get("category");
+const requestedSearch = urlParams.get("search") || "";
+document.getElementById("searchInput").value = requestedSearch;
 
+const requestedCategory = urlParams.get("category");
 if (requestedCategory) {
-    document.getElementById("categoryFilter").value = requestedCategory;
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    const matchingOption = [...categoryFilter.options].find(
+        option => option.value.toLowerCase() === requestedCategory.toLowerCase()
+    );
+
+    if (matchingOption) {
+        categoryFilter.value = matchingOption.value;
+    }
 }
 
 /* START */
