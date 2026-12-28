@@ -25,20 +25,25 @@ header{
 }
 
 .header-top{
+    position:relative;
     display:flex;
-    justify-content:space-between;
+    justify-content:center;
     align-items:center;
-    gap:15px;
+    min-height:42px;
 }
 
 .logo{
-    font-size:21px;
+    font-size:27px;
     font-weight:bold;
+    text-align:center;
 }
 
 /* HAMBURGER */
 
 .menu-button{
+    position:absolute;
+    right:0;
+    top:0;
     width:44px;
     height:42px;
     border:0;
@@ -116,12 +121,20 @@ header{
 }
 
 .close-menu{
-    background:transparent;
+    width:35px;
+    height:35px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    line-height:1;
+    flex-shrink:0;
+    background:#ffffff12;
     color:white;
-    font-size:28px;
-    border:0;
+    font-size:23px;
+    border:1px solid #ffffff55;
+    border-radius:8px;
     cursor:pointer;
-    padding:0 8px;
 }
 
 .side-menu a{
@@ -153,17 +166,6 @@ header{
     height:1px;
     background:#e5eaf2;
     margin:10px 0;
-}
-
-.language-menu{
-    width:100%;
-    padding:11px;
-    border:1px solid #dce2eb;
-    border-radius:6px;
-    background:#fff;
-    color:#24344d;
-    font-size:14px;
-    margin:5px 0 12px;
 }
 
 .admin-link{
@@ -407,7 +409,7 @@ footer p{
 
     header{padding:15px 4%}
 
-    .logo{font-size:18px}
+    .logo{font-size:23px}
 
     .container{margin:18px auto;padding:0 10px}
 
@@ -463,149 +465,23 @@ footer p{
         <button class="close-menu" id="menuClose" onclick="closeMenu()" aria-label="Close menu">×</button>
     </div>
 
-    <div class="menu-section">Shopping</div>
+    <div class="menu-section">Main Menu</div>
+
     <a href="index.html">Home</a>
     <a href="products.html">Explore All Products</a>
+    <a href="products.html?condition=used">Second-Hand Products</a>
     <a href="cart.html">My Cart</a>
-    <a href="customer.html?section=wishlist">My Wishlist</a>
-    <a href="customer.html?section=orders">My Orders</a>
-    <a href="customer.html?section=purchase-history">Purchase History</a>
+    <a href="seller.html">Seller Center</a>
 
-    <div class="menu-divider"></div>
-
-    <div class="menu-section">Shop By Categories</div>
-    <a href="products.html?category=Mobiles">Mobiles</a>
-    <a href="products.html?category=Electronics">Electronics</a>
-    <a href="products.html?category=Fashion">Fashion</a>
-    <a href="products.html?category=Kids%20Products">Kids Products</a>
-    <a href="products.html?category=Footwear">Footwear</a>
-    <a href="products.html?category=Home%20%26%20Kitchen">Home &amp; Kitchen</a>
-    <a href="products.html?category=Furniture">Furniture</a>
-    <a href="products.html?category=Grocery">Grocery</a>
-    <a href="products.html?category=Beauty">Beauty</a>
-    <a href="products.html?category=Health">Health</a>
-    <a href="products.html?category=Sports">Sports</a>
-    <a href="products.html?category=Toys">Toys</a>
-    <a href="products.html?category=Books">Books</a>
-    <a href="products.html?category=Automobiles">Automobiles</a>
-    <a href="products.html?category=Computers">Computers</a>
-    <a href="products.html?category=Watches">Watches</a>
-    <a href="products.html?category=Jewellery">Jewellery</a>
-    <a href="products.html?category=Gifts">Gifts</a>
-    <a href="products.html?category=Other%20Products">Other Products</a>
-
-    <div class="menu-divider"></div>
-
-    <div class="menu-section">Seller Center</div>
-    <a href="seller.html">Seller Dashboard</a>
-    <a href="seller.html?section=become-seller">Become a Seller</a>
-    <a href="seller.html?section=history">My Selling History</a>
-
-    <div class="menu-divider"></div>
-
-    <div class="menu-section">Customer Account</div>
-    <a href="customer.html">Customer Dashboard</a>
-    <a href="profile.html">My Profile</a>
-    <a href="customer.html?section=wishlist">My Wishlist</a>
-    <a href="customer.html?section=orders">My Orders</a>
-    <a href="customer.html?section=addresses">Saved Addresses</a>
-
-    <div class="menu-divider"></div>
-
-    <div class="menu-section">Account &amp; Settings</div>
-    <a href="settings.html">Account Settings</a>
-    <a href="settings.html?section=privacy">Privacy &amp; Security</a>
-
-    <div class="menu-divider"></div>
-
-    <div class="menu-section" id="adminMenuSection" style="display:none">
-        Administration
-    </div>
     <a href="admin.html" id="adminLink" class="admin-link" style="display:none">
         Admin Dashboard
     </a>
 
     <div class="menu-divider"></div>
 
-    <div class="menu-section">Language</div>
+    <div class="menu-section">Account</div>
 
-    <select class="language-menu" id="languageSelect" aria-label="Select language">
-
-        <option value="en">English</option>
-        <option value="hi">हिन्दी (Hindi)</option>
-        <option value="bn">বাংলা (Bengali)</option>
-        <option value="gu">ગુજરાતી (Gujarati)</option>
-        <option value="mr">मराठी (Marathi)</option>
-        <option value="ta">தமிழ் (Tamil)</option>
-        <option value="te">తెలుగు (Telugu)</option>
-        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-        <option value="ur">اردو (Urdu)</option>
-        <option value="kn">ಕನ್ನಡ (Kannada)</option>
-        <option value="ml">മലയാളം (Malayalam)</option>
-        <option value="ne">नेपाली (Nepali)</option>
-        <option value="as">অসমীয়া (Assamese)</option>
-        <option value="or">ଓଡ଼ିଆ (Odia)</option>
-        <option value="sa">संस्कृतम् (Sanskrit)</option>
-        <option value="ks">कॉशुर (Kashmiri)</option>
-        <option value="sd">سنڌي (Sindhi)</option>
-        <option value="doi">डोगरी (Dogri)</option>
-        <option value="kok">कोंकणी (Konkani)</option>
-        <option value="mai">मैथिली (Maithili)</option>
-        <option value="mni">মৈতৈলোন্ (Manipuri)</option>
-        <option value="brx">बड़ो (Bodo)</option>
-        <option value="sat">संताली (Santali)</option>
-        <option value="es">Español (Spanish)</option>
-        <option value="fr">Français (French)</option>
-        <option value="de">Deutsch (German)</option>
-        <option value="it">Italiano (Italian)</option>
-        <option value="pt">Português (Portuguese)</option>
-        <option value="ru">Русский (Russian)</option>
-        <option value="zh">中文 (Chinese)</option>
-        <option value="ja">日本語 (Japanese)</option>
-        <option value="ko">한국어 (Korean)</option>
-        <option value="ar">العربية (Arabic)</option>
-        <option value="fa">فارسی (Persian)</option>
-        <option value="tr">Türkçe (Turkish)</option>
-        <option value="nl">Nederlands (Dutch)</option>
-        <option value="sv">Svenska (Swedish)</option>
-        <option value="no">Norsk (Norwegian)</option>
-        <option value="da">Dansk (Danish)</option>
-        <option value="fi">Suomi (Finnish)</option>
-        <option value="pl">Polski (Polish)</option>
-        <option value="uk">Українська (Ukrainian)</option>
-        <option value="el">Ελληνικά (Greek)</option>
-        <option value="he">עברית (Hebrew)</option>
-        <option value="th">ไทย (Thai)</option>
-        <option value="vi">Tiếng Việt (Vietnamese)</option>
-        <option value="id">Bahasa Indonesia (Indonesian)</option>
-        <option value="ms">Bahasa Melayu (Malay)</option>
-        <option value="tl">Filipino (Filipino)</option>
-        <option value="sw">Kiswahili (Swahili)</option>
-        <option value="am">አማርኛ (Amharic)</option>
-        <option value="ha">Hausa</option>
-        <option value="yo">Yorùbá (Yoruba)</option>
-        <option value="ig">Igbo</option>
-        <option value="zu">isiZulu (Zulu)</option>
-        <option value="af">Afrikaans</option>
-        <option value="sq">Shqip (Albanian)</option>
-        <option value="hy">Հայերեն (Armenian)</option>
-        <option value="az">Azərbaycanca (Azerbaijani)</option>
-        <option value="be">Беларуская (Belarusian)</option>
-        <option value="bg">Български (Bulgarian)</option>
-        <option value="hr">Hrvatski (Croatian)</option>
-        <option value="cs">Čeština (Czech)</option>
-        <option value="et">Eesti (Estonian)</option>
-        <option value="hu">Magyar (Hungarian)</option>
-        <option value="ro">Română (Romanian)</option>
-        <option value="sr">Српски (Serbian)</option>
-        <option value="sk">Slovenčina (Slovak)</option>
-        <option value="ca">Català (Catalan)</option>
-
-    </select>
-
-    <div class="menu-divider"></div>
-
-    <div class="menu-section">Account Access</div>
+    <a href="settings.html">Settings</a>
     <a href="login.html" id="loginMenuLink">Login / Sign Up</a>
     <a href="#" id="logoutMenuLink" style="display:none" onclick="logoutUser(event)">Logout</a>
 
@@ -806,26 +682,6 @@ document.querySelectorAll("#settingsMenu a").forEach(link=>{
     });
 });
 
-/* LANGUAGE */
-
-const languageSelect = document.getElementById("languageSelect");
-
-const savedLanguage = localStorage.getItem("marketplaceLanguage");
-
-if(savedLanguage){
-    languageSelect.value = savedLanguage;
-
-    if(!languageSelect.value){
-        languageSelect.value = "en";
-    }
-}
-
-languageSelect.addEventListener("change",function(){
-    localStorage.setItem("marketplaceLanguage",this.value);
-
-    alert("Language preference saved. Translation is not enabled yet.");
-});
-
 /* AUTH MENU */
 
 async function updateAccountMenu(){
@@ -833,7 +689,6 @@ async function updateAccountMenu(){
     const loginLink = document.getElementById("loginMenuLink");
     const logoutLink = document.getElementById("logoutMenuLink");
     const adminLink = document.getElementById("adminLink");
-    const adminSection = document.getElementById("adminMenuSection");
 
     try{
 
@@ -854,10 +709,8 @@ async function updateAccountMenu(){
 
             if(!adminError && adminData){
                 adminLink.style.display = "block";
-                adminSection.style.display = "block";
             }else{
                 adminLink.style.display = "none";
-                adminSection.style.display = "none";
             }
 
         }else{
@@ -865,7 +718,6 @@ async function updateAccountMenu(){
             loginLink.style.display = "block";
             logoutLink.style.display = "none";
             adminLink.style.display = "none";
-            adminSection.style.display = "none";
         }
 
     }catch(error){
