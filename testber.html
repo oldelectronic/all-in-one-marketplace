@@ -137,37 +137,46 @@ header{
     cursor:pointer;
 }
 
+/* HOMEPAGE MENU DESIGN - EXACT MATCH */
+
+.menu-section{
+    padding:15px 14px 5px;
+}
+
+.menu-title{
+    color:#7b8798;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    padding:0 10px 8px;
+}
+
 .side-menu a{
-    display:block;
-    padding:12px;
-    margin:3px 0;
-    color:#24344d;
+    min-height:43px;
+    display:flex;
+    align-items:center;
+    padding:10px;
+    color:#26364d;
     text-decoration:none;
-    border-radius:6px;
     font-size:14px;
     font-weight:600;
+    border-radius:7px;
+    margin-bottom:3px;
 }
 
 .side-menu a:hover,
 .side-menu a:focus{
-    background:#edf2f8;
-}
-.menu-title{
- color:#7b8798;
- font-size:11px;
- font-weight:800;
- letter-spacing:1.2px;
- padding:0 10px 8px;
+    background:#edf3fa;
+    color:#1769aa;
 }
 
-menu-divider{
- height:1px;
- background:#e9edf3;
- margin:8px 14px;
+.menu-divider{
+    height:1px;
+    background:#e9edf3;
+    margin:8px 14px;
 }
 
-
-/* ALL MENU OPTIONS SAME COLOR */
+/* ADMIN LINK */
 
 .admin-link{
     color:#24344d !important;
@@ -176,7 +185,7 @@ menu-divider{
 /* LOGOUT RED COLOR */
 
 #logoutMenuLink{
-    color:#dc2626;
+    color:#dc2626 !important;
 }
 
 /* MAIN */
@@ -472,26 +481,38 @@ footer p{
         <button class="close-menu" id="menuClose" onclick="closeMenu()" aria-label="Close menu">×</button>
     </div>
 
-    <div class="menu-section">MAIN MENU</div>
+    <!-- MAIN MENU - HOMEPAGE SAME STRUCTURE -->
 
-    <a href="index.html">Home</a>
-    <a href="products.html">Explore All Products</a>
-    <a href="products.html?condition=used">Second-Hand Products</a>
-    <a href="cart.html">My Cart</a>
-    <a href="notifications.html">Notifications</a>
-    <a href="seller.html">Seller Center</a>
+    <div class="menu-section">
 
-    <a href="admin.html" id="adminLink" class="admin-link" style="display:none">
-        Admin Dashboard
-    </a>
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="index.html">Home</a>
+        <a href="products.html">Explore All Products</a>
+        <a href="products.html?condition=used">Second-Hand Products</a>
+        <a href="cart.html">My Cart</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="seller.html">Seller Center</a>
+
+        <a href="admin.html" id="adminLink" class="admin-link" style="display:none">
+            Admin Dashboard
+        </a>
+
+    </div>
 
     <div class="menu-divider"></div>
 
-    <div class="menu-section">ACCOUNT</div>
+    <!-- ACCOUNT - HOMEPAGE SAME STRUCTURE -->
 
-    <a href="settings.html">Settings</a>
-    <a href="login.html" id="loginMenuLink">Login / Sign Up</a>
-    <a href="#" id="logoutMenuLink" style="display:none" onclick="logoutUser(event)">Logout</a>
+    <div class="menu-section">
+
+        <div class="menu-title">ACCOUNT</div>
+
+        <a href="settings.html">Settings</a>
+        <a href="login.html" id="loginMenuLink">Login / Sign Up</a>
+        <a href="#" id="logoutMenuLink" style="display:none" onclick="logoutUser(event)">Logout</a>
+
+    </div>
 
 </aside>
 
@@ -628,7 +649,7 @@ footer p{
     <a href="settings.html">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6-1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
         </svg>
         <small>Settings</small>
     </a>
