@@ -143,24 +143,39 @@ textarea{min-height:100px;resize:vertical}
 .empty{text-align:center;color:var(--muted);padding:30px 15px;background:#f8faff;border:1px dashed #d5deeb;border-radius:10px}
 .notice{padding:10px 12px;background:#fff8df;border-radius:8px;color:#755c12;margin:10px 0}
 
-/* CAMERA AND GALLERY BUTTONS */
-.photo-buttons{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:8px;
-}
-.photo-buttons button{
-  flex:1;
-  min-width:135px;
-  padding:13px 12px;
-  display:flex;
+/* PHOTO CHOICE POPUP */
+.photo-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
   align-items:center;
   justify-content:center;
-  gap:8px;
+  padding:15px;
+  z-index:2500;
 }
-.camera-button{background:var(--navy)}
-.gallery-button{background:var(--blue)}
+.photo-modal.show{display:flex}
+.photo-modal-content{
+  background:white;
+  width:min(360px,100%);
+  padding:22px;
+  border-radius:14px;
+  text-align:center;
+}
+.photo-modal-content h3{
+  margin:0 0 18px;
+  color:var(--navy);
+}
+.photo-modal-content button{
+  display:block;
+  width:100%;
+  margin-top:10px;
+  padding:13px;
+}
+.photo-modal-content .cancel-photo{
+  background:#eaf2fc;
+  color:var(--navy);
+}
 .photo-count{
   margin-top:8px;
   font-size:12px;
@@ -425,17 +440,10 @@ textarea{min-height:100px;resize:vertical}
       <div class="field full">
         <label>Product Photos (up to 6)</label>
 
-        <div class="photo-buttons">
-          <button type="button" class="camera-button" id="cameraButton">
-            📷 Take Photo
-          </button>
+        <button type="button" id="openPhotoChoice">
+          📷 Add Product Photo
+        </button>
 
-          <button type="button" class="gallery-button" id="galleryButton">
-            🖼️ Choose from Gallery
-          </button>
-        </div>
-
-        <!-- Camera input: opens device camera where supported -->
         <input
           id="cameraInput"
           type="file"
@@ -444,7 +452,6 @@ textarea{min-height:100px;resize:vertical}
           hidden
         >
 
-        <!-- Gallery input: allows multiple image selection -->
         <input
           id="galleryInput"
           type="file"
@@ -511,6 +518,25 @@ textarea{min-height:100px;resize:vertical}
   </a>
 </nav>
 
+<!-- PHOTO CHOICE POPUP -->
+<div class="photo-modal" id="photoChoiceModal">
+  <div class="photo-modal-content">
+    <h3>Select Photo</h3>
+
+    <button type="button" id="takeProductPhoto">
+      📸 Take Photo
+    </button>
+
+    <button type="button" id="chooseProductGallery">
+      🖼️ Choose from Gallery
+    </button>
+
+    <button type="button" class="cancel-photo" id="cancelPhotoChoice">
+      Cancel
+    </button>
+  </div>
+</div>
+
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
@@ -560,6 +586,7 @@ $("menuOverlay").onclick=closeMenu;
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){
     closeMenu();
+    closePhotoChoice();
   }
 });
 
@@ -785,8 +812,12 @@ async function compressImage(file){
   });
 }
 
-/* CAMERA AND GALLERY BUTTONS */
-$("cameraButton").addEventListener("click",()=>{
+/* PHOTO CHOICE POPUP */
+function closePhotoChoice(){
+  $("photoChoiceModal").classList.remove("show");
+}
+
+$("openPhotoChoice").addEventListener("click",()=>{
   const total=editingPhotos.length+selectedPhotoFiles.length;
 
   if(total>=6){
@@ -794,18 +825,39 @@ $("cameraButton").addEventListener("click",()=>{
     return;
   }
 
-  $("cameraInput").click();
+  $("photoChoiceModal").classList.add("show");
 });
 
-$("galleryButton").addEventListener("click",()=>{
-  const total=editingPhotos.length+selectedPhotoFiles.length;
+$("cancelPhotoChoice").addEventListener("click",closePhotoChoice);
 
-  if(total>=6){
-    alert("Maximum 6 photos allowed.");
-    return;
+$("photoChoiceModal").addEventListener("click",event=>{
+  if(event.target===$("photoChoiceModal")){
+    closePhotoChoice();
   }
+});
 
-  $("galleryInput").click();
+$("takeProductPhoto").addEventListener("click",()=>{
+  closePhotoChoice();
+
+  const input=$("cameraInput");
+
+  if(input.showPicker){
+    input.showPicker();
+  }else{
+    input.click();
+  }
+});
+
+$("chooseProductGallery").addEventListener("click",()=>{
+  closePhotoChoice();
+
+  const input=$("galleryInput");
+
+  if(input.showPicker){
+    input.showPicker();
+  }else{
+    input.click();
+  }
 });
 
 /* ADD SELECTED PHOTOS */
@@ -1003,11 +1055,9 @@ $("productForm").addEventListener("submit",async event=>{
       throw new Error("Product update was not permitted. Check the seller product UPDATE policy.");
     }
 
-    /* RESET AND REFRESH */
     resetProductForm();
     await loadMyProducts();
 
-    /* SHOW SUCCESS AFTER FORM RESET */
     showTab("productsPanel");
     showSuccess(id
       ? "Product updated successfully!"
