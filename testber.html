@@ -102,9 +102,9 @@ textarea{min-height:100px;resize:vertical}
 .menu-group h3{font-size:12px;color:#8290a2;letter-spacing:.8px;margin:0 0 8px}
 .menu-group a,.menu-group button{display:block;width:100%;text-align:left;text-decoration:none;color:#26384d;background:none;padding:11px 10px;border-radius:7px;font-size:14px;font-weight:600}
 .menu-group a:hover,.menu-group button:hover{background:#edf2f8;color:var(--blue)}
-/* LOGOUT BUTTON RED */
-.menu-group button#logoutButton{background:#c62828!important;color:#fff!important;margin-top:8px}
-.menu-group button#logoutButton:hover{background:#a51d1d!important;color:#fff!important}
+/* LOGOUT TEXT RED ONLY */
+.menu-group button#logoutButton{background:none!important;color:#c62828!important;margin-top:8px}
+.menu-group button#logoutButton:hover{background:#edf2f8!important;color:#a51d1d!important}
 .dialog{position:fixed;inset:0;background:#101c2c88;display:none;align-items:center;justify-content:center;padding:15px;z-index:2000}
 .dialog.show{display:flex}
 .dialog-box{background:white;border-radius:13px;padding:22px;width:min(440px,100%);box-shadow:0 10px 35px #0002;max-height:90vh;overflow-y:auto}
@@ -164,7 +164,7 @@ main{padding:0 12px;margin:17px auto}
 <h3>ACCOUNT</h3>
 <a href="settings.html">Settings</a>
 <a href="login.html" id="loginLink">Login / Sign Up</a>
-<button id="menuNotifications" type="button">🔔 Notifications</button>
+<button id="menuNotifications" type="button">Notifications</button>
 <button id="logoutButton" class="hidden" type="button">Logout</button>
 </div>
 </aside>
@@ -275,14 +275,13 @@ main{padding:0 12px;margin:17px auto}
     <label for="rejectReason">Select rejection reason</label>
     <select id="rejectReason">
       <option value="">Select a reason</option>
-      <option value="Product is out of stock">Product is out of stock</option>
-      <option value="Product is unavailable">Product is unavailable</option>
-      <option value="Unable to deliver to this location">Unable to deliver to this location</option>
-      <option value="Product price or details have changed">Product price or details have changed</option>
-      <option value="Order cannot be fulfilled at this time">Order cannot be fulfilled at this time</option>
+      <option value="Out of stock">Out of stock</option>
+      <option value="Unavailable">Unavailable</option>
+      <option value="Cannot deliver here">Cannot deliver here</option>
+      <option value="Order details issue">Order details issue</option>
       <option value="Other">Other</option>
     </select>
-    <p class="reject-reason-help">Select a reason from the list, or write your own reason below. The selected or written reason will be shared with the buyer.</p>
+    <p class="reject-reason-help">Select a reason, or write your own reason below. The reason will be shared with the buyer.</p>
     <label for="rejectCustomReason" class="reject-write-label"><span class="reject-write-icon" aria-hidden="true">✏️</span>Write your own reason (optional)</label>
     <textarea id="rejectCustomReason" placeholder="Write your rejection reason here..." style="margin-top:8px" maxlength="500"></textarea>
     <div class="actions">
@@ -295,8 +294,8 @@ main{padding:0 12px;margin:17px auto}
 <!-- DELIVERY ESTIMATE FORM -->
 <div class="dialog" id="deliveryDialog">
   <div class="dialog-box">
-    <h2>Continue Shipping</h2>
-    <p class="muted">Enter the expected delivery date and time for the buyer.</p>
+    <h2 id="deliveryDialogTitle">Accept Order</h2>
+    <p class="muted">Enter the expected delivery date and time. This update will be saved with the order status for the buyer to view.</p>
     <label for="expectedDeliveryDate">Expected Delivery Date *</label>
     <input type="date" id="expectedDeliveryDate" required>
     <label for="expectedDeliveryTime" style="margin-top:12px">Expected Delivery Time *</label>
@@ -308,7 +307,7 @@ main{padding:0 12px;margin:17px auto}
     <label for="deliveryLocation" style="margin-top:12px">Current Location (optional)</label>
     <input id="deliveryLocation" placeholder="Current location">
     <div class="actions">
-      <button class="order-action" id="confirmDelivery" type="button">Save & Continue</button>
+      <button class="order-action" id="confirmDelivery" type="button">Confirm & Save Update</button>
       <button class="secondary" id="closeDelivery" type="button">Close</button>
     </div>
   </div>
@@ -350,6 +349,7 @@ let editingPhotos = [];
 let cancelOrderId = null;
 let rejectOrderItemId = null;
 let deliveryOrderItemId = null;
+let deliveryOrderStatus = "Accepted";
 let knownOrderItems = new Set();
 let orderBaselineLoaded = false;
 let newOrderItems = new Set();
@@ -604,7 +604,7 @@ async function enableNotifications(){
     if(permission==="granted"){
       $("notificationMessage").textContent="Notifications enabled. New orders will trigger browser alerts while this dashboard is open.";
       $("enableNotifications").textContent="✓ Notifications Enabled";
-      $("menuNotifications").textContent="✓ Notifications Enabled";
+      $("menuNotifications").textContent="Notifications";
       alert("Notifications enabled.");
     }else{
       $("notificationMessage").textContent="Notifications are blocked. Allow notifications for this website in your browser settings.";
@@ -615,6 +615,7 @@ async function enableNotifications(){
 $("enableNotifications").onclick=enableNotifications;
 $("menuNotifications").onclick=async()=>{
   closeMenu();
+  showTab("ordersPanel");
   await enableNotifications();
 };
 function getOrderItemKey(order){return String(order.order_item_id??"");}
@@ -662,7 +663,7 @@ function formatDate(value){
   return date.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
 }
 
-/* AFTER ACCEPTING, SELLER GETS THE DELIVERY ESTIMATE FORM */
+/* ORDER ACTIONS */
 function getAllowedOrderActions(status){
   const s=String(status||"Pending").toLowerCase();
   if(s==="pending"){
@@ -726,13 +727,13 @@ function renderOrders(){
   $("ordersList").querySelectorAll("[data-order-actions]").forEach(container=>{
     const itemId=container.dataset.orderActions;
     const acceptButton=container.querySelector("[data-accept]");
-    if(acceptButton)acceptButton.onclick=()=>updateOrderStatus(itemId,"Accepted");
+    if(acceptButton)acceptButton.onclick=()=>openDeliveryForm(itemId,"Accepted");
 
     const rejectButton=container.querySelector("[data-reject]");
     if(rejectButton)rejectButton.onclick=()=>rejectOrder(itemId);
 
     const continueButton=container.querySelector("[data-continue-shipping]");
-    if(continueButton)continueButton.onclick=()=>openDeliveryForm(itemId);
+    if(continueButton)continueButton.onclick=()=>openDeliveryForm(itemId,"Processing");
 
     const nextButton=container.querySelector("[data-next]");
     if(nextButton)nextButton.onclick=()=>updateOrderStatus(itemId,nextButton.dataset.next);
@@ -786,9 +787,10 @@ $("closeReject").onclick=()=>{
 };
 
 /* DELIVERY FORM OPEN/SAVE */
-function openDeliveryForm(orderItemId){
+function openDeliveryForm(orderItemId,status="Accepted"){
   if(!orderItemId){alert("Order item ID is missing.");return;}
   deliveryOrderItemId=orderItemId;
+  deliveryOrderStatus=status;
   $("expectedDeliveryDate").value="";
   $("expectedDeliveryTime").value="";
   $("deliveryCourier").value="";
@@ -796,6 +798,10 @@ function openDeliveryForm(orderItemId){
   $("deliveryLocation").value="";
   const today=new Date().toISOString().slice(0,10);
   $("expectedDeliveryDate").min=today;
+
+  $("deliveryDialogTitle").textContent=status==="Accepted"?"Accept Order & Set Delivery":"Continue Shipping";
+  $("confirmDelivery").textContent=status==="Accepted"?"Accept Order & Save Update":"Save & Continue";
+
   $("deliveryDialog").classList.add("show");
 }
 $("closeDelivery").onclick=()=>{
@@ -811,12 +817,14 @@ $("confirmDelivery").onclick=async()=>{
   if(Number.isNaN(expectedDateTime.getTime())){alert("Please enter a valid delivery date and time.");return;}
   if(expectedDateTime.getTime()<Date.now()){alert("Expected delivery date and time cannot be in the past.");return;}
 
-  const note="Expected delivery: "+expectedDateTime.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+  const note=(deliveryOrderStatus==="Accepted"?"Order accepted. ":"Shipping update. ")+
+    "Expected delivery: "+expectedDateTime.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+
   const button=$("confirmDelivery");
   button.disabled=true;
   button.textContent="Please wait…";
   try{
-    const success=await updateOrderStatus(deliveryOrderItemId,"Processing",note,{
+    const success=await updateOrderStatus(deliveryOrderItemId,deliveryOrderStatus,note,{
       courierName:$("deliveryCourier").value.trim(),
       trackingNumber:$("deliveryTracking").value.trim(),
       location:$("deliveryLocation").value.trim()
@@ -827,7 +835,7 @@ $("confirmDelivery").onclick=async()=>{
     }
   }finally{
     button.disabled=false;
-    button.textContent="Save & Continue";
+    button.textContent=deliveryOrderStatus==="Accepted"?"Accept Order & Save Update":"Save & Continue";
   }
 };
 
@@ -921,7 +929,7 @@ async function init(){
 
   if("Notification" in window&&Notification.permission==="granted"){
     $("enableNotifications").textContent="✓ Notifications Enabled";
-    $("menuNotifications").textContent="✓ Notifications Enabled";
+    $("menuNotifications").textContent="Notifications";
   }
 
   await Promise.all([loadMyProducts(),loadOrders(),loadReturns()]);
