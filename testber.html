@@ -107,26 +107,33 @@ header{
 
 .menu-panel.open{transform:translateX(0)}
 
+/* UPDATED BLUE MENU HEADER */
+
 .menu-top{
  display:flex;
  justify-content:space-between;
  align-items:center;
  padding:18px;
- color:#102a56;
+ background:#102a56;
+ color:white;
  font-size:20px;
  font-weight:bold;
- border-bottom:1px solid #eee;
+ border-bottom:1px solid #193b68;
 }
 
 .menu-close{
  width:34px;
  height:34px;
- border:0;
- background:#edf3fb;
- color:#193b68;
+ border:1px solid #ffffff55;
+ background:#193b68;
+ color:white;
  border-radius:50%;
  font-size:22px;
  cursor:pointer;
+}
+
+.menu-close:active{
+ background:#1769aa;
 }
 
 .menu-section{
@@ -857,6 +864,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </a>
 
  <a href="settings.html" class="active settings-link">
+  <!-- SETTINGS ICON -->
   <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
    <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4-1 2-3.5-2-1.5Z"/>
