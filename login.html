@@ -687,14 +687,6 @@ Login page खुलने पर पुराना saved session हटाय�
 इसके बाद Login केवल Login button दबाने पर होगा।
 */
 
-const loginPageSessionCleanup = await supabase.auth.signOut();
-
-if(loginPageSessionCleanup.error){
- console.error(
-  "Previous session cleanup error:",
-  loginPageSessionCleanup.error
- );
-}
 
 const loginForm=document.getElementById("loginForm");
 const signupForm=document.getElementById("signupForm");
