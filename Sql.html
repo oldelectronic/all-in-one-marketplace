@@ -3,7 +3,80 @@
 
 
 
+ईमेल OTP चालू करने के लिए Supabase Authentication में Email OTP (6-digit code) सेट करना होगा। इसके लिए SMS Provider की जरूरत नहीं है।
 
+1. Supabase में Email OTP चालू करो
+
+1. Supabase Dashboard खोलो।
+
+
+2. Authentication → Sign In / Providers → Email पर जाओ।
+
+
+3. Email Provider चालू रखो।
+
+
+4. Confirm email चालू रखो।
+
+
+5. Email OTP के लिए Supabase का email template बदलना होगा।
+
+
+
+2. Email Template में OTP लगाओ
+
+Authentication → Email Templates → Confirm signup खोलो।
+
+वहाँ confirmation link की जगह OTP वाला template रखो:
+
+<h2>All In One Market</h2>
+
+<p>आपका Email Verification OTP है:</p>
+
+<h1>{{ .Token }}</h1>
+
+<p>यह OTP आपके अकाउंट को verify करने के लिए है।</p>
+
+इसे Save करो।
+
+3. Login.html में बदलाव
+
+अभी तुम्हारे कोड में Signup के समय:
+
+const {data,error}=await supabase.auth.signUp({
+
+यह ईमेल confirmation वाला signup है। OTP verify करने के लिए इसके बाद verifyOtp() इस्तेमाल करना होगा।
+
+OTP भेजने का तरीका:
+
+const {data,error}=await supabase.auth.signUp({
+ email,
+ password,
+ options:{
+  data:{
+   full_name:fullName,
+   username:username,
+   mobile_number:mobile,
+   account_type:"customer"
+  }
+ }
+});
+
+OTP verify करने का तरीका:
+
+const {data,error}=await supabase.auth.verifyOtp({
+ email:email,
+ token:otp,
+ type:"signup"
+});
+
+ध्यान दो: अभी तुम्हारे Login.html में OTP डालने के लिए कोई input field नहीं है। Signup के बाद OTP input और Verify बटन भी जोड़ना होगा। OTP सफल होने के बाद ही फोटो upload और Home Page redirect करना होगा।
+
+एक जरूरी बात
+
+तुम्हारे मौजूदा फोटो सिस्टम में OTP verification के बाद उसी browser में सेव की गई फोटो upload हो सकती है। इसलिए फोटो वाला IndexedDB सिस्टम हटाना नहीं है।
+
+अगला काम: Login.html में Signup के बाद OTP input और Verify बटन जोड़ना तथा OTP verify होने के बाद pending profile और cover photos upload करना है।
 
 
 
