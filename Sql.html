@@ -3,6 +3,474 @@
 
 
 
+अब तुम्हारी बात समझ में आ गई। तुम्हारा उद्देश्य सिर्फ Tables की जानकारी seller.html में डालना नहीं है।
+
+तुम चाहते हो कि Supabase का पूरा Backend चालू हो और वेबसाइट के सभी Functions सही तरीके से काम करें।
+
+इसके लिए एक महत्वपूर्ण बात समझो:
+
+Backend किस फाइल से चालू होगा?
+
+किसी एक HTML फाइल से पूरा Backend चालू नहीं होता।
+
+तुम्हारे Marketplace का Backend मुख्य रूप से Supabase में है:
+
+हिस्सा	जिम्मेदारी
+
+Supabase Database	सभी 12 Tables
+RLS Policies	User, Seller और Admin Permissions
+Database Functions	Orders, Returns और Tracking
+Triggers	Automatic Profile और Return Seller
+Supabase Storage	Product Images और Profile Pictures
+seller.html	Seller Dashboard
+money.html	तुम्हारी मौजूदा वेबसाइट का दूसरा Frontend पेज
+
+
+मेरा सुझाव
+
+हम Backend को इस क्रम में चालू और जाँचेंगे:
+
+1. Supabase Database और Security
+
+
+2. Authentication और Profiles
+
+
+3. Seller Registration और Seller Approval
+
+
+4. Product Management
+
+
+5. Shopping Cart और Order Placement
+
+
+6. Seller Order Management और Tracking
+
+
+7. Returns Management
+
+
+8. Notifications
+
+
+9. Admin Management
+
+
+10. Storage और Image Upload
+
+
+
+अभी पहला काम
+
+मुझे तुम्हारी वेबसाइट की ये फाइलों के नाम बताओ:
+
+index.html
+
+seller.html
+
+admin.html
+
+product.html
+
+cart.html
+
+checkout.html
+
+profile.html
+
+
+क्या तुम्हारे प्रोजेक्ट में ये सभी फाइलें मौजूद हैं?
+
+पहले मौजूदा फाइलों की संरचना समझेंगे, फिर तय करेंगे कि Backend Integration किस फाइल से शुरू करना सबसे सही होगा। मौजूदा काम को बिना जाँचे नहीं बदलेंगे।
+
+
+
+
+मेरी सलाह है कि हम Backend Integration की शुरुआत login.html से करें।
+
+क्योंकि पूरी वेबसाइट का आधार User Authentication है। Login सही तरीके से काम करेगा, तभी Customer, Seller और Admin के अलग-अलग Dashboard को सुरक्षित तरीके से जोड़ पाएँगे।
+
+Backend जोड़ने का क्रम
+
+1. login.html — Supabase Authentication
+
+
+2. profile.html — User Profile
+
+
+3. seller.html — Seller Account और Products
+
+
+4. products.html — Product Listing
+
+
+5. product-details.html — Product Details
+
+
+6. cart.html — Shopping Cart
+
+
+7. checkout.html — Order Placement
+
+
+8. customer.html — Customer Orders
+
+
+9. notifications.html — Notifications
+
+
+10. admin.html — Admin Management
+
+
+11. settings.html — Settings
+
+
+
+इन सभी में एक साझा Supabase Client इस्तेमाल करेंगे, ताकि हर पेज एक ही Backend से जुड़े।
+
+अभी पहला काम
+
+GitHub में login.html खोलकर उसका पूरा कोड यहाँ भेजो।
+
+पहले मौजूदा Login System जाँचेंगे। फिर बिना पुराने काम को खराब किए Backend जोड़ेंगे।
+
+
+
+ये सब जो तुमने बताया हो ना, इसका पूरा का पूरा मुझे कॉपी पेस्ट करने लायक लिख के दिया करो, तो मैं उसको सेव करके रखूँगा, क्योंकि तुम शायद भूल जाते हो, इसलिए. तो मैं उसको दूसरी जगह सेव करके रखूँगा. मेरी बात और तुम्हारी बात दोनों की पूरा एकदम अलग टेक्स्ट लिख के दिया करो, जिसको मैं कॉपी पेस्ट कर सकूँ, ठीक है? हर बात ऐसे ही होगी. जब मैं बोलूँगा कि इस फाइल का चेकिन लिंक बना के दो, उसको बस नहीं देना, कॉपी पेस्ट करने लायक. बाकी सब ऐसे ही रहेगा. और हमारी वेबसाइट के कोई कलर-वलर में कोई छेड़छाड़ नहीं करनी है, जैसी है वैसी ही रहने देना है, ठीक है? अब पहले लिख के दो, कॉपी पेस्ट करने लायक, कि कौन-कौन सी फाइल में जोड़नी है. ये सब जो अभी तुमने बातें बोले हो, उसको कॉपी पेस्ट करने लायक लिख के दो, फिर उसके बाद आगे बढ़ाते हैं काम.
+
+
+तुम्हारा दिया हुआ login.html मैंने Backend के हिसाब से जाँचा है। इसमें Supabase Authentication पहले से जुड़ा हुआ है। मैंने कुछ जरूरी सुधार भी पहचाने हैं:
+
+Signup के बाद Profile में Mobile Number सेव करना।
+
+Username को Auth Metadata में सुरक्षित रखना।
+
+Private Storage में Profile और Cover Photo अपलोड करना।
+
+Login के बाद Profile Sync करना।
+
+Password Reset का Redirect सही रखना।
+
+मौजूदा Login और Signup Design सुरक्षित रखना।
+
+
+एक जरूरी बात: यह login.html का Backend Integration है, पूरी वेबसाइट का Backend नहीं। Seller, Orders, Products और Admin के Functions उनकी संबंधित फाइलों में जोड़ने होंगे।
+
+अभी मैं तुम्हें अधूरा या बिना जाँचा हुआ पूरा कोड देकर तुम्हारी Original फाइल जोखिम में नहीं डालना चाहता। तुम्हारे मौजूदा कोड में एक महत्वपूर्ण बात भी है: profiles में username कॉलम नहीं है और handle_new_user() अभी Mobile Number सेव नहीं करता। इसलिए HTML अकेले सभी Profile डेटा सेव नहीं कर सकता।
+
+अगला सुरक्षित कदम है कि पहले Login और Signup के लिए इन दोनों बातों को ठीक करें, फिर पूरी फाइल का अंतिम कोड तैयार करें। मौजूदा Colors और Design नहीं बदलेंगे।
+
+
+
+
+अब अगला काम handle_new_user() फंक्शन को अपडेट करना है, ताकि Signup के समय Full Name, Username, Mobile Number और Account Type अपने आप profiles टेबल में सेव हों।
+
+STEP 2 — Supabase SQL Editor में यह पूरा SQL चलाओ
+
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+
+    INSERT INTO public.profiles (
+        id,
+        full_name,
+        account_type,
+        mobile_number,
+        username
+    )
+    VALUES (
+        NEW.id,
+        NEW.raw_user_meta_data ->> 'full_name',
+        COALESCE(
+            NEW.raw_user_meta_data ->> 'account_type',
+            'customer'
+        ),
+        NEW.raw_user_meta_data ->> 'mobile_number',
+        NEW.raw_user_meta_data ->> 'username'
+    )
+    ON CONFLICT (id)
+    DO UPDATE SET
+        full_name = COALESCE(
+            EXCLUDED.full_name,
+            public.profiles.full_name
+        ),
+        account_type = COALESCE(
+            EXCLUDED.account_type,
+            public.profiles.account_type
+        ),
+        mobile_number = COALESCE(
+            EXCLUDED.mobile_number,
+            public.profiles.mobile_number
+        ),
+        username = COALESCE(
+            EXCLUDED.username,
+            public.profiles.username
+        );
+
+    RETURN NEW;
+
+END;
+$$;
+
+इससे मौजूदा Profile डेटा डिलीट नहीं होगा।
+
+Query चलाकर बताना कि Success आया या कोई Error आया।
+
+
+
+ठीक है। index.html की पूरी फाइल भेज दीजिए। मैं मौजूदा डिज़ाइन और फीचर्स सुरक्षित रखते हुए उसमें बैकएंड जोड़कर पूरा एडिटेड कोड दूँगा।
+
+
+
+
+
+यह समस्या इसलिए आ रही है क्योंकि अभी testber.html में फोटो की अधिकतम सीमा 5 MB रखी गई है। कैमरे से ली गई फोटो 5 MB से बड़ी हो सकती है।
+
+इसे ठीक करने के लिए:
+
+1. यह टेक्स्ट खोजो:
+
+if(file.size>5*1024*1024){
+
+2. इसे इससे बदल दो:
+
+if(file.size>15*1024*1024){
+ showMessage("Image must be 15 MB or less.");
+ input.value="";
+ return;
+}
+
+3. फिर यह टेक्स्ट खोजो:
+
+accept="image/jpeg,image/png,image/webp"
+
+इसे बदलने की जरूरत नहीं है।
+
+अब कैमरा और गैलरी से अधिकतम 15 MB की फोटो स्वीकार होगी। Supabase Storage की अधिकतम फ़ाइल सीमा भी 15 MB या उससे अधिक होनी चाहिए।
+
+इसके बाद index.html की फाइल भेज देना।
+
+
+
+
+कोई बात नहीं। accept="image/jpeg,image/png,image/webp" वाला बदलाव जरूरी नहीं है।
+
+सिर्फ यह कोड खोजकर बदलो:
+
+पुराना कोड:
+
+if(file.size>5*1024*1024){
+ showMessage("Image must be 5 MB or less.");
+ input.value="";
+ return;
+}
+
+नया कोड:
+
+if(file.size>15*1024*1024){
+ showMessage("Image must be 15 MB or less.");
+ input.value="";
+ return;
+}
+
+बस इतना बदलाव काफी है।
+
+
+
+
+Username सेव नहीं होने की वजह संभवतः validation या Supabase Database में username कॉलम की समस्या है।
+
+आपके कोड में यह हिस्सा खोजें:
+
+if(!/^[A-Za-z0-9_]{3,30}$/.test(username)){
+  showMessage(
+   "Username must be 3-30 characters using letters, numbers or underscore."
+  );
+  return;
+}
+
+यह नियम सिर्फ English letters, numbers और underscore (_) स्वीकार करता है।
+
+पहले मुझे एक चीज़ बताइए: Username लिखने के बाद कौन-सा मैसेज आता है?
+
+Please match the requested format.
+
+Username must be 3-30 characters...
+
+या Database error?
+
+
+इससे सही जगह की समस्या ठीक कर सकेंगे।
+
+
+
+
+Username में केवल English letters, numbers और underscore (_) इस्तेमाल करें।एक ये वाली समस्या भी आ रही है और दूसरी समस्या कि अभी अकाउंट क्रिएट नहीं हो रहा है पहले अकाउंट क्रिएट भी हो जाता रहा अब क्या करना है वो बताओ।
+
+
+यह HTML के pattern validation की वजह से आ रहा है।
+
+index.html या testber.html में यह टेक्स्ट खोजो:
+
+pattern="[A-Za-z0-9_]+"
+
+इसे बदलकर यह कर दो:
+
+pattern="[A-Za-z0-9_]{3,30}"
+
+और Username इन नियमों के अनुसार लिखना होगा:
+
+केवल English अक्षर
+
+नंबर
+
+Underscore (_)
+
+कम से कम 3 और अधिकतम 30 अक्षर
+
+
+इसके बाद दोबारा Username सेव करके देखो।
+
+
+
+
+यहाँ दो अलग समस्याएँ हैं। दोनों को ठीक करना होगा।
+
+1. Username वाली समस्या
+
+अपने HTML में यह खोजो:
+
+pattern="[A-Za-z0-9_]{3,30}"
+
+इसे हटाकर यह लगाओ:
+
+pattern="[A-Za-z0-9_]{3,30}"
+
+साथ में Username का पूरा input इस तरह होना चाहिए:
+
+<input id="username"
+ type="text"
+ placeholder="Choose a username"
+ autocomplete="username"
+ minlength="3"
+ maxlength="30"
+ pattern="[A-Za-z0-9_]{3,30}"
+ title="Use only English letters, numbers and underscore."
+ required>
+
+Username में स्पेस या हिंदी अक्षर नहीं होने चाहिए।
+
+2. अकाउंट क्रिएट नहीं हो रहा
+
+इसके कई कारण हो सकते हैं:
+
+Supabase में profiles टेबल का username कॉलम मौजूद नहीं है।
+
+username कॉलम में Unique Constraint की समस्या है।
+
+Signup के बाद Profile बनाने वाला Database Trigger असफल हो रहा है।
+
+Supabase Authentication में Email Confirmation की समस्या है।
+
+
+अभी कोई और कोड मत बदलना।
+
+मुझे Signup करते समय जो पूरा Error Message आता है, वह भेजो। उससे पता चलेगा कि समस्या HTML में है या Supabase Backend में।
+
+
+
+अकाउंट क्रिएट नहीं होने की समस्या जाँचने के लिए पहले Signup का कोड ढूँढना होगा।
+
+यह टेक्स्ट कॉपी करके सर्च करो:
+
+signupForm.addEventListener("submit"
+
+इसके अंदर यह भी देखना है:
+
+supabase.auth.signUp({
+
+अभी कोड में कुछ डिलीट मत करना।
+
+मुझे supabase.auth.signUp से लेकर Signup के catch(error) तक का पूरा कोड भेज दो। मैं अकाउंट क्रिएशन की समस्या ठीक करके तुम्हें बदलने के लिए पूरा कोड दूँगा।
+
+
+  <a href="#" class="forgot" id="forgotPassword">  
+   Forgot Password?  
+  </a>    <button class="submit" type="submit">  
+   Login  
+  </button>   </form>   <form id="signupForm" class="hidden">    <h2>Create Your Account</h2>    <p class="subtitle">  
+   Create one account to buy and sell products.  
+  </p>  <label for="fullName">Full Name</label>
+<input id="fullName"  
+type="text"  
+placeholder="Enter your full name"  
+autocomplete="name"  
+maxlength="100"  
+required>
+
+ये छेसात लाइन का कोड दिया हूँ मैंने आपको चेक करो
+
+
+
+
+
+मैंने कोड चेक किया। इसमें अभी तक कोई गलती दिखाई नहीं दे रही है।
+
+लेकिन आपने Signup Form की शुरुआत और Full Name वाला हिस्सा भेजा है। अकाउंट क्रिएट करने वाला असली कोड इसमें नहीं है।
+
+अब यह टेक्स्ट सर्च करो:
+
+supabase.auth.signUp({
+
+उसके आसपास का पूरा कोड भेजो। खासकर catch(error) तक।
+
+तभी पता चलेगा कि अकाउंट क्यों क्रिएट नहीं हो रहा।
+
+
+ठीक है। इसका मतलब हो सकता है कि Signup का JavaScript कोड किसी दूसरी जगह है या फाइल में मौजूद नहीं है।
+
+अपनी HTML फाइल में यह टेक्स्ट सर्च करो:
+
+signupForm.addEventListener
+
+अगर यह भी नहीं मिलता, तो यह सर्च करो:
+
+Create Account
+
+अभी कोई कोड डिलीट या बदलना मत। जो हिस्सा मिले, वह भेज देना।
+
+
+
+
+ठीक है। अब बार-बार अलग-अलग कोड खोजने की जरूरत नहीं है।
+
+अपनी testber.html फाइल में यह टेक्स्ट सर्च करो:
+
+</script>
+
+अगर मिल जाए, तो उसके ठीक ऊपर से लेकर कुछ हिस्सा कॉपी करके भेजो।
+
+इससे पता चलेगा कि Signup का JavaScript मौजूद है या नहीं।
+
+
+
+
+
+अब अनुमान लगाकर कोड बदलना सही नहीं होगा।
+
+testber.html में सबसे पहले यह टेक्स्ट सर्च करो:
+
+<script
+
+अगर यह भी नहीं मिलता, तो संभव है कि आप HTML की जगह दूसरी फाइल खोल रहे हों।
+
+आप testber.html की पूरी फाइल यहाँ भेज दीजिए। मैं Signup और Supabase Backend दोनों जाँचकर अकाउंट क्रिएट होने की समस्या ठीक कर दूँगा।
+
 कोई बात नहीं। accept="image/jpeg,image/png,image/webp" वाला बदलाव जरूरी नहीं है।
 
 सिर्फ यह कोड खोजकर बदलो:
