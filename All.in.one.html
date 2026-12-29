@@ -539,10 +539,48 @@
 | 5cd1fe7a-fea0-4fba-9928-f475b5ac7889 | f4808908-56dc-49a3-aa61-39264774f07d/6c2c74c0-4d26-4899-bed3-92ae106ab596.jpg | product-images | f4808908-56dc-49a3-aa61-39264774f07d | 2026-12-25 08:12:29.322218+00 | 2026-12-25 08:12:29.322218+00 | {"eTag":"\\"34097de1d238e924921a3f51eb30b4dc\\"","size":67292,"mimetype":"image/jpeg","cacheControl":"max-age=3600","lastModified":"2026-12-25T08:12:30.000Z","contentLength":67292,"httpStatusCode":200}   |
 
 
+                      table.ber8
+
+  
+| table_name        | constraint_type | constraint_name                   | column_name   | referenced_table  | referenced_column |
+| ----------------- | --------------- | --------------------------------- | ------------- | ----------------- | ----------------- |
+| admin_users       | FOREIGN KEY     | admin_users_user_id_fkey          | user_id       | null              | null              |
+| admin_users       | PRIMARY KEY     | admin_users_pkey                  | user_id       | admin_users       | user_id           |
+| categories        | PRIMARY KEY     | categories_pkey                   | id            | categories        | id                |
+| delivery_settings | PRIMARY KEY     | delivery_settings_pkey            | id            | delivery_settings | id                |
+| notifications     | PRIMARY KEY     | notifications_pkey                | id            | notifications     | id                |
+| order_items       | FOREIGN KEY     | order_items_product_id_fkey       | product_id    | products          | id                |
+| order_items       | FOREIGN KEY     | order_items_order_id_fkey         | order_id      | orders            | id                |
+| order_items       | PRIMARY KEY     | order_items_pkey                  | id            | order_items       | id                |
+| order_tracking    | FOREIGN KEY     | order_tracking_order_item_id_fkey | order_item_id | order_items       | id                |
+| order_tracking    | FOREIGN KEY     | order_tracking_seller_id_fkey     | seller_id     | null              | null              |
+| order_tracking    | FOREIGN KEY     | order_tracking_updated_by_fkey    | updated_by    | null              | null              |
+| order_tracking    | FOREIGN KEY     | order_tracking_order_id_fkey      | order_id      | orders            | id                |
+| order_tracking    | PRIMARY KEY     | order_tracking_pkey               | id            | order_tracking    | id                |
+| orders            | FOREIGN KEY     | orders_user_id_fkey               | user_id       | null              | null              |
+| orders            | PRIMARY KEY     | orders_pkey                       | id            | orders            | id                |
+| products          | FOREIGN KEY     | products_seller_id_fkey           | seller_id     | null              | null              |
+| products          | PRIMARY KEY     | products_pkey                     | id            | products          | id                |
+| profiles          | FOREIGN KEY     | profiles_id_fkey                  | id            | null              | null              |
+| profiles          | PRIMARY KEY     | profiles_pkey                     | id            | profiles          | id                |
+| returns           | FOREIGN KEY     | returns_customer_id_fkey          | customer_id   | null              | null              |
+| returns           | FOREIGN KEY     | returns_order_item_id_fkey        | order_item_id | order_items       | id                |
+| returns           | FOREIGN KEY     | returns_seller_id_fkey            | seller_id     | null              | null              |
+| returns           | PRIMARY KEY     | returns_pkey                      | id            | returns           | id                |
+| sellers           | FOREIGN KEY     | sellers_user_id_fkey              | user_id       | null              | null              |
+| sellers           | FOREIGN KEY     | sellers_id_fkey                   | id            | null              | null              |
+| sellers           | PRIMARY KEY     | sellers_pkey                      | id            | sellers           | id                |
+| user_blocks       | FOREIGN KEY     | user_blocks_blocker_id_fkey       | blocker_id    | null              | null              |
+| user_blocks       | FOREIGN KEY     | user_blocks_blocked_id_fkey       | blocked_id    | null              | null              |
+| user_blocks       | PRIMARY KEY     | user_blocks_pkey                  | id            | user_blocks       | id                |
+
+
+
+
+
 
 
   
-
   
 
 
