@@ -1239,11 +1239,12 @@ loginForm.addEventListener("submit",async event=>{
    throw new Error("Login failed. Please try again.");
   }
 
-  
 
-   showMessage(
-    "Login successful. Pending photos belong to a different email address, so they were not uploaded."
-   );
+   showMessage("Login successful!");
+
+setTimeout(()=>{
+ window.location.replace("index.html");
+},800);
 
    button.disabled=false;
    return;
