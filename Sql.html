@@ -1,6 +1,146 @@
 
 
 
+
+
+
+ठीक है। पहले हेडर का कोड बदलो, फिर कैमरा और गैलरी का। दोनों बदलाव सिर्फ testber.html में करना।
+
+1. Header का साइज़ डबल करना
+
+CSS में यह पुराना कोड खोजो:
+
+.logo{
+ font-size:clamp(19px,4.5vw,27px);
+ font-weight:900;
+}
+
+इसे पूरा हटाकर यह लगाओ:
+
+.logo{
+ font-size:clamp(38px,9vw,54px);
+ font-weight:900;
+}
+
+इससे ALL IN ONE MARKET का टेक्स्ट लगभग दोगुना हो जाएगा।
+
+2. Camera और Gallery के प्रोफेशनल सिल्वर SVG आइकन
+
+CSS में पुराना .photo-menu button और .photo-menu button:active हटाकर यह लगाओ:
+
+.photo-menu button{
+ flex:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:12px 8px;
+ border:1px solid #d5dce7;
+ border-radius:8px;
+ background:#f8f9fb;
+ color:#667085;
+ font-weight:600;
+ font-size:14px;
+}
+
+.photo-menu button svg{
+ width:22px;
+ height:22px;
+ flex-shrink:0;
+ stroke:#98a2b3;
+ fill:none;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.photo-menu button:active{
+ background:#e8edf4;
+}
+
+अब दोनों पुराने Camera और Gallery बटन का HTML बदलो।
+
+पुराना Camera बटन:
+
+<button type="button" data-photo="avatar" data-source="camera">
+ 📷 Camera
+</button>
+
+नया Camera बटन:
+
+<button type="button" data-photo="avatar" data-source="camera">
+ <svg viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+  <circle cx="12" cy="13" r="4"/>
+ </svg>
+ Camera
+</button>
+
+पुराना Gallery बटन:
+
+<button type="button" data-photo="avatar" data-source="gallery">
+ 🖼 Gallery
+</button>
+
+नया Gallery बटन:
+
+<button type="button" data-photo="avatar" data-source="gallery">
+ <svg viewBox="0 0 24 24" aria-hidden="true">
+  <rect x="3" y="3" width="18" height="18" rx="2"/>
+  <circle cx="8.5" cy="8.5" r="1.5"/>
+  <path d="m21 15-5-5L5 21"/>
+ </svg>
+ Gallery
+</button>
+
+ध्यान देना: यही Camera और Gallery वाला बदलाव coverMenu में भी करना है। वहाँ data-photo="cover" ही रहने देना। avatar को cover में मत बदलना।
+
+पेंसिल वाले Edit बटन, बाकी SVG, कैमरा इनपुट और JavaScript को मत छेड़ना।
+
+पहले ये बदलाव करके टेस्ट पेज खोलना।
+
+
+
+
+
+
+अब स्पष्ट है। तुम्हें पुराने जैसे सिल्वर कलर के प्रोफेशनल SVG आइकन चाहिए:
+
+📷 Camera — सिल्वर कैमरा SVG।
+
+🖼 Gallery — सिल्वर फोटो/गैलरी SVG।
+
+कोई रंगीन Emoji नहीं।
+
+कोई भड़कीला कलर या अतिरिक्त सजावट नहीं।
+
+Profile और Cover Photo दोनों के विकल्पों में यही डिज़ाइन रहेगा।
+
+
+पेंसिल वाला Edit बटन बिल्कुल वैसा ही रहेगा।
+
+testber.html में बदलाव
+
+तुम्हारे मौजूदा कोड में .photo-menu button का CSS और दोनों Camera/Gallery बटन का HTML बदलना होगा। हेडर भी पहले से दोगुना बड़ा होगा।
+
+मैं तुम्हें अगली बार दोनों का पूरा replacement code दूँगा, ताकि मोबाइल से छोटी-छोटी लाइनों को जोड़ने की परेशानी न हो।
+
+
+
+
+
+
+
+पुराने प्रोफेशनल SVG आइकन वापस लाने के लिए मुझे उनके पुराने SVG कोड चाहिए। अभी वाली फाइल में वे मौजूद नहीं हैं, इसलिए अंदाज़े से कोड देना सही नहीं होगा।
+
+एक काम करो: GitHub में पुराने login.html का लिंक भेजो। मैं उसमें से दोनों पुराने SVG आइकन निकालकर तुम्हें पूरा बदलने वाला कोड दूँगा। साथ में हेडर का साइज़ दोगुना करने वाला CSS भी दूँगा।
+
+
+
+
+
+
+
 हाँ, अब समझ गया। पेंसिल वाला Edit बटन नहीं बदलना है। उसके अंदर पहले जो प्रोफेशनल SVG आइकन थे, वही वापस चाहिए। साथ में ALL IN ONE MARKET हेडर का साइज़ दोगुना करना है।
 
 मैं मौजूदा SVG को बिना देखे नया आइकन नहीं डालूँगा। login.html सुरक्षित रहेगा और बदलाव सिर्फ testber.html में होंगे। GitHub की 403 अनुमति समस्या भी अभी बाकी है।
