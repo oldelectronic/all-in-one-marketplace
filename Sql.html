@@ -3,6 +3,316 @@
 
 
 
+
+PROJECT: ALL IN ONE MARKETPLACE
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+Branch:
+main
+
+Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+BACKEND:
+1. Supabase Backend पहले से बनाया गया है।
+2. Backend दोबारा नहीं बनाना है।
+3. मौजूदा Supabase को वेबसाइट के पेजों से जोड़ना है।
+4. Supabase Auth से Email और Password Login रखना है।
+5. OTP Login अभी नहीं रखना है।
+6. Profiles में Password सेव नहीं करना है।
+7. Product Images और Profile Pictures के लिए Storage का उपयोग करना है।
+
+SUPABASE TABLES:
+1. admin_users
+2. categories
+3. delivery_settings
+4. notifications
+5. order_items
+6. order_tracking
+7. orders
+8. products
+9. profiles
+10. returns
+11. sellers
+12. user_blocks
+
+STORAGE:
+1. product-images
+2. profile-pictures
+
+WEBSITE FILES:
+1. index.html
+2. login.html
+3. profile.html
+4. products.html
+5. product-details.html
+6. cart.html
+7. checkout.html
+8. customer.html
+9. seller.html
+10. admin.html
+11. notifications.html
+12. settings.html
+13. testber.html
+14. Sql.html
+
+LOGIN / SIGNUP:
+1. Login और Signup अलग-अलग काम करें।
+2. पेज खुलते ही अकाउंट नहीं बनना चाहिए।
+3. Signup केवल Signup Form Submit पर हो।
+4. Login केवल Login Form Submit पर हो।
+5. Signup के बाद स्वतः Login नहीं होना चाहिए, यदि Manual Login वाला व्यवहार चुना गया है।
+6. Login पेज खुलने पर मौजूदा Session को जबरन Sign Out नहीं करना है।
+7. Profile Picture और Cover Photo का मौजूदा Upload व्यवहार सुरक्षित रखना है।
+
+HOMEPAGE:
+1. Hamburger Menu में Login / Sign Up लिंक नहीं रखना।
+2. Logout टेक्स्ट लाल रंग में दिखना चाहिए।
+3. Logout के पीछे Button Background नहीं होना चाहिए।
+4. Admin Dashboard केवल Admin को दिखना चाहिए।
+5. Second-Hand Products और Explore All Products अलग-अलग काम करें।
+6. Search का व्यवहार सुरक्षित रखना है।
+7. मौजूदा Design और दूसरे फीचर बिना जरूरत नहीं बदलने हैं।
+
+PRODUCTS:
+1. Explore All Products पर सभी संबंधित Products दिखें।
+2. Second-Hand Products पर केवल Used Products दिखें।
+3. Search के आधार पर Products Filter हों।
+4. Product Details सही Product ID से खुले।
+
+PROFILE:
+1. User Profile Supabase से जुड़े।
+2. Profile Picture और Cover Photo सुरक्षित रहें।
+3. Username, Full Name और Mobile Number सही तरीके से सेव हों।
+
+ADMIN:
+1. Admin की पहचान admin_users से हो।
+2. सामान्य User को Admin Dashboard न दिखे।
+3. Admin और सामान्य User के अधिकार अलग रहें।
+
+महत्वपूर्ण:
+1. पहले से बने Supabase Backend को दोबारा नहीं बनाना।
+2. मौजूदा Design को बिना अनुमति नहीं बदलना।
+3. एक समस्या ठीक करते समय दूसरे फीचर खराब नहीं करने।
+4. पूरा कोड देने से पहले मौजूदा GitHub फाइल पढ़ना।
+5. कोड में किए गए बदलाव को वास्तविक रूप से Verify करना।
+6. GitHub पर सेव न होने पर सेव होने का दावा नहीं करना।
+
+
+
+Worked for 28s
+
+मैंने अभी GitHub के main ब्रांच को दोबारा चेक किया है। इस बार पहले की तरह अनुमान लगाकर कोड नहीं बता रहा। जो मिला है, वह साफ-साफ बता रहा हूँ।
+
+1. गलती कहाँ है?
+
+आपके GitHub में login.html की लाइन 690 पर यह कोड मौजूद था:
+
+const loginPageSessionCleanup = await supabase.auth.signOut();
+
+यह कोड Login पेज खुलते ही अपने-आप चलता है। यानी यूज़र ने Login या Sign Up का बटन दबाया हो या नहीं, पेज खुलते ही Supabase का मौजूदा Login Session हटाने की कोशिश होती है।
+
+इसके पीछे लिखा कमेंट भी यही बताता है कि पेज खुलने पर पुराना Session हटाना जानबूझकर जोड़ा गया था।
+
+मेरी गलती: मैंने पहले इस व्यवहार को ठीक से अलग करके नहीं देखा और ऐसा कोड रहने दिया जो हर बार Login पेज खुलने पर Session को प्रभावित करता है। यह मेरी तरफ से कोड रिव्यू की गलती थी।
+
+एक जरूरी अंतर भी समझिए:
+
+signUp() नया अकाउंट बनाता है।
+
+signInWithPassword() Login करता है।
+
+signOut() मौजूदा Session हटाता है।
+
+
+GitHub की मौजूदा login.html में signUp() केवल Signup Form के submit handler के अंदर मिला। मुझे पेज खुलते ही चलने वाला कोई दूसरा signUp() नहीं मिला। इसलिए अभी उपलब्ध कोड के आधार पर यह कहना सही नहीं होगा कि लाइन 690 अपने-आप नया अकाउंट बना रही है। यह अपने-आप Session हटाती है।
+
+2. GitHub पर किन फाइलों की जाँच की?
+
+main ब्रांच में कुल 14 फाइलें मिलीं:
+
+Project all in one market.html
+Sql.html
+admin.html
+cart.html
+checkout.html
+customer.html
+index.html
+login.html
+notifications.html
+product-details.html
+products.html
+profile.html
+seller.html
+settings.html
+testber.html
+
+मैंने सभी 14 फाइलों को सूचीबद्ध करके पढ़ा और उनमें Supabase Auth, signUp, signInWithPassword, signOut, Session तथा संबंधित Database Calls की जाँच की।
+
+इस जाँच में:
+
+login.html में पेज खुलते ही signOut() मिला।
+
+Signup के बाद Session हटाने वाला एक अलग signOut() भी मिला। वह Signup सफल होने के बाद चलता है।
+
+बाकी पेजों में मिले signOut() मुख्यतः Logout से संबंधित हैं।
+
+कई पेजों में onAuthStateChange() और Session जाँच भी है।
+
+
+ध्यान दें: यह सभी फाइलों की पूरी लाइन-दर-लाइन Functional Audit नहीं है। अभी मैंने सभी फाइलों में Auth से जुड़े हिस्सों को खोजकर जाँचा है। Database Policies, हर बटन का व्यवहार और सभी पेजों की पूरी कार्यक्षमता वास्तविक ब्राउज़र में चलाकर सत्यापित नहीं की है।
+
+3. मैंने सुधार करने की कोशिश की, लेकिन GitHub ने रोक दिया
+
+मैंने login.html से पेज खुलते ही चलने वाला signOut() हटाकर GitHub पर सेव करने की कोशिश की।
+
+GitHub ने यह त्रुटि दी:
+
+403 Forbidden
+Resource not accessible by integration
+
+इसलिए कोड अभी GitHub पर अपडेट नहीं हुआ है। मैं यह दावा नहीं करूँगा कि सुधार सेव हो गया।
+
+जिस सुधार की जरूरत है, वह है:
+
+Login पेज खुलने पर signOut() नहीं चलेगा।
+
+Signup केवल यूज़र के Signup बटन दबाने पर होगा।
+
+Login केवल यूज़र के Login बटन दबाने पर होगा।
+
+Signup के बाद अपने-आप Login नहीं होना चाहिए, तो उसके लिए अलग से नियंत्रित व्यवहार रखा जाएगा।
+
+बाकी फोटो अपलोड, प्रोफाइल, डिज़ाइन और दूसरे फीचर बिना जरूरत नहीं बदले जाएँगे।
+
+
+4. अब तक के काम की कॉपी-पेस्ट करने लायक सूची
+
+मेरे पास आपकी सभी अलग-अलग ChatGPT चैट्स का पूरा रिकॉर्ड उपलब्ध नहीं है। इसलिए 50–60 दिनों की हर बातचीत की हूबहू कॉपी देने का दावा नहीं कर सकता। इस बातचीत और उपलब्ध प्रोजेक्ट रिकॉर्ड से बनी सूची यह है:
+
+PROJECT: ALL IN ONE MARKETPLACE
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+Branch:
+main
+
+Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+BACKEND:
+1. Supabase Backend पहले से बनाया गया है।
+2. Backend दोबारा नहीं बनाना है।
+3. मौजूदा Supabase को वेबसाइट के पेजों से जोड़ना है।
+4. Supabase Auth से Email और Password Login रखना है।
+5. OTP Login अभी नहीं रखना है।
+6. Profiles में Password सेव नहीं करना है।
+7. Product Images और Profile Pictures के लिए Storage का उपयोग करना है।
+
+SUPABASE TABLES:
+1. admin_users
+2. categories
+3. delivery_settings
+4. notifications
+5. order_items
+6. order_tracking
+7. orders
+8. products
+9. profiles
+10. returns
+11. sellers
+12. user_blocks
+
+STORAGE:
+1. product-images
+2. profile-pictures
+
+WEBSITE FILES:
+1. index.html
+2. login.html
+3. profile.html
+4. products.html
+5. product-details.html
+6. cart.html
+7. checkout.html
+8. customer.html
+9. seller.html
+10. admin.html
+11. notifications.html
+12. settings.html
+13. testber.html
+14. Sql.html
+
+LOGIN / SIGNUP:
+1. Login और Signup अलग-अलग काम करें।
+2. पेज खुलते ही अकाउंट नहीं बनना चाहिए।
+3. Signup केवल Signup Form Submit पर हो।
+4. Login केवल Login Form Submit पर हो।
+5. Signup के बाद स्वतः Login नहीं होना चाहिए, यदि Manual Login वाला व्यवहार चुना गया है।
+6. Login पेज खुलने पर मौजूदा Session को जबरन Sign Out नहीं करना है।
+7. Profile Picture और Cover Photo का मौजूदा Upload व्यवहार सुरक्षित रखना है।
+
+HOMEPAGE:
+1. Hamburger Menu में Login / Sign Up लिंक नहीं रखना।
+2. Logout टेक्स्ट लाल रंग में दिखना चाहिए।
+3. Logout के पीछे Button Background नहीं होना चाहिए।
+4. Admin Dashboard केवल Admin को दिखना चाहिए।
+5. Second-Hand Products और Explore All Products अलग-अलग काम करें।
+6. Search का व्यवहार सुरक्षित रखना है।
+7. मौजूदा Design और दूसरे फीचर बिना जरूरत नहीं बदलने हैं।
+
+PRODUCTS:
+1. Explore All Products पर सभी संबंधित Products दिखें।
+2. Second-Hand Products पर केवल Used Products दिखें।
+3. Search के आधार पर Products Filter हों।
+4. Product Details सही Product ID से खुले।
+
+PROFILE:
+1. User Profile Supabase से जुड़े।
+2. Profile Picture और Cover Photo सुरक्षित रहें।
+3. Username, Full Name और Mobile Number सही तरीके से सेव हों।
+
+ADMIN:
+1. Admin की पहचान admin_users से हो।
+2. सामान्य User को Admin Dashboard न दिखे।
+3. Admin और सामान्य User के अधिकार अलग रहें।
+
+महत्वपूर्ण:
+1. पहले से बने Supabase Backend को दोबारा नहीं बनाना।
+2. मौजूदा Design को बिना अनुमति नहीं बदलना।
+3. एक समस्या ठीक करते समय दूसरे फीचर खराब नहीं करने।
+4. पूरा कोड देने से पहले मौजूदा GitHub फाइल पढ़ना।
+5. कोड में किए गए बदलाव को वास्तविक रूप से Verify करना।
+6. GitHub पर सेव न होने पर सेव होने का दावा नहीं करना।
+
+5. अभी की वास्तविक स्थिति
+
+समस्या का एक स्पष्ट कारण मिल गया है: login.html में पेज खुलते ही चलने वाला signOut()।
+
+GitHub पर सुधार सेव नहीं हुआ, क्योंकि कनेक्शन ने 403 दिया।
+
+सभी 14 फाइलों की Auth-संबंधित जाँच हुई है; पूर्ण Functional Audit अभी बाकी है।
+
+Supabase की Live RLS Policies और Storage Policies की पुष्टि अभी नहीं हुई है।
+
+
+एक बात स्पष्ट रखता हूँ: आगे बिना जाँचे पूरी HTML फाइल दोबारा बनाकर देना सही तरीका नहीं होगा। पहले मौजूदा फाइल में सीमित बदलाव, फिर बदलाव का सत्यापन—यही तरीका अपनाना चाहिए।
+
+
+
+
+
+ये ऑटो साइन-अप क्यों हो रहा, मुझे ये बताओ बस. क्या तुम चेक नहीं कर पा रहे अच्छे से? क्या तुम कोड अच्छे से नहीं लिख के दे पा रहे? गलती कहाँ कर रहे हो, ये बताओ. पूरा का पूरा, जितना भी बना हुआ है अभी तक का, पूरा का पूरा जाके एक बार गिटहब में जाके चेक कराओ, हर एक फाइल चेक कराओ. ठीक है? उसके बाद मुझे बताओ गलती कहाँ हो रही तुमसे और उसको सुधारो एक बार में, सत्रह बार में नहीं. सुबह के पाँच बज गए, सवेरे नौ बजे से तुमको मैसेज कर रहा हूँ, कहीं इस चैट में, कहीं उस चैट में. पचास-साठ दिन से एक काम नहीं हो पा रहा है और अभी तक की जितनी भी अपनी चैटिंग है, उसकी एक कॉपी पेस्ट करने लायक लिस्ट बना के दे देना. ठीक है? और पूरा का पूरा जाके गिटहब पे पहले चेक कर के आओ, गलती कहाँ कर रहे हो.
+
+
+
+
+
+
+
 ALL-IN-ONE MARKETPLACE PROJECT — अब तक की बातचीत का रिकॉर्ड
 
 1. PROJECT DETAILS
