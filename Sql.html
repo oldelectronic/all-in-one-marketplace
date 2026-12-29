@@ -3,6 +3,520 @@
 
 
 
+
+
+नीचे पूरी बातचीत का विस्तृत प्रोजेक्ट रिकॉर्ड दिया है। इसमें login.html में Backend जोड़ना शुरू करने से लेकर अभी तक के फैसले, Supabase की सेटिंग, फोटो अपलोड और भविष्य के OTP सिस्टम की जानकारी शामिल है।
+
+इसे पूरा कॉपी करके अपने Sql.html या प्रोजेक्ट नोट्स में सेव कर लो।
+
+==================================================
+PROJECT: ALL IN ONE MARKETPLACE
+BACKEND DEVELOPMENT HISTORY AND NOTES
+==================================================
+
+PROJECT INFORMATION
+
+Project Name: all-in-one-market
+GitHub Repository: oldelectronic/all-in-one-marketplace
+Branch: main
+
+Active Login File:
+login.html
+
+Documentation File:
+Sql.html
+
+Supabase Project URL:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+
+==================================================
+PART 1: SUPABASE BACKEND
+==================================================
+
+वेबसाइट में Supabase Backend जोड़ने का काम शुरू किया गया।
+
+मुख्य उद्देश्य:
+
+1. User Signup
+2. User Login
+3. User Profile Management
+4. Profile Picture Upload
+5. Cover Photo Upload
+6. User Authentication
+7. User Information Database में सेव करना
+8. भविष्य में Email OTP और Mobile OTP जोड़ना
+
+
+==================================================
+PART 2: DATABASE CONFIGURATION
+==================================================
+
+Supabase में profiles नाम की Table मौजूद है।
+
+इसमें निम्नलिखित Columns हैं:
+
+1. id
+2. full_name
+3. account_type
+4. profile_picture
+5. cover_photo
+6. created_at
+7. updated_at
+8. mobile_number
+9. is_blocked
+10. username
+
+Supabase Auth में User Authentication का उपयोग किया जा रहा है।
+
+महत्वपूर्ण:
+Password को profiles Table में सीधे सेव नहीं करना है।
+Password Authentication Supabase Auth से ही करना है।
+
+
+==================================================
+PART 3: USER SIGNUP SYSTEM
+==================================================
+
+Signup Form में निम्नलिखित जानकारी लेनी है:
+
+1. Full Name
+2. Username
+3. Email Address
+4. Mobile Number
+5. Password
+6. Profile Picture
+7. Cover Photo
+
+Signup के समय User की जानकारी Supabase में सेव होनी चाहिए।
+
+User का Account बनने के बाद उसकी Profile जानकारी
+profiles Table में सेव होनी चाहिए।
+
+Username और Mobile Number की Uniqueness भी जाँची जानी चाहिए।
+
+
+==================================================
+PART 4: PROFILE PICTURE AND COVER PHOTO
+==================================================
+
+Supabase Storage में यह Bucket मौजूद है:
+
+Bucket Name:
+profile-pictures
+
+Profile Picture और Cover Photo Upload की सुविधा बनाई गई।
+
+Upload के लिए:
+
+1. Camera से फोटो चुनना।
+2. Gallery से फोटो चुनना।
+3. Profile Picture बदलना।
+4. Cover Photo बदलना।
+
+Allowed Image Formats:
+
+- JPEG
+- PNG
+- WEBP
+
+Maximum File Size:
+15 MB
+
+फोटो Upload होने के बाद उसका Path/URL profiles Table में सेव होना चाहिए।
+
+Profile Picture:
+profiles.profile_picture
+
+Cover Photo:
+profiles.cover_photo
+
+
+==================================================
+PART 5: PHOTO PERSISTENCE SYSTEM
+==================================================
+
+Signup के समय User की फोटो सुरक्षित रखने के लिए
+IndexedDB का उपयोग किया गया।
+
+Database Name:
+AllInOneMarketPending
+
+Object Store:
+photos
+
+Pending Keys:
+
+- pendingEmail
+- pendingAvatar
+- pendingCover
+
+JavaScript में:
+
+photoFiles = {
+  avatar: null,
+  cover: null
+};
+
+Signup के समय चुनी गई फोटो IndexedDB में सुरक्षित रखी जाती है।
+
+Authentication सफल होने के बाद फोटो Supabase Storage में Upload
+होनी चाहिए।
+
+Upload Path का Format:
+
+user.id/prefix-random-uuid.extension
+
+Upload के बाद profiles Table में फोटो का URL/Path Update होना चाहिए।
+
+फोटो सफलतापूर्वक सेव होने के बाद IndexedDB से Pending Files हटाई जानी चाहिए।
+
+महत्वपूर्ण:
+फोटो केवल सही User Account में Upload होनी चाहिए।
+Pending Email और Authenticated User Email का मिलान होना चाहिए।
+
+
+==================================================
+PART 6: EMAIL OTP CONFIGURATION ATTEMPT
+==================================================
+
+Supabase Dashboard में Email OTP चालू करने का प्रयास किया गया।
+
+Dashboard में यह Section मिला:
+
+Authentication
+→ Emails
+→ Templates
+
+यहाँ निम्नलिखित Templates दिखाई दिए:
+
+1. Confirm sign up
+2. Invite user
+3. Magic link or OTP
+4. Change email address
+5. Reset password
+6. Reauthentication
+
+Confirm sign up Template में Default Message दिखाई दिया:
+
+Confirm your email address
+
+Follow the link below to confirm this email address
+and finish signing up.
+
+Confirm email address
+
+Magic link or OTP में Default Message दिखाई दिया:
+
+Your sign-in link
+
+Email Template के Source को Edit करने का प्रयास किया गया,
+लेकिन वह उपलब्ध नहीं हुआ।
+
+Dashboard में यह Message दिखाई दिया:
+
+Set up custom SMTP to edit templates.
+
+इसके बाद SMTP Settings खोली गईं।
+
+Custom SMTP में ये जानकारी माँगी गई:
+
+Sender Email Address
+Sender Name
+Host
+Port Number
+Username
+Password
+
+अभी कोई Custom SMTP Account उपलब्ध नहीं है।
+
+इसलिए Custom SMTP Configure नहीं किया गया।
+
+
+==================================================
+PART 7: FREE EMAIL OTP LIMITATION
+==================================================
+
+Supabase के Default SMTP System में सीमाएँ हैं।
+
+बिना Custom SMTP के सभी सामान्य Users को Email OTP भेजने
+की सुविधा भरोसेमंद तरीके से उपलब्ध नहीं है।
+
+इसलिए अभी Email OTP को लागू नहीं करने का निर्णय लिया गया।
+
+भविष्य में Custom SMTP या किसी अन्य Email Provider की सहायता
+से Email OTP जोड़ा जा सकता है।
+
+
+==================================================
+PART 8: MOBILE OTP DISCUSSION
+==================================================
+
+Mobile Number OTP के विकल्प पर भी चर्चा हुई।
+
+Supabase Phone Authentication के लिए SMS Provider की आवश्यकता होती है।
+
+उदाहरण:
+
+- Twilio
+- Vonage
+- अन्य SMS Providers
+
+इनमें शुल्क या सीमाएँ हो सकती हैं।
+
+अभी कोई SMS Provider उपलब्ध नहीं है।
+
+इसलिए फिलहाल Mobile OTP भी लागू नहीं किया जाएगा।
+
+भविष्य में SMS Provider जोड़कर Mobile OTP चालू किया जा सकता है।
+
+
+==================================================
+PART 9: CURRENT LOGIN SYSTEM DECISION
+==================================================
+
+अभी के लिए निम्नलिखित Login System रखने का निर्णय लिया गया:
+
+MOBILE NUMBER + PASSWORD
+
+अभी OTP Verification नहीं रखना है।
+
+Signup में Mobile Number और Password लिया जाएगा।
+
+Login के समय:
+
+1. Mobile Number
+2. Password
+
+का उपयोग किया जाएगा।
+
+Mobile Number Validation:
+
+- केवल 10 अंकों का भारतीय मोबाइल नंबर स्वीकार करना।
+- गलत Format होने पर Error दिखाना।
+- Mobile Number की Uniqueness जाँचना।
+
+महत्वपूर्ण:
+बिना OTP के केवल Format Validation से यह साबित नहीं होगा
+कि मोबाइल नंबर वास्तव में उसी User का है।
+
+
+==================================================
+PART 10: FUTURE FEATURES
+==================================================
+
+भविष्य में निम्नलिखित Features जोड़ने हैं:
+
+1. Email OTP Verification
+2. Mobile Number OTP Verification
+3. Password Reset
+4. User Profile Management
+5. Profile Picture Update
+6. Cover Photo Update
+7. Account Security
+8. Blocked User Login Prevention
+
+Backend को इस प्रकार व्यवस्थित रखना है कि भविष्य में
+Email OTP और Mobile OTP आसानी से जोड़े जा सकें।
+
+
+==================================================
+PART 11: SECURITY REQUIREMENTS
+==================================================
+
+1. Password को profiles Table में सेव नहीं करना है।
+2. Supabase Auth का उपयोग करना है।
+3. Database में Row Level Security (RLS) सही तरीके से लागू करनी है।
+4. User केवल अपनी Profile Update कर सके।
+5. User केवल अपनी फोटो Upload और Update कर सके।
+6. Blocked User को Login करने से रोकना है।
+7. Mobile Number की Uniqueness सुनिश्चित करनी है।
+8. Username की Uniqueness सुनिश्चित करनी है।
+9. Supabase Secret Key को Frontend में नहीं रखना है।
+10. केवल Publishable Key को Frontend में इस्तेमाल करना है।
+
+
+==================================================
+PART 12: CURRENT DEVELOPMENT STATUS
+==================================================
+
+Completed / Existing:
+
+- Supabase Project बनाया गया है।
+- profiles Table मौजूद है।
+- Storage Bucket profile-pictures मौजूद है।
+- Signup और Login का मौजूदा HTML Interface मौजूद है।
+- Profile Picture और Cover Photo Upload का सिस्टम बनाया गया है।
+- IndexedDB Pending Photo Persistence का उपयोग किया गया है।
+
+Not Yet Completed / To Be Verified:
+
+- Mobile Number + Password Login का अंतिम Integration।
+- Mobile Number के लिए Format Validation।
+- Mobile Number की Uniqueness।
+- OTP के बिना Signup Configuration।
+- Blocked User Login Prevention।
+- RLS Policies की जाँच।
+- भविष्य के Email OTP और Mobile OTP की तैयारी।
+
+
+==================================================
+PART 13: NEXT DEVELOPMENT TASK
+==================================================
+
+अगला काम:
+
+login.html फाइल में Mobile Number + Password
+Signup और Login System को सही तरीके से Integrate करना है।
+
+ध्यान रखने योग्य बातें:
+
+1. मौजूदा Website Design नहीं बदलना है।
+2. मौजूदा Signup और Login UI सुरक्षित रखना है।
+3. Profile Picture Upload काम करता रहना चाहिए।
+4. Cover Photo Upload काम करता रहना चाहिए।
+5. IndexedDB Photo Persistence सुरक्षित रखनी है।
+6. Supabase Backend सही तरीके से जोड़ना है।
+7. Email OTP अभी लागू नहीं करना है।
+8. Mobile OTP अभी लागू नहीं करना है।
+9. भविष्य में दोनों OTP Systems जोड़ने योग्य Architecture रखना है।
+
+अगला कदम उठाने से पहले मौजूदा login.html का पूरा कोड
+देखकर उसी में आवश्यक बदलाव करना है।
+
+==================================================
+END OF PROJECT RECORD
+==================================================
+
+अब अगला स्टेप
+
+इस रिकॉर्ड को अपने Sql.html में सेव कर लो।
+
+इसके बाद हम login.html का काम करेंगे। अपनी मौजूदा login.html फाइल का पूरा कोड भेजना। मैं उसी में मोबाइल नंबर + पासवर्ड वाला सिस्टम जोड़ूँगा और मौजूदा फोटो अपलोड फीचर सुरक्षित रखूँगा।
+
+
+
+
+
+
+हाँ तो पूरा टेक्स कॉपी पेस्ट करने लायक बना के दो। जहाँ से बैकएंड का सिस्टम अपन ने जोड़ना चालू किए थे लॉगिन.html फ़ाइल में, वहाँ तक कि अभी तक का पूरा टेक्स में लिख के दे दो मेरे को, तो मैं उसको अपने SQL में डाल लूँगा। फिर अगला स्टेप करते हैं।
+
+
+हाँ, पूरी बातचीत का कॉपी-पेस्ट करने लायक रिकॉर्ड बनाया जा सकता है। पिछला नोट सिर्फ प्रोजेक्ट की तकनीकी जानकारी का सारांश था, पूरी चैट नहीं।
+
+मैं पूरी बातचीत को इस तरह व्यवस्थित कर सकता हूँ:
+
+1. Supabase Backend की शुरुआत से अब तक की बातचीत।
+
+
+2. Email OTP चालू करने के सभी प्रयास और SMTP की समस्या।
+
+
+3. Free Email OTP और Mobile OTP के विकल्पों पर चर्चा।
+
+
+4. Mobile Number + Password Login का निर्णय।
+
+
+5. Profile Picture और Cover Photo Upload की जानकारी।
+
+
+6. आगे किए जाने वाले सभी काम और निर्देश।
+
+
+
+एक बात: मैं पुराने संदेशों का शब्दशः पूरा रिकॉर्ड उपलब्ध होने का दावा नहीं कर सकता, लेकिन बातचीत में उपलब्ध जानकारी के आधार पर विस्तृत रिकॉर्ड बना सकता हूँ।
+
+
+
+
+
+
+ठीक है। अभी हम वेबसाइट में मोबाइल नंबर + पासवर्ड Signup/Login रखेंगे। मोबाइल नंबर की जाँच केवल 10 अंकों के फॉर्मेट के आधार पर होगी। Email OTP और Phone OTP बाद में जोड़े जा सकेंगे।
+
+1. अभी एक जरूरी बात
+
+मेरे पास इस समय तुम्हारी पूरी index.html फाइल का कोड उपलब्ध नहीं है। इसलिए बिना कोड देखे उसमें बदलाव करने का दावा नहीं करूँगा।
+
+2. हमारी बातचीत का SQL में सेव करने लायक नोट
+
+इसे कॉपी करके अपने Sql.html या नोट्स में सेव कर लो:
+
+PROJECT: ALL IN ONE MARKETPLACE
+
+SUPABASE BACKEND CONFIGURATION
+
+Project Name: all-in-one-market
+Branch: main
+
+Supabase URL:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+CURRENT LOGIN SYSTEM:
+1. Signup में Full Name लेना है।
+2. Username लेना है।
+3. Mobile Number लेना है।
+4. Password लेना है।
+5. Login Mobile Number + Password से करना है।
+6. अभी OTP Verification नहीं रखना है।
+7. मोबाइल नंबर के लिए 10 अंकों का Format Validation रखना है।
+8. Profile Picture Upload की सुविधा रखनी है।
+9. Cover Photo Upload की सुविधा रखनी है।
+
+DATABASE:
+profiles
+
+Existing Columns:
+- id
+- full_name
+- account_type
+- profile_picture
+- cover_photo
+- created_at
+- updated_at
+- mobile_number
+- is_blocked
+- username
+
+STORAGE:
+Bucket Name: profile-pictures
+
+FUTURE FEATURES:
+1. Email OTP Verification.
+2. Mobile Number OTP Verification.
+3. Password Reset.
+4. Profile Management.
+
+IMPORTANT:
+Backend ऐसा बनाना है कि भविष्य में Email OTP और
+Mobile OTP आसानी से जोड़े जा सकें।
+
+SECURITY:
+Password को profiles table में कभी सेव नहीं करना है।
+Password authentication Supabase Auth से करना है।
+Mobile Number को Unique रखना है।
+Username को Unique रखना है।
+
+3. अगला स्टेप
+
+अब अपनी मौजूदा index.html फाइल का पूरा कोड यहाँ भेजो।
+
+मैं उसमें:
+
+Supabase Signup जोड़ूँगा।
+
+Mobile Number + Password Login जोड़ूँगा।
+
+10 अंकों की जाँच जोड़ूँगा।
+
+Profile और Cover Photo Upload सुरक्षित रखूँगा।
+
+भविष्य के OTP सिस्टम के लिए कोड तैयार रखूँगा।
+
+
+तुम्हारी मौजूदा डिजाइन और बाकी फीचर्स बिना जरूरत नहीं बदलूँगा।
+
+
 ईमेल OTP चालू करने के लिए Supabase Authentication में Email OTP (6-digit code) सेट करना होगा। इसके लिए SMS Provider की जरूरत नहीं है।
 
 1. Supabase में Email OTP चालू करो
