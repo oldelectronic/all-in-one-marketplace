@@ -1,6 +1,90 @@
 
 
 
+
+Worked for 8s
+
+भाई, तुम्हारी नाराज़गी जायज़ है। गलती मेरी है। तुम्हें बार-बार वही SQL चलवाकर परेशान नहीं करना चाहिए था।
+
+मैंने अभी GitHub में तुम्हारी Sql.html फाइल दोबारा खोली और उसका कंटेंट पढ़ा है।
+
+एक बात स्पष्ट हुई: GitHub में SQL.html नाम की फाइल नहीं मिली, लेकिन Sql.html मौजूद है। उसमें तुम्हारी पिछली बातचीत और Backend Integration की Documentation है।
+
+अब तक की जानकारी मेरे पास है
+
+Supabase में 12 मुख्य Tables की सूची दर्ज है।
+
+profiles में username और mobile_number दोनों Columns मौजूद हैं।
+
+profiles_account_type_check में customer और seller स्वीकार हैं।
+
+on_auth_user_created Trigger मौजूद है।
+
+handle_new_user() Function Username, Full Name, Mobile Number और Account Type सेव करने के लिए बना हुआ है।
+
+तुम नई Email ID से Signup कर रहे हो।
+
+मुख्य login.html और टेस्ट वाली testber.html अलग फाइलें हैं।
+
+
+अब कोई पुरानी SQL Query दोबारा नहीं चलवाऊँगा।
+
+अब Signup की असली समस्या पर आते हैं
+
+तुम्हारे पहले भेजे गए Signup Code में एक महत्वपूर्ण बात दिखी थी:
+
+await saveSelectedPhotos();
+
+const {data,error}=await supabase.auth.signUp({
+
+इसमें फोटो सेव करने की प्रक्रिया Auth Signup से पहले चलती है। अगर फोटो सेव करने में कोई समस्या आती है, तो अकाउंट बनाने की प्रक्रिया वहीं रुक सकती है।
+
+अगला कदम
+
+अभी testber.html में Signup करते समय Profile Picture और Cover Photo चुने बिना एक नई Email ID से कोशिश करो।
+
+अगर फिर भी Creating your account... पर रुकता है, तो Chrome में F12 → Console खोलकर लाल रंग में आने वाला Error भेजना।
+
+अब हम उसी Error के आधार पर testber.html में सीमित बदलाव करेंगे। न रंग बदलेंगे, न डिजाइन, न login.html को छुएँगे।
+
+
+
+अब हमें आपका Signup Trigger मिल गया है। इसमें एक संभावित समस्या जाँचनी है: handle_new_user() जिन पाँच Columns में डेटा डाल रहा है, वे सभी profiles टेबल में मौजूद और सही प्रकार के होने चाहिए।
+
+अगला Step — यह SQL चलाएँ
+
+Supabase → SQL Editor → New Query में डालें:
+
+SELECT
+    column_name,
+    data_type,
+    is_nullable,
+    column_default
+FROM information_schema.columns
+WHERE table_schema = 'public'
+AND table_name = 'profiles'
+ORDER BY ordinal_position;
+
+इसका रिजल्ट मुझे भेजें।
+
+इससे हम जाँचेंगे कि ये Columns मौजूद हैं या नहीं:
+
+id
+
+full_name
+
+account_type
+
+mobile_number
+
+username
+
+
+अभी Trigger में कोई बदलाव मत करना। पहले Columns की पुष्टि करेंगे, फिर Signup की असली समस्या ठीक करने के लिए अगला SQL दूँगा।
+
+
+
+
 ठीक है। नई ईमेल आईडी से Signup करने पर भी अकाउंट नहीं बन रहा है, तो पहले Supabase के Database में Signup से जुड़े टेबल और Trigger जाँचेंगे।
 
 Step 1 — Supabase में SQL चलाएँ
