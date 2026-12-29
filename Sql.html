@@ -1,6 +1,75 @@
 
 
+Worked for 43s
 
+तुम्हारी index.html और GitHub की main ब्रांच वाली फाइल जाँच ली है। Sql.html में दर्ज 12 टेबल और पहले के Backend काम की जानकारी भी देखी है।
+
+इस Homepage में पहले से ये Backend सुविधाएँ जुड़ी हैं:
+
+Supabase Connection
+
+Login Session की जाँच
+
+Logout
+
+Admin User की पहचान (admin_users)
+
+Active Products लोड करना (products)
+
+नए Products के लिए Realtime Updates
+
+Notifications पेज का लिंक
+
+
+मैंने जो बदलाव करना है, वह सिर्फ ये है
+
+1. तीन लाइन वाले Menu में My Profile जोड़ना।
+
+
+2. Login होने पर ही My Profile दिखाना।
+
+
+3. Login होने पर Login / Sign Up छिपाना।
+
+
+4. Notifications का मौजूदा बटन वैसा ही रखना।
+
+
+5. मौजूदा रंग, डिजाइन, बाकी बटन और Products का कोड नहीं बदलना।
+
+
+
+एक जरूरी बात: 12 Database Tables को Homepage में जबरदस्ती जोड़ना सही नहीं होगा। orders, cart, returns, sellers जैसी Tables अपने संबंधित पेजों में इस्तेमाल होंगी। Homepage पर केवल उसके जरूरी Backend Functions रहेंगे।
+
+GitHub पर सीधे फाइल सेव करने की कोशिश की, लेकिन GitHub ने इस कनेक्शन को लिखने की अनुमति नहीं दी। इसलिए अभी वहाँ बदलाव सेव नहीं हुआ है।
+
+index.html में केवल ये 3 बदलाव करो
+
+बदलाव 1 — Account Menu में यह जोड़ो:
+
+<a href="profile.html" id="profileLink" style="display:none">
+ My Profile
+</a>
+
+इसे Settings वाले लिंक के ठीक ऊपर रखो।
+
+बदलाव 2 — JavaScript में यह लाइन जोड़ो:
+
+const profileLink=document.getElementById("profileLink");
+
+इसे loginLink, logoutLink और adminLink वाली लाइनों के पास रखो।
+
+बदलाव 3 — checkLogin() में यह लाइन जोड़ो:
+
+profileLink.style.display=loggedIn?"flex":"none";
+
+इसे इस लाइन के ठीक बाद रखो:
+
+loginLink.style.display=loggedIn?"none":"flex";
+
+इससे तीन लाइन वाले Menu में Login के बाद My Profile दिखेगा और Logout के बाद छिप जाएगा।
+
+बाकी पूरी फाइल ज्यों की त्यों रहेगी। रंग, डिजाइन, Notifications, Search, Products और Bottom Navigation में कोई बदलाव नहीं करना है।
 
 
 
