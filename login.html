@@ -681,6 +681,21 @@ const supabase=createClient(
  SUPABASE_KEY
 );
 
+/*
+IMPORTANT:
+Login page खुलने पर पुराना saved session हटाया जाएगा।
+इसके बाद Login केवल Login button दबाने पर होगा।
+*/
+
+const loginPageSessionCleanup = await supabase.auth.signOut();
+
+if(loginPageSessionCleanup.error){
+ console.error(
+  "Previous session cleanup error:",
+  loginPageSessionCleanup.error
+ );
+}
+
 const loginForm=document.getElementById("loginForm");
 const signupForm=document.getElementById("signupForm");
 
@@ -689,12 +704,95 @@ const signupTab=document.getElementById("signupTab");
 
 const message=document.getElementById("message");
 
+const avatarPreview=document.getElementById("avatarPreview");
+const coverPreview=document.getElementById("coverPreview");
+
 function showMessage(text){
  message.textContent=text;
 }
 
 function getLoginPageURL(){
  return new URL("login.html",window.location.href).href;
+}
+
+/* SHOW SAVED PROFILE PHOTO */
+
+async function showSavedProfilePhotos(user){
+
+ if(!user || !user.id){
+  return;
+ }
+
+ const {data:profile,error:profileError}=await supabase
+  .from("profiles")
+  .select("profile_picture,cover_photo")
+  .eq("id",user.id)
+  .maybeSingle();
+
+ if(profileError){
+  console.error("Profile photo record could not be loaded:",profileError);
+  return;
+ }
+
+ if(!profile){
+  console.log("Profile record not found.");
+  return;
+ }
+
+ async function loadStorageImage(path,preview,type){
+
+  if(!path) return;
+
+  let imageUrl=null;
+
+  const {data:signedData,error:signedError}=await supabase.storage
+   .from("profile-pictures")
+   .createSignedUrl(path,3600);
+
+  if(!signedError && signedData){
+   imageUrl=signedData.signedUrl;
+  }
+
+  if(!imageUrl){
+   const {data:publicData}=supabase.storage
+    .from("profile-pictures")
+    .getPublicUrl(path);
+
+   imageUrl=publicData?.publicUrl || null;
+  }
+
+  if(!imageUrl) return;
+
+  preview.onload=()=>{
+   preview.style.display="block";
+
+   if(type==="avatar"){
+    document.getElementById("avatarPlaceholder").style.display="none";
+   }else{
+    document.getElementById("coverPlaceholder").style.display="none";
+   }
+  };
+
+  preview.onerror=()=>{
+   console.error("Saved image could not be displayed:",path);
+  };
+
+  preview.src=imageUrl;
+ }
+
+ await Promise.all([
+  loadStorageImage(
+   profile.profile_picture,
+   avatarPreview,
+   "avatar"
+  ),
+  loadStorageImage(
+   profile.cover_photo,
+   coverPreview,
+   "cover"
+  )
+ ]);
+
 }
 
 /* TAB SWITCHING */
@@ -1239,9 +1337,9 @@ loginForm.addEventListener("submit",async event=>{
    throw new Error("Login failed. Please try again.");
   }
 
-  showMessage("Login successful!");
+  showMessage("Login successful! Loading your profile photo...");
 
-  /* Photo upload must never block login. */
+  /* Upload pending photos if available. */
 
   try{
 
@@ -1252,18 +1350,24 @@ loginForm.addEventListener("submit",async event=>{
    }
 
    if(photoResult.status==="email-mismatch"){
-    console.log("Pending photos belong to another email. Login will continue.");
+    console.log("Pending photos belong to another email.");
    }
 
   }catch(photoError){
 
-   console.error("Photo upload will be retried later:",photoError);
+   console.error("Pending photo upload error:",photoError);
 
   }
 
+  /* Load saved profile and cover photos. */
+
+  await showSavedProfilePhotos(data.user);
+
+  showMessage("Login successful! Opening Home Page...");
+
   setTimeout(()=>{
    window.location.replace("index.html");
-  },800);
+  },2000);
 
  }catch(error){
 
@@ -1353,8 +1457,6 @@ signupForm.addEventListener("submit",async event=>{
 
  try{
 
-  /* Save selected photos with the signup email before creating account. */
-
   await saveSelectedPhotos(email);
 
   const {data,error}=await supabase.auth.signUp({
@@ -1379,43 +1481,31 @@ signupForm.addEventListener("submit",async event=>{
 
   if(data.session && data.user){
 
-   try{
+   /*
+   SIGNUP SESSION CLEAR:
+   Signup के बाद अपने-आप Login नहीं रहेगा।
+   */
 
-    const photoResult=await uploadPendingPhotos(data.user);
+   const {error:logoutError}=await supabase.auth.signOut();
 
-    if(photoResult.status==="email-mismatch"){
-     showMessage(
-      "Account created. Pending photos belong to a different email. You can continue."
-     );
-    }else{
-
-     showMessage(
-      "Account created successfully! Opening Home Page..."
-     );
-
-     setTimeout(()=>{
-      window.location.replace("index.html");
-     },1200);
-
-    }
-
-   }catch(photoError){
-
-    console.error("Signup photo upload error:",photoError);
-
-    showMessage(
-     "Account created successfully. Photo upload will be retried after login."
+   if(logoutError){
+    throw new Error(
+     "Account created, but automatic session could not be cleared. Please try Login manually."
     );
-
-    loginTab.click();
-    document.getElementById("loginEmail").value=email;
-
    }
+
+   showMessage(
+    "Account created successfully! Please login using your email and password."
+   );
+
+   document.getElementById("loginEmail").value=email;
+
+   loginTab.click();
 
   }else{
 
    showMessage(
-    "Account created! Please confirm your email. Then login from this same browser with the same email to complete your profile photos."
+    "Account created! Please confirm your email. Then login manually with the same email to complete your profile photos."
    );
 
    document.getElementById("loginEmail").value=email;
@@ -1439,25 +1529,6 @@ signupForm.addEventListener("submit",async event=>{
  }
 
 });
-
-/* EXISTING SESSION CHECK */
-
-async function checkExistingSession(){
-
- const {data,error}=await supabase.auth.getSession();
-
- if(error){
-  console.error(error);
-  return;
- }
-
- if(data.session){
-  window.location.replace("index.html");
- }
-
-}
-
-checkExistingSession();
 
 </script>
 
