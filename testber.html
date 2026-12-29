@@ -66,6 +66,8 @@ header{
   white-space:nowrap;
 }
 
+/* HOMEPAGE STYLE HAMBURGER - NO BOX */
+
 .hamb{
   position:absolute;
   right:0;
@@ -367,6 +369,8 @@ textarea{min-height:100px;resize:vertical}
   border-radius:8px;
 }
 
+/* HOMEPAGE MATCHING BOTTOM NAVIGATION */
+
 .bottom-nav{
   position:fixed;
   bottom:0;
@@ -411,7 +415,11 @@ textarea{min-height:100px;resize:vertical}
   font-weight:600;
 }
 
-.bottom-nav a.active{color:#193b68}
+.bottom-nav a.active{
+  color:#193b68;
+}
+
+/* SIDE MENU */
 
 .menu-overlay{
   position:fixed;
@@ -506,7 +514,6 @@ textarea{min-height:100px;resize:vertical}
   justify-content:center;
   padding:15px;
   z-index:2000;
-  overflow-y:auto;
 }
 
 .dialog.show{display:flex}
@@ -516,8 +523,6 @@ textarea{min-height:100px;resize:vertical}
   border-radius:13px;
   padding:22px;
   width:min(440px,100%);
-  max-height:90vh;
-  overflow-y:auto;
   box-shadow:0 10px 35px #0002;
 }
 
@@ -590,8 +595,8 @@ textarea{min-height:100px;resize:vertical}
 <a href="products.html">Explore All Products</a>
 <a href="products.html?category=Second-Hand">Second-Hand Products</a>
 <a href="cart.html">My Cart</a>
-<a href="seller.html">Seller Center</a>
 <a href="notifications.html">Notifications</a>
+<a href="seller.html">Seller Center</a>
 <a href="admin.html" id="adminMenu">Admin Dashboard</a>
 </div>
 
@@ -788,6 +793,8 @@ Images are compressed before upload. Maximum 6 photos.
 
 </main>
 
+<!-- BOTTOM NAVIGATION: SAME SVG ICONS AS HOMEPAGE -->
+
 <nav class="bottom-nav">
 
 <a href="index.html">
@@ -836,7 +843,6 @@ Images are compressed before upload. Maximum 6 photos.
 
 </nav>
 
-<!-- EXISTING CANCEL DIALOG -->
 <div class="dialog" id="cancelDialog">
 <div class="dialog-box">
 <h2>Cancel Order</h2>
@@ -856,7 +862,6 @@ Images are compressed before upload. Maximum 6 photos.
 </div>
 </div>
 
-<!-- NEW REJECT DIALOG -->
 <div class="dialog" id="rejectDialog">
 <div class="dialog-box">
 <h2>Reject Order</h2>
@@ -876,24 +881,18 @@ Images are compressed before upload. Maximum 6 photos.
 </div>
 </div>
 
-<!-- NEW SEPARATE DELIVERY DETAILS DIALOG -->
 <div class="dialog" id="deliveryDialog">
 <div class="dialog-box">
 <h2>Delivery Details</h2>
 <p class="muted">Enter delivery information for this accepted order.</p>
-
 <label for="deliveryCourier">Courier / Delivery Partner *</label>
-<input id="deliveryCourier" maxlength="120" required>
-
+<input id="deliveryCourier" maxlength="120">
 <label for="deliveryTracking" style="margin-top:10px">Tracking Number *</label>
-<input id="deliveryTracking" maxlength="160" required>
-
+<input id="deliveryTracking" maxlength="160">
 <label for="deliveryLocation" style="margin-top:10px">Current Location</label>
 <input id="deliveryLocation" maxlength="180">
-
 <label for="deliveryNote" style="margin-top:10px">Note</label>
 <textarea id="deliveryNote" placeholder="Optional delivery update"></textarea>
-
 <div class="actions">
 <button id="saveDeliveryDetails">Save Delivery Details</button>
 <button class="secondary" id="closeDelivery">Close</button>
@@ -932,12 +931,6 @@ function closeMenu() {
   $("settingsButton").setAttribute("aria-expanded","false");
 }
 
-function closeAllDialogs() {
-  $("cancelDialog").classList.remove("show");
-  $("rejectDialog").classList.remove("show");
-  $("deliveryDialog").classList.remove("show");
-}
-
 $("settingsButton").onclick = openMenu;
 $("menuClose").onclick = closeMenu;
 $("menuOverlay").onclick = closeMenu;
@@ -945,7 +938,9 @@ $("menuOverlay").onclick = closeMenu;
 document.addEventListener("keydown", e => {
   if(e.key === "Escape") {
     closeMenu();
-    closeAllDialogs();
+    $("cancelDialog").classList.remove("show");
+    $("rejectDialog").classList.remove("show");
+    $("deliveryDialog").classList.remove("show");
   }
 });
 
@@ -1028,8 +1023,8 @@ function renderProducts() {
   }
 
   $("productsList").innerHTML = products.map(p => {
-    const pics = Array.isArray(p.images)
-      ? p.images
+    const pics = Array.isArray(p.image_urls)
+      ? p.image_urls
       : (p.image_url ? [p.image_url] : []);
 
     return `
@@ -1040,7 +1035,7 @@ function renderProducts() {
         <span>${money(p.price)} · <span class="badge">${escapeHtml(p.status || "active")}</span></span>
         <div class="muted">
           ${escapeHtml(p.category || "")}
-          ${p.stock != null ? "· Stock: " + escapeHtml(p.stock) : ""}
+          ${p.stock_quantity != null ? "· Stock: " + escapeHtml(p.stock_quantity) : ""}
         </div>
       </div>
       <div class="row-actions">
@@ -1072,14 +1067,14 @@ async function editProduct(id) {
   $("model").value = p.model || "";
   $("productType").value = p.product_type || "";
   $("condition").value = p.condition || "";
-  $("warranty").value = p.warranty || "";
-  $("bill").value = p.bill_available || "";
-  $("accessories").value = p.accessories || "";
-  $("stock").value = p.stock ?? 1;
+  $("warranty").value = p.warranty_status || "";
+  $("bill").value = p.bill_available === true ? "Yes" : p.bill_available === false ? "No" : "";
+  $("accessories").value = p.accessories_available || "";
+  $("stock").value = p.stock_quantity ?? 1;
   $("description").value = p.description || "";
 
-  editingPhotos = Array.isArray(p.images)
-    ? [...p.images]
+  editingPhotos = Array.isArray(p.image_urls)
+    ? [...p.image_urls]
     : (p.image_url ? [p.image_url] : []);
 
   renderPhotoPreview();
@@ -1226,7 +1221,6 @@ $("productForm").addEventListener("submit",async e => {
     const payload = {
       seller_id:currentUser.id,
       name:$("productName").value.trim(),
-      product_name:$("productName").value.trim(),
       price:Number($("price").value),
       category:$("category").value,
       subcategory:$("subcategory").value.trim(),
@@ -1234,12 +1228,12 @@ $("productForm").addEventListener("submit",async e => {
       model:$("model").value.trim(),
       product_type:$("productType").value,
       condition:$("condition").value,
-      warranty:$("warranty").value.trim(),
-      bill_available:$("bill").value,
-      accessories:$("accessories").value.trim(),
-      stock:Number($("stock").value || 0),
+      warranty_status:$("warranty").value.trim(),
+      bill_available:$("bill").value === "Yes",
+      accessories_available:$("accessories").value.trim(),
+      stock_quantity:Number($("stock").value || 0),
       description:$("description").value.trim(),
-      images,
+      image_urls:images,
       image_url:images[0] || null
     };
 
@@ -1265,8 +1259,6 @@ $("productForm").addEventListener("submit",async e => {
     btn.disabled = false;
   }
 });
-
-/* ORDERS */
 
 async function loadOrders() {
   $("ordersList").innerHTML =
@@ -1303,23 +1295,13 @@ function renderOrders() {
   $("ordersList").innerHTML = orders.map(o => {
     const id = getOrderId(o);
     const status = getOrderStatus(o);
-
     const acceptedStatuses = [
-      "processing",
-      "accepted",
-      "confirmed",
-      "shipped",
-      "dispatched",
-      "out_for_delivery"
+      "processing","accepted","confirmed","shipped",
+      "dispatched","out_for_delivery"
     ];
-
     const finishedStatuses = [
-      "cancelled",
-      "rejected",
-      "delivered",
-      "completed"
+      "cancelled","rejected","delivered","completed"
     ];
-
     const isAccepted = acceptedStatuses.includes(status);
     const isFinished = finishedStatuses.includes(status);
 
@@ -1335,43 +1317,24 @@ function renderOrders() {
           Status: ${escapeHtml(o.status || o.order_status || "pending")}
         </div>
       </div>
-
       <div class="row-actions">
-
         ${!isAccepted && !isFinished ? `
-          <button class="success" data-accept="${escapeHtml(id)}">
-            Accept
-          </button>
+          <button data-accept="${escapeHtml(id)}">Accept</button>
+          <button class="danger" data-reject="${escapeHtml(id)}">Reject</button>
         ` : ""}
-
-        ${!isAccepted && !isFinished ? `
-          <button class="danger" data-reject="${escapeHtml(id)}">
-            Reject
-          </button>
-        ` : ""}
-
         ${isAccepted ? `
-          <button class="secondary" data-delivery="${escapeHtml(id)}">
-            Delivery Details
-          </button>
+          <button class="secondary" data-delivery="${escapeHtml(id)}">Delivery Details</button>
         ` : ""}
-
         ${!isFinished && isAccepted ? `
-          <button class="danger" data-cancel="${escapeHtml(id)}">
-            Cancel
-          </button>
+          <button class="danger" data-cancel="${escapeHtml(id)}">Cancel</button>
         ` : ""}
-
       </div>
     </div>`;
   }).join("");
 
   $("ordersList").querySelectorAll("[data-accept]").forEach(b => {
     b.onclick = async () => {
-      if(!confirm("Accept this order? You can add delivery details separately later.")) {
-        return;
-      }
-
+      if(!confirm("Accept this order? You can add delivery details separately later.")) return;
       b.disabled = true;
       await updateOrderStatus(b.dataset.accept,"processing");
       b.disabled = false;
@@ -1392,12 +1355,14 @@ function renderOrders() {
       deliveryOrder = orders.find(o =>
         String(getOrderId(o)) === String(b.dataset.delivery)
       );
-
+      if(!deliveryOrder) {
+        alert("Order details are not available. Please reload orders.");
+        return;
+      }
       $("deliveryCourier").value = "";
       $("deliveryTracking").value = "";
       $("deliveryLocation").value = "";
       $("deliveryNote").value = "";
-
       $("deliveryDialog").classList.add("show");
     };
   });
@@ -1413,58 +1378,34 @@ function renderOrders() {
 }
 
 async function updateOrderStatus(id,status,reason = "") {
-  const args = {
-    p_order_id:id,
-    p_status:status
-  };
-
-  if(reason) {
-    args.p_reason = reason;
-  }
-
-  const {error} = await supabase.rpc(
-    "update_seller_order_status",
-    args
-  );
-
+  const args = {p_order_id:id,p_status:status};
+  if(reason) args.p_reason = reason;
+  const {error} = await supabase.rpc("update_seller_order_status",args);
   if(error) {
     alert("Order update failed: " + error.message);
     return false;
   }
-
   await loadOrders();
   return true;
 }
-
-/* EXISTING CANCEL ORDER */
 
 $("closeCancel").onclick = () =>
 $("cancelDialog").classList.remove("show");
 
 $("confirmCancel").onclick = async () => {
   const reason = $("cancelReason").value;
-
   if(!reason) {
     alert("Please select a reason.");
     return;
   }
-
   const details = reason + (
-    $("cancelNote").value
+    $("cancelNote").value.trim()
       ? " - " + $("cancelNote").value.trim()
       : ""
   );
-
   $("confirmCancel").disabled = true;
-
-  const success = await updateOrderStatus(
-    cancelOrderId,
-    "cancelled",
-    details
-  );
-
+  const success = await updateOrderStatus(cancelOrderId,"cancelled",details);
   $("confirmCancel").disabled = false;
-
   if(success) {
     $("cancelDialog").classList.remove("show");
     $("cancelReason").value = "";
@@ -1473,42 +1414,23 @@ $("confirmCancel").onclick = async () => {
   }
 };
 
-/* REJECT ORDER WITH REASON */
-
-$("closeReject").onclick = () => {
-  $("rejectDialog").classList.remove("show");
-};
+$("closeReject").onclick = () =>
+$("rejectDialog").classList.remove("show");
 
 $("confirmReject").onclick = async () => {
   const reason = $("rejectReason").value;
-
   if(!reason) {
     alert("Please select a rejection reason.");
     return;
   }
-
   const details = reason + (
-    $("rejectNote").value
+    $("rejectNote").value.trim()
       ? " - " + $("rejectNote").value.trim()
       : ""
   );
-
   $("confirmReject").disabled = true;
-
-  /*
-    Existing order status RPC is reused.
-    Rejection is recorded using the existing cancelled status
-    and the selected reason.
-  */
-
-  const success = await updateOrderStatus(
-    rejectOrderId,
-    "cancelled",
-    details
-  );
-
+  const success = await updateOrderStatus(rejectOrderId,"cancelled",details);
   $("confirmReject").disabled = false;
-
   if(success) {
     $("rejectDialog").classList.remove("show");
     $("rejectReason").value = "";
@@ -1516,8 +1438,6 @@ $("confirmReject").onclick = async () => {
     rejectOrderId = null;
   }
 };
-
-/* DELIVERY DETAILS - SEPARATE FROM ACCEPT */
 
 $("closeDelivery").onclick = () => {
   $("deliveryDialog").classList.remove("show");
@@ -1529,19 +1449,14 @@ $("saveDeliveryDetails").onclick = async () => {
     alert("Order not selected.");
     return;
   }
-
   const courier = $("deliveryCourier").value.trim();
   const tracking = $("deliveryTracking").value.trim();
-
   if(!courier || !tracking) {
     alert("Please enter courier name and tracking number.");
     return;
   }
-
-  const orderId = getOrderId(deliveryOrder);
-
   const payload = {
-    order_id:orderId,
+    order_id:getOrderId(deliveryOrder),
     status:"shipped",
     tracking_number:tracking,
     courier_name:courier,
@@ -1550,33 +1465,22 @@ $("saveDeliveryDetails").onclick = async () => {
     updated_by:currentUser.id,
     seller_id:currentUser.id
   };
-
   if(deliveryOrder.order_item_id) {
     payload.order_item_id = deliveryOrder.order_item_id;
   }
-
   const button = $("saveDeliveryDetails");
   button.disabled = true;
-
-  const {error} = await supabase
-    .from("order_tracking")
-    .insert(payload);
-
+  const {error} = await supabase.from("order_tracking").insert(payload);
   button.disabled = false;
-
   if(error) {
     alert("Delivery details could not be saved: " + error.message);
     return;
   }
-
   $("deliveryDialog").classList.remove("show");
   deliveryOrder = null;
-
   alert("Delivery details saved successfully.");
   await loadOrders();
-};
-
-/* RETURNS */
+}
 
 async function loadReturns() {
   $("returnsList").innerHTML =
@@ -1610,13 +1514,8 @@ function renderReturns() {
   <div class="row">
     <div class="grow">
       <strong>Return #${escapeHtml(r.id)}</strong>
-      <div>
-        ${escapeHtml(r.product_name || "Product")}
-        · ${escapeHtml(r.reason || "No reason provided")}
-      </div>
-      <div class="muted">
-        Status: ${escapeHtml(r.status || "pending")}
-      </div>
+      <div>${escapeHtml(r.product_name || "Product")} · ${escapeHtml(r.reason || "No reason provided")}</div>
+      <div class="muted">Status: ${escapeHtml(r.status || "pending")}</div>
     </div>
     <div class="row-actions">
       <select data-return="${escapeHtml(r.id)}">
@@ -1640,16 +1539,11 @@ function renderReturns() {
         }
       );
 
-      if(error) {
-        alert(error.message);
-      }
-
+      if(error) alert(error.message);
       await loadReturns();
     };
   });
 }
-
-/* AUTHENTICATION AND INITIALIZATION */
 
 async function init() {
   const {
@@ -1676,9 +1570,7 @@ async function init() {
     .eq("user_id",currentUser.id)
     .maybeSingle();
 
-  if(admin) {
-    $("adminMenu").classList.remove("hidden");
-  }
+  if(admin) $("adminMenu").classList.remove("hidden");
 
   await Promise.all([
     loadMyProducts(),
@@ -1693,9 +1585,7 @@ $("logoutButton").onclick = async () => {
 };
 
 supabase.auth.onAuthStateChange((_event,session) => {
-  if(!session && currentUser) {
-    location.href = "login.html";
-  }
+  if(!session && currentUser) location.href = "login.html";
 });
 
 init();
