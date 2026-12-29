@@ -576,17 +576,25 @@
 
 
 
+                  table.ber9
+
+
+
+  | column_name | data_type                | udt_name    | is_nullable | column_default    |
+| ----------- | ------------------------ | ----------- | ----------- | ----------------- |
+| id          | uuid                     | uuid        | NO          | gen_random_uuid() |
+| blocker_id  | uuid                     | uuid        | NO          | null              |
+| blocked_id  | uuid                     | uuid        | NO          | null              |
+| created_at  | timestamp with time zone | timestamptz | YES         | now()             |
+  
+
+
+
 
 
 
 
   
-  
-
-
-
-
-
 
 
   
