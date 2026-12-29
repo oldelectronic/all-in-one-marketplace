@@ -1,5 +1,90 @@
 PROJECT HANDOVER — ALL-IN-ONE MARKETPLACE
 
+
+मैंने GitHub की main ब्रांच से `money.html` दोबारा पूरी तरह fetch कर लिया है और उसकी सामग्री की जाँच की है।
+
+फ़ाइल की जानकारी:
+• फ़ाइल: money.html
+• Repository: oldelectronic/all-in-one-marketplace
+• Branch: main
+• कुल लंबाई: 41,699 लाइनें
+• कुल आकार: लगभग 954 KB
+• वर्तमान File SHA: 0f7590c2e3c7f6d12ee76e21a67e1b0e46697e1e
+
+सबसे पहले एक महत्वपूर्ण बात: `money.html` में तुम्हारी पूरी Marketplace Requirements मौजूद हैं। इसके अलावा पुराने काम का रिकॉर्ड, SQL से जुड़ी जानकारी और Seller Dashboard के पुराने तथा नए कोड के हिस्से भी मौजूद हैं। इसलिए इसे केवल एक सामान्य HTML पेज नहीं, बल्कि Project Handover और Code Archive की तरह देखना ज़रूरी है।
+
+### 1. तुम्हारी मूल Requirements
+
+मैंने इनमें शामिल मुख्य जरूरतें पहचान ली हैं:
+
+• Customer, Seller, Buyer + Seller और Admin Roles
+• Login, Signup, OTP और Profile
+• Products और Second-Hand Products
+• Cart, Wishlist और Checkout
+• Orders और Order Tracking
+• Seller Dashboard और Product Management
+• Admin Dashboard और Seller Approval
+• Returns और Refund Management
+• Notifications
+• Buyer-Seller Chat
+• Earnings और Commission
+• UPI, Card और COD Payment
+• Android और iOS App
+• Security और Role-Based Access
+• भविष्य के Advanced Features
+
+इन Requirements को आगे Seller Dashboard की जाँच का आधार रखूँगा। लेकिन यह भी स्पष्ट है कि सभी Requirements का Backend अभी पूरा या प्रमाणित नहीं है।
+
+### 2. मौजूदा Seller Dashboard कोड में मिली गलतियाँ
+
+`money.html` के अंत में मौजूद Seller Dashboard कोड में ये समस्याएँ मिली हैं:
+
+1. Reject करने पर Order Status `cancelled` भेजा जा रहा है, `rejected` नहीं।
+2. Orders में अलग Cancel बटन मौजूद है, जबकि तुम्हारी माँग के अनुसार Cancel विकल्प Reject प्रक्रिया के अंदर होना चाहिए।
+3. Reject Reason चुनने पर उसका विवरण अपने-आप भरने की व्यवस्था पूरी नहीं है।
+4. Product Photos के लिए केवल एक सामान्य File Input है। Camera और Gallery के अलग विकल्प नहीं हैं।
+5. Admin Dashboard का लिंक शुरू में छिपाया नहीं गया है। Admin की जाँच बाद में होती है।
+6. Delivery Details का फॉर्म अलग से खुलता है, लेकिन Tracking में नया रिकॉर्ड Insert होता है। इससे बार-बार Save करने पर Duplicate Records बन सकते हैं।
+7. Product Save में `image_urls` के साथ `image_url` भी भेजा जा रहा है। Database में `image_url` कॉलम की पुष्टि नहीं हुई है।
+8. `get_seller_orders` RPC की वास्तविक Definition और Parameters की पुष्टि नहीं हुई है।
+9. `update_seller_order_status` RPC की वास्तविक Definition और स्वीकार किए जाने वाले Status की पुष्टि नहीं हुई है।
+10. Returns Update भी RPC पर निर्भर है; उसका वास्तविक Database व्यवहार अभी प्रमाणित नहीं है।
+
+### 3. तुम्हारे Design और Color के नियम
+
+इनमें कोई बदलाव अपनी तरफ से नहीं करूँगा:
+
+• हर पेज का मौजूदा Color और Design सुरक्षित रहेगा।
+• मौजूदा Buttons के रंग, आकार और Styling नहीं बदलेंगे।
+• Hamburger Menu की मौजूदा तीन लाइनें बनी रहेंगी।
+• Admin Dashboard का विकल्प Menu में रहेगा और केवल Admin को दिखेगा।
+• Notifications जिस पेज में नहीं हैं, वहाँ उसी पेज के मौजूदा Menu Design के अनुसार जोड़े जाएँगे।
+• Login / Sign Up और Logout की मौजूदा लाल Text Styling सुरक्षित रहेगी।
+• कोई मौजूदा Feature हटाया नहीं जाएगा।
+
+### 4. Database और Testing की स्थिति
+
+मैंने कोड और Project Handover की जानकारी देखी है, लेकिन इस जाँच में:
+• Supabase पर कोई SQL नहीं चलाया।
+• कोई Database Policy नहीं बदली।
+• कोई GitHub File Edit या Commit नहीं किया।
+• Live Website पर बटन चलाकर Testing नहीं की।
+
+इसलिए जिन RPC, RLS Policies और Database Columns की पुष्टि नहीं है, उन्हें काम करता हुआ घोषित नहीं करूँगा।
+
+### 5. अब अगला काम
+
+अब तुम `salary.html` का पूरा कोड भेज दो।
+
+तुमने अभी `salary.html` लिखा है, इसलिए मैं उसी फ़ाइल को समझकर आगे बढ़ूँगा। अगर तुम्हारा मतलब `seller.html` है, तो सही फ़ाइल का नाम भेजना।
+
+मैं पूरी फ़ाइल को `money.html` की Requirements और उसमें दर्ज पुराने काम से मिलाकर जाँचूँगा। फिर गलतियाँ सुधारकर तुम्हें पूरी की पूरी फ़ाइल एक साथ दूँगा—बिना अधूरा कोड, बिना अनावश्यक Design बदलाव और बिना मौजूदा Features हटाए।
+
+अभी GitHub पर कोई बदलाव नहीं किया गया है।
+
+
+
+
 मैंने सबसे पहले GitHub की `main` ब्रांच में `manifest.html` खोलने की कोशिश की, लेकिन वहाँ इस नाम की फ़ाइल नहीं मिली (404 Not Found)।
 
 मैं अभी कोई बदलाव नहीं करूँगा। पहले सही फ़ाइल और मौजूदा वेबसाइट का ढाँचा देखना ज़रूरी है।
