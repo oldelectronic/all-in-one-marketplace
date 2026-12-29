@@ -5,6 +5,4791 @@
 
 
 
+Worked for a couple of seconds
+
+नीचे settings.html के अंदर मौजूद सभी मुख्य बटन, मेन्यू, विकल्प और नेविगेशन को सही तरीके से काम कराने की पूरी अंतिम चेकलिस्ट है। इसे कॉपी करके अपने प्रोजेक्ट के नोट्स में रख सकते हो।
+
+PROJECT: ALL IN ONE MARKETPLACE
+FILE: settings.html
+GOAL: SETTINGS PAGE के अंदर मौजूद हर बटन, लिंक, मेन्यू और विकल्प को सही तरीके से काम करवाना।
+
+==================================================
+1. सबसे जरूरी नियम
+==================================================
+
+1. मौजूदा वेबसाइट का डिजाइन, रंग, लेआउट, CSS और UI नहीं बदलना।
+2. किसी मौजूदा फीचर को हटाना या खराब नहीं करना।
+3. Supabase का मौजूदा प्रोजेक्ट ही इस्तेमाल करना।
+4. नया Supabase प्रोजेक्ट या नया डेटाबेस नहीं बनाना।
+5. मौजूदा Login, Signup, Profile Photo और Cover Photo सिस्टम सुरक्षित रखना।
+6. हर बटन का सही काम होना चाहिए।
+7. केवल किसी दूसरे पेज पर भेजना और वास्तविक फीचर चलाना अलग-अलग चीजें हैं।
+8. किसी बटन को तभी काम पूरा माना जाए जब उसका वास्तविक फीचर भी काम करे।
+9. हर फीचर में Loading, Success और Error संदेश होने चाहिए।
+10. यूजर को केवल वही विकल्प दिखें जिनकी उसे अनुमति है।
+11. Customer, Seller और Admin के अधिकार अलग-अलग होने चाहिए।
+12. सभी Supabase Queries में उचित RLS और User Ownership लागू होना चाहिए।
+
+==================================================
+2. HEADER और THREE-LINE MENU
+==================================================
+
+A. Three-Line Menu Button
+
+काम:
+- क्लिक करने पर Side Menu खुले।
+- दोबारा क्लिक करने पर बंद हो।
+- Menu Overlay पर क्लिक करने से बंद हो।
+- Cross Button से बंद हो।
+- मोबाइल के Back/Escape व्यवहार को उचित तरीके से संभाला जाए।
+- Menu खुलने पर Background Scrolling बंद हो।
+- Menu बंद होने पर Background Scrolling वापस चालू हो।
+
+B. Menu Close Button
+
+काम:
+- Side Menu बंद करे।
+- aria-expanded की स्थिति सही अपडेट करे।
+
+C. Home
+
+फाइल:
+index.html
+
+काम:
+- Homepage खोले।
+
+D. Explore All Products
+
+फाइल:
+products.html
+
+काम:
+- सभी उपलब्ध Active Products दिखाए।
+- Search और Filters काम करें।
+
+E. Second-Hand Products
+
+लिंक:
+products.html?type=second-hand
+
+काम:
+- केवल Second-Hand Products दिखाए।
+- Product की Condition डेटाबेस से सही पढ़ी जाए।
+- सामान्य Products और Second-Hand Products में सही अंतर रहे।
+
+F. My Cart
+
+फाइल:
+cart.html
+
+काम:
+- यूजर का Cart खोले।
+- Cart में Product, Quantity और Price सही दिखाई दें।
+- Cart Update और Remove काम करें।
+
+G. Login
+
+फाइल:
+login.html
+
+काम:
+- Login Form खोले।
+- Email और Password से Login हो।
+- सफल Login के बाद सही पेज खुले।
+
+H. Signup
+
+फाइल:
+login.html?mode=signup
+
+काम:
+- Signup Form खुले।
+- यूजर पूरा Registration Form भरे।
+- Create Account दबाने पर ही Account बने।
+- पेज खोलने या Email टाइप करने से Account अपने आप न बने।
+
+I. Customer Dashboard
+
+फाइल:
+customer.html
+
+काम:
+- केवल Login किए हुए Customer को Dashboard दिखे।
+- Customer के अपने Orders और Account Details दिखाई दें।
+
+J. My Profile
+
+फाइल:
+profile.html
+
+काम:
+- Customer की Profile खुले।
+- Profile Information Edit हो।
+- Profile Picture और Cover Photo के मौजूदा फीचर सुरक्षित रहें।
+
+K. My Orders
+
+लिंक:
+customer.html#ordersSection
+
+काम:
+- Customer के अपने Orders दिखें।
+- Order Details और Status दिखाई दें।
+
+L. Seller Dashboard
+
+फाइल:
+seller.html
+
+काम:
+- केवल Registered Seller या Admin को Seller Dashboard दिखे।
+- Seller केवल अपना डेटा देख और Manage कर सके।
+
+M. Become a Seller
+
+फाइल:
+seller.html
+
+काम:
+- Seller Registration का वास्तविक विकल्प खुले।
+- पहले से Registered Seller को दोबारा अनावश्यक Registration न करवाया जाए।
+- Seller Status सही जाँचा जाए।
+
+N. Admin Dashboard
+
+फाइल:
+admin.html
+
+काम:
+- केवल Admin को Admin Dashboard दिखे।
+- Admin Verification Supabase के admin_users रिकॉर्ड से हो।
+- केवल Frontend के आधार पर Admin Access न दिया जाए।
+
+==================================================
+3. LANGUAGE SELECTOR
+==================================================
+
+अभी मौजूद Language Selector में कई भाषाएँ हैं।
+
+काम:
+
+1. चुनी हुई भाषा Save हो।
+2. Refresh के बाद चुनी हुई भाषा बनी रहे।
+3. दूसरी HTML फाइलों पर भी भाषा की Preference उपलब्ध हो।
+4. भाषा बदलने पर वेबसाइट के Text वास्तव में Translate हों।
+5. सभी Menu, Buttons, Headings, Messages और Forms Translate हों।
+6. जिस भाषा का Translation उपलब्ध न हो, वहाँ सही Default Language दिखाई जाए।
+
+महत्वपूर्ण:
+अभी marketplaceLanguage नाम से localStorage में भाषा Save होती है।
+यह केवल भाषा का चुनाव याद रखता है।
+इससे पूरी वेबसाइट अपने आप Translate नहीं होती।
+
+पूरी Translation के लिए वास्तविक Translation Dictionary या Translation System लागू करना होगा।
+
+==================================================
+4. CUSTOMER ACCOUNT OPTIONS
+==================================================
+
+A. My Account
+फाइल: customer.html
+
+- Customer Dashboard खोले।
+- Customer का Account Data दिखाए।
+- केवल Login किए हुए Customer का डेटा दिखे।
+
+B. Customer Dashboard
+फाइल: customer.html
+
+- Orders, Account Information और उपलब्ध Customer Features दिखाए।
+
+C. My Profile
+फाइल: profile.html
+
+- Profile Data Supabase profiles से पढ़े।
+- Profile Edit करने पर Save हो।
+- सफल Save के बाद Updated Data दिखे।
+
+D. Edit Profile
+फाइल: profile.html
+
+- Name और उपलब्ध Profile Fields Edit हों।
+- केवल अपने Profile को Update कर सके।
+- मौजूदा Profile Photo और Cover Photo फीचर सुरक्षित रहें।
+
+E. Purchase History
+लिंक: customer.html#ordersSection
+
+- पुराने Orders दिखें।
+- Order Date, Order Number और Order Status दिखे।
+- Order Items सही दिखाई दें।
+
+F. My Orders
+लिंक: customer.html#ordersSection
+
+- Customer के Orders Supabase से Load हों।
+- दूसरे Customer के Orders दिखाई न दें।
+
+G. Order Tracking
+लिंक: customer.html#ordersSection
+
+- Order Tracking Data order_tracking से पढ़ा जाए।
+- Tracking Status और उपलब्ध Delivery Information दिखाई जाए।
+
+H. Wishlist
+
+मौजूदा लिंक:
+profile.html?section=wishlist
+
+काम:
+
+- Add to Wishlist काम करे।
+- Remove from Wishlist काम करे।
+- Wishlist Products दिखाई दें।
+- Wishlist Refresh के बाद सुरक्षित रहे।
+- Login किए हुए Customer की Wishlist ही दिखाई दे।
+
+महत्वपूर्ण:
+मौजूदा Supabase Schema में Wishlist Table और उसके Columns की पुष्टि करनी होगी।
+बिना Schema जाँचे कोई नया Column या Table मानकर Query न लिखें।
+
+इस लिंक के लिए profile.html में wishlist Section और URL Parameter Handler भी बनाना या सही करना होगा।
+
+I. My Cart
+फाइल: cart.html
+
+- Add Product काम करे।
+- Quantity Update काम करे।
+- Remove Product काम करे।
+- Cart Total सही हो।
+- Checkout तक Cart Data सुरक्षित पहुँचे।
+
+J. Saved Addresses
+
+मौजूदा लिंक:
+profile.html?section=addresses
+
+काम:
+
+- Address Add हो।
+- Address Edit हो।
+- Address Delete हो।
+- Default Address Select हो।
+- Checkout में Saved Address Select किया जा सके।
+
+महत्वपूर्ण:
+Address Table और Columns की पुष्टि करनी होगी।
+profile.html में addresses Section और URL Parameter Handler भी सही होना चाहिए।
+
+K. My Reviews
+
+मौजूदा लिंक:
+customer.html#reviews
+
+काम:
+
+- Customer अपने Reviews देख सके।
+- Review केवल पात्र Product या Order के लिए Submit हो।
+- Review Edit/Delete की अनुमति नियमों के अनुसार हो।
+- Review में गलत User Ownership न हो।
+
+Reviews के लिए वास्तविक Database Table और उसकी RLS जाँची जाए।
+
+L. My Payments
+
+मौजूदा लिंक:
+customer.html#payments
+
+काम:
+
+- वास्तविक Payment History दिखाई जाए।
+- Payment Status सही हो।
+- केवल Customer का अपना Payment Data दिखाई दे।
+
+M. My Coupons
+
+मौजूदा लिंक:
+customer.html#coupons
+
+काम:
+
+- उपलब्ध Coupons दिखाई दें।
+- Validity और Expiry जाँची जाए।
+- Coupon लागू करने पर Server-Side Validation हो।
+- गलत या Expired Coupon स्वीकार न हो।
+
+N. Notifications
+
+फाइल:
+notifications.html
+
+काम:
+
+- Customer Notifications Load हों।
+- Unread और Read Status दिखे।
+- Notification खोलने पर आवश्यकतानुसार Read हो।
+- Delete और Mark as Read काम करें।
+
+O. Customer Support
+
+मौजूदा लिंक:
+support.html
+
+काम:
+
+- Support Form खुले।
+- Customer अपनी समस्या Submit कर सके।
+- Order से संबंधित शिकायत में Order Reference जुड़ सके।
+- Submit होने पर Confirmation मिले।
+- Support Request सुरक्षित रूप से Save हो।
+
+महत्वपूर्ण:
+support.html अभी Repository की जाँची गई फाइलों की सूची में मौजूद नहीं थी।
+इसे बनाना होगा या किसी मौजूदा सही Support Page से लिंक करना होगा।
+
+==================================================
+5. SELLER ACCOUNT OPTIONS
+==================================================
+
+Seller Options केवल Seller और Admin के लिए दिखें।
+
+A. Selling History
+
+फाइल:
+seller.html
+
+काम:
+- Seller के Products और Selling Activities दिखें।
+- Orders और उपलब्ध Sales Information दिखाई जाए।
+
+B. Seller Registration
+
+फाइल:
+seller.html
+
+काम:
+- Seller Registration Form खुले।
+- आवश्यक जानकारी Submit हो।
+- Seller Record सुरक्षित बने।
+- पहले से Registered Seller का Duplicate Record न बने।
+
+C. Seller Dashboard
+
+काम:
+- Seller अपने Products देखे।
+- Orders देखे।
+- Return Requests देखे।
+- उपलब्ध Earnings और Sales Information देखे।
+
+D. Shop Profile
+
+लिंक:
+seller.html#shop-profile
+
+काम:
+- Shop Name और उपलब्ध Shop Details दिखें।
+- Shop Information Edit हो।
+- Save होने पर Supabase में Update हो।
+
+जाँच:
+seller.html में shop-profile ID मौजूद हो।
+
+E. Add Product
+
+काम:
+- Product Form खुले।
+- Product Name, Description, Price और Category दर्ज हो।
+- Product Image Upload हो।
+- Product सही Seller ID से जुड़ा हो।
+- Product Supabase में Save हो।
+
+F. Manage Products
+
+काम:
+- Seller अपने Products देखे।
+- Edit Product काम करे।
+- Delete Product काम करे।
+- Product Status Update हो।
+- दूसरे Seller का Product Edit न कर सके।
+
+G. Seller Orders
+
+काम:
+- Seller के Orders दिखाई दें।
+- Order Items सही दिखाई दें।
+- Seller केवल अपने Orders Manage करे।
+
+H. Return Requests
+
+काम:
+- Seller की Return Requests दिखाई दें।
+- Return Status सही Update हो।
+- Customer को Status Update दिखाई दे।
+
+महत्वपूर्ण:
+Frontend के Return Status और Database के वास्तविक Allowed Status एक जैसे होने चाहिए।
+Database Constraint की पुष्टि किए बिना Status Values न बदलें।
+
+I. Earnings
+
+काम:
+- Seller की वास्तविक Sales और Earnings दिखाई दें।
+- Commission सही Calculate हो।
+- Refund और Cancelled Orders का हिसाब सही हो।
+
+J. Payments
+
+काम:
+- Seller Payment Records दिखाई दें।
+- Payment Status सही हो।
+
+K. Payouts
+
+काम:
+- Seller की Payout Information दिखाई दे।
+- Payout Request Submit हो।
+- केवल वास्तविक Processing या Confirmed Payment को Paid बताया जाए।
+
+L. Customer Messages
+
+लिंक:
+seller.html#messages
+
+काम:
+- Messages Load हों।
+- Message Send और Receive हो।
+- Conversation के अनुसार Messages दिखें।
+
+महत्वपूर्ण:
+seller.html में messages Section और वास्तविक Messaging Backend होना जरूरी है।
+
+==================================================
+6. ADMIN ACCOUNT OPTIONS
+==================================================
+
+Admin Options केवल Verified Admin को दिखाई दें।
+
+A. Admin Dashboard
+admin.html
+
+- Admin Dashboard Load हो।
+- Marketplace की वास्तविक Summary दिखाई जाए।
+
+B. User Management
+admin.html#users
+
+- Users की List दिखाई जाए।
+- User Details देखें।
+- आवश्यकतानुसार User Account Manage करें।
+- केवल Admin को अनुमति मिले।
+
+C. Seller Management
+admin.html#sellers
+
+- Sellers की List दिखाई जाए।
+- Seller Status Manage हो।
+- Seller Verification की सुविधा हो।
+
+D. Product Management
+admin.html#products
+
+- Products दिखाई दें।
+- Admin Product Review कर सके।
+- आवश्यकतानुसार Product Status Update हो।
+
+E. Pending Products
+admin.html#pending
+
+- Pending Products दिखाई दें।
+- Approve और Reject Actions काम करें।
+
+F. Approved Products
+admin.html#approved
+
+- Approved Products दिखाई दें।
+
+G. Rejected Products
+admin.html#rejected
+
+- Rejected Products दिखाई दें।
+
+H. Categories Management
+admin.html#categories
+
+- Categories Load हों।
+- Add, Edit और Delete काम करें।
+- Product Category सही जुड़ी हो।
+
+I. Brands Management
+admin.html#brands
+
+- Brands का वास्तविक Management हो।
+- Database में Brands का वास्तविक Schema जाँचा जाए।
+
+J. Orders Management
+admin.html#orders
+
+- Orders दिखाई दें।
+- Order Status Update हो।
+- गलत Order Update न हो।
+
+K. Return Requests
+admin.html#returns
+
+- Return Requests दिखाई दें।
+- Admin Review और Status Update कर सके।
+
+L. Refund Management
+admin.html#refunds
+
+- Refund Records दिखाई दें।
+- Refund Status सही हो।
+- वास्तविक Payment Gateway Confirmation के बिना Refund Complete न दिखे।
+
+M. Payments Management
+admin.html#payments
+
+- Payment Records दिखाई दें।
+- Payment Status सुरक्षित तरीके से दिखे।
+
+N. Transactions
+admin.html#transactions
+
+- Transaction Records दिखाई दें।
+- Transaction History सही हो।
+
+O. Commission Management
+admin.html#commission
+
+- Commission Rules Manage हों।
+- Calculation Server-Side हो।
+- Seller Earnings सही हों।
+
+P. Seller Payouts
+admin.html#payouts
+
+- Payout Requests दिखाई दें।
+- Admin Review कर सके।
+- वास्तविक Payment Confirmation के बाद ही Paid Status हो।
+
+Q. Coupons Management
+admin.html#coupons
+
+- Coupon Create हो।
+- Coupon Edit हो।
+- Coupon Disable/Delete हो।
+- Expiry और Usage Rules लागू हों।
+
+R. Offers Management
+admin.html#offers
+
+- Offers Create और Manage हों।
+- Offer Validity जाँची जाए।
+
+S. Homepage Banners
+admin.html#banners
+
+- Banner Upload हो।
+- Banner Edit और Delete हो।
+- Homepage पर सही Banner दिखाई दे।
+
+T. Notifications
+admin.html#notifications
+
+- Admin Notification Manage कर सके।
+- सही Users तक Notification पहुँचे।
+
+U. Reports
+admin.html#reports
+
+- वास्तविक Marketplace Data से Reports बनें।
+- Orders, Products और Sales का सही Summary हो।
+
+V. Website Settings
+admin.html#settings
+
+- उपलब्ध Website Settings Manage हों।
+- Changes सुरक्षित Save हों।
+
+महत्वपूर्ण:
+ऊपर दिए गए Admin Hash Links को admin.html में वास्तविक Section IDs से मिलाना होगा।
+केवल Hash Link होने से कोई Admin Feature अपने आप नहीं बनता।
+
+Database Tables, RPCs, Constraints और RLS की पुष्टि जरूरी है।
+
+==================================================
+7. PRODUCT OPTIONS
+==================================================
+
+A. Product Details
+
+फाइल:
+products.html
+
+काम:
+- Product Listing दिखाई जाए।
+- Product पर क्लिक करने से product-details.html खुले।
+- सही Product ID पास हो।
+- Product Details Supabase से Load हों।
+
+B. Add to Cart
+
+काम:
+- चुना हुआ Product Cart में जुड़े।
+- Quantity सही हो।
+- Duplicate Product होने पर Cart Rules लागू हों।
+- Cart Total Update हो।
+
+C. Buy Now
+
+काम:
+- चुने हुए Product के साथ Checkout Flow शुरू हो।
+- सही Product और Quantity Checkout तक जाए।
+- बिना User Confirmation के Order Place न हो।
+
+D. Add to Wishlist
+
+काम:
+- Product Wishlist में Save हो।
+- Duplicate Wishlist Entry न बने।
+- Remove Wishlist काम करे।
+
+E. Compare Products
+
+काम:
+- Customer Products Select कर सके।
+- Selected Products की जानकारी Compare हो।
+- Price और उपलब्ध Product Attributes दिखें।
+
+महत्वपूर्ण:
+अभी settings.html का Compare Button केवल products.html खोलता है।
+वास्तविक Compare Feature अलग से लागू करना होगा।
+
+F. Contact Seller
+
+काम:
+- Product के Seller की सही जानकारी मिले।
+- उपलब्ध Contact या Messaging विकल्प खुले।
+- दूसरे User की Private Information उजागर न हो।
+
+G. Product Reviews
+
+काम:
+- Product Reviews दिखाई दें।
+- Review Submit करने की Eligibility जाँची जाए।
+
+H. Report Product
+
+काम:
+- चुने हुए Product की Report Submit हो।
+- Report में Product ID और User ID सुरक्षित हों।
+- Admin Review कर सके।
+
+I. Share Product
+
+काम:
+- Product का सही Share Link बने।
+- उपलब्ध Browser Share API इस्तेमाल हो।
+- Copy Link का विकल्प भी हो।
+
+J. Back to Products
+
+काम:
+- products.html खोले।
+
+==================================================
+8. SECOND-HAND PRODUCTS
+==================================================
+
+A. Second-Hand Products
+
+लिंक:
+products.html?type=second-hand
+
+- केवल Second-Hand Products दिखें।
+- Condition और Product Status सही दिखें।
+- Sold Product सामान्य उपलब्ध Product की तरह न दिखे।
+
+B. Sell Used Product
+
+- Seller Area खुले।
+- Second-Hand Product Listing Form खुले।
+- Product Condition दर्ज हो।
+- Price और Description दर्ज हों।
+- Images Upload हों।
+- Product सही Seller से जुड़े।
+
+C. Add Used Product
+
+- नया Second-Hand Product Add हो।
+- Product Database में Save हो।
+
+D. Edit Used Product
+
+- Seller अपना Used Product Edit कर सके।
+- दूसरा Seller Edit न कर सके।
+
+E. Delete Used Product
+
+- Seller अपना Product Delete कर सके।
+- Delete Confirmation हो।
+- Database में सही Ownership जाँची जाए।
+
+F. Mark as Sold
+
+- Seller अपने Product को Sold कर सके।
+- Product Status Update हो।
+- Sold Product को सामान्य खरीद के लिए उपलब्ध न दिखाया जाए।
+
+G. Contact Seller
+
+- संबंधित Product के Seller तक पहुँचे।
+
+H. Send Enquiry
+
+- Enquiry Form या Messaging खुले।
+- सही Product ID और Seller ID जुड़े।
+
+I. Report Listing
+
+- Report Submit हो।
+- Admin Review कर सके।
+
+==================================================
+9. CHAT AND NOTIFICATIONS
+==================================================
+
+A. Chat
+B. Buyer Messages
+C. Seller Messages
+D. Send Message
+E. Send Image
+
+इन सभी के लिए वास्तविक Messaging System चाहिए।
+
+काम:
+
+1. Conversation Create/Open हो।
+2. Messages Database में Save हों।
+3. Messages सही Conversation में दिखाई दें।
+4. केवल Conversation के Participants Messages पढ़ सकें।
+5. Send Message काम करे।
+6. Message Receive हो।
+7. Image Upload के लिए सुरक्षित Storage व्यवस्था हो।
+8. Image URL सही Message से जुड़े।
+9. Upload Error दिखाई दे।
+10. Realtime Message Updates लागू हों, यदि Backend इसकी अनुमति देता है।
+
+महत्वपूर्ण:
+seller.html#messages अभी केवल Navigation Link है।
+इसे वास्तविक Messaging Feature से जोड़ना होगा।
+
+F. Block User
+
+मौजूदा Table:
+user_blocks
+
+काम:
+
+- चुने हुए User को Block किया जा सके।
+- Block Status Database में Save हो।
+- Blocked User के साथ Messaging Rules लागू हों।
+- Unblock विकल्प हो।
+- केवल अधिकृत User अपना Block Record Manage करे।
+
+G. Report User
+
+काम:
+
+- User Report Submit हो।
+- Report में संबंधित User और आवश्यक Conversation Reference हो।
+- Admin Review कर सके।
+
+H. Notifications
+
+फाइल:
+notifications.html
+
+- Notifications Load हों।
+- Read और Unread Status काम करे।
+
+I. Mark as Read
+
+- चुनी हुई Notification Read हो।
+- Database में Read Status Update हो।
+
+==================================================
+10. ORDERS AND PAYMENTS
+==================================================
+
+A. Order Details
+
+- Customer का सही Order खुले।
+- Order Items दिखाई दें।
+- Price और Quantity सही हों।
+
+B. Track Order
+
+- order_tracking से Tracking Data Load हो।
+- Customer केवल अपना Order Track करे।
+
+C. Cancel Order
+
+- केवल Eligible Order Cancel हो।
+- Cancellation Rules लागू हों।
+- Order Status Database में Update हो।
+- संबंधित Seller और Customer को आवश्यक Notification मिले।
+
+D. Return Product
+
+- Customer Return Request Submit करे।
+- Return का कारण दर्ज हो।
+- Return Record Database में बने।
+- Customer और Seller को Status दिखाई दे।
+
+E. Exchange Product
+
+- Exchange Request Submit हो।
+- Exchange Rules और Product Availability जाँची जाए।
+- Request Track की जा सके।
+
+F. Download Invoice
+
+- सही Order की Invoice बने।
+- Order Details और Amount सही हों।
+- केवल Order Owner Invoice Download कर सके।
+
+G. Payment History
+
+- वास्तविक Payment Records दिखाई दें।
+- Payment Status सही हो।
+
+H. Refund Status
+
+- Refund Request और Refund Status दिखाई दे।
+- केवल वास्तविक Refund Confirmation पर Completed Status हो।
+
+I. Contact Support
+
+- Support Form खुले।
+- संबंधित Order Reference जुड़ सके।
+
+महत्वपूर्ण:
+Checkout में मौजूद place_marketplace_order RPC की वास्तविक Signature और Function Logic जाँची जाए।
+Payment Gateway और Webhook की पुष्टि किए बिना Payment Success का दावा न किया जाए।
+
+==================================================
+11. INFORMATION AND SUPPORT
+==================================================
+
+मौजूदा Links:
+
+support.html
+about.html
+contact.html
+privacy.html
+terms.html
+return-policy.html
+shipping.html
+cancellation.html
+
+काम:
+
+A. About Us
+- Marketplace की सही जानकारी दिखे।
+
+B. Contact Us
+- Contact Information और Contact Form उपलब्ध हो।
+
+C. Privacy Policy
+- सही Privacy Policy दिखाई दे।
+
+D. Terms & Conditions
+- सही Terms और Conditions दिखाई दें।
+
+E. Return & Refund Policy
+- वास्तविक Return और Refund Rules दिखें।
+
+F. Shipping Policy
+- वास्तविक Shipping Rules दिखें।
+
+G. Cancellation Policy
+- वास्तविक Cancellation Rules दिखें।
+
+H. Customer Support
+- Support Request Submit हो।
+- Confirmation और Request Status उपलब्ध हो।
+
+महत्वपूर्ण:
+ऊपर बताए गए ये HTML Files पहले जाँची गई Repository File List में मौजूद नहीं थीं।
+इसलिए इन्हें Create करना होगा या सही Existing Pages से Links जोड़ने होंगे।
+
+==================================================
+12. ACCOUNT PREFERENCES
+==================================================
+
+A. Account Security
+
+मौजूदा लिंक:
+login.html
+
+काम:
+
+- Login और Signup सुरक्षित रहें।
+- Password Change के लिए Supabase Auth इस्तेमाल हो।
+- Forgot Password Flow काम करे।
+- Session सही तरीके से Manage हो।
+
+B. Privacy Settings
+
+मौजूदा लिंक:
+profile.html
+
+काम:
+
+- उपलब्ध Profile Information Manage हो।
+- केवल अधिकृत Profile Fields Update हों।
+- Private Information दूसरे Users को न दिखाई दे।
+- Account Data के लिए वास्तविक Privacy Rules लागू हों।
+
+C. Become a Seller
+
+फाइल:
+seller.html
+
+काम:
+
+- Seller Registration Flow खुले।
+- Seller Status जाँचा जाए।
+- Duplicate Seller Registration रोकी जाए।
+
+D. Logout Button
+
+दोनों Logout Buttons:
+
+- Side Menu Logout
+- Main Settings Logout
+
+काम:
+
+1. Confirmation दिखे।
+2. Supabase signOut() चले।
+3. Error होने पर सही Error Message दिखे।
+4. सफल Logout के बाद login.html खुले।
+5. पुराना Session सुरक्षित तरीके से समाप्त हो।
+6. Logout के बाद Protected Pages का Access न मिले।
+
+==================================================
+13. BOTTOM NAVIGATION
+==================================================
+
+A. Home
+index.html
+
+- Homepage खुले।
+
+B. Products
+products.html
+
+- Product Listing खुले।
+
+C. Seller
+seller.html
+
+- Seller Dashboard या Seller Registration का उचित विकल्प खुले।
+- Customer को बिना अनुमति Seller Dashboard Access न मिले।
+
+D. Cart
+cart.html
+
+- Cart खुले।
+- Cart Items और Total सही दिखाई दें।
+
+E. Settings
+settings.html
+
+- Settings Page खुले।
+- Active Navigation सही रहे।
+
+==================================================
+14. SUPABASE DATABASE CONNECTION
+==================================================
+
+मौजूदा Supabase Project ही इस्तेमाल करना है।
+
+Project URL:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+पहले से मौजूद Tables की जाँच:
+
+1. admin_users
+2. categories
+3. delivery_settings
+4. notifications
+5. order_items
+6. order_tracking
+7. orders
+8. products
+9. profiles
+10. returns
+11. sellers
+12. user_blocks
+
+Storage Buckets:
+
+1. product-images
+2. profile-pictures
+
+काम:
+
+- सभी Queries वास्तविक Columns के अनुसार हों।
+- सभी Inserts सही Fields में हों।
+- सभी Updates सही Records पर हों।
+- सभी Deletes Ownership Check के साथ हों।
+- RLS Policies की जाँच हो।
+- Storage Policies की जाँच हो।
+- RPC Functions की वास्तविक Definitions जाँची जाएँ।
+- किसी अनुमानित Table या Column का उपयोग न किया जाए।
+
+विशेष रूप से जाँच:
+
+1. Wishlist के लिए वास्तविक Database व्यवस्था।
+2. Saved Addresses के लिए वास्तविक Database व्यवस्था।
+3. Reviews के लिए वास्तविक Database व्यवस्था।
+4. Coupons और Offers के लिए वास्तविक Database व्यवस्था।
+5. Payments और Refunds की वास्तविक Database व्यवस्था।
+6. Messaging के लिए वास्तविक Database व्यवस्था।
+7. Support और Reports की वास्तविक Database व्यवस्था।
+8. Compare Products की वास्तविक व्यवस्था।
+
+अगर किसी Feature का Backend मौजूद नहीं है तो पहले उसकी जरूरत और Database Design तय करें।
+मौजूदा Tables को बिना जाँच बदला न जाए।
+Duplicate Tables या Duplicate RPC Functions न बनाए जाएँ।
+
+==================================================
+15. ROLE AND SECURITY CHECK
+==================================================
+
+Customer:
+
+- केवल अपना Profile देख सके।
+- केवल अपने Orders देख सके।
+- केवल अपनी Notifications देख सके।
+- केवल अपने Address और Wishlist Manage कर सके।
+
+Seller:
+
+- केवल अपने Products Manage कर सके।
+- केवल अपने Orders और Returns देख सके।
+- दूसरे Seller का Data Modify न कर सके।
+
+Admin:
+
+- केवल Verified Admin हो।
+- Admin Functions का Access Server-Side और RLS से सुरक्षित हो।
+- Customer या Seller केवल URL बदलकर Admin न बन सके।
+
+महत्वपूर्ण:
+
+Frontend में Menu छिपाना Security नहीं है।
+सभी संवेदनशील Operations पर Supabase RLS और उचित Server-Side Authorization जरूरी है।
+
+==================================================
+16. सभी LINKS और SECTION IDs की जाँच
+==================================================
+
+settings.html में इस्तेमाल किए गए सभी Hash Links की जाँच करें।
+
+Customer:
+
+customer.html#ordersSection
+customer.html#reviews
+customer.html#payments
+customer.html#coupons
+
+Seller:
+
+seller.html#shop-profile
+seller.html#orders
+seller.html#returns
+seller.html#messages
+
+Admin:
+
+admin.html#users
+admin.html#sellers
+admin.html#products
+admin.html#pending
+admin.html#approved
+admin.html#rejected
+admin.html#categories
+admin.html#brands
+admin.html#orders
+admin.html#returns
+admin.html#refunds
+admin.html#payments
+admin.html#transactions
+admin.html#commission
+admin.html#payouts
+admin.html#coupons
+admin.html#offers
+admin.html#banners
+admin.html#notifications
+admin.html#reports
+admin.html#settings
+
+हर Hash Link के लिए:
+
+- Target Page मौजूद हो।
+- Target Section ID मौजूद हो।
+- Page Load होने के बाद सही Section खुले।
+- Mobile पर भी सही Scroll हो।
+- Section मौजूद न हो तो गलत या खाली Navigation न हो।
+
+==================================================
+17. JAVASCRIPT ERROR HANDLING
+==================================================
+
+हर वास्तविक Action में:
+
+1. Loading Indicator हो।
+2. Button Duplicate Click से सुरक्षित हो।
+3. Success Message दिखे।
+4. Error Message दिखे।
+5. Network Failure संभाला जाए।
+6. Supabase Error संभाला जाए।
+7. Unauthorized Access रोका जाए।
+8. Empty Data की स्थिति संभाली जाए।
+9. Refresh के बाद आवश्यक Data फिर Load हो।
+10. User को गलत Success Message न दिखे।
+
+सभी Event Listeners सही Elements से जुड़े हों।
+Null Elements की वजह से पूरा JavaScript बंद न हो।
+Console में कोई Unhandled Error न रहे।
+
+==================================================
+18. FINAL TESTING CHECKLIST
+==================================================
+
+CUSTOMER TEST:
+
+[ ] Signup
+[ ] Login
+[ ] Logout
+[ ] Profile
+[ ] Edit Profile
+[ ] Profile Photo
+[ ] Cover Photo
+[ ] Purchase History
+[ ] My Orders
+[ ] Order Tracking
+[ ] Wishlist
+[ ] Cart
+[ ] Saved Addresses
+[ ] Reviews
+[ ] Payments
+[ ] Coupons
+[ ] Notifications
+[ ] Customer Support
+[ ] Order Cancellation
+[ ] Return Request
+[ ] Exchange Request
+[ ] Invoice Download
+[ ] Refund Status
+
+SELLER TEST:
+
+[ ] Seller Registration
+[ ] Seller Dashboard
+[ ] Shop Profile
+[ ] Add Product
+[ ] Edit Product
+[ ] Delete Product
+[ ] Product Image Upload
+[ ] Selling History
+[ ] Seller Orders
+[ ] Return Requests
+[ ] Earnings
+[ ] Payments
+[ ] Payouts
+[ ] Customer Messages
+[ ] Second-Hand Product Listing
+[ ] Edit Used Product
+[ ] Delete Used Product
+[ ] Mark as Sold
+
+ADMIN TEST:
+
+[ ] Admin Login
+[ ] Admin Verification
+[ ] User Management
+[ ] Seller Management
+[ ] Product Management
+[ ] Pending Products
+[ ] Approve Product
+[ ] Reject Product
+[ ] Categories
+[ ] Brands
+[ ] Orders
+[ ] Returns
+[ ] Refunds
+[ ] Payments
+[ ] Transactions
+[ ] Commission
+[ ] Seller Payouts
+[ ] Coupons
+[ ] Offers
+[ ] Homepage Banners
+[ ] Notifications
+[ ] Reports
+[ ] Website Settings
+
+GENERAL TEST:
+
+[ ] Three-Line Menu
+[ ] Menu Close
+[ ] Overlay Close
+[ ] Escape Key
+[ ] Language Selector
+[ ] Guest Menu
+[ ] Customer Menu
+[ ] Seller Menu
+[ ] Admin Menu
+[ ] All HTML Links
+[ ] All Hash Links
+[ ] Bottom Navigation
+[ ] Mobile Layout
+[ ] Desktop Layout
+[ ] Supabase Connection
+[ ] RLS Security
+[ ] Storage Upload
+[ ] Loading Messages
+[ ] Success Messages
+[ ] Error Messages
+
+==================================================
+19. FINAL DELIVERY CONDITIONS
+==================================================
+
+काम पूरा तभी माना जाए जब:
+
+1. settings.html का मौजूदा Design सुरक्षित हो।
+2. कोई मौजूदा Button गायब न हो।
+3. सभी Buttons सही जगह काम करें।
+4. सभी Navigation Links सही Page खोलें।
+5. सभी Hash Links सही Section खोलें।
+6. सभी वास्तविक Backend Actions Supabase से जुड़े हों।
+7. Customer, Seller और Admin Roles सही काम करें।
+8. Unauthorized User किसी दूसरे का Data न देख सके।
+9. सभी आवश्यक Database Tables और Policies Verify हों।
+10. सभी आवश्यक HTML Pages मौजूद हों।
+11. JavaScript Console Errors ठीक हों।
+12. Mobile और Desktop दोनों पर Testing पूरी हो।
+13. वास्तविक Testing के बिना किसी Feature को Completed न बताया जाए।
+
+सबसे महत्वपूर्ण:
+
+मेरे मौजूदा All In One Marketplace Project को ही आगे बढ़ाना है।
+Supabase Backend दोबारा नहीं बनाना है।
+मौजूदा Login, Signup, Profile Photo, Cover Photo और अन्य Working Features को सुरक्षित रखना है।
+किसी भी दूसरे Page का Design या Feature बिना आवश्यकता नहीं बदलना है।
+
+पहले मौजूदा Repository और Supabase Schema की जाँच करें।
+फिर एक-एक Feature को सही तरीके से Connect और Test करें।
+
+यह चेकलिस्ट settings.html में मिले विकल्पों और मौजूदा प्रोजेक्ट की उपलब्ध जानकारी पर आधारित है। इसमें Navigation, Frontend Actions, Supabase Backend, Security और Testing अलग-अलग रखे गए हैं, ताकि सिर्फ बटन को क्लिक करने योग्य बनाकर उसे पूरा काम करने वाला फीचर न मान लिया जाए।
+
+
+
+
+
+
+PROJECT: ALL IN ONE MARKETPLACE
+FILE: settings.html
+GOAL: SETTINGS PAGE के अंदर मौजूद हर बटन, लिंक, मेन्यू और विकल्प को सही तरीके से काम करवाना।
+
+==================================================
+1. सबसे जरूरी नियम
+==================================================
+
+1. मौजूदा वेबसाइट का डिजाइन, रंग, लेआउट, CSS और UI नहीं बदलना।
+2. किसी मौजूदा फीचर को हटाना या खराब नहीं करना।
+3. Supabase का मौजूदा प्रोजेक्ट ही इस्तेमाल करना।
+4. नया Supabase प्रोजेक्ट या नया डेटाबेस नहीं बनाना।
+5. मौजूदा Login, Signup, Profile Photo और Cover Photo सिस्टम सुरक्षित रखना।
+6. हर बटन का सही काम होना चाहिए।
+7. केवल किसी दूसरे पेज पर भेजना और वास्तविक फीचर चलाना अलग-अलग चीजें हैं।
+8. किसी बटन को तभी काम पूरा माना जाए जब उसका वास्तविक फीचर भी काम करे।
+9. हर फीचर में Loading, Success और Error संदेश होने चाहिए।
+10. यूजर को केवल वही विकल्प दिखें जिनकी उसे अनुमति है।
+11. Customer, Seller और Admin के अधिकार अलग-अलग होने चाहिए।
+12. सभी Supabase Queries में उचित RLS और User Ownership लागू होना चाहिए।
+
+==================================================
+2. HEADER और THREE-LINE MENU
+==================================================
+
+A. Three-Line Menu Button
+
+काम:
+- क्लिक करने पर Side Menu खुले।
+- दोबारा क्लिक करने पर बंद हो।
+- Menu Overlay पर क्लिक करने से बंद हो।
+- Cross Button से बंद हो।
+- मोबाइल के Back/Escape व्यवहार को उचित तरीके से संभाला जाए।
+- Menu खुलने पर Background Scrolling बंद हो।
+- Menu बंद होने पर Background Scrolling वापस चालू हो।
+
+B. Menu Close Button
+
+काम:
+- Side Menu बंद करे।
+- aria-expanded की स्थिति सही अपडेट करे।
+
+C. Home
+
+फाइल:
+index.html
+
+काम:
+- Homepage खोले।
+
+D. Explore All Products
+
+फाइल:
+products.html
+
+काम:
+- सभी उपलब्ध Active Products दिखाए।
+- Search और Filters काम करें।
+
+E. Second-Hand Products
+
+लिंक:
+products.html?type=second-hand
+
+काम:
+- केवल Second-Hand Products दिखाए।
+- Product की Condition डेटाबेस से सही पढ़ी जाए।
+- सामान्य Products और Second-Hand Products में सही अंतर रहे।
+
+F. My Cart
+
+फाइल:
+cart.html
+
+काम:
+- यूजर का Cart खोले।
+- Cart में Product, Quantity और Price सही दिखाई दें।
+- Cart Update और Remove काम करें।
+
+G. Login
+
+फाइल:
+login.html
+
+काम:
+- Login Form खोले।
+- Email और Password से Login हो।
+- सफल Login के बाद सही पेज खुले।
+
+H. Signup
+
+फाइल:
+login.html?mode=signup
+
+काम:
+- Signup Form खुले।
+- यूजर पूरा Registration Form भरे।
+- Create Account दबाने पर ही Account बने।
+- पेज खोलने या Email टाइप करने से Account अपने आप न बने।
+
+I. Customer Dashboard
+
+फाइल:
+customer.html
+
+काम:
+- केवल Login किए हुए Customer को Dashboard दिखे।
+- Customer के अपने Orders और Account Details दिखाई दें।
+
+J. My Profile
+
+फाइल:
+profile.html
+
+काम:
+- Customer की Profile खुले।
+- Profile Information Edit हो।
+- Profile Picture और Cover Photo के मौजूदा फीचर सुरक्षित रहें।
+
+K. My Orders
+
+लिंक:
+customer.html#ordersSection
+
+काम:
+- Customer के अपने Orders दिखें।
+- Order Details और Status दिखाई दें।
+
+L. Seller Dashboard
+
+फाइल:
+seller.html
+
+काम:
+- केवल Registered Seller या Admin को Seller Dashboard दिखे।
+- Seller केवल अपना डेटा देख और Manage कर सके।
+
+M. Become a Seller
+
+फाइल:
+seller.html
+
+काम:
+- Seller Registration का वास्तविक विकल्प खुले।
+- पहले से Registered Seller को दोबारा अनावश्यक Registration न करवाया जाए।
+- Seller Status सही जाँचा जाए।
+
+N. Admin Dashboard
+
+फाइल:
+admin.html
+
+काम:
+- केवल Admin को Admin Dashboard दिखे।
+- Admin Verification Supabase के admin_users रिकॉर्ड से हो।
+- केवल Frontend के आधार पर Admin Access न दिया जाए।
+
+==================================================
+3. LANGUAGE SELECTOR
+==================================================
+
+अभी मौजूद Language Selector में कई भाषाएँ हैं।
+
+काम:
+
+1. चुनी हुई भाषा Save हो।
+2. Refresh के बाद चुनी हुई भाषा बनी रहे।
+3. दूसरी HTML फाइलों पर भी भाषा की Preference उपलब्ध हो।
+4. भाषा बदलने पर वेबसाइट के Text वास्तव में Translate हों।
+5. सभी Menu, Buttons, Headings, Messages और Forms Translate हों।
+6. जिस भाषा का Translation उपलब्ध न हो, वहाँ सही Default Language दिखाई जाए।
+
+महत्वपूर्ण:
+अभी marketplaceLanguage नाम से localStorage में भाषा Save होती है।
+यह केवल भाषा का चुनाव याद रखता है।
+इससे पूरी वेबसाइट अपने आप Translate नहीं होती।
+
+पूरी Translation के लिए वास्तविक Translation Dictionary या Translation System लागू करना होगा।
+
+==================================================
+4. CUSTOMER ACCOUNT OPTIONS
+==================================================
+
+A. My Account
+फाइल: customer.html
+
+- Customer Dashboard खोले।
+- Customer का Account Data दिखाए।
+- केवल Login किए हुए Customer का डेटा दिखे।
+
+B. Customer Dashboard
+फाइल: customer.html
+
+- Orders, Account Information और उपलब्ध Customer Features दिखाए।
+
+C. My Profile
+फाइल: profile.html
+
+- Profile Data Supabase profiles से पढ़े।
+- Profile Edit करने पर Save हो।
+- सफल Save के बाद Updated Data दिखे।
+
+D. Edit Profile
+फाइल: profile.html
+
+- Name और उपलब्ध Profile Fields Edit हों।
+- केवल अपने Profile को Update कर सके।
+- मौजूदा Profile Photo और Cover Photo फीचर सुरक्षित रहें।
+
+E. Purchase History
+लिंक: customer.html#ordersSection
+
+- पुराने Orders दिखें।
+- Order Date, Order Number और Order Status दिखे।
+- Order Items सही दिखाई दें।
+
+F. My Orders
+लिंक: customer.html#ordersSection
+
+- Customer के Orders Supabase से Load हों।
+- दूसरे Customer के Orders दिखाई न दें।
+
+G. Order Tracking
+लिंक: customer.html#ordersSection
+
+- Order Tracking Data order_tracking से पढ़ा जाए।
+- Tracking Status और उपलब्ध Delivery Information दिखाई जाए।
+
+H. Wishlist
+
+मौजूदा लिंक:
+profile.html?section=wishlist
+
+काम:
+
+- Add to Wishlist काम करे।
+- Remove from Wishlist काम करे।
+- Wishlist Products दिखाई दें।
+- Wishlist Refresh के बाद सुरक्षित रहे।
+- Login किए हुए Customer की Wishlist ही दिखाई दे।
+
+महत्वपूर्ण:
+मौजूदा Supabase Schema में Wishlist Table और उसके Columns की पुष्टि करनी होगी।
+बिना Schema जाँचे कोई नया Column या Table मानकर Query न लिखें।
+
+इस लिंक के लिए profile.html में wishlist Section और URL Parameter Handler भी बनाना या सही करना होगा।
+
+I. My Cart
+फाइल: cart.html
+
+- Add Product काम करे।
+- Quantity Update काम करे।
+- Remove Product काम करे।
+- Cart Total सही हो।
+- Checkout तक Cart Data सुरक्षित पहुँचे।
+
+J. Saved Addresses
+
+मौजूदा लिंक:
+profile.html?section=addresses
+
+काम:
+
+- Address Add हो।
+- Address Edit हो।
+- Address Delete हो।
+- Default Address Select हो।
+- Checkout में Saved Address Select किया जा सके।
+
+महत्वपूर्ण:
+Address Table और Columns की पुष्टि करनी होगी।
+profile.html में addresses Section और URL Parameter Handler भी सही होना चाहिए।
+
+K. My Reviews
+
+मौजूदा लिंक:
+customer.html#reviews
+
+काम:
+
+- Customer अपने Reviews देख सके।
+- Review केवल पात्र Product या Order के लिए Submit हो।
+- Review Edit/Delete की अनुमति नियमों के अनुसार हो।
+- Review में गलत User Ownership न हो।
+
+Reviews के लिए वास्तविक Database Table और उसकी RLS जाँची जाए।
+
+L. My Payments
+
+मौजूदा लिंक:
+customer.html#payments
+
+काम:
+
+- वास्तविक Payment History दिखाई जाए।
+- Payment Status सही हो।
+- केवल Customer का अपना Payment Data दिखाई दे।
+
+M. My Coupons
+
+मौजूदा लिंक:
+customer.html#coupons
+
+काम:
+
+- उपलब्ध Coupons दिखाई दें।
+- Validity और Expiry जाँची जाए।
+- Coupon लागू करने पर Server-Side Validation हो।
+- गलत या Expired Coupon स्वीकार न हो।
+
+N. Notifications
+
+फाइल:
+notifications.html
+
+काम:
+
+- Customer Notifications Load हों।
+- Unread और Read Status दिखे।
+- Notification खोलने पर आवश्यकतानुसार Read हो।
+- Delete और Mark as Read काम करें।
+
+O. Customer Support
+
+मौजूदा लिंक:
+support.html
+
+काम:
+
+- Support Form खुले।
+- Customer अपनी समस्या Submit कर सके।
+- Order से संबंधित शिकायत में Order Reference जुड़ सके।
+- Submit होने पर Confirmation मिले।
+- Support Request सुरक्षित रूप से Save हो।
+
+महत्वपूर्ण:
+support.html अभी Repository की जाँची गई फाइलों की सूची में मौजूद नहीं थी।
+इसे बनाना होगा या किसी मौजूदा सही Support Page से लिंक करना होगा।
+
+==================================================
+5. SELLER ACCOUNT OPTIONS
+==================================================
+
+Seller Options केवल Seller और Admin के लिए दिखें।
+
+A. Selling History
+
+फाइल:
+seller.html
+
+काम:
+- Seller के Products और Selling Activities दिखें।
+- Orders और उपलब्ध Sales Information दिखाई जाए।
+
+B. Seller Registration
+
+फाइल:
+seller.html
+
+काम:
+- Seller Registration Form खुले।
+- आवश्यक जानकारी Submit हो।
+- Seller Record सुरक्षित बने।
+- पहले से Registered Seller का Duplicate Record न बने।
+
+C. Seller Dashboard
+
+काम:
+- Seller अपने Products देखे।
+- Orders देखे।
+- Return Requests देखे।
+- उपलब्ध Earnings और Sales Information देखे।
+
+D. Shop Profile
+
+लिंक:
+seller.html#shop-profile
+
+काम:
+- Shop Name और उपलब्ध Shop Details दिखें।
+- Shop Information Edit हो।
+- Save होने पर Supabase में Update हो।
+
+जाँच:
+seller.html में shop-profile ID मौजूद हो।
+
+E. Add Product
+
+काम:
+- Product Form खुले।
+- Product Name, Description, Price और Category दर्ज हो।
+- Product Image Upload हो।
+- Product सही Seller ID से जुड़ा हो।
+- Product Supabase में Save हो।
+
+F. Manage Products
+
+काम:
+- Seller अपने Products देखे।
+- Edit Product काम करे।
+- Delete Product काम करे।
+- Product Status Update हो।
+- दूसरे Seller का Product Edit न कर सके।
+
+G. Seller Orders
+
+काम:
+- Seller के Orders दिखाई दें।
+- Order Items सही दिखाई दें।
+- Seller केवल अपने Orders Manage करे।
+
+H. Return Requests
+
+काम:
+- Seller की Return Requests दिखाई दें।
+- Return Status सही Update हो।
+- Customer को Status Update दिखाई दे।
+
+महत्वपूर्ण:
+Frontend के Return Status और Database के वास्तविक Allowed Status एक जैसे होने चाहिए।
+Database Constraint की पुष्टि किए बिना Status Values न बदलें।
+
+I. Earnings
+
+काम:
+- Seller की वास्तविक Sales और Earnings दिखाई दें।
+- Commission सही Calculate हो।
+- Refund और Cancelled Orders का हिसाब सही हो।
+
+J. Payments
+
+काम:
+- Seller Payment Records दिखाई दें।
+- Payment Status सही हो।
+
+K. Payouts
+
+काम:
+- Seller की Payout Information दिखाई दे।
+- Payout Request Submit हो।
+- केवल वास्तविक Processing या Confirmed Payment को Paid बताया जाए।
+
+L. Customer Messages
+
+लिंक:
+seller.html#messages
+
+काम:
+- Messages Load हों।
+- Message Send और Receive हो।
+- Conversation के अनुसार Messages दिखें।
+
+महत्वपूर्ण:
+seller.html में messages Section और वास्तविक Messaging Backend होना जरूरी है।
+
+==================================================
+6. ADMIN ACCOUNT OPTIONS
+==================================================
+
+Admin Options केवल Verified Admin को दिखाई दें।
+
+A. Admin Dashboard
+admin.html
+
+- Admin Dashboard Load हो।
+- Marketplace की वास्तविक Summary दिखाई जाए।
+
+B. User Management
+admin.html#users
+
+- Users की List दिखाई जाए।
+- User Details देखें।
+- आवश्यकतानुसार User Account Manage करें।
+- केवल Admin को अनुमति मिले।
+
+C. Seller Management
+admin.html#sellers
+
+- Sellers की List दिखाई जाए।
+- Seller Status Manage हो।
+- Seller Verification की सुविधा हो।
+
+D. Product Management
+admin.html#products
+
+- Products दिखाई दें।
+- Admin Product Review कर सके।
+- आवश्यकतानुसार Product Status Update हो।
+
+E. Pending Products
+admin.html#pending
+
+- Pending Products दिखाई दें।
+- Approve और Reject Actions काम करें।
+
+F. Approved Products
+admin.html#approved
+
+- Approved Products दिखाई दें।
+
+G. Rejected Products
+admin.html#rejected
+
+- Rejected Products दिखाई दें।
+
+H. Categories Management
+admin.html#categories
+
+- Categories Load हों।
+- Add, Edit और Delete काम करें।
+- Product Category सही जुड़ी हो।
+
+I. Brands Management
+admin.html#brands
+
+- Brands का वास्तविक Management हो।
+- Database में Brands का वास्तविक Schema जाँचा जाए।
+
+J. Orders Management
+admin.html#orders
+
+- Orders दिखाई दें।
+- Order Status Update हो।
+- गलत Order Update न हो।
+
+K. Return Requests
+admin.html#returns
+
+- Return Requests दिखाई दें।
+- Admin Review और Status Update कर सके।
+
+L. Refund Management
+admin.html#refunds
+
+- Refund Records दिखाई दें।
+- Refund Status सही हो।
+- वास्तविक Payment Gateway Confirmation के बिना Refund Complete न दिखे।
+
+M. Payments Management
+admin.html#payments
+
+- Payment Records दिखाई दें।
+- Payment Status सुरक्षित तरीके से दिखे।
+
+N. Transactions
+admin.html#transactions
+
+- Transaction Records दिखाई दें।
+- Transaction History सही हो।
+
+O. Commission Management
+admin.html#commission
+
+- Commission Rules Manage हों।
+- Calculation Server-Side हो।
+- Seller Earnings सही हों।
+
+P. Seller Payouts
+admin.html#payouts
+
+- Payout Requests दिखाई दें।
+- Admin Review कर सके।
+- वास्तविक Payment Confirmation के बाद ही Paid Status हो।
+
+Q. Coupons Management
+admin.html#coupons
+
+- Coupon Create हो।
+- Coupon Edit हो।
+- Coupon Disable/Delete हो।
+- Expiry और Usage Rules लागू हों।
+
+R. Offers Management
+admin.html#offers
+
+- Offers Create और Manage हों।
+- Offer Validity जाँची जाए।
+
+S. Homepage Banners
+admin.html#banners
+
+- Banner Upload हो।
+- Banner Edit और Delete हो।
+- Homepage पर सही Banner दिखाई दे।
+
+T. Notifications
+admin.html#notifications
+
+- Admin Notification Manage कर सके।
+- सही Users तक Notification पहुँचे।
+
+U. Reports
+admin.html#reports
+
+- वास्तविक Marketplace Data से Reports बनें।
+- Orders, Products और Sales का सही Summary हो।
+
+V. Website Settings
+admin.html#settings
+
+- उपलब्ध Website Settings Manage हों।
+- Changes सुरक्षित Save हों।
+
+महत्वपूर्ण:
+ऊपर दिए गए Admin Hash Links को admin.html में वास्तविक Section IDs से मिलाना होगा।
+केवल Hash Link होने से कोई Admin Feature अपने आप नहीं बनता।
+
+Database Tables, RPCs, Constraints और RLS की पुष्टि जरूरी है।
+
+==================================================
+7. PRODUCT OPTIONS
+==================================================
+
+A. Product Details
+
+फाइल:
+products.html
+
+काम:
+- Product Listing दिखाई जाए।
+- Product पर क्लिक करने से product-details.html खुले।
+- सही Product ID पास हो।
+- Product Details Supabase से Load हों।
+
+B. Add to Cart
+
+काम:
+- चुना हुआ Product Cart में जुड़े।
+- Quantity सही हो।
+- Duplicate Product होने पर Cart Rules लागू हों।
+- Cart Total Update हो।
+
+C. Buy Now
+
+काम:
+- चुने हुए Product के साथ Checkout Flow शुरू हो।
+- सही Product और Quantity Checkout तक जाए।
+- बिना User Confirmation के Order Place न हो।
+
+D. Add to Wishlist
+
+काम:
+- Product Wishlist में Save हो।
+- Duplicate Wishlist Entry न बने।
+- Remove Wishlist काम करे।
+
+E. Compare Products
+
+काम:
+- Customer Products Select कर सके।
+- Selected Products की जानकारी Compare हो।
+- Price और उपलब्ध Product Attributes दिखें।
+
+महत्वपूर्ण:
+अभी settings.html का Compare Button केवल products.html खोलता है।
+वास्तविक Compare Feature अलग से लागू करना होगा।
+
+F. Contact Seller
+
+काम:
+- Product के Seller की सही जानकारी मिले।
+- उपलब्ध Contact या Messaging विकल्प खुले।
+- दूसरे User की Private Information उजागर न हो।
+
+G. Product Reviews
+
+काम:
+- Product Reviews दिखाई दें।
+- Review Submit करने की Eligibility जाँची जाए।
+
+H. Report Product
+
+काम:
+- चुने हुए Product की Report Submit हो।
+- Report में Product ID और User ID सुरक्षित हों।
+- Admin Review कर सके।
+
+I. Share Product
+
+काम:
+- Product का सही Share Link बने।
+- उपलब्ध Browser Share API इस्तेमाल हो।
+- Copy Link का विकल्प भी हो।
+
+J. Back to Products
+
+काम:
+- products.html खोले।
+
+==================================================
+8. SECOND-HAND PRODUCTS
+==================================================
+
+A. Second-Hand Products
+
+लिंक:
+products.html?type=second-hand
+
+- केवल Second-Hand Products दिखें।
+- Condition और Product Status सही दिखें।
+- Sold Product सामान्य उपलब्ध Product की तरह न दिखे।
+
+B. Sell Used Product
+
+- Seller Area खुले।
+- Second-Hand Product Listing Form खुले।
+- Product Condition दर्ज हो।
+- Price और Description दर्ज हों।
+- Images Upload हों।
+- Product सही Seller से जुड़े।
+
+C. Add Used Product
+
+- नया Second-Hand Product Add हो।
+- Product Database में Save हो।
+
+D. Edit Used Product
+
+- Seller अपना Used Product Edit कर सके।
+- दूसरा Seller Edit न कर सके।
+
+E. Delete Used Product
+
+- Seller अपना Product Delete कर सके।
+- Delete Confirmation हो।
+- Database में सही Ownership जाँची जाए।
+
+F. Mark as Sold
+
+- Seller अपने Product को Sold कर सके।
+- Product Status Update हो।
+- Sold Product को सामान्य खरीद के लिए उपलब्ध न दिखाया जाए।
+
+G. Contact Seller
+
+- संबंधित Product के Seller तक पहुँचे।
+
+H. Send Enquiry
+
+- Enquiry Form या Messaging खुले।
+- सही Product ID और Seller ID जुड़े।
+
+I. Report Listing
+
+- Report Submit हो।
+- Admin Review कर सके।
+
+==================================================
+9. CHAT AND NOTIFICATIONS
+==================================================
+
+A. Chat
+B. Buyer Messages
+C. Seller Messages
+D. Send Message
+E. Send Image
+
+इन सभी के लिए वास्तविक Messaging System चाहिए।
+
+काम:
+
+1. Conversation Create/Open हो।
+2. Messages Database में Save हों।
+3. Messages सही Conversation में दिखाई दें।
+4. केवल Conversation के Participants Messages पढ़ सकें।
+5. Send Message काम करे।
+6. Message Receive हो।
+7. Image Upload के लिए सुरक्षित Storage व्यवस्था हो।
+8. Image URL सही Message से जुड़े।
+9. Upload Error दिखाई दे।
+10. Realtime Message Updates लागू हों, यदि Backend इसकी अनुमति देता है।
+
+महत्वपूर्ण:
+seller.html#messages अभी केवल Navigation Link है।
+इसे वास्तविक Messaging Feature से जोड़ना होगा।
+
+F. Block User
+
+मौजूदा Table:
+user_blocks
+
+काम:
+
+- चुने हुए User को Block किया जा सके।
+- Block Status Database में Save हो।
+- Blocked User के साथ Messaging Rules लागू हों।
+- Unblock विकल्प हो।
+- केवल अधिकृत User अपना Block Record Manage करे।
+
+G. Report User
+
+काम:
+
+- User Report Submit हो।
+- Report में संबंधित User और आवश्यक Conversation Reference हो।
+- Admin Review कर सके।
+
+H. Notifications
+
+फाइल:
+notifications.html
+
+- Notifications Load हों।
+- Read और Unread Status काम करे।
+
+I. Mark as Read
+
+- चुनी हुई Notification Read हो।
+- Database में Read Status Update हो।
+
+==================================================
+10. ORDERS AND PAYMENTS
+==================================================
+
+A. Order Details
+
+- Customer का सही Order खुले।
+- Order Items दिखाई दें।
+- Price और Quantity सही हों।
+
+B. Track Order
+
+- order_tracking से Tracking Data Load हो।
+- Customer केवल अपना Order Track करे।
+
+C. Cancel Order
+
+- केवल Eligible Order Cancel हो।
+- Cancellation Rules लागू हों।
+- Order Status Database में Update हो।
+- संबंधित Seller और Customer को आवश्यक Notification मिले।
+
+D. Return Product
+
+- Customer Return Request Submit करे।
+- Return का कारण दर्ज हो।
+- Return Record Database में बने।
+- Customer और Seller को Status दिखाई दे।
+
+E. Exchange Product
+
+- Exchange Request Submit हो।
+- Exchange Rules और Product Availability जाँची जाए।
+- Request Track की जा सके।
+
+F. Download Invoice
+
+- सही Order की Invoice बने।
+- Order Details और Amount सही हों।
+- केवल Order Owner Invoice Download कर सके।
+
+G. Payment History
+
+- वास्तविक Payment Records दिखाई दें।
+- Payment Status सही हो।
+
+H. Refund Status
+
+- Refund Request और Refund Status दिखाई दे।
+- केवल वास्तविक Refund Confirmation पर Completed Status हो।
+
+I. Contact Support
+
+- Support Form खुले।
+- संबंधित Order Reference जुड़ सके।
+
+महत्वपूर्ण:
+Checkout में मौजूद place_marketplace_order RPC की वास्तविक Signature और Function Logic जाँची जाए।
+Payment Gateway और Webhook की पुष्टि किए बिना Payment Success का दावा न किया जाए।
+
+==================================================
+11. INFORMATION AND SUPPORT
+==================================================
+
+मौजूदा Links:
+
+support.html
+about.html
+contact.html
+privacy.html
+terms.html
+return-policy.html
+shipping.html
+cancellation.html
+
+काम:
+
+A. About Us
+- Marketplace की सही जानकारी दिखे।
+
+B. Contact Us
+- Contact Information और Contact Form उपलब्ध हो।
+
+C. Privacy Policy
+- सही Privacy Policy दिखाई दे।
+
+D. Terms & Conditions
+- सही Terms और Conditions दिखाई दें।
+
+E. Return & Refund Policy
+- वास्तविक Return और Refund Rules दिखें।
+
+F. Shipping Policy
+- वास्तविक Shipping Rules दिखें।
+
+G. Cancellation Policy
+- वास्तविक Cancellation Rules दिखें।
+
+H. Customer Support
+- Support Request Submit हो।
+- Confirmation और Request Status उपलब्ध हो।
+
+महत्वपूर्ण:
+ऊपर बताए गए ये HTML Files पहले जाँची गई Repository File List में मौजूद नहीं थीं।
+इसलिए इन्हें Create करना होगा या सही Existing Pages से Links जोड़ने होंगे।
+
+==================================================
+12. ACCOUNT PREFERENCES
+==================================================
+
+A. Account Security
+
+मौजूदा लिंक:
+login.html
+
+काम:
+
+- Login और Signup सुरक्षित रहें।
+- Password Change के लिए Supabase Auth इस्तेमाल हो।
+- Forgot Password Flow काम करे।
+- Session सही तरीके से Manage हो।
+
+B. Privacy Settings
+
+मौजूदा लिंक:
+profile.html
+
+काम:
+
+- उपलब्ध Profile Information Manage हो।
+- केवल अधिकृत Profile Fields Update हों।
+- Private Information दूसरे Users को न दिखाई दे।
+- Account Data के लिए वास्तविक Privacy Rules लागू हों।
+
+C. Become a Seller
+
+फाइल:
+seller.html
+
+काम:
+
+- Seller Registration Flow खुले।
+- Seller Status जाँचा जाए।
+- Duplicate Seller Registration रोकी जाए।
+
+D. Logout Button
+
+दोनों Logout Buttons:
+
+- Side Menu Logout
+- Main Settings Logout
+
+काम:
+
+1. Confirmation दिखे।
+2. Supabase signOut() चले।
+3. Error होने पर सही Error Message दिखे।
+4. सफल Logout के बाद login.html खुले।
+5. पुराना Session सुरक्षित तरीके से समाप्त हो।
+6. Logout के बाद Protected Pages का Access न मिले।
+
+==================================================
+13. BOTTOM NAVIGATION
+==================================================
+
+A. Home
+index.html
+
+- Homepage खुले।
+
+B. Products
+products.html
+
+- Product Listing खुले।
+
+C. Seller
+seller.html
+
+- Seller Dashboard या Seller Registration का उचित विकल्प खुले।
+- Customer को बिना अनुमति Seller Dashboard Access न मिले।
+
+D. Cart
+cart.html
+
+- Cart खुले।
+- Cart Items और Total सही दिखाई दें।
+
+E. Settings
+settings.html
+
+- Settings Page खुले।
+- Active Navigation सही रहे।
+
+==================================================
+14. SUPABASE DATABASE CONNECTION
+==================================================
+
+मौजूदा Supabase Project ही इस्तेमाल करना है।
+
+Project URL:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+पहले से मौजूद Tables की जाँच:
+
+1. admin_users
+2. categories
+3. delivery_settings
+4. notifications
+5. order_items
+6. order_tracking
+7. orders
+8. products
+9. profiles
+10. returns
+11. sellers
+12. user_blocks
+
+Storage Buckets:
+
+1. product-images
+2. profile-pictures
+
+काम:
+
+- सभी Queries वास्तविक Columns के अनुसार हों।
+- सभी Inserts सही Fields में हों।
+- सभी Updates सही Records पर हों।
+- सभी Deletes Ownership Check के साथ हों।
+- RLS Policies की जाँच हो।
+- Storage Policies की जाँच हो।
+- RPC Functions की वास्तविक Definitions जाँची जाएँ।
+- किसी अनुमानित Table या Column का उपयोग न किया जाए।
+
+विशेष रूप से जाँच:
+
+1. Wishlist के लिए वास्तविक Database व्यवस्था।
+2. Saved Addresses के लिए वास्तविक Database व्यवस्था।
+3. Reviews के लिए वास्तविक Database व्यवस्था।
+4. Coupons और Offers के लिए वास्तविक Database व्यवस्था।
+5. Payments और Refunds की वास्तविक Database व्यवस्था।
+6. Messaging के लिए वास्तविक Database व्यवस्था।
+7. Support और Reports की वास्तविक Database व्यवस्था।
+8. Compare Products की वास्तविक व्यवस्था।
+
+अगर किसी Feature का Backend मौजूद नहीं है तो पहले उसकी जरूरत और Database Design तय करें।
+मौजूदा Tables को बिना जाँच बदला न जाए।
+Duplicate Tables या Duplicate RPC Functions न बनाए जाएँ।
+
+==================================================
+15. ROLE AND SECURITY CHECK
+==================================================
+
+Customer:
+
+- केवल अपना Profile देख सके।
+- केवल अपने Orders देख सके।
+- केवल अपनी Notifications देख सके।
+- केवल अपने Address और Wishlist Manage कर सके।
+
+Seller:
+
+- केवल अपने Products Manage कर सके।
+- केवल अपने Orders और Returns देख सके।
+- दूसरे Seller का Data Modify न कर सके।
+
+Admin:
+
+- केवल Verified Admin हो।
+- Admin Functions का Access Server-Side और RLS से सुरक्षित हो।
+- Customer या Seller केवल URL बदलकर Admin न बन सके।
+
+महत्वपूर्ण:
+
+Frontend में Menu छिपाना Security नहीं है।
+सभी संवेदनशील Operations पर Supabase RLS और उचित Server-Side Authorization जरूरी है।
+
+==================================================
+16. सभी LINKS और SECTION IDs की जाँच
+==================================================
+
+settings.html में इस्तेमाल किए गए सभी Hash Links की जाँच करें।
+
+Customer:
+
+customer.html#ordersSection
+customer.html#reviews
+customer.html#payments
+customer.html#coupons
+
+Seller:
+
+seller.html#shop-profile
+seller.html#orders
+seller.html#returns
+seller.html#messages
+
+Admin:
+
+admin.html#users
+admin.html#sellers
+admin.html#products
+admin.html#pending
+admin.html#approved
+admin.html#rejected
+admin.html#categories
+admin.html#brands
+admin.html#orders
+admin.html#returns
+admin.html#refunds
+admin.html#payments
+admin.html#transactions
+admin.html#commission
+admin.html#payouts
+admin.html#coupons
+admin.html#offers
+admin.html#banners
+admin.html#notifications
+admin.html#reports
+admin.html#settings
+
+हर Hash Link के लिए:
+
+- Target Page मौजूद हो।
+- Target Section ID मौजूद हो।
+- Page Load होने के बाद सही Section खुले।
+- Mobile पर भी सही Scroll हो।
+- Section मौजूद न हो तो गलत या खाली Navigation न हो।
+
+==================================================
+17. JAVASCRIPT ERROR HANDLING
+==================================================
+
+हर वास्तविक Action में:
+
+1. Loading Indicator हो।
+2. Button Duplicate Click से सुरक्षित हो।
+3. Success Message दिखे।
+4. Error Message दिखे।
+5. Network Failure संभाला जाए।
+6. Supabase Error संभाला जाए।
+7. Unauthorized Access रोका जाए।
+8. Empty Data की स्थिति संभाली जाए।
+9. Refresh के बाद आवश्यक Data फिर Load हो।
+10. User को गलत Success Message न दिखे।
+
+सभी Event Listeners सही Elements से जुड़े हों।
+Null Elements की वजह से पूरा JavaScript बंद न हो।
+Console में कोई Unhandled Error न रहे।
+
+==================================================
+18. FINAL TESTING CHECKLIST
+==================================================
+
+CUSTOMER TEST:
+
+[ ] Signup
+[ ] Login
+[ ] Logout
+[ ] Profile
+[ ] Edit Profile
+[ ] Profile Photo
+[ ] Cover Photo
+[ ] Purchase History
+[ ] My Orders
+[ ] Order Tracking
+[ ] Wishlist
+[ ] Cart
+[ ] Saved Addresses
+[ ] Reviews
+[ ] Payments
+[ ] Coupons
+[ ] Notifications
+[ ] Customer Support
+[ ] Order Cancellation
+[ ] Return Request
+[ ] Exchange Request
+[ ] Invoice Download
+[ ] Refund Status
+
+SELLER TEST:
+
+[ ] Seller Registration
+[ ] Seller Dashboard
+[ ] Shop Profile
+[ ] Add Product
+[ ] Edit Product
+[ ] Delete Product
+[ ] Product Image Upload
+[ ] Selling History
+[ ] Seller Orders
+[ ] Return Requests
+[ ] Earnings
+[ ] Payments
+[ ] Payouts
+[ ] Customer Messages
+[ ] Second-Hand Product Listing
+[ ] Edit Used Product
+[ ] Delete Used Product
+[ ] Mark as Sold
+
+ADMIN TEST:
+
+[ ] Admin Login
+[ ] Admin Verification
+[ ] User Management
+[ ] Seller Management
+[ ] Product Management
+[ ] Pending Products
+[ ] Approve Product
+[ ] Reject Product
+[ ] Categories
+[ ] Brands
+[ ] Orders
+[ ] Returns
+[ ] Refunds
+[ ] Payments
+[ ] Transactions
+[ ] Commission
+[ ] Seller Payouts
+[ ] Coupons
+[ ] Offers
+[ ] Homepage Banners
+[ ] Notifications
+[ ] Reports
+[ ] Website Settings
+
+GENERAL TEST:
+
+[ ] Three-Line Menu
+[ ] Menu Close
+[ ] Overlay Close
+[ ] Escape Key
+[ ] Language Selector
+[ ] Guest Menu
+[ ] Customer Menu
+[ ] Seller Menu
+[ ] Admin Menu
+[ ] All HTML Links
+[ ] All Hash Links
+[ ] Bottom Navigation
+[ ] Mobile Layout
+[ ] Desktop Layout
+[ ] Supabase Connection
+[ ] RLS Security
+[ ] Storage Upload
+[ ] Loading Messages
+[ ] Success Messages
+[ ] Error Messages
+
+==================================================
+19. FINAL DELIVERY CONDITIONS
+==================================================
+
+काम पूरा तभी माना जाए जब:
+
+1. settings.html का मौजूदा Design सुरक्षित हो।
+2. कोई मौजूदा Button गायब न हो।
+3. सभी Buttons सही जगह काम करें।
+4. सभी Navigation Links सही Page खोलें।
+5. सभी Hash Links सही Section खोलें।
+6. सभी वास्तविक Backend Actions Supabase से जुड़े हों।
+7. Customer, Seller और Admin Roles सही काम करें।
+8. Unauthorized User किसी दूसरे का Data न देख सके।
+9. सभी आवश्यक Database Tables और Policies Verify हों।
+10. सभी आवश्यक HTML Pages मौजूद हों।
+11. JavaScript Console Errors ठीक हों।
+12. Mobile और Desktop दोनों पर Testing पूरी हो।
+13. वास्तविक Testing के बिना किसी Feature को Completed न बताया जाए।
+
+सबसे महत्वपूर्ण:
+
+मेरे मौजूदा All In One Marketplace Project को ही आगे बढ़ाना है।
+Supabase Backend दोबारा नहीं बनाना है।
+मौजूदा Login, Signup, Profile Photo, Cover Photo और अन्य Working Features को सुरक्षित रखना है।
+किसी भी दूसरे Page का Design या Feature बिना आवश्यकता नहीं बदलना है।
+
+पहले मौजूदा Repository और Supabase Schema की जाँच करें।
+फिर एक-एक Feature को सही तरीके से Connect और Test करें।
+
+
+
+
+
+हाँ, पूरी की पूरी अंतिम चेकलिस्ट बनाके दो टेक्स में कि कैसे वो बटन सारे के सारे काम करेंगे। समझ गए? बेगर बात किए पूरी की पूरी चेकलिस्ट बनाके दो। जितने भी मेरे setting.html के अंदर बटन वगैरह लगाए गए हैं, वो सारे के सारे कैसे काम करेंगे, उसका पूरा मुझे टेक्स बनाके दो, जो मैं कॉपी पेस्ट कर सकूं, वो भी बेगर बात किए।
+
+
+
+
+
+
+
+
+क्या तुमना सेटिंग डॉट HTML में सारी की सारी बटन चालू करने के लिए क्या-क्या करना है वो सब लिखा है पिस्टैक्स में या नहीं?
+
+
+
+
+
+
+
+मुख्य बातें लिखी हैं, लेकिन पूरी तरह हर बटन का काम अलग-अलग लिखे जाने की गारंटी नहीं है।
+
+पहले दिए गए कॉपी-पेस्ट टेक्स्ट में ये शामिल थे:
+
+Customer, Seller और Admin के सभी मुख्य सेक्शन।
+
+कौन-सा बटन किस HTML पेज या सेक्शन पर जाना चाहिए।
+
+किन बटनों को Supabase डेटाबेस से जोड़ना है।
+
+किन सुविधाओं के लिए टेबल, RPC या Storage की जाँच जरूरी है।
+
+कौन-से लिंक गलत हैं या जिनके पेज अभी मौजूद नहीं हैं।
+
+Login, Logout, Profile, Orders, Returns और Notifications की जाँच।
+
+
+लेकिन: हर एक बटन के लिए अलग-अलग यह बताना कि क्लिक करने पर क्या होना चाहिए, कौन-सा JavaScript चलना चाहिए और Supabase में कौन-सा ऑपरेशन होना चाहिए—इसकी पूरी बटन-दर-बटन सूची अभी बाकी है।
+
+इसलिए पुराने टेक्स्ट को पूरी तरह अंतिम चेकलिस्ट मत मानना।
+
+
+
+Worked for a couple of seconds
+
+ALL IN ONE MARKETPLACE
+GITHUB BACKEND COMPLETION PLAN
+विशेष फोकस: settings.html
+Repository: oldelectronic/all-in-one-marketplace
+Branch: main
+Backend: Existing Supabase Project
+
+========================================================
+भाग 1 — कौन-कौन सी फाइलों का Backend अभी पूरा करना बाकी है?
+========================================================
+
+GitHub की सभी 15 फाइलों की जाँच के बाद यह काम प्राथमिकता के अनुसार करना है।
+
+महत्वपूर्ण: किसी फाइल में Supabase Code मौजूद होने का अर्थ यह नहीं है कि उसका पूरा Backend तैयार और सफलतापूर्वक Tested है।
+
+A. सबसे पहले इन फाइलों की कमियाँ ठीक करनी हैं:
+
+1. settings.html
+2. seller.html
+3. admin.html
+4. checkout.html
+5. customer.html
+6. products.html
+7. profile.html
+8. login.html
+
+B. इसके बाद इन फाइलों का Backend और सभी Actions Test करने हैं:
+
+9. cart.html
+10. notifications.html
+11. product-details.html
+12. index.html
+13. testber.html
+
+C. Documentation:
+
+14. Sql.html
+15. Project all in one market.html
+
+इन दोनों Documentation Files को वर्तमान Live Supabase Schema, Functions, Triggers और RLS Policies के अनुसार व्यवस्थित रखना है।
+
+========================================================
+भाग 2 — settings.html की वर्तमान स्थिति
+========================================================
+
+GitHub main Branch में settings.html की जाँच की गई।
+
+इसमें निम्न सुविधाएँ मौजूद हैं:
+
+1. Customer Account
+2. My Account
+3. Customer Dashboard
+4. My Profile
+5. Edit Profile
+6. Purchase History
+7. My Orders
+8. Order Tracking
+9. Wishlist
+10. My Cart
+11. Saved Addresses
+12. My Reviews
+13. My Payments
+14. My Coupons
+15. Notifications
+16. Customer Support
+
+Seller Account:
+
+17. Selling History
+18. Seller Registration
+19. Seller Dashboard
+20. Shop Profile
+21. Add Product
+22. Manage Products
+23. Seller Orders
+24. Return Requests
+25. Earnings
+26. Payments
+27. Payouts
+28. Customer Messages
+29. Seller Support
+
+Admin Account:
+
+30. Admin Dashboard
+31. User Management
+32. Seller Management
+33. Product Management
+34. Pending Products
+35. Approved Products
+36. Rejected Products
+37. Categories Management
+38. Brands Management
+39. Orders Management
+40. Return Requests
+41. Refund Management
+42. Payments Management
+43. Transactions
+44. Commission Management
+45. Seller Payouts
+46. Coupons Management
+47. Offers Management
+48. Homepage Banners
+49. Notifications
+50. Reports
+51. Website Settings
+
+Product Options:
+
+52. Product Details
+53. Add to Cart
+54. Buy Now
+55. Search Products
+56. Filter Products
+57. Sort Products
+58. New Products
+59. Second-Hand Products
+60. Sell Used Product
+61. Add Used Product
+62. Edit Used Product
+63. Delete Used Product
+64. Mark as Sold
+65. Contact Seller
+66. Send Enquiry
+67. Report Listing
+
+Chat and Notifications:
+
+68. Chat
+69. Buyer Messages
+70. Seller Messages
+71. Send Message
+72. Send Image
+73. Block User
+74. Report User
+75. Notifications
+76. Mark as Read
+
+Orders and Payments:
+
+77. Order Details
+78. Track Order
+79. Cancel Order
+80. Return Product
+81. Exchange Product
+82. Download Invoice
+83. Payment History
+84. Refund Status
+85. Contact Support
+
+Information and Support:
+
+86. About Us
+87. Contact Us
+88. Privacy Policy
+89. Terms and Conditions
+90. Return and Refund Policy
+91. Shipping Policy
+92. Cancellation Policy
+93. Customer Support
+
+Account Preferences:
+
+94. Account Security
+95. Privacy Settings
+96. Become a Seller
+97. Logout
+
+इसके अलावा:
+- Hamburger Menu
+- Menu Close
+- Language Selection
+- Login / Sign Up
+- Logout
+- Bottom Navigation
+
+भी मौजूद हैं।
+
+========================================================
+भाग 3 — settings.html में मिली वास्तविक कमियाँ
+========================================================
+
+1. कई Buttons केवल दूसरी HTML फाइल खोलते हैं।
+2. कई Buttons के लिए Target Page में संबंधित Section मौजूद होने की पुष्टि नहीं है।
+3. कुछ Links ऐसी फाइलों पर जाते हैं जो वर्तमान GitHub Tree में मौजूद नहीं हैं।
+4. Customer Support के लिए support.html Link है, लेकिन support.html मौजूद नहीं है।
+5. About Us के लिए about.html Link है, लेकिन about.html मौजूद नहीं है।
+6. Contact Us के लिए contact.html Link है, लेकिन contact.html मौजूद नहीं है।
+7. Privacy Policy के लिए privacy.html Link है, लेकिन privacy.html मौजूद नहीं है।
+8. Terms के लिए terms.html Link है, लेकिन terms.html मौजूद नहीं है।
+9. Return Policy के लिए return-policy.html Link है, लेकिन यह फाइल मौजूद नहीं है।
+10. Shipping Policy के लिए shipping.html Link है, लेकिन यह फाइल मौजूद नहीं है।
+11. Cancellation Policy के लिए cancellation.html Link है, लेकिन यह फाइल मौजूद नहीं है।
+
+इन Links को बिना जाँच के हटाना नहीं है। इनके लिए सही Page बनाना या उपलब्ध Page से जोड़ना है।
+
+12. Wishlist Link profile.html?section=wishlist पर जाता है, लेकिन settings.html के sectionMap में wishlist की Entry नहीं है।
+13. Saved Addresses Link profile.html?section=addresses पर जाता है, जबकि settings.html में addresses नाम का Section है। दोनों के उद्देश्य को स्पष्ट करना है।
+14. Seller Shop Profile Link seller.html#shop-profile पर जाता है। Target Section और उसके वास्तविक काम की पुष्टि करनी है।
+15. Seller Orders Link seller.html#orders पर जाता है। Target Section और ID का मिलान करना है।
+16. Seller Returns Link seller.html#returns पर जाता है। Target Section और ID का मिलान करना है।
+17. Earnings, Payments और Payouts के लिए अलग Backend Data और वास्तविक Screens की पुष्टि नहीं है।
+18. Admin के कई Links ऐसे Hash Sections पर जाते हैं जिनकी admin.html में मौजूदगी की पुष्टि बाकी है।
+19. Categories, Brands, Coupons, Offers, Banners, Refunds, Transactions और Commission Management के लिए वास्तविक Backend Features की पुष्टि नहीं है।
+20. Reviews, Coupons, Payments, Messaging और Support के लिए वर्तमान Backend Tables या Functions की पुष्टि नहीं है।
+21. Chat, Send Message और Send Image Links केवल seller.html#messages खोलते हैं। वास्तविक Messaging Backend की पुष्टि नहीं है।
+22. Block User के लिए user_blocks Table मौजूद है, लेकिन Settings से User Blocking का वास्तविक Backend Action नहीं है।
+23. Report User का Link Support Page पर जाता है, लेकिन वास्तविक Report Submission System की पुष्टि नहीं है।
+24. Exchange Product का वास्तविक Backend Workflow नहीं मिला।
+25. Download Invoice का वास्तविक Invoice Generation या Download Action Settings में नहीं है।
+26. Language Selection केवल localStorage में Language सेव करता है। पूरी वेबसाइट का वास्तविक Translation System इससे अपने आप चालू नहीं होता।
+27. Logout Function मौजूद है, लेकिन Authentication और Navigation का पूरा व्यवहार Test करना बाकी है।
+
+========================================================
+भाग 4 — settings.html के लिए पूरा Backend Integration Plan
+========================================================
+
+सबसे महत्वपूर्ण नियम:
+
+Settings Page को हर सुविधा का वास्तविक Backend Entry Point बनाना है।
+
+लेकिन हर Button में अलग-अलग Database Query डालना जरूरी नहीं है।
+
+जहाँ कोई सुविधा customer.html, seller.html, profile.html, admin.html या notifications.html में पहले से बनी है, वहाँ Settings Button उसी सही सुविधा तक पहुँचाए।
+
+किसी एक सुविधा का नया Backend बनाने से पहले यह जाँचना है कि वह पहले से किसी दूसरी फाइल में मौजूद तो नहीं है।
+
+----------------------------------------
+A. CUSTOMER ACCOUNT
+----------------------------------------
+
+1. My Account
+- Login User की Authentication जाँच।
+- Customer Dashboard खोलना।
+- केवल वर्तमान User का Data दिखाना।
+
+2. Customer Dashboard
+- Profile Information।
+- Order Summary।
+- Recent Orders।
+- Return Requests।
+- Notifications।
+
+3. My Profile
+- profiles Table से Data Load।
+- Full Name।
+- Username।
+- Mobile Number।
+- Account Type।
+- Profile Picture।
+- Cover Photo।
+
+4. Edit Profile
+- Profile Update।
+- Supabase Storage में Photo Upload।
+- Update के बाद Profile Reload।
+- दूसरे User का Profile Update न हो।
+
+5. Purchase History
+- orders Table से Customer के Orders।
+- order_items से Product Details।
+- Order Date और Amount।
+- केवल वर्तमान Customer के Orders।
+
+6. My Orders
+- Order List।
+- Order Status।
+- Payment Status।
+- Delivery Status।
+
+7. Order Tracking
+- order_tracking Table से Tracking।
+- Order ID के अनुसार Tracking।
+- केवल अपने Orders की Tracking।
+
+8. Wishlist
+- Wishlist Save और Remove।
+- User के अनुसार Wishlist Load।
+- इसके लिए Wishlist Table या अन्य सुरक्षित Database Design की पुष्टि आवश्यक है।
+- वर्तमान 12 Tables में Wishlist Table की पुष्टि नहीं है।
+
+9. My Cart
+- वर्तमान Cart System से जोड़ना।
+- Cart Items और Quantity।
+- Product Availability।
+- Cart का Backend Persistence चाहिए तो पहले Database Design तय करना।
+- मौजूदा localStorage Cart को बिना आवश्यकता तोड़ना नहीं।
+
+10. Saved Addresses
+- User के Saved Addresses Load।
+- Add Address।
+- Edit Address।
+- Delete Address।
+- Default Address।
+- Database में Address Storage की वर्तमान व्यवस्था जाँचना।
+- मौजूदा 12 Tables में अलग Addresses Table की पुष्टि नहीं है।
+
+11. My Reviews
+- Reviews देखने और Submit करने की सुविधा।
+- Review केवल खरीदे गए Product के लिए।
+- Duplicate Review रोकना।
+- Reviews Table या मौजूदा Database Structure की पुष्टि आवश्यक।
+
+12. My Payments
+- वास्तविक Payment Records।
+- Payment Status।
+- Transaction Reference।
+- Payment Gateway की पुष्टि के बिना Payment को Successful नहीं दिखाना।
+
+13. My Coupons
+- Available Coupons।
+- Expiry।
+- Usage Limits।
+- Applied Coupon।
+- Coupons Table की पुष्टि आवश्यक।
+
+14. Notifications
+- notifications Table से Data।
+- Read/Unread।
+- Delete।
+- केवल वर्तमान User की Notifications।
+
+15. Customer Support
+- Support Request Form।
+- User ID।
+- Order ID, यदि लागू हो।
+- Subject।
+- Message।
+- Status।
+- Support Table या Function की पुष्टि आवश्यक।
+
+----------------------------------------
+B. SELLER ACCOUNT
+----------------------------------------
+
+Settings में Seller Section केवल Verified Seller या Admin को दिखना चाहिए।
+
+1. Selling History
+- Seller के Products और Orders।
+- Seller ID के अनुसार Data।
+
+2. Seller Registration
+- Existing sellers Table जाँचना।
+- Registration Status।
+- Pending, Approved या Rejected।
+- Duplicate Registration रोकना।
+
+3. Seller Dashboard
+- Seller Products।
+- Orders।
+- Returns।
+- Sales Summary।
+
+4. Shop Profile
+- Shop Name।
+- Description।
+- Contact Details।
+- Shop Logo या Image।
+- Seller Profile Update।
+- वास्तविक Columns की पुष्टि के बाद ही Query लिखना।
+
+5. Add Product
+- Product Name।
+- Description।
+- Price।
+- Condition।
+- Category।
+- Images।
+- Seller ID।
+- Status।
+- Products Table में Insert।
+
+6. Manage Products
+- Seller के अपने Products Load।
+- Edit।
+- Delete।
+- Status।
+
+7. Seller Orders
+- get_seller_orders RPC की वास्तविक Definition जाँचना।
+- केवल अपने Seller Orders दिखाना।
+- Order Status Update।
+
+8. Return Requests
+- Seller के अपने Products से संबंधित Returns।
+- Return Status।
+- Return History।
+
+9. Earnings
+- Completed Orders के आधार पर Earnings।
+- Commission।
+- Refunds।
+- Net Amount।
+- वास्तविक Calculation Database में सुरक्षित तरीके से करनी है।
+
+10. Payments
+- Seller Payment Records।
+- Payment Status।
+- Transaction Reference।
+
+11. Payouts
+- Payout Request।
+- Payout History।
+- Payout Status।
+- Bank Details को सुरक्षित रखने की व्यवस्था की पुष्टि।
+
+12. Customer Messages
+- Sender और Receiver।
+- Conversation।
+- Message Content।
+- Created At।
+- Read Status।
+
+13. Seller Support
+- Support Request।
+- Seller ID।
+- Message।
+- Status।
+
+----------------------------------------
+C. ADMINISTRATION
+----------------------------------------
+
+Admin Section केवल admin_users में मौजूद अधिकृत User को दिखना चाहिए।
+
+Frontend में Section छिपाना पर्याप्त Security नहीं है। Database RLS और Functions में भी Admin Permission लागू होनी चाहिए।
+
+1. Admin Dashboard
+- Products Summary।
+- Users Summary।
+- Orders Summary।
+- Returns Summary।
+
+2. User Management
+- User List।
+- Account Status।
+- Block / Unblock।
+- user_blocks Table का सही उपयोग।
+
+3. Seller Management
+- Seller List।
+- Registration Status।
+- Approval।
+- Rejection।
+
+4. Product Management
+- सभी Products।
+- Pending।
+- Approved।
+- Rejected।
+
+5. Categories Management
+- categories Table से Load।
+- Add।
+- Edit।
+- Delete।
+- Duplicate Category रोकना।
+
+6. Brands Management
+- Brands Table की पुष्टि आवश्यक।
+- यदि Table नहीं है तो पहले Database Design तय करना।
+
+7. Orders Management
+- Orders।
+- Order Items।
+- Order Status।
+- Payment Status।
+- Delivery Status।
+
+8. Return Requests
+- Returns Load।
+- Approve।
+- Reject।
+- Status Update।
+
+9. Refund Management
+- Refund Records।
+- Refund Status।
+- Refund Processing।
+- वास्तविक Payment Provider Integration आवश्यक।
+
+10. Payments Management
+- Payment Transactions।
+- Payment Status।
+- Failed Transactions।
+
+11. Transactions
+- Order Transactions।
+- Refund Transactions।
+- Payment References।
+
+12. Commission Management
+- Commission Rate।
+- Seller Commission।
+- Net Payout।
+- सुरक्षित Database Calculation।
+
+13. Seller Payouts
+- Payout Requests।
+- Approval।
+- Rejection।
+- Payment Completion।
+
+14. Coupons Management
+- Coupon Creation।
+- Discount।
+- Expiry।
+- Usage Limit।
+- Active/Inactive।
+
+15. Offers Management
+- Offer Creation।
+- Product Mapping।
+- Start और End Date।
+
+16. Homepage Banners
+- Banner Upload।
+- Storage।
+- Active/Inactive।
+- Display Order।
+
+17. Admin Notifications
+- User Notifications।
+- Seller Notifications।
+- System Notifications।
+
+18. Reports
+- Sales Report।
+- Orders Report।
+- Seller Report।
+- Returns Report।
+- Date Filters।
+
+19. Website Settings
+- Delivery Settings।
+- Free Delivery Threshold।
+- Marketplace Configuration।
+- अन्य Settings के लिए वास्तविक Database Structure की पुष्टि।
+
+========================================================
+भाग 5 — PRODUCT OPTIONS
+========================================================
+
+1. Product Details:
+product-details.html से जोड़ना।
+
+2. Add to Cart:
+cart.html के वास्तविक Cart Function से जोड़ना।
+
+3. Buy Now:
+Product को Checkout Flow तक सही Quantity और Price के साथ भेजना।
+
+4. Search Products:
+products Table से Search।
+
+5. Filter Products:
+Category, Price, Condition और Availability के अनुसार Filter।
+
+6. Sort Products:
+Price और Created Date के अनुसार Sort।
+
+7. New Products:
+Latest Active Products।
+
+8. Second-Hand Products:
+products.html?type=second-hand Link को वास्तविक Condition Filter से जोड़ना।
+URL Parameter और Database Column का मिलान करना।
+
+9. Sell Used Product:
+Seller Product Form में Condition = used।
+
+10. Add Used Product:
+Seller के Product Insert Function से जोड़ना।
+
+11. Edit Used Product:
+केवल अपने Product को Update करना।
+
+12. Delete Used Product:
+Confirmation के बाद अपने Product को Delete करना।
+
+13. Mark as Sold:
+Product Status Update।
+केवल Seller अपने Product को Sold कर सके।
+
+14. Contact Seller:
+Seller और Customer के बीच सुरक्षित Contact System।
+
+15. Send Enquiry:
+Product ID और User ID के साथ Enquiry Save करना।
+
+16. Report Listing:
+Product ID, Reporter ID और Report Reason Save करना।
+इसके लिए Reports Table या Function की पुष्टि आवश्यक।
+
+========================================================
+भाग 6 — CHAT AND NOTIFICATIONS
+========================================================
+
+1. Chat
+- Conversation System।
+- Sender और Receiver।
+- Message History।
+
+2. Buyer Messages
+- Buyer के Messages।
+
+3. Seller Messages
+- Seller के Messages।
+
+4. Send Message
+- Message Insert।
+- Authentication।
+- Conversation Permission।
+
+5. Send Image
+- Supabase Storage Upload।
+- Message में Image Reference।
+- Storage Policies।
+
+6. Block User
+- user_blocks Table।
+- Block और Unblock।
+- Blocked User की Messaging रोकना।
+- केवल अधिकृत User अपनी Blocking List Manage करे।
+
+7. Report User
+- Report Submission।
+- Report Reason।
+- Report Status।
+- Database Structure की पुष्टि।
+
+8. Notifications
+- notifications Table।
+- केवल अपने Notifications।
+
+9. Mark as Read
+- is_read Update।
+- केवल अपने Notification पर Update।
+
+========================================================
+भाग 7 — ORDERS AND PAYMENTS
+========================================================
+
+1. Order Details:
+orders और order_items से Data।
+
+2. Track Order:
+order_tracking से Tracking।
+
+3. Cancel Order:
+Order Cancellation Rules के अनुसार सुरक्षित Update।
+
+4. Return Product:
+returns में Request Insert।
+
+5. Exchange Product:
+Exchange का वास्तविक Backend Workflow आवश्यक।
+मौजूदा Returns Workflow को Exchange मानकर इस्तेमाल नहीं करना।
+
+6. Download Invoice:
+Order Details से Invoice Generate।
+केवल वास्तविक Order Data का उपयोग।
+
+7. Payment History:
+वास्तविक Payment Records।
+
+8. Refund Status:
+Return और Refund Workflow से जोड़ना।
+
+9. Contact Support:
+Support Request System।
+
+Payment के लिए जरूरी नियम:
+- Payment Gateway की पुष्टि के बिना Payment Successful नहीं दिखाना।
+- Client-Side से Order Total पर भरोसा नहीं करना।
+- Final Price और Stock की Validation Database में होनी चाहिए।
+- Payment Confirmation Server-Side या Verified Gateway Webhook से होनी चाहिए।
+
+========================================================
+भाग 8 — ACCOUNT PREFERENCES
+========================================================
+
+1. Account Security
+- Supabase Auth से जोड़ना।
+- Password Change या Reset।
+- Email Update की सुरक्षित प्रक्रिया।
+- Session Management।
+
+2. Privacy Settings
+- Profile Visibility।
+- User Data Access।
+- Privacy Preferences।
+- Database में उपलब्ध Fields की पुष्टि।
+
+3. Become a Seller
+- Seller Registration।
+- Existing Seller Check।
+- Duplicate Registration रोकना।
+
+4. Logout
+- केवल Logout Button दबाने पर signOut।
+- Error Message।
+- सफल Logout के बाद Login Page।
+- Page Load पर अपने आप Logout नहीं होना चाहिए।
+
+========================================================
+भाग 9 — LANGUAGE SYSTEM
+========================================================
+
+वर्तमान settings.html में Language Selection localStorage में Language सेव करता है।
+
+इसे आगे इस तरह पूरा करना है:
+
+1. User Language Select करे।
+2. Language Preference Save हो।
+3. Page Reload पर Language बनी रहे।
+4. सभी Website Pages में समान Language Preference लागू हो।
+5. उपलब्ध Translations के अनुसार Text बदले।
+6. जिन Languages का Translation उपलब्ध नहीं है, वहाँ गलत Translation दिखाने के बजाय Default Language दिखे।
+
+Language Preference को Database में Save करना तभी करना है जब profiles में उसके लिए Column मौजूद हो या सुरक्षित Database Design तैयार किया गया हो।
+
+========================================================
+भाग 10 — SQL.html में मौजूद Backend का उपयोग
+========================================================
+
+Sql.html में पहले चलवाई गई लगभग 20–22 SQL Queries और Backend Audit की जानकारी मौजूद है।
+
+इसे दोबारा SQL चलाने के लिए सीधे इस्तेमाल नहीं करना है।
+
+सबसे पहले Sql.html से निम्न जानकारी निकालकर Live Supabase से मिलान करना है:
+
+1. सभी Tables।
+2. सभी Columns।
+3. Primary Keys।
+4. Foreign Keys।
+5. Unique Constraints।
+6. Check Constraints।
+7. RLS Enabled Status।
+8. SELECT Policies।
+9. INSERT Policies।
+10. UPDATE Policies।
+11. DELETE Policies।
+12. Storage Buckets।
+13. Storage Policies।
+14. Database Functions।
+15. Function Parameters।
+16. Function Return Types।
+17. SECURITY DEFINER Settings।
+18. Function Execute Permissions।
+19. Auth Triggers।
+20. handle_new_user()।
+21. Indexes।
+22. Database Relationships।
+
+पहले से मौजूद Backend को दोबारा Create नहीं करना है।
+
+केवल Missing या गलत चीजों को Live Schema की पुष्टि के बाद ठीक करना है।
+
+========================================================
+भाग 11 — settings.html में काम करने का तकनीकी तरीका
+========================================================
+
+1. सबसे पहले वर्तमान GitHub settings.html का पूरा Code पढ़ना है।
+2. प्रत्येक Button और Link का नाम तथा Target Page दर्ज करना है।
+3. प्रत्येक Target Page में संबंधित Section ID की पुष्टि करनी है।
+4. Missing Target Pages की सूची बनानी है।
+5. हर Feature को उसके सही Backend Table या RPC से Map करना है।
+6. जिन Features का Backend मौजूद नहीं है, उन्हें अलग सूची में रखना है।
+7. नई Tables बनाने से पहले Sql.html और Live Database दोनों जाँचना है।
+8. प्रत्येक Action में Authentication Check होना चाहिए।
+9. प्रत्येक Action में Role और Ownership Check होना चाहिए।
+10. हर Database Error User को सही Message में दिखना चाहिए।
+11. Loading के समय Button Disable होना चाहिए।
+12. Successful Action के बाद Data Refresh होना चाहिए।
+13. Duplicate Requests रोकनी हैं।
+14. Delete और Cancel जैसे Actions में Confirmation होनी चाहिए।
+15. RLS को Bypass नहीं करना है।
+16. मौजूदा CSS और HTML Design नहीं बदलना है।
+17. सभी Buttons को वास्तविक संबंधित Function से जोड़ना है।
+18. केवल Link खोलने को Backend Integration नहीं मानना है।
+19. यदि किसी Feature के लिए Backend अभी उपलब्ध नहीं है तो उसे स्पष्ट रूप से Pending रखना है।
+20. बिना वास्तविक Functionality के Success Message नहीं दिखाना है।
+
+========================================================
+भाग 12 — अंतिम TESTING CHECKLIST
+========================================================
+
+Customer Account से Test:
+- Login।
+- Profile Load।
+- Profile Update।
+- Orders।
+- Tracking।
+- Cart।
+- Wishlist।
+- Addresses।
+- Notifications।
+- Returns।
+- Support।
+
+Seller Account से Test:
+- Seller Verification।
+- Seller Registration।
+- Product Add।
+- Product Edit।
+- Product Delete।
+- Product Images।
+- Seller Orders।
+- Order Status।
+- Return Status।
+- Earnings।
+- Payments।
+- Payouts।
+- Messages।
+
+Admin Account से Test:
+- Admin Verification।
+- User Management।
+- Seller Management।
+- Product Approval।
+- Categories।
+- Orders।
+- Returns।
+- Refunds।
+- Payments।
+- Coupons।
+- Offers।
+- Banners।
+- Reports।
+- Website Settings।
+
+Security Test:
+- Customer Admin Page Access न कर सके।
+- Customer Seller के Private Data को न देख सके।
+- Seller दूसरे Seller के Products Update न कर सके।
+- Seller दूसरे Seller के Orders न देख सके।
+- User दूसरे User की Notifications न पढ़ सके।
+- User दूसरे User का Profile Update न कर सके।
+- Unauthorized User Database Functions Execute न कर सके।
+
+========================================================
+भाग 13 — काम की प्राथमिकता
+========================================================
+
+पहला चरण:
+settings.html के सभी 97 Options और Navigation Links का Audit।
+
+दूसरा चरण:
+settings.html के Customer Features को Backend से जोड़ना।
+
+तीसरा चरण:
+Seller Features को Backend से जोड़ना।
+
+चौथा चरण:
+Admin Features को Backend से जोड़ना।
+
+पाँचवाँ चरण:
+Product, Chat, Notifications और Orders Features को जोड़ना।
+
+छठा चरण:
+Missing Database Tables, Columns और Functions की Live पुष्टि।
+
+सातवाँ चरण:
+RLS और Storage Security।
+
+आठवाँ चरण:
+पूरी Website का Testing।
+
+नौवाँ चरण:
+सभी 15 फाइलों का Final Backend Audit।
+
+अंतिम नियम:
+- मौजूदा Design सुरक्षित रखना है।
+- Supabase Backend दोबारा नहीं बनाना है।
+- हर Button को वास्तविक काम करना चाहिए।
+- कोई नकली Button या नकली Success Message नहीं होना चाहिए।
+- सभी User Roles के अधिकार सुरक्षित रहने चाहिए।
+- GitHub में बदलाव करने से पहले वर्तमान फाइल पढ़नी है।
+- बदलाव के बाद वास्तविक परिणाम Verify करना है।
+
+FINAL GOAL:
+settings.html के सभी Buttons और Options को वास्तविक कार्यशील सुविधाओं से जोड़ना और पूरी ALL IN ONE MARKETPLACE वेबसाइट का Backend पूर्ण करना।
+
+नोट: settings.html में अभी कई सुविधाएँ केवल दूसरे पेज के Links हैं। ऊपर उनके लिए वास्तविक काम और Backend की जरूरत दर्ज है। इसका मतलब यह नहीं कि उन सभी के लिए नई SQL Tables बनानी ही होंगी—पहले मौजूदा Backend जाँचना है।
+
+
+
+
+
+
+ALL IN ONE MARKETPLACE
+GITHUB BACKEND COMPLETION PLAN
+विशेष फोकस: settings.html
+Repository: oldelectronic/all-in-one-marketplace
+Branch: main
+Backend: Existing Supabase Project
+
+========================================================
+भाग 1 — कौन-कौन सी फाइलों का Backend अभी पूरा करना बाकी है?
+========================================================
+
+GitHub की सभी 15 फाइलों की जाँच के बाद यह काम प्राथमिकता के अनुसार करना है।
+
+महत्वपूर्ण: किसी फाइल में Supabase Code मौजूद होने का अर्थ यह नहीं है कि उसका पूरा Backend तैयार और सफलतापूर्वक Tested है।
+
+A. सबसे पहले इन फाइलों की कमियाँ ठीक करनी हैं:
+
+1. settings.html
+2. seller.html
+3. admin.html
+4. checkout.html
+5. customer.html
+6. products.html
+7. profile.html
+8. login.html
+
+B. इसके बाद इन फाइलों का Backend और सभी Actions Test करने हैं:
+
+9. cart.html
+10. notifications.html
+11. product-details.html
+12. index.html
+13. testber.html
+
+C. Documentation:
+
+14. Sql.html
+15. Project all in one market.html
+
+इन दोनों Documentation Files को वर्तमान Live Supabase Schema, Functions, Triggers और RLS Policies के अनुसार व्यवस्थित रखना है।
+
+========================================================
+भाग 2 — settings.html की वर्तमान स्थिति
+========================================================
+
+GitHub main Branch में settings.html की जाँच की गई।
+
+इसमें निम्न सुविधाएँ मौजूद हैं:
+
+1. Customer Account
+2. My Account
+3. Customer Dashboard
+4. My Profile
+5. Edit Profile
+6. Purchase History
+7. My Orders
+8. Order Tracking
+9. Wishlist
+10. My Cart
+11. Saved Addresses
+12. My Reviews
+13. My Payments
+14. My Coupons
+15. Notifications
+16. Customer Support
+
+Seller Account:
+
+17. Selling History
+18. Seller Registration
+19. Seller Dashboard
+20. Shop Profile
+21. Add Product
+22. Manage Products
+23. Seller Orders
+24. Return Requests
+25. Earnings
+26. Payments
+27. Payouts
+28. Customer Messages
+29. Seller Support
+
+Admin Account:
+
+30. Admin Dashboard
+31. User Management
+32. Seller Management
+33. Product Management
+34. Pending Products
+35. Approved Products
+36. Rejected Products
+37. Categories Management
+38. Brands Management
+39. Orders Management
+40. Return Requests
+41. Refund Management
+42. Payments Management
+43. Transactions
+44. Commission Management
+45. Seller Payouts
+46. Coupons Management
+47. Offers Management
+48. Homepage Banners
+49. Notifications
+50. Reports
+51. Website Settings
+
+Product Options:
+
+52. Product Details
+53. Add to Cart
+54. Buy Now
+55. Search Products
+56. Filter Products
+57. Sort Products
+58. New Products
+59. Second-Hand Products
+60. Sell Used Product
+61. Add Used Product
+62. Edit Used Product
+63. Delete Used Product
+64. Mark as Sold
+65. Contact Seller
+66. Send Enquiry
+67. Report Listing
+
+Chat and Notifications:
+
+68. Chat
+69. Buyer Messages
+70. Seller Messages
+71. Send Message
+72. Send Image
+73. Block User
+74. Report User
+75. Notifications
+76. Mark as Read
+
+Orders and Payments:
+
+77. Order Details
+78. Track Order
+79. Cancel Order
+80. Return Product
+81. Exchange Product
+82. Download Invoice
+83. Payment History
+84. Refund Status
+85. Contact Support
+
+Information and Support:
+
+86. About Us
+87. Contact Us
+88. Privacy Policy
+89. Terms and Conditions
+90. Return and Refund Policy
+91. Shipping Policy
+92. Cancellation Policy
+93. Customer Support
+
+Account Preferences:
+
+94. Account Security
+95. Privacy Settings
+96. Become a Seller
+97. Logout
+
+इसके अलावा:
+- Hamburger Menu
+- Menu Close
+- Language Selection
+- Login / Sign Up
+- Logout
+- Bottom Navigation
+
+भी मौजूद हैं।
+
+========================================================
+भाग 3 — settings.html में मिली वास्तविक कमियाँ
+========================================================
+
+1. कई Buttons केवल दूसरी HTML फाइल खोलते हैं।
+2. कई Buttons के लिए Target Page में संबंधित Section मौजूद होने की पुष्टि नहीं है।
+3. कुछ Links ऐसी फाइलों पर जाते हैं जो वर्तमान GitHub Tree में मौजूद नहीं हैं।
+4. Customer Support के लिए support.html Link है, लेकिन support.html मौजूद नहीं है।
+5. About Us के लिए about.html Link है, लेकिन about.html मौजूद नहीं है।
+6. Contact Us के लिए contact.html Link है, लेकिन contact.html मौजूद नहीं है।
+7. Privacy Policy के लिए privacy.html Link है, लेकिन privacy.html मौजूद नहीं है।
+8. Terms के लिए terms.html Link है, लेकिन terms.html मौजूद नहीं है।
+9. Return Policy के लिए return-policy.html Link है, लेकिन यह फाइल मौजूद नहीं है।
+10. Shipping Policy के लिए shipping.html Link है, लेकिन यह फाइल मौजूद नहीं है।
+11. Cancellation Policy के लिए cancellation.html Link है, लेकिन यह फाइल मौजूद नहीं है।
+
+इन Links को बिना जाँच के हटाना नहीं है। इनके लिए सही Page बनाना या उपलब्ध Page से जोड़ना है।
+
+12. Wishlist Link profile.html?section=wishlist पर जाता है, लेकिन settings.html के sectionMap में wishlist की Entry नहीं है।
+13. Saved Addresses Link profile.html?section=addresses पर जाता है, जबकि settings.html में addresses नाम का Section है। दोनों के उद्देश्य को स्पष्ट करना है।
+14. Seller Shop Profile Link seller.html#shop-profile पर जाता है। Target Section और उसके वास्तविक काम की पुष्टि करनी है।
+15. Seller Orders Link seller.html#orders पर जाता है। Target Section और ID का मिलान करना है।
+16. Seller Returns Link seller.html#returns पर जाता है। Target Section और ID का मिलान करना है।
+17. Earnings, Payments और Payouts के लिए अलग Backend Data और वास्तविक Screens की पुष्टि नहीं है।
+18. Admin के कई Links ऐसे Hash Sections पर जाते हैं जिनकी admin.html में मौजूदगी की पुष्टि बाकी है।
+19. Categories, Brands, Coupons, Offers, Banners, Refunds, Transactions और Commission Management के लिए वास्तविक Backend Features की पुष्टि नहीं है।
+20. Reviews, Coupons, Payments, Messaging और Support के लिए वर्तमान Backend Tables या Functions की पुष्टि नहीं है।
+21. Chat, Send Message और Send Image Links केवल seller.html#messages खोलते हैं। वास्तविक Messaging Backend की पुष्टि नहीं है।
+22. Block User के लिए user_blocks Table मौजूद है, लेकिन Settings से User Blocking का वास्तविक Backend Action नहीं है।
+23. Report User का Link Support Page पर जाता है, लेकिन वास्तविक Report Submission System की पुष्टि नहीं है।
+24. Exchange Product का वास्तविक Backend Workflow नहीं मिला।
+25. Download Invoice का वास्तविक Invoice Generation या Download Action Settings में नहीं है।
+26. Language Selection केवल localStorage में Language सेव करता है। पूरी वेबसाइट का वास्तविक Translation System इससे अपने आप चालू नहीं होता।
+27. Logout Function मौजूद है, लेकिन Authentication और Navigation का पूरा व्यवहार Test करना बाकी है।
+
+========================================================
+भाग 4 — settings.html के लिए पूरा Backend Integration Plan
+========================================================
+
+सबसे महत्वपूर्ण नियम:
+
+Settings Page को हर सुविधा का वास्तविक Backend Entry Point बनाना है।
+
+लेकिन हर Button में अलग-अलग Database Query डालना जरूरी नहीं है।
+
+जहाँ कोई सुविधा customer.html, seller.html, profile.html, admin.html या notifications.html में पहले से बनी है, वहाँ Settings Button उसी सही सुविधा तक पहुँचाए।
+
+किसी एक सुविधा का नया Backend बनाने से पहले यह जाँचना है कि वह पहले से किसी दूसरी फाइल में मौजूद तो नहीं है।
+
+----------------------------------------
+A. CUSTOMER ACCOUNT
+----------------------------------------
+
+1. My Account
+- Login User की Authentication जाँच।
+- Customer Dashboard खोलना।
+- केवल वर्तमान User का Data दिखाना।
+
+2. Customer Dashboard
+- Profile Information।
+- Order Summary।
+- Recent Orders।
+- Return Requests।
+- Notifications।
+
+3. My Profile
+- profiles Table से Data Load।
+- Full Name।
+- Username।
+- Mobile Number।
+- Account Type।
+- Profile Picture।
+- Cover Photo।
+
+4. Edit Profile
+- Profile Update।
+- Supabase Storage में Photo Upload।
+- Update के बाद Profile Reload।
+- दूसरे User का Profile Update न हो।
+
+5. Purchase History
+- orders Table से Customer के Orders।
+- order_items से Product Details।
+- Order Date और Amount।
+- केवल वर्तमान Customer के Orders।
+
+6. My Orders
+- Order List।
+- Order Status।
+- Payment Status।
+- Delivery Status।
+
+7. Order Tracking
+- order_tracking Table से Tracking।
+- Order ID के अनुसार Tracking।
+- केवल अपने Orders की Tracking।
+
+8. Wishlist
+- Wishlist Save और Remove।
+- User के अनुसार Wishlist Load।
+- इसके लिए Wishlist Table या अन्य सुरक्षित Database Design की पुष्टि आवश्यक है।
+- वर्तमान 12 Tables में Wishlist Table की पुष्टि नहीं है।
+
+9. My Cart
+- वर्तमान Cart System से जोड़ना।
+- Cart Items और Quantity।
+- Product Availability।
+- Cart का Backend Persistence चाहिए तो पहले Database Design तय करना।
+- मौजूदा localStorage Cart को बिना आवश्यकता तोड़ना नहीं।
+
+10. Saved Addresses
+- User के Saved Addresses Load।
+- Add Address।
+- Edit Address।
+- Delete Address।
+- Default Address।
+- Database में Address Storage की वर्तमान व्यवस्था जाँचना।
+- मौजूदा 12 Tables में अलग Addresses Table की पुष्टि नहीं है।
+
+11. My Reviews
+- Reviews देखने और Submit करने की सुविधा।
+- Review केवल खरीदे गए Product के लिए।
+- Duplicate Review रोकना।
+- Reviews Table या मौजूदा Database Structure की पुष्टि आवश्यक।
+
+12. My Payments
+- वास्तविक Payment Records।
+- Payment Status।
+- Transaction Reference।
+- Payment Gateway की पुष्टि के बिना Payment को Successful नहीं दिखाना।
+
+13. My Coupons
+- Available Coupons।
+- Expiry।
+- Usage Limits।
+- Applied Coupon।
+- Coupons Table की पुष्टि आवश्यक।
+
+14. Notifications
+- notifications Table से Data।
+- Read/Unread।
+- Delete।
+- केवल वर्तमान User की Notifications।
+
+15. Customer Support
+- Support Request Form।
+- User ID।
+- Order ID, यदि लागू हो।
+- Subject।
+- Message।
+- Status।
+- Support Table या Function की पुष्टि आवश्यक।
+
+----------------------------------------
+B. SELLER ACCOUNT
+----------------------------------------
+
+Settings में Seller Section केवल Verified Seller या Admin को दिखना चाहिए।
+
+1. Selling History
+- Seller के Products और Orders।
+- Seller ID के अनुसार Data।
+
+2. Seller Registration
+- Existing sellers Table जाँचना।
+- Registration Status।
+- Pending, Approved या Rejected।
+- Duplicate Registration रोकना।
+
+3. Seller Dashboard
+- Seller Products।
+- Orders।
+- Returns।
+- Sales Summary।
+
+4. Shop Profile
+- Shop Name।
+- Description।
+- Contact Details।
+- Shop Logo या Image।
+- Seller Profile Update।
+- वास्तविक Columns की पुष्टि के बाद ही Query लिखना।
+
+5. Add Product
+- Product Name।
+- Description।
+- Price।
+- Condition।
+- Category।
+- Images।
+- Seller ID।
+- Status।
+- Products Table में Insert।
+
+6. Manage Products
+- Seller के अपने Products Load।
+- Edit।
+- Delete।
+- Status।
+
+7. Seller Orders
+- get_seller_orders RPC की वास्तविक Definition जाँचना।
+- केवल अपने Seller Orders दिखाना।
+- Order Status Update।
+
+8. Return Requests
+- Seller के अपने Products से संबंधित Returns।
+- Return Status।
+- Return History।
+
+9. Earnings
+- Completed Orders के आधार पर Earnings।
+- Commission।
+- Refunds।
+- Net Amount।
+- वास्तविक Calculation Database में सुरक्षित तरीके से करनी है।
+
+10. Payments
+- Seller Payment Records।
+- Payment Status।
+- Transaction Reference।
+
+11. Payouts
+- Payout Request।
+- Payout History।
+- Payout Status।
+- Bank Details को सुरक्षित रखने की व्यवस्था की पुष्टि।
+
+12. Customer Messages
+- Sender और Receiver।
+- Conversation।
+- Message Content।
+- Created At।
+- Read Status।
+
+13. Seller Support
+- Support Request।
+- Seller ID।
+- Message।
+- Status।
+
+----------------------------------------
+C. ADMINISTRATION
+----------------------------------------
+
+Admin Section केवल admin_users में मौजूद अधिकृत User को दिखना चाहिए।
+
+Frontend में Section छिपाना पर्याप्त Security नहीं है। Database RLS और Functions में भी Admin Permission लागू होनी चाहिए।
+
+1. Admin Dashboard
+- Products Summary।
+- Users Summary।
+- Orders Summary।
+- Returns Summary।
+
+2. User Management
+- User List।
+- Account Status।
+- Block / Unblock।
+- user_blocks Table का सही उपयोग।
+
+3. Seller Management
+- Seller List।
+- Registration Status।
+- Approval।
+- Rejection।
+
+4. Product Management
+- सभी Products।
+- Pending।
+- Approved।
+- Rejected।
+
+5. Categories Management
+- categories Table से Load।
+- Add।
+- Edit।
+- Delete।
+- Duplicate Category रोकना।
+
+6. Brands Management
+- Brands Table की पुष्टि आवश्यक।
+- यदि Table नहीं है तो पहले Database Design तय करना।
+
+7. Orders Management
+- Orders।
+- Order Items।
+- Order Status।
+- Payment Status।
+- Delivery Status।
+
+8. Return Requests
+- Returns Load।
+- Approve।
+- Reject।
+- Status Update।
+
+9. Refund Management
+- Refund Records।
+- Refund Status।
+- Refund Processing।
+- वास्तविक Payment Provider Integration आवश्यक।
+
+10. Payments Management
+- Payment Transactions।
+- Payment Status।
+- Failed Transactions।
+
+11. Transactions
+- Order Transactions।
+- Refund Transactions।
+- Payment References।
+
+12. Commission Management
+- Commission Rate।
+- Seller Commission।
+- Net Payout।
+- सुरक्षित Database Calculation।
+
+13. Seller Payouts
+- Payout Requests।
+- Approval।
+- Rejection।
+- Payment Completion।
+
+14. Coupons Management
+- Coupon Creation।
+- Discount।
+- Expiry।
+- Usage Limit।
+- Active/Inactive।
+
+15. Offers Management
+- Offer Creation।
+- Product Mapping।
+- Start और End Date।
+
+16. Homepage Banners
+- Banner Upload।
+- Storage।
+- Active/Inactive।
+- Display Order।
+
+17. Admin Notifications
+- User Notifications।
+- Seller Notifications।
+- System Notifications।
+
+18. Reports
+- Sales Report।
+- Orders Report।
+- Seller Report।
+- Returns Report।
+- Date Filters।
+
+19. Website Settings
+- Delivery Settings।
+- Free Delivery Threshold।
+- Marketplace Configuration।
+- अन्य Settings के लिए वास्तविक Database Structure की पुष्टि।
+
+========================================================
+भाग 5 — PRODUCT OPTIONS
+========================================================
+
+1. Product Details:
+product-details.html से जोड़ना।
+
+2. Add to Cart:
+cart.html के वास्तविक Cart Function से जोड़ना।
+
+3. Buy Now:
+Product को Checkout Flow तक सही Quantity और Price के साथ भेजना।
+
+4. Search Products:
+products Table से Search।
+
+5. Filter Products:
+Category, Price, Condition और Availability के अनुसार Filter।
+
+6. Sort Products:
+Price और Created Date के अनुसार Sort।
+
+7. New Products:
+Latest Active Products।
+
+8. Second-Hand Products:
+products.html?type=second-hand Link को वास्तविक Condition Filter से जोड़ना।
+URL Parameter और Database Column का मिलान करना।
+
+9. Sell Used Product:
+Seller Product Form में Condition = used।
+
+10. Add Used Product:
+Seller के Product Insert Function से जोड़ना।
+
+11. Edit Used Product:
+केवल अपने Product को Update करना।
+
+12. Delete Used Product:
+Confirmation के बाद अपने Product को Delete करना।
+
+13. Mark as Sold:
+Product Status Update।
+केवल Seller अपने Product को Sold कर सके।
+
+14. Contact Seller:
+Seller और Customer के बीच सुरक्षित Contact System।
+
+15. Send Enquiry:
+Product ID और User ID के साथ Enquiry Save करना।
+
+16. Report Listing:
+Product ID, Reporter ID और Report Reason Save करना।
+इसके लिए Reports Table या Function की पुष्टि आवश्यक।
+
+========================================================
+भाग 6 — CHAT AND NOTIFICATIONS
+========================================================
+
+1. Chat
+- Conversation System।
+- Sender और Receiver।
+- Message History।
+
+2. Buyer Messages
+- Buyer के Messages।
+
+3. Seller Messages
+- Seller के Messages।
+
+4. Send Message
+- Message Insert।
+- Authentication।
+- Conversation Permission।
+
+5. Send Image
+- Supabase Storage Upload।
+- Message में Image Reference।
+- Storage Policies।
+
+6. Block User
+- user_blocks Table।
+- Block और Unblock।
+- Blocked User की Messaging रोकना।
+- केवल अधिकृत User अपनी Blocking List Manage करे।
+
+7. Report User
+- Report Submission।
+- Report Reason।
+- Report Status।
+- Database Structure की पुष्टि।
+
+8. Notifications
+- notifications Table।
+- केवल अपने Notifications।
+
+9. Mark as Read
+- is_read Update।
+- केवल अपने Notification पर Update।
+
+========================================================
+भाग 7 — ORDERS AND PAYMENTS
+========================================================
+
+1. Order Details:
+orders और order_items से Data।
+
+2. Track Order:
+order_tracking से Tracking।
+
+3. Cancel Order:
+Order Cancellation Rules के अनुसार सुरक्षित Update।
+
+4. Return Product:
+returns में Request Insert।
+
+5. Exchange Product:
+Exchange का वास्तविक Backend Workflow आवश्यक।
+मौजूदा Returns Workflow को Exchange मानकर इस्तेमाल नहीं करना।
+
+6. Download Invoice:
+Order Details से Invoice Generate।
+केवल वास्तविक Order Data का उपयोग।
+
+7. Payment History:
+वास्तविक Payment Records।
+
+8. Refund Status:
+Return और Refund Workflow से जोड़ना।
+
+9. Contact Support:
+Support Request System।
+
+Payment के लिए जरूरी नियम:
+- Payment Gateway की पुष्टि के बिना Payment Successful नहीं दिखाना।
+- Client-Side से Order Total पर भरोसा नहीं करना।
+- Final Price और Stock की Validation Database में होनी चाहिए।
+- Payment Confirmation Server-Side या Verified Gateway Webhook से होनी चाहिए।
+
+========================================================
+भाग 8 — ACCOUNT PREFERENCES
+========================================================
+
+1. Account Security
+- Supabase Auth से जोड़ना।
+- Password Change या Reset।
+- Email Update की सुरक्षित प्रक्रिया।
+- Session Management।
+
+2. Privacy Settings
+- Profile Visibility।
+- User Data Access।
+- Privacy Preferences।
+- Database में उपलब्ध Fields की पुष्टि।
+
+3. Become a Seller
+- Seller Registration।
+- Existing Seller Check।
+- Duplicate Registration रोकना।
+
+4. Logout
+- केवल Logout Button दबाने पर signOut।
+- Error Message।
+- सफल Logout के बाद Login Page।
+- Page Load पर अपने आप Logout नहीं होना चाहिए।
+
+========================================================
+भाग 9 — LANGUAGE SYSTEM
+========================================================
+
+वर्तमान settings.html में Language Selection localStorage में Language सेव करता है।
+
+इसे आगे इस तरह पूरा करना है:
+
+1. User Language Select करे।
+2. Language Preference Save हो।
+3. Page Reload पर Language बनी रहे।
+4. सभी Website Pages में समान Language Preference लागू हो।
+5. उपलब्ध Translations के अनुसार Text बदले।
+6. जिन Languages का Translation उपलब्ध नहीं है, वहाँ गलत Translation दिखाने के बजाय Default Language दिखे।
+
+Language Preference को Database में Save करना तभी करना है जब profiles में उसके लिए Column मौजूद हो या सुरक्षित Database Design तैयार किया गया हो।
+
+========================================================
+भाग 10 — SQL.html में मौजूद Backend का उपयोग
+========================================================
+
+Sql.html में पहले चलवाई गई लगभग 20–22 SQL Queries और Backend Audit की जानकारी मौजूद है।
+
+इसे दोबारा SQL चलाने के लिए सीधे इस्तेमाल नहीं करना है।
+
+सबसे पहले Sql.html से निम्न जानकारी निकालकर Live Supabase से मिलान करना है:
+
+1. सभी Tables।
+2. सभी Columns।
+3. Primary Keys।
+4. Foreign Keys।
+5. Unique Constraints।
+6. Check Constraints।
+7. RLS Enabled Status।
+8. SELECT Policies।
+9. INSERT Policies।
+10. UPDATE Policies।
+11. DELETE Policies।
+12. Storage Buckets।
+13. Storage Policies।
+14. Database Functions।
+15. Function Parameters।
+16. Function Return Types।
+17. SECURITY DEFINER Settings।
+18. Function Execute Permissions।
+19. Auth Triggers।
+20. handle_new_user()।
+21. Indexes।
+22. Database Relationships।
+
+पहले से मौजूद Backend को दोबारा Create नहीं करना है।
+
+केवल Missing या गलत चीजों को Live Schema की पुष्टि के बाद ठीक करना है।
+
+========================================================
+भाग 11 — settings.html में काम करने का तकनीकी तरीका
+========================================================
+
+1. सबसे पहले वर्तमान GitHub settings.html का पूरा Code पढ़ना है।
+2. प्रत्येक Button और Link का नाम तथा Target Page दर्ज करना है।
+3. प्रत्येक Target Page में संबंधित Section ID की पुष्टि करनी है।
+4. Missing Target Pages की सूची बनानी है।
+5. हर Feature को उसके सही Backend Table या RPC से Map करना है।
+6. जिन Features का Backend मौजूद नहीं है, उन्हें अलग सूची में रखना है।
+7. नई Tables बनाने से पहले Sql.html और Live Database दोनों जाँचना है।
+8. प्रत्येक Action में Authentication Check होना चाहिए।
+9. प्रत्येक Action में Role और Ownership Check होना चाहिए।
+10. हर Database Error User को सही Message में दिखना चाहिए।
+11. Loading के समय Button Disable होना चाहिए।
+12. Successful Action के बाद Data Refresh होना चाहिए।
+13. Duplicate Requests रोकनी हैं।
+14. Delete और Cancel जैसे Actions में Confirmation होनी चाहिए।
+15. RLS को Bypass नहीं करना है।
+16. मौजूदा CSS और HTML Design नहीं बदलना है।
+17. सभी Buttons को वास्तविक संबंधित Function से जोड़ना है।
+18. केवल Link खोलने को Backend Integration नहीं मानना है।
+19. यदि किसी Feature के लिए Backend अभी उपलब्ध नहीं है तो उसे स्पष्ट रूप से Pending रखना है।
+20. बिना वास्तविक Functionality के Success Message नहीं दिखाना है।
+
+========================================================
+भाग 12 — अंतिम TESTING CHECKLIST
+========================================================
+
+Customer Account से Test:
+- Login।
+- Profile Load।
+- Profile Update।
+- Orders।
+- Tracking।
+- Cart।
+- Wishlist।
+- Addresses।
+- Notifications।
+- Returns।
+- Support।
+
+Seller Account से Test:
+- Seller Verification।
+- Seller Registration।
+- Product Add।
+- Product Edit।
+- Product Delete।
+- Product Images।
+- Seller Orders।
+- Order Status।
+- Return Status।
+- Earnings।
+- Payments।
+- Payouts।
+- Messages।
+
+Admin Account से Test:
+- Admin Verification।
+- User Management।
+- Seller Management।
+- Product Approval।
+- Categories।
+- Orders।
+- Returns।
+- Refunds।
+- Payments।
+- Coupons।
+- Offers।
+- Banners।
+- Reports।
+- Website Settings।
+
+Security Test:
+- Customer Admin Page Access न कर सके।
+- Customer Seller के Private Data को न देख सके।
+- Seller दूसरे Seller के Products Update न कर सके।
+- Seller दूसरे Seller के Orders न देख सके।
+- User दूसरे User की Notifications न पढ़ सके।
+- User दूसरे User का Profile Update न कर सके।
+- Unauthorized User Database Functions Execute न कर सके।
+
+========================================================
+भाग 13 — काम की प्राथमिकता
+========================================================
+
+पहला चरण:
+settings.html के सभी 97 Options और Navigation Links का Audit।
+
+दूसरा चरण:
+settings.html के Customer Features को Backend से जोड़ना।
+
+तीसरा चरण:
+Seller Features को Backend से जोड़ना।
+
+चौथा चरण:
+Admin Features को Backend से जोड़ना।
+
+पाँचवाँ चरण:
+Product, Chat, Notifications और Orders Features को जोड़ना।
+
+छठा चरण:
+Missing Database Tables, Columns और Functions की Live पुष्टि।
+
+सातवाँ चरण:
+RLS और Storage Security।
+
+आठवाँ चरण:
+पूरी Website का Testing।
+
+नौवाँ चरण:
+सभी 15 फाइलों का Final Backend Audit।
+
+अंतिम नियम:
+- मौजूदा Design सुरक्षित रखना है।
+- Supabase Backend दोबारा नहीं बनाना है।
+- हर Button को वास्तविक काम करना चाहिए।
+- कोई नकली Button या नकली Success Message नहीं होना चाहिए।
+- सभी User Roles के अधिकार सुरक्षित रहने चाहिए।
+- GitHub में बदलाव करने से पहले वर्तमान फाइल पढ़नी है।
+- बदलाव के बाद वास्तविक परिणाम Verify करना है।
+
+FINAL GOAL:
+settings.html के सभी Buttons और Options को वास्तविक कार्यशील सुविधाओं से जोड़ना और पूरी ALL IN ONE MARKETPLACE वेबसाइट का Backend पूर्ण करना।
+
+
+
+
+
+
+ALL IN ONE MARKETPLACE
+अब तक की बातचीत का सारांश और GitHub की सभी फाइलों की जाँच
+Repository: oldelectronic/all-in-one-marketplace
+Branch: main
+Website: https://oldelectronic.github.io/all-in-one-marketplace/
+Backend: Supabase
+Supabase URL: https://idbhxadgsqcjhiiuduli.supabase.co
+
+==================================================
+भाग 1 — अब तक की बातचीत और तय किए गए निर्देश
+==================================================
+
+1. वेबसाइट का नाम ALL IN ONE MARKETPLACE है।
+2. वेबसाइट का मौजूदा डिजाइन, रंग, लेआउट, SVG आइकन और सभी मौजूदा फीचर्स सुरक्षित रखने हैं।
+3. बिना जरूरत किसी दूसरी फाइल या फीचर में बदलाव नहीं करना है।
+4. वेबसाइट का Backend पहले से Supabase पर बना हुआ है। उसे दोबारा नहीं बनाना है।
+5. वेबसाइट की सभी HTML फाइलों को उनके संबंधित Supabase Database, Authentication, Storage, RLS Policies और Database Functions से सही तरीके से जोड़ना है।
+6. Login और Signup का व्यवहार स्पष्ट होना चाहिए।
+
+LOGIN SYSTEM की जरूरत:
+- Login पेज खुलने पर अपने आप Sign Up या Login नहीं होना चाहिए।
+- ईमेल और पासवर्ड लिखने भर से कोई कार्रवाई नहीं होनी चाहिए।
+- Login बटन दबाने पर ही signInWithPassword चलना चाहिए।
+- Sign Up टैब दबाने पर Signup Form खुलना चाहिए।
+- पूरा फॉर्म भरने के बाद Create Account दबाने पर ही signUp चलना चाहिए।
+- Signup में Full Name, Username, Mobile Number, Account Type और Password सही तरीके से सेव होने चाहिए।
+- Password Supabase Auth में रहना चाहिए, profiles टेबल में नहीं।
+- Signup के बाद उपयोगकर्ता अपने आप Login न हो, यह मौजूदा तय व्यवहार सुरक्षित रखना है।
+- Forgot Password, Password Visibility, Camera, Gallery, Profile Photo और Cover Photo के फीचर्स सुरक्षित रखने हैं।
+
+PROFILE SYSTEM:
+- profiles टेबल में Full Name, Username, Mobile Number, Account Type, Profile Picture और Cover Photo सही सेव होने चाहिए।
+- Profile Photo और Cover Photo Supabase Storage में अपलोड हों।
+- फोटो बदलने पर Account Type या अन्य Profile Data गलती से overwrite नहीं होना चाहिए।
+
+PRODUCT SYSTEM:
+- Products Supabase से लोड होने चाहिए।
+- केवल Active Products सामान्य ग्राहकों को दिखने चाहिए।
+- Seller अपने Products जोड़ सके, अपडेट कर सके और हटा सके।
+- Product Images Storage से सही दिखाई दें।
+- New और Second-Hand Products के Filters सही काम करें।
+
+ORDER SYSTEM:
+- Cart से Checkout तक Products और Quantity सही जानी चाहिए।
+- Order Database में सुरक्षित बने।
+- Stock सही तरीके से कम हो।
+- Delivery Charge और Free Delivery Threshold सही लागू हों।
+- Customer अपने Orders देख सके।
+- Seller केवल अपने Products से संबंधित Orders देख सके।
+- Order Tracking और Cancellation सही काम करें।
+
+ADMIN SYSTEM:
+- Admin Dashboard केवल अधिकृत Admin को दिखाई दे।
+- Admin Products Approve/Reject कर सके।
+- Admin Returns और Orders को सही तरीके से Manage कर सके।
+- सामान्य Customer को Admin अधिकार नहीं मिलने चाहिए।
+
+SELLER SYSTEM:
+- Seller Registration और Seller Profile सही काम करें।
+- Seller अपने Products, Orders और Returns देख सके।
+- Seller Order Status और Cancellation अपडेट कर सके।
+- Seller दूसरे Sellers के Orders या Products को Manage न कर सके।
+
+NOTIFICATIONS:
+- User अपनी Notifications देख सके।
+- Read/Unread और Delete काम करें।
+- कोई User दूसरे User की Notifications न देख सके।
+
+SECURITY:
+- RLS Policies का पालन होना चाहिए।
+- Frontend में Service Role Key नहीं रखनी है।
+- Admin Verification सुरक्षित होनी चाहिए।
+- Database Functions की Permissions और SECURITY DEFINER की सुरक्षा जाँची जानी चाहिए।
+- किसी भी Database Column या Policy को बिना वास्तविक Schema जाँचे बदलना नहीं है।
+
+==================================================
+भाग 2 — GitHub में जाँची गई सभी 15 फाइलें
+==================================================
+
+1. Project all in one market.html
+2. Sql.html
+3. admin.html
+4. cart.html
+5. checkout.html
+6. customer.html
+7. index.html
+8. login.html
+9. notifications.html
+10. product-details.html
+11. products.html
+12. profile.html
+13. seller.html
+14. settings.html
+15. testber.html
+
+जाँच GitHub के main Branch में मौजूद कोड पर की गई है।
+
+महत्वपूर्ण:
+- सभी 15 फाइलों का वर्तमान कोड पढ़ा गया।
+- यह Static Code Review है, सभी फीचर्स का Live Browser और वास्तविक Supabase Account से Runtime Test नहीं हुआ।
+- इसलिए जहाँ Backend Function या Policy की वास्तविक उपलब्धता प्रमाणित नहीं है, वहाँ उसे निश्चित रूप से Missing नहीं कहा गया है।
+
+==================================================
+भाग 3 — GitHub जाँच में मिली कमियाँ और समस्याएँ
+==================================================
+
+1. admin.html
+
+- Admin Products Load और Update करता है।
+- Returns Load और Update करता है।
+- Return Status Update सीधे returns टेबल में किया जा रहा है।
+- Database Audit में Returns की Admin RLS Policy एक Hard-coded Admin UUID पर आधारित बताई गई है।
+- इसे admin_users वाली Admin Verification व्यवस्था से मिलाकर जाँचना जरूरी है।
+- यह भी जाँचना है कि Admin के सभी Update Actions RLS के अनुसार सफल हो रहे हैं या नहीं।
+
+2. cart.html
+
+- Supabase Authentication और Admin Check मौजूद हैं।
+- लेकिन Cart की सामग्री केवल Backend से पढ़ने या सेव करने की व्यवस्था इस फाइल में स्पष्ट रूप से नहीं मिली।
+- Cart localStorage पर निर्भर दिखाई देता है।
+- यदि Cart को दूसरे Device पर भी सुरक्षित रखना है, तो उसके लिए Backend Cart Persistence की व्यवस्था की जरूरत होगी।
+- अभी यह तय करना है कि Cart को Local Cart ही रखना है या Database Cart बनाना है।
+
+3. checkout.html
+
+- place_marketplace_order RPC का इस्तेमाल मौजूद है।
+- Order Creation के लिए यह सही दिशा है।
+- Order बनने के बाद orders टेबल से Subtotal, Shipping Fee और Total Amount पढ़े जाते हैं।
+- Delivery Settings भी Backend से पढ़ी जाती हैं।
+- जाँचना है कि RPC Function की वर्तमान Definition और Frontend के भेजे हुए Parameters पूरी तरह Match करते हैं या नहीं।
+- Order Create होने के बाद Cart Clear करने और Order Confirmation का पूरा व्यवहार Live Test करना बाकी है।
+
+4. customer.html
+
+- Customer Orders, Order Items, Tracking और Returns से जुड़ा Backend Code मौजूद है।
+- Return Request सीधे returns टेबल में Insert होती है।
+- जाँचना है कि Customer केवल अपने Order Item के लिए Return बना सके।
+- Return Status के सभी मान Database Constraints से Match होने चाहिए।
+- Customer के Order और Tracking Data की RLS सुरक्षा Live Test करनी है।
+
+5. index.html
+
+- Homepage Products Supabase से Load करता है।
+- Active Products दिखाता है।
+- Admin Verification और Authentication मौजूद हैं।
+- Realtime Product Updates भी मौजूद हैं।
+- Homepage का Backend Connection मौजूद है।
+- Realtime Subscription और Product Loading को Live Test करना बाकी है।
+
+6. login.html
+
+- signUp() मौजूद है।
+- signInWithPassword() मौजूद है।
+- Profile Picture और Cover Photo के लिए Storage Code मौजूद है।
+- profiles टेबल में Profile Update का Code मौजूद है।
+- वर्तमान GitHub main Branch में पुराना loginPageSessionCleanup वाला Executable signOut Block नहीं मिला।
+- इसलिए वर्तमान GitHub कोड में वह पुरानी Page-Load Logout समस्या दिखाई नहीं दे रही।
+- Login और Signup का वास्तविक व्यवहार Browser में अलग-अलग Test करना बाकी है।
+- Signup Trigger और profiles Columns का वास्तविक Live Schema से मिलान करना बाकी है।
+
+7. notifications.html
+
+- Notifications Load होती हैं।
+- Read/Unread Update होता है।
+- Delete का Code मौजूद है।
+- User Authentication मौजूद है।
+- Notifications की RLS Policies के साथ सभी Actions Live Test करने बाकी हैं।
+
+8. product-details.html
+
+- Product Details Supabase से Load होती हैं।
+- Admin और Authentication Checks मौजूद हैं।
+- Product Details, Image और अन्य Product Fields का Live Test करना बाकी है।
+- Product से Cart और Checkout तक Data सही जाता है या नहीं, जाँचना बाकी है।
+
+9. products.html
+
+- Products Supabase से Load होते हैं।
+- Active Products Filter मौजूद है।
+- Search और Filters का Code मौजूद है।
+- Second-Hand Products के URL Parameters और वास्तविक Filter Logic का पूरा मिलान करना बाकी है।
+- विशेष रूप से यह जाँचना है कि Second-Hand Filter condition Column पर लागू होता है, न कि गलत तरीके से category Column पर।
+- Product Listing और Product Details के बीच Data Consistency जाँचना बाकी है।
+
+10. profile.html
+
+- profiles टेबल से Profile Data Load होता है।
+- Profile Update और Upsert मौजूद हैं।
+- profile-pictures Storage का इस्तेमाल मौजूद है।
+- Profile Picture और Cover Photo Update का Code मौजूद है।
+- Database में Username Column और उसके Unique Constraint की Live पुष्टि जरूरी है।
+- Profile Update के बाद सभी Fields सही सुरक्षित रहते हैं या नहीं, Test करना बाकी है।
+
+11. seller.html
+
+यह फाइल सबसे जरूरी जाँच वाली फाइलों में से एक है।
+
+समस्या 1:
+- Admin Check में यह Query है:
+  admin_users से id Select करना।
+- Database Audit के अनुसार admin_users टेबल में user_id और created_at Columns हैं।
+- id Column की पुष्टि नहीं है।
+- इसलिए Admin Check की यह Query गलत है और इसे ठीक करना जरूरी है।
+- इसे user_id के आधार पर जाँचना चाहिए।
+
+समस्या 2:
+- Seller Orders के लिए get_seller_orders RPC इस्तेमाल होता है।
+- Order Status Update के लिए update_seller_order_status RPC इस्तेमाल होता है।
+- Return Status Update के लिए update_seller_return_status RPC इस्तेमाल होता है।
+- उपलब्ध Database Audit में इन दोनों Update Functions की Definition और Parameters की पुष्टि नहीं मिली।
+- इसलिए इनके नाम, Parameters, Permissions और वास्तविक Database में मौजूद होने की जाँच जरूरी है।
+
+समस्या 3:
+- Seller Return Status में approved, rejected और completed जैसे मान भेजे जा रहे हैं।
+- Database Audit के अनुसार returns.status के Allowed Values हैं:
+  Return Requested
+  Under Review
+  Return Approved
+  Return Rejected
+  Pickup Scheduled
+  Product Received
+  Refund Processing
+  Refund Completed
+- Frontend के Status Values और Database Constraint में स्पष्ट अंतर है।
+- इसे ठीक करना जरूरी है, अन्यथा Return Status Update असफल हो सकता है।
+
+समस्या 4:
+- Seller Returns को seller_id के आधार पर Load किया जाता है।
+- Database में returns.seller_id मौजूद है।
+- लेकिन Seller Ownership और RLS Policy का Live Test जरूरी है।
+
+समस्या 5:
+- Seller Product Insert, Update और Delete का Code मौजूद है।
+- Product Images Storage का Code मौजूद है।
+- इन सभी Actions को वास्तविक Seller Account से Test करना बाकी है।
+
+12. settings.html
+
+- Admin Check मौजूद है।
+- Seller Check मौजूद है।
+- Seller Check में sellers टेबल से user_id Select करके उसी Column पर Filter लगाया गया है।
+- Database Audit के अनुसार sellers टेबल में id और user_id दोनों मौजूद हैं।
+- लेकिन Seller RLS Policies id = auth.uid() के आधार पर बताई गई हैं।
+- इसलिए user_id के आधार पर की गई Query RLS के कारण असफल हो सकती है।
+- Seller Ownership के लिए id और user_id का वास्तविक उद्देश्य Confirm करना जरूरी है।
+- Admin और Seller Dashboard Visibility को वास्तविक Customer, Seller और Admin Accounts से Test करना बाकी है।
+
+13. testber.html
+
+- यह Homepage जैसी एक अलग Test/Copy फाइल दिखाई देती है।
+- इसमें Supabase Products Loading, Authentication और Admin Check मौजूद हैं।
+- इसमें index.html जैसी कई समान सुविधाएँ हैं।
+- यह स्पष्ट करना जरूरी है कि यह फाइल Live Website में इस्तेमाल हो रही है या केवल Testing के लिए है।
+- यदि केवल Testing के लिए है, तो इसे Main Website की फाइलों से अलग रखना चाहिए।
+- यदि Live इस्तेमाल हो रही है, तो इसके और index.html के Features को एक जैसा रखना होगा।
+
+14. Sql.html
+
+- यह सामान्य HTML पेज नहीं, बल्कि पुराने कोड, Database Notes, SQL Queries और बातचीत का बड़ा संग्रह दिखाई देता है।
+- इसमें कई पुराने Login/Signup और Profile Code Versions मौजूद हैं।
+- कुछ पुराने हिस्सों में Username Column और handle_new_user() के बारे में पुरानी जानकारी भी मौजूद है।
+- इसे वर्तमान Production Code मानकर इस्तेमाल नहीं करना चाहिए।
+- इसमें मौजूद पुराने SQL को बिना Live Database जाँचे दोबारा Execute नहीं करना है।
+- इसे साफ Documentation और पुराने Code Archive के रूप में व्यवस्थित करना चाहिए।
+- वर्तमान Schema और पुराने Notes में अंतर हो सकता है।
+
+15. Project all in one market.html
+
+- यह Database Audit Documentation है, सामान्य Website Frontend नहीं।
+- इसमें Database Tables, RLS Policies, Storage, Functions और Triggers का विवरण है।
+- इसमें कई महत्वपूर्ण Security Notes भी हैं।
+- यह Documentation वास्तविक Live Database का विकल्प नहीं है।
+- इसे वर्तमान Database Schema से मिलाकर Update करना जरूरी है।
+- इसमें लिखी हुई किसी Unverified बात को वास्तविक Database की पुष्टि नहीं मानना है।
+
+==================================================
+भाग 4 — Supabase Database से जुड़े विशेष मुद्दे
+==================================================
+
+Database Audit के अनुसार ये 12 Tables मौजूद हैं:
+
+1. admin_users
+2. categories
+3. delivery_settings
+4. notifications
+5. order_items
+6. order_tracking
+7. orders
+8. products
+9. profiles
+10. returns
+11. sellers
+12. user_blocks
+
+महत्वपूर्ण Database Findings:
+
+1. admin_users में user_id है, id Column की पुष्टि नहीं है।
+2. sellers में id और user_id दोनों हैं, लेकिन Seller Policies id = auth.uid() पर आधारित बताई गई हैं।
+3. profiles में username Column का वर्तमान Live Status दोबारा Confirm करना है।
+4. handle_new_user() Trigger Signup के बाद Profile बनाता है।
+5. products Storage में UPDATE Policy की पुष्टि नहीं मिली।
+6. product-images Bucket में File Size और MIME Type Restrictions की पुष्टि नहीं मिली।
+7. user_blocks में RLS Enabled है, लेकिन Audit में कोई RLS Policy नहीं मिली।
+8. returns की Admin Policies Hard-coded UUID पर आधारित बताई गई हैं।
+9. order_tracking और orders के Status Values अलग-अलग हैं। दोनों को एक जैसा मानकर कोड नहीं लिखना है।
+10. get_seller_orders() SECURITY DEFINER Function है। इसके Output और Permissions की समीक्षा जरूरी है।
+11. place_marketplace_order() SECURITY DEFINER Function है। इसके Parameters और Permissions की समीक्षा जरूरी है।
+12. update_seller_order_status() और update_seller_return_status() की वास्तविक उपलब्धता और Definition की पुष्टि बाकी है।
+
+==================================================
+भाग 5 — अगली बार काम शुरू करने का सही क्रम
+==================================================
+
+पहला काम:
+Supabase के Live Database Schema, Functions, Triggers, RLS Policies और Storage Policies की वास्तविक स्थिति जाँचना।
+
+दूसरा काम:
+seller.html में Admin Check की गलत id Column Query ठीक करना।
+
+तीसरा काम:
+Seller Return Status के Frontend Values और Database Constraints को एक जैसा करना।
+
+चौथा काम:
+update_seller_order_status और update_seller_return_status Functions की Definition, Parameters और Permissions जाँचना।
+
+पाँचवाँ काम:
+settings.html में Seller Verification और sellers Table की RLS Policy का मिलान करना।
+
+छठा काम:
+login.html का Login और Signup अलग-अलग वास्तविक Accounts से Test करना।
+
+सातवाँ काम:
+products.html में Second-Hand Filter और Search Parameters Test करना।
+
+आठवाँ काम:
+Cart से Checkout, Order Creation, Stock Update और Order Tracking का पूरा Flow Test करना।
+
+नौवाँ काम:
+Customer Return, Seller Return और Admin Return का पूरा Flow Test करना।
+
+दसवाँ काम:
+सभी Pages पर Customer, Seller और Admin Permissions Test करना।
+
+ग्यारहवाँ काम:
+सभी Storage Uploads और Image Display Test करना।
+
+बारहवाँ काम:
+पूरी वेबसाइट का Final Testing करना।
+
+==================================================
+भाग 6 — काम करते समय अनिवार्य निर्देश
+==================================================
+
+1. पहले GitHub की वर्तमान फाइल पढ़नी है।
+2. उसके बाद ही उसमें बदलाव करना है।
+3. बिना जरूरत पूरी फाइल को दोबारा नहीं लिखना है।
+4. मौजूदा Design, Photo Features और अन्य Functions सुरक्षित रखने हैं।
+5. एक समस्या ठीक करते समय दूसरी Functionality खराब नहीं करनी है।
+6. Database Column का नाम अनुमान से नहीं लिखना है।
+7. SQL चलाने से पहले उसका उद्देश्य और प्रभाव जाँचना है।
+8. Supabase को दोबारा Create नहीं करना है।
+9. GitHub पर बदलाव सफल होने की पुष्टि के बिना Commit या Update का दावा नहीं करना है।
+10. हर बदलाव के बाद संबंधित फाइल और उसके प्रभावित Backend Flow को Test करना है।
+11. अधूरे काम को पूरा हुआ नहीं बताना है।
+12. काम ज्यादा करना है, अनावश्यक बातचीत नहीं करनी है।
+
+अंतिम उद्देश्य:
+ALL IN ONE MARKETPLACE की सभी 15 GitHub फाइलों और पहले से बने Supabase Backend को सही तरीके से जोड़ना, सभी Functions को काम करने योग्य बनाना और मौजूदा Design तथा Features को सुरक्षित रखना।
+
+
 
 
 
