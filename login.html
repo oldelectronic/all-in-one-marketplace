@@ -1239,26 +1239,7 @@ loginForm.addEventListener("submit",async event=>{
    throw new Error("Login failed. Please try again.");
   }
 
-  let photoResult;
-
-  try{
-
-   photoResult=await uploadPendingPhotos(data.user);
-
-  }catch(photoError){
-
-   console.error("Photo upload error:",photoError);
-
-   showMessage(
-    "Login successful, but photo upload failed. Please try again. "+photoError.message
-   );
-
-   button.disabled=false;
-   return;
-
-  }
-
-  if(photoResult.status==="email-mismatch"){
+  
 
    showMessage(
     "Login successful. Pending photos belong to a different email address, so they were not uploaded."
