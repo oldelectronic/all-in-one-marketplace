@@ -1,0 +1,368 @@
+ठीक है। अब से हर महत्वपूर्ण बातचीत का अलग-अलग कॉपी-पेस्ट करने योग्य Documentation Text दूँगा, ताकि तुम उसे सुरक्षित रख सको और जरूरत पड़ने पर अगली बातचीत में दे सको।
+
+तुम्हारी वेबसाइट के मौजूदा Design, Colors, Layout और Styling में बिना अनुमति कोई बदलाव नहीं होगा।
+
+नीचे पूरा टेक्स्ट सुरक्षित कर लो।
+
+
+---
+
+MARKETPLACE WEBSITE — BACKEND INTEGRATION MASTER PLAN
+
+1. प्रोजेक्ट का उद्देश्य
+
+हमारी वेबसाइट एक All-in-One Multi-Vendor Buy & Sell Marketplace है।
+
+इसका Backend Supabase पर बना हुआ है।
+
+हमारा उद्देश्य वेबसाइट की सभी जरूरी HTML फाइलों को Supabase Database, Authentication, Storage, RLS Policies और Database Functions से जोड़ना है।
+
+वेबसाइट के सभी मौजूदा Functions सही तरीके से काम करने चाहिए।
+
+2. GitHub Repository
+
+Branch: main
+
+Project: All-in-One Multi-Vendor Buy & Sell Marketplace
+
+
+3. वेबसाइट की जरूरी HTML फाइलें
+
+इन सभी फाइलों को Backend से जोड़ना है।
+
+क्रम	फाइल का नाम	मुख्य काम
+
+1	login.html	User Login और Authentication
+2	profile.html	User Profile Management
+3	seller.html	Seller Dashboard
+4	products.html	Product Listing
+5	product-details.html	Product Details
+6	cart.html	Shopping Cart
+7	checkout.html	Order Placement
+8	customer.html	Customer Dashboard
+9	notifications.html	User Notifications
+10	admin.html	Admin Dashboard
+11	settings.html	Account Settings
+
+
+4. टेस्टिंग के लिए बनाई गई फाइलें
+
+इन फाइलों को मुख्य Website Backend Integration में शामिल नहीं करना है।
+
+Project all in one market.html
+
+testber.html
+
+
+ये Testing और प्रयोग के लिए बनाई गई थीं।
+
+5. Backend Integration का क्रम
+
+हम निम्नलिखित क्रम में काम करेंगे:
+
+STEP 1 — login.html
+
+Supabase Authentication
+
+User Login
+
+User Session
+
+Logout
+
+Login के बाद सही Dashboard पर भेजना।
+
+
+STEP 2 — profile.html
+
+User Profile Load करना।
+
+Profile Update करना।
+
+Profile Picture Upload करना।
+
+Cover Photo Management।
+
+
+STEP 3 — seller.html
+
+Seller Profile
+
+Seller Registration
+
+Seller Approval Status
+
+Product Management
+
+Stock Management
+
+Seller Orders
+
+Order Tracking
+
+Return Management
+
+
+STEP 4 — products.html
+
+Database से Products Load करना।
+
+Categories और Subcategories।
+
+Product Search।
+
+Product Filtering।
+
+Active Products दिखाना।
+
+
+STEP 5 — product-details.html
+
+Product Details Load करना।
+
+Product Images।
+
+Price और Stock।
+
+Seller Details।
+
+
+STEP 6 — cart.html
+
+Add to Cart।
+
+Remove from Cart।
+
+Quantity Management।
+
+Stock Validation।
+
+
+STEP 7 — checkout.html
+
+Customer Details।
+
+Delivery Address।
+
+Delivery Charges।
+
+COD Payment।
+
+Order Placement।
+
+Stock Reduction।
+
+
+STEP 8 — customer.html
+
+Customer Orders।
+
+Order Details।
+
+Order Tracking।
+
+Return Requests।
+
+
+STEP 9 — notifications.html
+
+Notifications Load करना।
+
+Read और Unread Status।
+
+Notification Management।
+
+
+STEP 10 — admin.html
+
+Admin Authentication।
+
+Seller Approval।
+
+Product Approval।
+
+Order Management।
+
+Return Management।
+
+User Management।
+
+
+STEP 11 — settings.html
+
+Account Settings।
+
+User Preferences।
+
+संबंधित Profile Settings।
+
+
+6. Supabase Database
+
+हमारे Audit में 12 Tables मिली हैं:
+
+1. admin_users
+
+
+2. categories
+
+
+3. delivery_settings
+
+
+4. notifications
+
+
+5. order_items
+
+
+6. order_tracking
+
+
+7. orders
+
+
+8. products
+
+
+9. profiles
+
+
+10. returns
+
+
+11. sellers
+
+
+12. user_blocks
+
+
+
+इन सभी Tables को उनके संबंधित Frontend Functions से जोड़ना है।
+
+इसके अलावा Supabase Storage में दो Buckets मिले हैं:
+
+product-images
+
+profile-pictures
+
+
+7. जरूरी नियम — DESIGN और COLORS
+
+इन नियमों का सख्ती से पालन करना है:
+
+1. वेबसाइट के मौजूदा Colors नहीं बदलने हैं।
+
+
+2. वेबसाइट का मौजूदा Design नहीं बदलना है।
+
+
+3. Layout और UI नहीं बदलना है।
+
+
+4. Fonts और Styling नहीं बदलनी है।
+
+
+5. Buttons का Design नहीं बदलना है।
+
+
+6. Header और Footer नहीं बदलना है।
+
+
+7. मौजूदा Animations नहीं बदलनी हैं।
+
+
+8. केवल Backend Integration और जरूरी Functionality पर काम करना है।
+
+
+9. अगर किसी HTML फाइल में बदलाव जरूरी हो तो पहले मौजूदा कोड समझना है।
+
+
+10. बिना अनुमति कोई पुराना Function हटाना नहीं है।
+
+
+
+8. काम करने का तरीका
+
+एक समय में एक ही फाइल पर काम होगा।
+
+पहले मौजूदा कोड की जाँच होगी।
+
+फिर Backend Integration होगा।
+
+उसके बाद Testing होगी।
+
+सफल Testing के बाद ही अगली फाइल पर काम होगा।
+
+हर SQL Query और उसके Result की Documentation सुरक्षित रखनी है।
+
+GitHub में काम सेव करना है।
+
+किसी भी बदलाव से पहले Backup सुरक्षित रखना है।
+
+बिना अनुमति Database Schema या RLS Policies में बदलाव नहीं करना है।
+
+
+9. Supabase Security
+
+सभी Users के लिए Authentication लागू करना।
+
+RLS Policies का पालन करना।
+
+Seller केवल अपने Products और Orders तक पहुँच सके।
+
+Customer केवल अपने Orders और Profile तक पहुँच सके।
+
+Admin Functions केवल अधिकृत Admin चला सके।
+
+Supabase Service Role Key कभी भी HTML या Frontend JavaScript में नहीं डालनी है।
+
+SECURITY DEFINER Functions की Permissions जाँचकर ही इस्तेमाल करनी हैं।
+
+
+10. Backend Integration का पहला काम
+
+सबसे पहले login.html की जाँच करनी है।
+
+जाँच में निम्नलिखित बातें शामिल होंगी:
+
+1. Supabase Client Connection।
+
+
+2. Login Function।
+
+
+3. Signup Function।
+
+
+4. Logout Function।
+
+
+5. Session Management।
+
+
+6. User Authentication।
+
+
+7. Customer और Seller Account Type।
+
+
+8. Login के बाद सही Dashboard Redirect।
+
+
+
+इसके बाद ही अगली HTML फाइल पर काम शुरू होगा।
+
+
+---
+
+DOCUMENTATION END
+
+
+---
+
+अब हमारा अगला वास्तविक काम
+
+GitHub में login.html खोलकर उसका पूरा कोड भेजना।
+
+हम सबसे पहले Login Backend जाँचेंगे। मौजूदा वेबसाइट का रंग, डिजाइन और लेआउट बिल्कुल वैसा ही रखा जाएगा।
