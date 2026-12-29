@@ -1,5 +1,338 @@
 PROJECT HANDOVER — ALL-IN-ONE MARKETPLACE
 
+
+
+-- =========================================================
+-- ALL-IN-ONE MARKETPLACE: COMPLETE SELLER / ORDER AUDIT
+-- यह SQL केवल database की जानकारी पढ़ता है।
+-- कोई table, data, policy या function बदलता नहीं है।
+-- इसे Supabase Dashboard → SQL Editor में चलाएँ।
+-- =========================================================
+
+
+-- 1. जरूरी TABLES के सभी COLUMNS और उनकी पूरी जानकारी
+SELECT
+    c.table_name,
+    c.ordinal_position,
+    c.column_name,
+    c.data_type,
+    c.udt_name,
+    c.is_nullable,
+    c.column_default,
+    c.character_maximum_length
+FROM information_schema.columns c
+WHERE c.table_schema = 'public'
+AND c.table_name IN (
+    'admin_users',
+    'sellers',
+    'products',
+    'orders',
+    'order_items',
+    'order_tracking',
+    'returns',
+    'notifications'
+)
+ORDER BY c.table_name, c.ordinal_position;
+
+
+-- 2. इन TABLES के PRIMARY KEY, FOREIGN KEY,
+-- UNIQUE और CHECK CONSTRAINTS
+SELECT
+    tc.table_name,
+    tc.constraint_name,
+    tc.constraint_type,
+    kcu.column_name,
+    ccu.table_name AS referenced_table,
+    ccu.column_name AS referenced_column,
+    cc.check_clause
+FROM information_schema.table_constraints tc
+LEFT JOIN information_schema.key_column_usage kcu
+    ON tc.constraint_name = kcu.constraint_name
+    AND tc.constraint_schema = kcu.constraint_schema
+LEFT JOIN information_schema.constraint_column_usage ccu
+    ON tc.constraint_name = ccu.constraint_name
+    AND tc.constraint_schema = ccu.constraint_schema
+LEFT JOIN information_schema.check_constraints cc
+    ON tc.constraint_name = cc.constraint_name
+    AND tc.constraint_schema = cc.constraint_schema
+WHERE tc.table_schema = 'public'
+AND tc.table_name IN (
+    'admin_users',
+    'sellers',
+    'products',
+    'orders',
+    'order_items',
+    'order_tracking',
+    'returns',
+    'notifications'
+)
+ORDER BY tc.table_name, tc.constraint_type, tc.constraint_name;
+
+
+-- 3. इन TABLES पर RLS ENABLED है या नहीं
+SELECT
+    n.nspname AS schema_name,
+    c.relname AS table_name,
+    c.relrowsecurity AS rls_enabled,
+    c.relforcerowsecurity AS force_rls
+FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE n.nspname = 'public'
+AND c.relname IN (
+    'admin_users',
+    'sellers',
+    'products',
+    'orders',
+    'order_items',
+    'order_tracking',
+    'returns',
+    'notifications'
+)
+ORDER BY c.relname;
+
+
+-- 4. सभी RLS POLICIES: कौन SELECT / INSERT / UPDATE / DELETE कर सकता है
+SELECT
+    schemaname,
+    tablename,
+    policyname,
+    permissive,
+    roles,
+    cmd,
+    qual AS using_expression,
+    with_check AS with_check_expression
+FROM pg_policies
+WHERE schemaname = 'public'
+AND tablename IN (
+    'admin_users',
+    'sellers',
+    'products',
+    'orders',
+    'order_items',
+    'order_tracking',
+    'returns',
+    'notifications'
+)
+ORDER BY tablename, policyname;
+
+
+-- 5. SELLER / ORDER / NOTIFICATION से जुड़े सभी FUNCTIONS
+-- उनकी पूरी SQL DEFINITION और ARGUMENTS सहित
+SELECT
+    n.nspname AS schema_name,
+    p.proname AS function_name,
+    pg_get_function_identity_arguments(p.oid) AS arguments,
+    pg_get_function_result(p.oid) AS return_type,
+    p.prosecdef AS security_definer,
+    p.provolatile AS volatility,
+    pg_get_functiondef(p.oid) AS full_function_definition
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public'
+AND (
+    p.proname ILIKE '%seller%'
+    OR p.proname ILIKE '%order%'
+    OR p.proname ILIKE '%return%'
+    OR p.proname ILIKE '%notification%'
+    OR p.proname ILIKE '%tracking%'
+)
+ORDER BY p.proname;
+
+
+-- 6. इन TABLES पर लगे सभी TRIGGERS और उनके FUNCTIONS
+SELECT
+    event_object_table AS table_name,
+    trigger_name,
+    event_manipulation,
+    action_timing,
+    action_orientation,
+    action_statement
+FROM information_schema.triggers
+WHERE trigger_schema = 'public'
+AND event_object_table IN (
+    'admin_users',
+    'sellers',
+    'products',
+    'orders',
+    'order_items',
+    'order_tracking',
+    'returns',
+    'notifications'
+)
+ORDER BY event_object_table, trigger_name;
+
+
+-- 7. TRIGGER FUNCTIONS की पूरी DEFINITION
+SELECT
+    n.nspname AS schema_name,
+    p.proname AS function_name,
+    pg_get_functiondef(p.oid) AS full_function_definition
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public'
+AND p.prorettype = 'trigger'::regtype
+ORDER BY p.proname;
+
+
+-- 8. TABLE PERMISSIONS: किस ROLE को कौन-सी अनुमति है
+SELECT
+    grantee,
+    table_name,
+    privilege_type,
+    is_grantable
+FROM information_schema.role_table_grants
+WHERE table_schema = 'public'
+AND table_name IN (
+    'admin_users',
+    'sellers',
+    'products',
+    'orders',
+    'order_items',
+    'order_tracking',
+    'returns',
+    'notifications'
+)
+ORDER BY table_name, grantee, privilege_type;
+
+
+-- 9. RPC FUNCTIONS की EXECUTE PERMISSIONS
+SELECT
+    routine_name,
+    grantee,
+    privilege_type,
+    is_grantable
+FROM information_schema.routine_privileges
+WHERE specific_schema = 'public'
+AND (
+    routine_name ILIKE '%seller%'
+    OR routine_name ILIKE '%order%'
+    OR routine_name ILIKE '%return%'
+    OR routine_name ILIKE '%notification%'
+    OR routine_name ILIKE '%tracking%'
+)
+ORDER BY routine_name, grantee;
+
+
+-- 10. ENUM TYPES और उनके सभी VALUES
+SELECT
+    t.typname AS enum_name,
+    e.enumlabel AS enum_value,
+    e.enumsortorder AS sort_order
+FROM pg_type t
+JOIN pg_enum e ON e.enumtypid = t.oid
+JOIN pg_namespace n ON n.oid = t.typnamespace
+WHERE n.nspname = 'public'
+ORDER BY t.typname, e.enumsortorder;
+
+
+-- 11. जरूरी TABLES में कितने RECORDS हैं
+SELECT 'admin_users' AS table_name, COUNT(*) AS total_rows FROM public.admin_users
+UNION ALL
+SELECT 'sellers', COUNT(*) FROM public.sellers
+UNION ALL
+SELECT 'products', COUNT(*) FROM public.products
+UNION ALL
+SELECT 'orders', COUNT(*) FROM public.orders
+UNION ALL
+SELECT 'order_items', COUNT(*) FROM public.order_items
+UNION ALL
+SELECT 'order_tracking', COUNT(*) FROM public.order_tracking
+UNION ALL
+SELECT 'returns', COUNT(*) FROM public.returns
+UNION ALL
+SELECT 'notifications', COUNT(*) FROM public.notifications;
+
+
+-- 12. ORDERS में उपलब्ध STATUS VALUES
+SELECT
+    order_status,
+    COUNT(*) AS total_orders
+FROM public.orders
+GROUP BY order_status
+ORDER BY order_status;
+
+
+-- 13. ORDER_TRACKING में उपलब्ध STATUS VALUES
+SELECT
+    status,
+    COUNT(*) AS total_records
+FROM public.order_tracking
+GROUP BY status
+ORDER BY status;
+
+
+-- 14. NOTIFICATIONS के COLUMN और USER-WISE RECORD COUNTS
+SELECT
+    user_id,
+    COUNT(*) AS total_notifications,
+    COUNT(*) FILTER (WHERE is_read = false) AS unread_notifications
+FROM public.notifications
+GROUP BY user_id
+ORDER BY total_notifications DESC;
+
+
+-- 15. SELLER ORDERS RPC की DEFINITION अलग से
+SELECT pg_get_functiondef(p.oid) AS get_seller_orders_definition
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public'
+AND p.proname = 'get_seller_orders';
+
+
+-- 16. ORDER STATUS UPDATE RPC की DEFINITION अलग से
+SELECT pg_get_functiondef(p.oid) AS update_seller_order_status_definition
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public'
+AND p.proname = 'update_seller_order_status';
+
+
+-- 17. RETURN UPDATE RPC की DEFINITION अलग से
+SELECT pg_get_functiondef(p.oid) AS update_seller_return_status_definition
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public'
+AND p.proname = 'update_seller_return_status';
+
+
+-- =========================================================
+-- AUDIT COMPLETE
+-- =========================================================
+
+
+
+
+
+
+
+
+
+
+
+
+इसे Supabase के SQL Editor में चलाना है।
+
+इसके बाद ऊपर के सभी query results और खासकर:
+1. Table Columns
+2. Foreign Keys
+3. RLS Policies
+4. Function Definitions
+5. Trigger Definitions
+6. Permissions
+7. Order Status Values
+
+इनका पूरा output money.html में सुरक्षित करके मुझे देना।
+
+मैं उसी जानकारी के आधार पर seller.html का पूरा कोड तैयार करूँगा। कोई database password, secret key या service_role key साझा मत करना।
+
+
+
+
+
+
+
+
+
 मैंने मौजूदा seller.html पढ़कर बदलाव तैयार किए हैं, लेकिन एक जरूरी तकनीकी समस्या है: Reject और Delivery Details को Customer तक सही पहुँचाने के लिए get_seller_orders से Customer का user_id और Supabase की INSERT अनुमति मिलना जरूरी है। ये दोनों बातें अभी सत्यापित नहीं हैं।
 
 इसलिए मैं तुम्हें 1511 लाइन का ऐसा कोड देकर यह दावा नहीं करूँगा कि Customer को Notification जरूर पहुँचेगा। पिछली बार की तरह अधूरा या गलत काम तुम्हें फिर नहीं देना चाहता।
