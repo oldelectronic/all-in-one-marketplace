@@ -549,16 +549,17 @@ button{
    required>
 
   <label for="username">Username</label>
-  
- <input id="username"
-  type="text"
-  placeholder="Choose a username"
-  autocomplete="username"
-  minlength="3"
-  maxlength="30"
-  pattern="[A-Za-z0-9_]{3,30}"
-  title="Use only English letters, numbers and underscore."
-  required>
+
+  <input id="username"
+   type="text"
+   placeholder="Choose a username"
+   autocomplete="username"
+   minlength="3"
+   maxlength="30"
+   pattern="[A-Za-z0-9_]{3,30}"
+   title="Use only English letters, numbers and underscore."
+   required>
+
   <p class="photo-note">
    Username में केवल English letters, numbers और underscore (_) इस्तेमाल करें।
   </p>
@@ -693,8 +694,7 @@ function showMessage(text){
 }
 
 function getLoginPageURL(){
- return window.location.origin+
-  "/all-in-one-marketplace/login.html";
+ return new URL("login.html",window.location.href).href;
 }
 
 /* TAB SWITCHING */
@@ -820,10 +820,10 @@ function handlePhoto(input,type){
   }
 
   if(file.size>15*1024*1024){
- showMessage("Image must be 15 MB or less.");
- input.value="";
- return;
-}
+   showMessage("Image must be 15 MB or less.");
+   input.value="";
+   return;
+  }
 
   photoFiles[type]=file;
 
@@ -831,7 +831,13 @@ function handlePhoto(input,type){
    type==="avatar"?"avatarPreview":"coverPreview"
   );
 
-  preview.src=URL.createObjectURL(file);
+  if(preview.dataset.objectUrl){
+   URL.revokeObjectURL(preview.dataset.objectUrl);
+  }
+
+  const objectUrl=URL.createObjectURL(file);
+  preview.src=objectUrl;
+  preview.dataset.objectUrl=objectUrl;
   preview.style.display="block";
 
   if(type==="avatar"){
@@ -867,9 +873,18 @@ function handlePhoto(input,type){
 const DB_NAME="AllInOneMarketPending";
 const STORE_NAME="photos";
 
+const PENDING_EMAIL_KEY="pendingEmail";
+const PENDING_AVATAR_KEY="pendingAvatar";
+const PENDING_COVER_KEY="pendingCover";
+
 function openPhotoDB(){
 
  return new Promise((resolve,reject)=>{
+
+  if(!window.indexedDB){
+   reject(new Error("इस browser में photo storage उपलब्ध नहीं है।"));
+   return;
+  }
 
   const request=indexedDB.open(DB_NAME,1);
 
@@ -881,22 +896,64 @@ function openPhotoDB(){
    }
   };
 
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(request.error);
+  request.onsuccess=()=>{
+   resolve(request.result);
+  };
+
+  request.onerror=()=>{
+   reject(request.error || new Error("Photo database नहीं खुल पाया।"));
+  };
+
+  request.onblocked=()=>{
+   reject(new Error("Photo database blocked है। कृपया page reload करें।"));
+  };
 
  });
 
 }
 
-async function savePendingPhoto(file,key){
+/* SAVE SELECTED PHOTOS AND EMAIL TOGETHER */
+
+async function saveSelectedPhotos(email){
+
+ const hasAvatar=!!photoFiles.avatar;
+ const hasCover=!!photoFiles.cover;
+
+ if(!hasAvatar && !hasCover){
+  return;
+ }
+
+ const normalizedEmail=email.trim().toLowerCase();
+
+ if(!normalizedEmail){
+  throw new Error("Photo save करने के लिए email आवश्यक है।");
+ }
 
  const db=await openPhotoDB();
 
  return new Promise((resolve,reject)=>{
 
-  const transaction=db.transaction(STORE_NAME,"readwrite");
+  let transaction;
 
-  transaction.objectStore(STORE_NAME).put(file,key);
+  try{
+   transaction=db.transaction(STORE_NAME,"readwrite");
+  }catch(error){
+   db.close();
+   reject(error);
+   return;
+  }
+
+  const store=transaction.objectStore(STORE_NAME);
+
+  store.put(normalizedEmail,PENDING_EMAIL_KEY);
+
+  if(hasAvatar){
+   store.put(photoFiles.avatar,PENDING_AVATAR_KEY);
+  }
+
+  if(hasCover){
+   store.put(photoFiles.cover,PENDING_COVER_KEY);
+  }
 
   transaction.oncomplete=()=>{
    db.close();
@@ -904,38 +961,99 @@ async function savePendingPhoto(file,key){
   };
 
   transaction.onerror=()=>{
+   const error=transaction.error || new Error("Selected photos save नहीं हो पाए।");
    db.close();
-   reject(transaction.error);
+   reject(error);
+  };
+
+  transaction.onabort=()=>{
+   const error=transaction.error || new Error("Photo saving cancel हो गई।");
+   db.close();
+   reject(error);
   };
 
  });
 
 }
 
-async function getPendingPhoto(key){
+/* READ PENDING PHOTOS AND EMAIL */
+
+async function getPendingPhotos(){
 
  const db=await openPhotoDB();
 
  return new Promise((resolve,reject)=>{
 
-  const transaction=db.transaction(STORE_NAME,"readonly");
+  let transaction;
 
-  const request=transaction.objectStore(STORE_NAME).get(key);
-
-  request.onsuccess=()=>{
-   const result=request.result;
+  try{
+   transaction=db.transaction(STORE_NAME,"readonly");
+  }catch(error){
    db.close();
-   resolve(result);
+   reject(error);
+   return;
+  }
+
+  const store=transaction.objectStore(STORE_NAME);
+
+  const emailRequest=store.get(PENDING_EMAIL_KEY);
+  const avatarRequest=store.get(PENDING_AVATAR_KEY);
+  const coverRequest=store.get(PENDING_COVER_KEY);
+
+  const result={
+   email:null,
+   avatar:null,
+   cover:null
   };
 
-  request.onerror=()=>{
+  let completed=0;
+  let failed=false;
+
+  function finish(){
+   completed++;
+
+   if(completed===3 && !failed){
+    db.close();
+    resolve(result);
+   }
+  }
+
+  emailRequest.onsuccess=()=>{
+   result.email=emailRequest.result || null;
+   finish();
+  };
+
+  avatarRequest.onsuccess=()=>{
+   result.avatar=avatarRequest.result || null;
+   finish();
+  };
+
+  coverRequest.onsuccess=()=>{
+   result.cover=coverRequest.result || null;
+   finish();
+  };
+
+  [emailRequest,avatarRequest,coverRequest].forEach(request=>{
+   request.onerror=()=>{
+    if(failed) return;
+    failed=true;
+    db.close();
+    reject(request.error || new Error("Pending photo पढ़ी नहीं जा सकी।"));
+   };
+  });
+
+  transaction.onabort=()=>{
+   if(failed) return;
+   failed=true;
    db.close();
-   reject(request.error);
+   reject(transaction.error || new Error("Photo database read failed."));
   };
 
  });
 
 }
+
+/* DELETE A PENDING PHOTO */
 
 async function clearPendingPhoto(key){
 
@@ -943,7 +1061,15 @@ async function clearPendingPhoto(key){
 
  return new Promise((resolve,reject)=>{
 
-  const transaction=db.transaction(STORE_NAME,"readwrite");
+  let transaction;
+
+  try{
+   transaction=db.transaction(STORE_NAME,"readwrite");
+  }catch(error){
+   db.close();
+   reject(error);
+   return;
+  }
 
   transaction.objectStore(STORE_NAME).delete(key);
 
@@ -953,44 +1079,101 @@ async function clearPendingPhoto(key){
   };
 
   transaction.onerror=()=>{
+   const error=transaction.error || new Error("Pending photo delete नहीं हो सकी।");
    db.close();
-   reject(transaction.error);
+   reject(error);
+  };
+
+  transaction.onabort=()=>{
+   const error=transaction.error || new Error("Pending photo delete cancel हुई।");
+   db.close();
+   reject(error);
   };
 
  });
 
 }
 
-/* UPLOAD PHOTOS TO SUPABASE */
+/* CLEAR PENDING EMAIL ONLY WHEN BOTH PHOTOS ARE GONE */
+
+async function clearPendingEmailIfEmpty(){
+
+ const pending=await getPendingPhotos();
+
+ if(!pending.avatar && !pending.cover){
+
+  await clearPendingPhoto(PENDING_EMAIL_KEY);
+
+  return true;
+ }
+
+ return false;
+
+}
+
+/* UPLOAD PENDING PHOTOS TO SUPABASE */
 
 async function uploadPendingPhotos(user){
 
+ if(!user || !user.email){
+  return {status:"none"};
+ }
+
+ const pending=await getPendingPhotos();
+
+ if(!pending.avatar && !pending.cover){
+  return {status:"none"};
+ }
+
+ const userEmail=user.email.trim().toLowerCase();
+ const pendingEmail=(pending.email || "").trim().toLowerCase();
+
+ if(!pendingEmail || pendingEmail!==userEmail){
+  return {status:"email-mismatch"};
+ }
+
  const photoTypes=[
-  {key:"pendingAvatar",column:"profile_picture",prefix:"avatar"},
-  {key:"pendingCover",column:"cover_photo",prefix:"cover"}
+  {
+   key:PENDING_AVATAR_KEY,
+   file:pending.avatar,
+   column:"profile_picture",
+   prefix:"avatar"
+  },
+  {
+   key:PENDING_COVER_KEY,
+   file:pending.cover,
+   column:"cover_photo",
+   prefix:"cover"
+  }
  ];
+
+ let uploadedCount=0;
 
  for(const item of photoTypes){
 
-  const file=await getPendingPhoto(item.key);
-
-  if(!file) continue;
+  if(!item.file) continue;
 
   const extension=
-   file.type==="image/png"?"png":
-   file.type==="image/webp"?"webp":"jpg";
+   item.file.type==="image/png"?"png":
+   item.file.type==="image/webp"?"webp":"jpg";
 
   const path=
    user.id+"/"+item.prefix+"-"+crypto.randomUUID()+"."+extension;
 
   const {error:uploadError}=await supabase.storage
    .from("profile-pictures")
-   .upload(path,file,{
-    contentType:file.type,
+   .upload(path,item.file,{
+    contentType:item.file.type,
     upsert:false
    });
 
-  if(uploadError) throw uploadError;
+  if(uploadError){
+   throw new Error(
+    item.prefix==="avatar"
+     ?"Profile photo upload failed: "+uploadError.message
+     :"Cover photo upload failed: "+uploadError.message
+   );
+  }
 
   const {error:profileError}=await supabase
    .from("profiles")
@@ -1001,30 +1184,31 @@ async function uploadPendingPhotos(user){
 
   if(profileError){
 
-   await supabase.storage
-    .from("profile-pictures")
-    .remove([path]);
+   try{
+    await supabase.storage
+     .from("profile-pictures")
+     .remove([path]);
+   }catch(removeError){
+    console.error("Uploaded photo cleanup failed:",removeError);
+   }
 
-   throw profileError;
+   throw new Error(
+    "Photo uploaded but profile update failed: "+profileError.message
+   );
   }
 
   await clearPendingPhoto(item.key);
 
+  uploadedCount++;
+
  }
 
-}
+ await clearPendingEmailIfEmpty();
 
-/* SAVE SELECTED PHOTOS */
-
-async function saveSelectedPhotos(){
-
- if(photoFiles.avatar){
-  await savePendingPhoto(photoFiles.avatar,"pendingAvatar");
- }
-
- if(photoFiles.cover){
-  await savePendingPhoto(photoFiles.cover,"pendingCover");
- }
+ return {
+  status:uploadedCount>0?"uploaded":"none",
+  count:uploadedCount
+ };
 
 }
 
@@ -1035,12 +1219,11 @@ loginForm.addEventListener("submit",async event=>{
  event.preventDefault();
 
  const button=loginForm.querySelector(".submit");
+
  button.disabled=true;
  showMessage("Please wait...");
 
  try{
-
-  await saveSelectedPhotos();
 
   const email=document.getElementById("loginEmail").value.trim();
   const password=document.getElementById("loginPassword").value;
@@ -1056,23 +1239,34 @@ loginForm.addEventListener("submit",async event=>{
    throw new Error("Login failed. Please try again.");
   }
 
+  let photoResult;
+
   try{
 
-   await uploadPendingPhotos(data.user);
+   photoResult=await uploadPendingPhotos(data.user);
 
   }catch(photoError){
 
-   console.error("Photo upload:",photoError);
+   console.error("Photo upload error:",photoError);
 
    showMessage(
-    "Login successful, but photo upload failed. Please try again."
+    "Login successful, but photo upload failed. Please try again. "+photoError.message
    );
 
-   setTimeout(()=>{
-    window.location.replace("index.html");
-   },1500);
-
+   button.disabled=false;
    return;
+
+  }
+
+  if(photoResult.status==="email-mismatch"){
+
+   showMessage(
+    "Login successful. Pending photos belong to a different email address, so they were not uploaded."
+   );
+
+   button.disabled=false;
+   return;
+
   }
 
   showMessage("Login successful!");
@@ -1083,7 +1277,10 @@ loginForm.addEventListener("submit",async event=>{
 
  }catch(error){
 
-  showMessage(error.message);
+  showMessage(error.message || "Login failed. Please try again.");
+
+ }finally{
+
   button.disabled=false;
 
  }
@@ -1166,7 +1363,9 @@ signupForm.addEventListener("submit",async event=>{
 
  try{
 
-  await saveSelectedPhotos();
+  /* Save selected photos with the signup email before creating account. */
+
+  await saveSelectedPhotos(email);
 
   const {data,error}=await supabase.auth.signUp({
 
@@ -1190,21 +1389,45 @@ signupForm.addEventListener("submit",async event=>{
 
   if(data.session && data.user){
 
-   await uploadPendingPhotos(data.user);
+   try{
 
-   showMessage(
-    "Account created successfully! Opening Home Page..."
-   );
+    const photoResult=await uploadPendingPhotos(data.user);
 
-   setTimeout(()=>{
-    window.location.replace("index.html");
-   },1200);
+    if(photoResult.status==="email-mismatch"){
+     showMessage(
+      "Account created, but pending photos belong to a different email."
+     );
+     return;
+    }
+
+    showMessage(
+     "Account created successfully! Opening Home Page..."
+    );
+
+    setTimeout(()=>{
+     window.location.replace("index.html");
+    },1200);
+
+   }catch(photoError){
+
+    console.error("Signup photo upload error:",photoError);
+
+    showMessage(
+     "Account created successfully, but photo upload failed. Please login again to retry. "+photoError.message
+    );
+
+    loginTab.click();
+    document.getElementById("loginEmail").value=email;
+
+   }
 
   }else{
 
    showMessage(
-    "Account created! Please confirm your email. Then login from this same browser to complete your profile photos."
+    "Account created! Please confirm your email. Then login from this same browser with the same email to complete your profile photos."
    );
+
+   document.getElementById("loginEmail").value=email;
 
    loginTab.click();
 
@@ -1212,7 +1435,11 @@ signupForm.addEventListener("submit",async event=>{
 
  }catch(error){
 
-  showMessage(error.message);
+  console.error("Signup error:",error);
+
+  showMessage(
+   error.message || "Account creation failed. Please try again."
+  );
 
  }finally{
 
