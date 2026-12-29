@@ -1,5 +1,66 @@
 
 
+
+ठीक है। नई ईमेल आईडी से Signup करने पर भी अकाउंट नहीं बन रहा है, तो पहले Supabase के Database में Signup से जुड़े टेबल और Trigger जाँचेंगे।
+
+Step 1 — Supabase में SQL चलाएँ
+
+Supabase Dashboard → SQL Editor → New query खोलें और नीचे का पूरा SQL चलाएँ।
+
+यह केवल जानकारी पढ़ेगा। डेटाबेस में कोई बदलाव नहीं करेगा।
+
+-- 1. Public schema के सभी tables और उनके columns
+SELECT
+    table_name,
+    column_name,
+    data_type,
+    is_nullable,
+    column_default
+FROM information_schema.columns
+WHERE table_schema = 'public'
+ORDER BY table_name, ordinal_position;
+
+
+-- 2. auth.users पर लगे हुए triggers
+SELECT
+    n.nspname AS schema_name,
+    c.relname AS table_name,
+    t.tgname AS trigger_name,
+    pg_get_triggerdef(t.oid) AS trigger_definition,
+    p.proname AS function_name,
+    pg_get_functiondef(p.oid) AS function_code
+FROM pg_trigger t
+JOIN pg_class c ON c.oid = t.tgrelid
+JOIN pg_namespace n ON n.oid = c.relnamespace
+JOIN pg_proc p ON p.oid = t.tgfoid
+WHERE n.nspname = 'auth'
+  AND c.relname = 'users'
+  AND NOT t.tgisinternal;
+
+
+-- 3. Profiles table की constraints
+SELECT
+    conname AS constraint_name,
+    contype AS constraint_type,
+    pg_get_constraintdef(oid) AS constraint_definition
+FROM pg_constraint
+WHERE conrelid = 'public.profiles'::regclass;
+
+Step 2 — मुझे रिजल्ट भेजें
+
+SQL चलाने के बाद तीनों Queries के परिणाम यहाँ भेज दें। अगर किसी Query में Error आए, तो उसका पूरा Error भी भेजें।
+
+ध्यान दें: अभी कोई नया Trigger, Table या SQL Fix मत चलाइए। पहले मौजूदा Database Structure देखेंगे, फिर Signup की समस्या के अनुसार सही SQL दूँगा।
+
+
+मुझे SQL दे दो कोड तो मैं वहाँ चला के आपको उसका जो भी रिजल्ट आएगा वो मैं बता दूँगा और जो मैं लॉगिन कर रहा हूँ मतलब जो साइन-अप कर रहा हूँ मैं नई ईमेल आईडी से ठीक है पुरानी ईमेल आईडी से लॉगिन नहीं करके देखा हूँ बाकी साइन-अप कर रहा हूँ मैं नई ईमेल आईडी से तो साइन-अप नहीं हो रहा है अगला स्टेप बताओ और
+
+
+
+
+
+
+
 ठीक है। अब login.html और testber.html को अलग-अलग फाइल मानेंगे। आगे का टेस्ट testber.html में ही करेंगे; login.html को नहीं छुएँगे।
 
 आपके बताए अनुसार “Creating your account...” पर रुक रहा है। इसका मतलब है कि Signup प्रक्रिया शुरू हुई है, लेकिन अभी सफल होने या त्रुटि लौटाने की पुष्टि नहीं हुई। यह संदेश अपने-आप में असली Error नहीं बताता।
