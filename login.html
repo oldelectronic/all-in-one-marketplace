@@ -549,16 +549,16 @@ button{
    required>
 
   <label for="username">Username</label>
-  <input id="username"
-   type="text"
-   placeholder="Choose a username"
-   autocomplete="username"
-   minlength="3"
-   maxlength="30"
-   pattern="[A-Za-z0-9_]+"
-   title="Use only letters, numbers and underscore."
-   required>
-
+  
+ <input id="username"
+  type="text"
+  placeholder="Choose a username"
+  autocomplete="username"
+  minlength="3"
+  maxlength="30"
+  pattern="[A-Za-z0-9_]{3,30}"
+  title="Use only English letters, numbers and underscore."
+  required>
   <p class="photo-note">
    Username में केवल English letters, numbers और underscore (_) इस्तेमाल करें।
   </p>
