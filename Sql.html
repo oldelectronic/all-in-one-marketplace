@@ -2,6 +2,157 @@
 
 
 
+
+ALL-IN-ONE MARKETPLACE PROJECT — अब तक की बातचीत का रिकॉर्ड
+
+1. PROJECT DETAILS
+GitHub Repository:
+https://github.com/oldelectronic/all-in-one-marketplace
+
+Branch: main
+
+Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+मुख्य फाइलें:
+- index.html
+- login.html
+- profile.html
+- Sql.html
+- testber.html
+
+Test Page:
+https://oldelectronic.github.io/all-in-one-marketplace/testber.html
+
+Login Page:
+https://oldelectronic.github.io/all-in-one-marketplace/login.html
+
+2. SUPABASE BACKEND
+Supabase URL:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+Backend पहले से बनाया जा चुका है। उसे दोबारा बनाने की जरूरत नहीं है। अब केवल मौजूदा backend को वेबसाइट की सभी संबंधित HTML फाइलों से जोड़ना है।
+
+पहले से दर्ज 12 टेबल:
+1. admin_users
+2. categories
+3. delivery_settings
+4. notifications
+5. order_items
+6. order_tracking
+7. orders
+8. products
+9. profiles
+10. returns
+11. sellers
+12. user_blocks
+
+Storage Buckets:
+- product-images
+- profile-pictures
+
+ध्यान दें:
+Sql.html में इनका रिकॉर्ड और जानकारी मौजूद है। यह जरूरी नहीं कि Sql.html में लिखा हुआ डेटा executable SQL हो। असली backend Supabase में पहले से मौजूद है।
+
+3. BACKEND INTEGRATION का काम
+इन सभी सुविधाओं को उनके संबंधित पेजों से जोड़ना है:
+
+- Products
+- Categories
+- Product Images
+- Cart
+- Orders
+- Order Items
+- Order Tracking
+- Notifications
+- Returns
+- Seller System
+- User Profiles
+- Profile Pictures
+- Cover Photos
+- Admin Dashboard
+- User Blocking
+- Delivery Settings
+
+वेबसाइट के सभी संबंधित बटन और फीचर्स सही तरीके से काम करने चाहिए।
+
+4. LOGIN SYSTEM
+Login और Signup के लिए Email + Password इस्तेमाल करना है।
+फिलहाल OTP सिस्टम नहीं चाहिए।
+
+Password को profiles टेबल में स्टोर नहीं करना है। Supabase Auth का इस्तेमाल करना है।
+
+Login पेज पर:
+- Login बटन दबाने पर ही Login होना चाहिए।
+- Signup फॉर्म Submit करने पर ही Signup होना चाहिए।
+- पेज खोलते ही अपने आप Homepage पर Redirect नहीं होना चाहिए।
+- Profile Photo और Cover Photo अपलोड करने की सुविधा बनी रहनी चाहिए।
+
+5. PROFILE SYSTEM
+profiles टेबल में ये कॉलम दर्ज हैं:
+
+- id
+- full_name
+- account_type
+- profile_picture
+- cover_photo
+- created_at
+- updated_at
+- mobile_number
+- is_blocked
+- username
+
+Profile Photo और Cover Photo के लिए profile-pictures Storage Bucket इस्तेमाल करना है।
+
+6. HOMEPAGE
+index.html में पहले से कुछ Supabase Integration मौजूद है:
+
+- Supabase Auth
+- Products Loading
+- Products Realtime Updates
+- Admin Users Check
+- Logout
+- Notifications Link
+
+Homepage का मौजूदा Design, Colors, Layout और Buttons बिना जरूरत बदले नहीं जाने चाहिए।
+
+7. HAMBURGER MENU
+इन बदलावों पर काम हुआ है:
+
+- My Profile लिंक जोड़ा गया।
+- Admin Dashboard लिंक जोड़ा गया।
+- Login / Sign Up लिंक हटाना है।
+- Logout लिंक दिखाना है।
+- Logout का केवल टेक्स्ट लाल होना चाहिए, उसके पीछे Button Background नहीं होना चाहिए।
+- Admin Dashboard केवल Admin को दिखना चाहिए।
+
+Admin Check के लिए admin_users टेबल का इस्तेमाल करना है।
+
+एक पुराने कोड में isAdmin नाम का undeclared variable था, जिसकी वजह से JavaScript रुक सकती थी। उस लाइन को हटाना जरूरी था।
+
+8. GITHUB
+Repository की कुछ फाइलें पढ़ी गई थीं।
+GitHub पर सीधे बदलाव करने की कोशिश में 403 Permission Error आया था।
+
+इसलिए GitHub पर कोई बदलाव सफलतापूर्वक Commit होने का दावा नहीं करना है।
+
+9. IMPORTANT INSTRUCTIONS
+- Backend दोबारा नहीं बनाना है।
+- केवल पहले से बने Supabase Backend को वेबसाइट से जोड़ना है।
+- सभी 12 टेबल और दोनों Storage Buckets का सही इस्तेमाल करना है।
+- मौजूदा Design और Layout नहीं बदलना है।
+- बिना जरूरत किसी दूसरे फीचर में बदलाव नहीं करना है।
+- कोड देते समय पूरा HTML देना है, जब पूरी फाइल मांगी जाए।
+- कोड को टेस्ट किए बिना Working होने का दावा नहीं करना है।
+- काम सीधे और कम बातचीत में करना है।
+
+10. LATEST REQUEST
+testber.html का Direct Share Link:
+
+https://oldelectronic.github.io/all-in-one-marketplace/testber.html
+
+
+
 PROJECT: ALL IN ONE MARKETPLACE
 
 GitHub Repository:
