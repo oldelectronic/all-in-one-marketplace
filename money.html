@@ -1,4 +1,59 @@
 PROJECT HANDOVER — ALL-IN-ONE MARKETPLACE
+
+
+अगला काम क्या करना है वो बता। अब तू बना के दे पाएगा अच्छे से या नहीं। अगर बना के दे पाएगा तो लॉगिन वाला जो टेक्स्ट है वो रेड कलर का था, उसमें कोई बटन वगैरह नहीं था। तेरे को अभी भी बता दे रहा हूँ, ठीक है? और एक बार और जाके चेक कर लेना money.html में और दूसरी चीज कि seller.html भी जाके चेक कर लेना। reject के बटन में reject करने का ऑप्शन आना चाहिए, ठीक है? खाली ऑप्शन बस आना चाहिए, ऑप्शन सेलेक्ट कर दे तो कस्टमर के पास पहुंच जाए। seller अगर ऑप्शन सेलेक्ट कर दे या product नहीं है या product damaged है या कोई भी reason सेलेक्ट कर दे तो वो customer के पास hint चला जाए, ठीक है? और accept बटन के बाजू में जैसे ही accept करे seller कि product accept करे, जैसे किसी ने order किया तो उसको accept करे, तो उसके बाद उसमें एक delivery form भी आना चाहिए। delivery form का बटन आना चाहिए अलग से, ठीक है? अब अच्छे से मेरे को कोड लिख के दे दे, अगर ये काम कर सकता है तो.
+
+हाँ, मैं यह काम कर सकता हूँ। इस बार मैंने तुम्हारे कहने पर money.html, seller.html और notifications.html दोबारा पढ़ी हैं। अभी कोड लिखने से पहले एक जरूरी बात साफ कर रहा हूँ, ताकि फिर अधूरा काम न मिले।
+
+जाँच में मिला:
+
+1. seller.html अभी 1,438 लाइन की है।
+2. Hamburger Menu में Notifications लिंक गायब है।
+3. Login / Sign Up एक साधारण टेक्स्ट लिंक है, बटन नहीं। उसका रंग RED ही रहेगा।
+4. money.html में Notifications का सही लिंक यह है:
+   <a href="notifications.html">Notifications</a>
+5. notifications.html में Notification के कॉलम ये इस्तेमाल हो रहे हैं:
+   user_id, title, message, is_read, created_at
+
+तुम्हारे बताए अनुसार Seller Dashboard में ये बदलाव होंगे:
+
+ORDER ACCEPT:
+- हर Pending Order के साथ नीला Accept बटन।
+- Seller Accept करे तो Order Processing में जाएगा।
+- Accept होने के बाद अलग Delivery Details बटन दिखाई देगा।
+- Delivery Form केवल उस बटन को दबाने पर खुलेगा।
+
+ORDER REJECT:
+- लाल Reject बटन।
+- Reject दबाने पर Reason चुनने का विकल्प खुलेगा।
+- Reason के विकल्प:
+  1. Product उपलब्ध नहीं है
+  2. Product Damaged है
+  3. Product Out of Stock है
+  4. अन्य कारण
+- Seller Reason Select करके Confirm करेगा।
+- चुना हुआ Reason Customer तक Notification के रूप में पहुँचना चाहिए।
+
+HAMBURGER MENU:
+- तीन लाइन वाला मौजूदा आइकन नहीं बदलेगा।
+- My Cart के तुरंत बाद Notifications लिंक।
+- Login / Sign Up साधारण लाल टेक्स्ट ही रहेगा, कोई बटन नहीं बनेगा।
+- Logout का लाल रंग भी सुरक्षित रहेगा।
+
+एक तकनीकी बात छिपाऊँगा नहीं:
+
+money.html में order_tracking के लिए Seller की INSERT Policy दर्ज है, लेकिन UPDATE Policy नहीं है। Notifications Table का इस्तेमाल notifications.html करता है, लेकिन Seller द्वारा दूसरे Customer के user_id पर Notification INSERT करने की अनुमति की वास्तविक Policy अभी प्रमाणित नहीं मिली है।
+
+इसलिए Customer को Reject Reason पहुँचाने के लिए केवल HTML में बटन जोड़ना काफी नहीं होगा। Database की अनुमति के अनुसार सुरक्षित तरीका भी लगाना होगा। मैं ऐसा कोड नहीं दूँगा जो बटन तो दिखाए लेकिन Customer को Notification भेज ही न पाए।
+
+अगला काम: पूरा seller.html सुरक्षित रखते हुए बदलाव करना और Customer Notification के Database वाले हिस्से को भी सत्यापित करना। मैं मौजूदा get_seller_orders RPC और बाकी पुराने Functions को हटाऊँगा या उनका नाम नहीं बदलूँगा।
+
+
+
+
+
+
+
 seller.html की 200+ लाइन के बारे में:
 
 तुम्हारी बात सही है—पहले दिए गए कोड की तुलना में बाद वाला कोड छोटा है। मैंने अभी दोनों फाइलों का लाइन-बाय-लाइन अंतर सत्यापित नहीं किया है, इसलिए यह दावा नहीं करूँगा कि कोई लाइन जानबूझकर हटाई गई या सभी पुराने फीचर सुरक्षित हैं।
