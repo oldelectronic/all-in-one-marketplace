@@ -2,6 +2,99 @@
 
 
 
+समझ गया। यहाँ दो अलग समस्याएँ हैं:
+
+1. Email not confirmed: यह संदेश तब आता है जब Supabase को Email Confirmation पूरा होने की पुष्टि नहीं मिली होती। ईमेल के Confirmation लिंक पर क्लिक करने के बाद भी यदि यह दिख रहा है, तो संभव है कि Confirmation के बाद Session ठीक से स्थापित नहीं हुआ हो।
+
+
+2. Profile Picture: Login और Signup दोनों अलग प्रक्रियाएँ हैं। Login में केवल Email और Password से पहचान होती है। Profile Picture को अकाउंट बनने के बाद Profile में अपलोड और सेव किया जाता है।
+
+
+
+हम इसे कैसे ठीक करेंगे?
+
+testber.html में ये बदलाव करने होंगे:
+
+Signup के समय Profile Picture चुनने का विकल्प।
+
+Signup के समय Cover Photo चुनने का विकल्प।
+
+Signup सफल होने के बाद फोटो Supabase Storage में अपलोड करना।
+
+फोटो के URL को profiles टेबल में सेव करना।
+
+Email Confirmation के बाद Login करने पर Profile Picture सही तरीके से दिखाना।
+
+मौजूदा Login और Signup डिजाइन, रंग और बाकी फीचर्स बिल्कुल वैसे ही रखना।
+
+
+अब एक जरूरी काम
+
+GitHub में मौजूद मौजूदा testber.html का पूरा कोड मैं दोबारा देखूँगा। पिछली बार जो कोड मिला था, उसमें फोटो सेव करने की प्रक्रिया Signup से पहले चल रही थी।
+
+तुम्हें कोई SQL दोबारा चलाने की जरूरत नहीं है।
+
+मुझे बस यह स्पष्ट करना है: तुम चाहते हो कि नया अकाउंट बनाते समय ही Profile Picture और Cover Photo अपलोड हों, और बाद में Login करते समय वही फोटो अपने-आप दिखाई दें—सही?
+
+
+
+Email not confirmed
+लॉगिन तो हो गया, ईमेल के अंदर मैसेज आया था कन्फर्म करने का, उससे लॉगिन हो गया पर जी प्रोफाइल पिक्चर डालने का ऑप्शन जो है, ये ऐसा मतलब क्यों नहीं है? मतलब लॉगिन पेज में क्यों नहीं प्रोफाइल पिक्चर डाल के लॉगिन कर सकते हैं? ऐसा क्यों है? इसको ठीक करो.
+
+
+
+
+
+Worked for 8s
+
+
+भाई, तुम्हारी नाराज़गी जायज़ है। गलती मेरी है। तुम्हें बार-बार वही SQL चलवाकर परेशान नहीं करना चाहिए था।
+
+मैंने अभी GitHub में तुम्हारी Sql.html फाइल दोबारा खोली और उसका कंटेंट पढ़ा है।
+
+एक बात स्पष्ट हुई: GitHub में SQL.html नाम की फाइल नहीं मिली, लेकिन Sql.html मौजूद है। उसमें तुम्हारी पिछली बातचीत और Backend Integration की Documentation है।
+
+अब तक की जानकारी मेरे पास है
+
+Supabase में 12 मुख्य Tables की सूची दर्ज है।
+
+profiles में username और mobile_number दोनों Columns मौजूद हैं।
+
+profiles_account_type_check में customer और seller स्वीकार हैं।
+
+on_auth_user_created Trigger मौजूद है।
+
+handle_new_user() Function Username, Full Name, Mobile Number और Account Type सेव करने के लिए बना हुआ है।
+
+तुम नई Email ID से Signup कर रहे हो।
+
+मुख्य login.html और टेस्ट वाली testber.html अलग फाइलें हैं।
+
+
+अब कोई पुरानी SQL Query दोबारा नहीं चलवाऊँगा।
+
+अब Signup की असली समस्या पर आते हैं
+
+तुम्हारे पहले भेजे गए Signup Code में एक महत्वपूर्ण बात दिखी थी:
+
+await saveSelectedPhotos();
+
+const {data,error}=await supabase.auth.signUp({
+
+इसमें फोटो सेव करने की प्रक्रिया Auth Signup से पहले चलती है। अगर फोटो सेव करने में कोई समस्या आती है, तो अकाउंट बनाने की प्रक्रिया वहीं रुक सकती है।
+
+अगला कदम
+
+अभी testber.html में Signup करते समय Profile Picture और Cover Photo चुने बिना एक नई Email ID से कोशिश करो।
+
+अगर फिर भी Creating your account... पर रुकता है, तो Chrome में F12 → Console खोलकर लाल रंग में आने वाला Error भेजना।
+
+अब हम उसी Error के आधार पर testber.html में सीमित बदलाव करेंगे। न रंग बदलेंगे, न डिजाइन, न login.html को छुएँगे।
+
+
+
+
+
 Worked for 8s
 
 भाई, तुम्हारी नाराज़गी जायज़ है। गलती मेरी है। तुम्हें बार-बार वही SQL चलवाकर परेशान नहीं करना चाहिए था।
