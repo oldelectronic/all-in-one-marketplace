@@ -1,0 +1,1076 @@
+PROJECT HANDOVER — ALL-IN-ONE MARKETPLACE
+
+मुझे अपने All-in-One Marketplace प्रोजेक्ट का काम आगे जारी रखना है। नीचे अब तक हुए काम, Database की जानकारी, मौजूदा समस्याएँ और बाकी काम की पूरी जानकारी है। इसे ध्यान से पढ़कर इसी आधार पर काम करना।
+
+========================================
+1. PROJECT DETAILS
+========================================
+
+GitHub Repository:
+https://github.com/oldelectronic/all-in-one-marketplace
+
+Branch:
+main
+
+Live Website:
+https://oldelectronic.github.io/all-in-one-marketplace/index.html
+
+Seller Dashboard Testing Page:
+https://oldelectronic.github.io/all-in-one-marketplace/testber.html
+
+Supabase Project URL:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+Frontend Publishable Key:
+sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq
+
+महत्वपूर्ण:
+Supabase की service_role key कभी भी HTML या JavaScript Frontend में नहीं डालनी है।
+
+========================================
+2. PROJECT में अब तक पूरा हुआ काम
+========================================
+
+A. NOTIFICATIONS SYSTEM
+
+notifications.html में ये सुविधाएँ तैयार की गई हैं:
+
+- Notifications दिखाना।
+- Mark All as Read।
+- Delete All।
+- हर Notification को अलग-अलग Delete करना।
+- Delete करने से पहले Confirmation।
+- Login और Authentication।
+- Admin Visibility।
+- Hamburger Menu।
+- Logout।
+- User के हिसाब से Notifications दिखाना।
+
+Supabase में notifications Table बनाई गई है।
+इसमें RLS Enabled है।
+SELECT, INSERT, UPDATE और DELETE Policies मौजूद हैं।
+
+Notifications Page यूज़र ने टेस्ट किया है और पुष्टि की है कि यह काम कर रहा है।
+
+B. INDEX.HTML
+
+- Homepage का मौजूदा डिजाइन सुरक्षित रखा गया।
+- Hamburger Menu में Notifications का लिंक जोड़ा गया।
+- मौजूदा Menu और Account Sections का डिजाइन सुरक्षित रखा गया।
+
+C. PRODUCTS.HTML
+
+- Notifications का लिंक My Cart के बाद जोड़ा गया।
+- applyFilters() में Missing Return Statement ठीक किया गया।
+- URL से condition=used पढ़ने की समस्या ठीक की गई।
+- Logout का रंग लाल किया गया।
+
+Logout CSS:
+
+#logoutLink {
+    color: #dc2626;
+}
+
+D. PRODUCT-DETAILS.HTML
+
+- Notifications का लिंक जोड़ा गया।
+- Logout का रंग लाल किया गया।
+- Homepage जैसा MAIN MENU और ACCOUNT Section का डिजाइन रखा गया।
+- Hamburger Menu का डिजाइन Homepage से मिलाया गया।
+- मौजूदा Product Details और बाकी Functions सुरक्षित रखे गए।
+
+E. CHECKOUT और ORDER SYSTEM
+
+Checkout में COD Order बनाने की प्रक्रिया Supabase RPC से चलती है।
+
+पुराना RPC Product Stock कम नहीं करता था। इसलिए इसे सुधारा गया।
+
+नए RPC में ये सुविधाएँ हैं:
+
+- Authentication Validation।
+- Customer Details Validation।
+- Product ID Validation।
+- Duplicate Product ID Validation।
+- Quantity Validation।
+- Product Stock Validation।
+- Product Row Locking।
+- Delivery Charge Calculation।
+- Free Delivery Calculation।
+- Orders में रिकॉर्ड बनाना।
+- Order Items में रिकॉर्ड बनाना।
+- Product Stock कम करना।
+
+इस दौरान दो SQL Errors आए:
+
+1. pg_catalog.trim(text) Error
+2. pg_catalog.unnest(bigint[], integer[]) Error
+
+दोनों ठीक किए गए।
+
+इसके बाद Stock Update में RLS की समस्या आई। RPC को SECURITY DEFINER किया गया।
+
+फिर Checkout सफल हुआ।
+
+सफल Order का उदाहरण:
+
+Order ID: 13
+Customer: YASH
+Payment Method: COD
+Payment Status: Pending
+Order Status: Pending
+Product: Test Mobile.3695
+Quantity: 1
+Total: 336925
+पहले Stock: 6
+Order के बाद Stock: 5
+
+इससे पुष्टि हुई कि Checkout RPC Order बना रहा है और Product Stock भी कम कर रहा है।
+
+इस RPC को बिना किसी नए कारण के दोबारा बदलना नहीं है।
+
+========================================
+3. SUPABASE DATABASE STRUCTURE
+========================================
+
+इन Tables की जाँच की जा चुकी है:
+
+1. admin_users
+2. categories
+3. delivery_settings
+4. order_items
+5. order_tracking
+6. orders
+7. products
+8. profiles
+9. returns
+10. sellers
+11. user_blocks
+12. notifications
+
+PRODUCTS TABLE के सही Column Names:
+
+id
+seller_id
+name
+description
+price
+condition
+image_url
+status
+created_at
+category
+subcategory
+brand
+model
+product_type
+warranty_status
+bill_available
+accessories_available
+image_urls
+stock_quantity
+
+महत्वपूर्ण:
+
+products Table में ये गलत Column Names इस्तेमाल नहीं करने हैं:
+
+product_name
+warranty
+accessories
+stock
+images
+
+इनके स्थान पर सही नाम इस्तेमाल करने हैं:
+
+product_name = name
+warranty = warranty_status
+accessories = accessories_available
+stock = stock_quantity
+images = image_urls
+
+bill_available Boolean है।
+इसमें true या false इस्तेमाल करना है, "Yes" या "No" नहीं।
+
+image_url Primary Image के लिए है।
+
+========================================
+4. SELLER SYSTEM में मिली समस्याएँ
+========================================
+
+A. Sellers Table खाली है।
+
+Supabase में Sellers Table की जाँच की गई थी। उसमें कोई Seller Record नहीं मिला।
+
+B. Profiles में Account Type
+
+दोनों मौजूदा Profiles में account_type = customer मिला।
+
+C. Products में Seller ID
+
+कुछ Products में seller_id मौजूद है, लेकिन उन IDs के लिए Sellers Table में रिकॉर्ड नहीं है।
+
+इसलिए Seller Dashboard में Seller Registration या Approval का नया Gate लगाकर मौजूदा Dashboard को Block नहीं करना है।
+
+पहले से मौजूद Products और Seller Dashboard की Functionality सुरक्षित रखनी है।
+
+D. ORDER TRACKING
+
+order_tracking में Seller और Customer के लिए SELECT Policies मौजूद हैं।
+
+Seller अपनी Product के Order के लिए Tracking INSERT कर सकता है।
+
+लेकिन मौजूदा Policies में Seller के लिए UPDATE Policy नहीं मिली।
+
+इसलिए Tracking System में बिना जाँच किए UPDATE इस्तेमाल नहीं करना है। मौजूदा INSERT आधारित Tracking व्यवस्था को सुरक्षित रखना है।
+
+E. SELLER ORDERS RPC
+
+Seller Dashboard में यह RPC इस्तेमाल होता है:
+
+get_seller_orders
+
+इसे हटाना या इसका नाम बदलना नहीं है।
+
+========================================
+5. SELLER TABLE की जानकारी
+========================================
+
+sellers Table के Columns:
+
+id uuid NOT NULL
+shop_name text NOT NULL
+owner_name text
+email text
+phone text
+description text
+logo_url text
+banner_url text
+address text
+city text
+state text
+pincode text
+status text NOT NULL
+is_verified boolean
+created_at timestamptz
+updated_at timestamptz
+user_id uuid
+
+Constraints:
+
+- sellers_id_fkey: id references auth.users(id) ON DELETE CASCADE
+- sellers_pkey: PRIMARY KEY (id)
+- sellers_status_check: status में pending, approved, rejected, suspended ही मान्य हैं।
+- sellers_user_id_fkey: user_id references auth.users(id) ON DELETE CASCADE
+
+महत्वपूर्ण:
+
+Seller Registration Insert को बिना RLS Policies जाँचे नहीं जोड़ना है।
+
+मौजूदा Dashboard को Sellers Table खाली होने के कारण Block नहीं करना है।
+
+किसी Seller का status या is_verified बिना अनुमति Overwrite नहीं करना है।
+
+========================================
+6. SELLER.HTML में अभी जरूरी काम
+========================================
+
+यह सबसे महत्वपूर्ण बाकी काम है।
+
+GitHub की मौजूदा seller.html फाइल लगभग 1437 Lines की है।
+
+पहले दिए गए नए Code में केवल 1411 Lines थीं।
+
+यानी लगभग 26 Lines कम थीं।
+
+इसलिए पहले दिया गया Code मौजूदा फाइल का पूरा और विश्वसनीय Replacement नहीं माना जाना चाहिए।
+
+अब seller.html को शुरू से लेकर आखिरी लाइन तक जाँचना है।
+
+सबसे पहले GitHub से मौजूदा seller.html Fetch करके पूरा Code पढ़ना है।
+
+मौजूदा HTML, CSS, JavaScript, Functions, Buttons, Modals, Menu और बाकी सभी सुविधाएँ सुरक्षित रखनी हैं।
+
+बिना वजह कोई Code हटाना नहीं है।
+
+seller.html में ये बदलाव करने हैं:
+
+A. NOTIFICATIONS LINK
+
+Hamburger Menu में My Cart के तुरंत बाद यह लिंक जोड़ना है:
+
+<a href="notifications.html">Notifications</a>
+
+B. ADMIN CHECK FIX
+
+पुराने Code में:
+
+.from("admin_users").select("id").eq("user_id",currentUser.id)
+
+इसे बदलकर:
+
+.from("admin_users").select("user_id").eq("user_id",currentUser.id)
+
+करना है।
+
+क्योंकि admin_users Table में id Column नहीं है।
+
+C. PRODUCT FIELDS FIX
+
+सभी Product Insert, Update, Select और Display Functions में सही Database Column Names इस्तेमाल करने हैं।
+
+name
+warranty_status
+bill_available
+accessories_available
+stock_quantity
+image_urls
+image_url
+
+D. SELLER ORDERS
+
+मौजूदा get_seller_orders RPC को सुरक्षित रखना है।
+
+E. ORDER TRACKING
+
+मौजूदा Tracking Logic को जाँचना है।
+
+Seller Tracking में ऐसी UPDATE Query नहीं डालनी है जो RLS Policy के कारण Fail हो।
+
+F. SELLER REGISTRATION
+
+बिना Database RLS Policies जाँचे नया Seller Registration Insert नहीं जोड़ना है।
+
+मौजूदा Dashboard को Sellers Table खाली होने के कारण Block नहीं करना है।
+
+G. बाकी सभी Functions
+
+मौजूदा Seller Dashboard की पूरी Functionality सुरक्षित रखनी है।
+
+========================================
+7. OTHER HTML FILES
+========================================
+
+इन फाइलों की जाँच की जा चुकी है:
+
+index.html
+products.html
+product-details.html
+cart.html
+checkout.html
+notifications.html
+admin.html
+login.html
+settings.html
+seller.html
+testber.html
+
+testber.html Testing Page है।
+
+मेरी स्पष्ट अनुमति के बिना testber.html को बदलना नहीं है।
+
+========================================
+8. GITHUB CONNECTOR LIMITATION
+========================================
+
+GitHub Connector से Files पढ़ी जा सकती हैं।
+
+लेकिन GitHub पर File Update करने की कोशिश में यह Error आया था:
+
+403 Resource not accessible by integration
+
+इसलिए GitHub पर अपने आप Code Push करने का दावा नहीं करना है।
+
+मुझे पूरा Code देना है ताकि मैं मोबाइल से GitHub में Copy-Paste कर सकूँ।
+
+========================================
+9. बाकी बचे हुए काम
+========================================
+
+1. Seller Dashboard की पूरी जाँच।
+2. Seller Dashboard में Notifications Link जोड़ना।
+3. Seller Dashboard Admin Check ठीक करना।
+4. Seller Product Fields ठीक करना।
+5. Seller Order Tracking की जाँच।
+6. Seller Dashboard की पूरी HTML File सही तरीके से तैयार करना।
+7. Admin Dashboard की बाकी Functionality Audit करना।
+8. Order History और Customer Tracking Audit करना।
+9. Payment Gateway लगाना।
+
+Payment Gateway के लिए Edge Function और Webhook की जरूरत होगी। केवल SQL से पूरा Payment Gateway नहीं बनेगा।
+
+========================================
+10. नई CHAT में काम करने के जरूरी नियम
+========================================
+
+1. पहले GitHub की मौजूदा File खुद Fetch करके पढ़नी है।
+
+2. मुझे बार-बार पुरानी File भेजने के लिए नहीं कहना है, जब GitHub से File पढ़ी जा सकती है।
+
+3. मौजूदा Code की सभी Functions सुरक्षित रखनी हैं।
+
+4. बिना कारण HTML, CSS या JavaScript हटाना नहीं है।
+
+5. आधी-अधूरी File नहीं देनी है।
+
+6. सिर्फ Script देकर उसे पूरी HTML File नहीं बताना है।
+
+7. पूरी File देनी हो तो <!DOCTYPE html> से लेकर </html> तक पूरा Code देना है।
+
+8. Code देने से पहले पुरानी और नई File की तुलना करनी है।
+
+9. जितनी Lines कम या ज्यादा हुई हैं, उसका कारण स्पष्ट करना है।
+
+10. किसी Database Policy या RPC को बिना जाँच बदला नहीं जाना चाहिए।
+
+11. Destructive SQL नहीं चलाना है।
+
+12. testber.html को Testing Page के रूप में सुरक्षित रखना है।
+
+13. पहले से सफल Checkout RPC को अनावश्यक रूप से दोबारा नहीं बदलना है।
+
+14. मुझे मोबाइल पर काम करना होता है, इसलिए छोटे-छोटे अधूरे Snippets देने के बजाय पूरा और Copy-Paste योग्य Code देना है।
+
+15. मुझे बार-बार SQL Queries चलाने के लिए नहीं कहना है। पहले उपलब्ध GitHub Code, Database Schema और बातचीत में पहले से मिली जानकारी का इस्तेमाल करना है।
+
+16. यदि किसी चीज की वास्तविक जाँच संभव नहीं है तो साफ बताना है। जाँच किए बिना सफल होने का दावा नहीं करना है।
+
+========================================
+11. सबसे जरूरी अंतिम निर्देश
+========================================
+
+मुझे अब seller.html की पूरी और सही File चाहिए।
+
+GitHub Repository से मौजूदा seller.html खुद Fetch करो।
+
+उसकी हर लाइन पढ़ो और उसी Code में जरूरी सुधार करो।
+
+मेरी मौजूदा File लगभग 1437 Lines की है।
+
+पहले जो 1411 Lines का Code दिया गया था, उसमें लगभग 26 Lines कम थीं।
+
+इस बार कोई पुराना Code या Functionality गायब नहीं होनी चाहिए।
+
+सबसे पहले मौजूदा File और नए Code की तुलना करो। उसके बाद ही पूरा Code दो।
+
+मेरा उद्देश्य नया Design बनवाना नहीं है।
+
+मेरा उद्देश्य मौजूदा Marketplace को ठीक करना है, जिसमें पहले से काम कर रही चीजें खराब न हों।
+
+कृपया बिना अनावश्यक सवाल किए उपलब्ध जानकारी के आधार पर काम शुरू करो।
+
+
+
+SUPABASE SQL EDITOR — DATABASE AUDIT HANDOVER
+ALL-IN-ONE MARKETPLACE
+
+इस Marketplace प्रोजेक्ट के Supabase SQL Editor और Database की अब तक जाँच की गई है। नीचे उपलब्ध SQL Results और किए गए Database Changes की जानकारी है।
+
+========================================
+1. SUPABASE PROJECT
+========================================
+
+Project URL:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+Database में मौजूद मुख्य Tables की जाँच की गई है।
+
+महत्वपूर्ण:
+Supabase SQL Editor में Tables, Functions, Policies और Storage Buckets बनाए जाते हैं। ये HTML Files नहीं हैं। नीचे Database Objects की जानकारी दी गई है।
+
+========================================
+2. DATABASE TABLES — जाँची गई सूची
+========================================
+
+1. admin_users
+2. categories
+3. delivery_settings
+4. order_items
+5. order_tracking
+6. orders
+7. products
+8. profiles
+9. returns
+10. sellers
+11. user_blocks
+12. notifications
+
+इन Tables के Schema और जरूरी Columns की जाँच की गई है।
+
+========================================
+3. NOTIFICATIONS TABLE — CREATE और POLICIES
+========================================
+
+notifications Table बनाई गई है।
+
+इस Table में RLS Enabled किया गया है।
+
+इसके लिए ये Policies मौजूद हैं:
+
+- SELECT
+- INSERT
+- UPDATE
+- DELETE
+
+Notifications Page सफलतापूर्वक टेस्ट किया गया है।
+
+इसमें ये सुविधाएँ काम करती हैं:
+
+- Notifications देखना।
+- Mark All as Read।
+- Delete All।
+- Individual Notification Delete।
+- User के हिसाब से Notifications दिखाना।
+
+यूज़र ने इसकी Functionality सही होने की पुष्टि की है।
+
+========================================
+4. PRODUCTS TABLE — SCHEMA RESULT
+========================================
+
+products Table के ये Columns मिले:
+
+id
+seller_id
+name
+description
+price
+condition
+image_url
+status
+created_at
+category
+subcategory
+brand
+model
+product_type
+warranty_status
+bill_available
+accessories_available
+image_urls
+stock_quantity
+
+महत्वपूर्ण:
+
+इन Columns का नाम Code में गलत इस्तेमाल नहीं करना है:
+
+product_name
+warranty
+accessories
+stock
+images
+
+सही नाम:
+
+product_name = name
+warranty = warranty_status
+accessories = accessories_available
+stock = stock_quantity
+images = image_urls
+
+bill_available Boolean Column है।
+
+========================================
+5. ORDERS TABLE
+========================================
+
+orders Table के Columns:
+
+id
+user_id
+customer_name
+mobile
+email
+address
+city
+state
+pincode
+subtotal
+shipping_fee
+total_amount
+payment_method
+payment_status
+order_status
+created_at
+
+इसमें Checkout RPC से Order रिकॉर्ड सफलतापूर्वक Insert हुआ है।
+
+========================================
+6. ORDER_ITEMS TABLE
+========================================
+
+order_items Table के Columns:
+
+id
+order_id
+product_id
+product_name
+image_url
+unit_price
+quantity
+line_total
+created_at
+
+Order ID 13 का रिकॉर्ड सफलतापूर्वक Insert हुआ था।
+
+उसमें Product Test Mobile.3695 की Quantity 1 थी।
+
+========================================
+7. ORDER_TRACKING TABLE
+========================================
+
+order_tracking Table के Columns:
+
+id
+order_id
+status
+tracking_number
+courier_name
+location
+note
+updated_by
+created_at
+order_item_id
+seller_id
+cancellation_reason
+cancellation_note
+cancelled_by
+cancelled_at
+
+इस Table की Policies भी जाँची गई थीं।
+
+मिली हुई Policies:
+
+- Admins can insert tracking updates
+- Admins can view all tracking
+- Customers can view own item tracking
+- Customers can view own order tracking
+- Sellers can insert own item tracking
+- Sellers can insert tracking updates
+- Sellers can view own item tracking
+- Sellers can view own order tracking
+
+महत्वपूर्ण:
+
+Seller के लिए UPDATE Policy नहीं मिली थी।
+
+इसलिए Seller Tracking में बिना जाँच किए UPDATE Query इस्तेमाल नहीं करनी है।
+
+========================================
+8. DELIVERY_SETTINGS TABLE
+========================================
+
+इस Table के Columns:
+
+id
+setting_name
+delivery_charge
+free_delivery_above
+is_active
+updated_at
+
+Checkout RPC इसी Table से Delivery Charge और Free Delivery की जानकारी लेता है।
+
+========================================
+9. PROFILES TABLE
+========================================
+
+इस Table के Columns:
+
+id
+full_name
+account_type
+profile_picture
+cover_photo
+created_at
+updated_at
+mobile_number
+is_blocked
+
+दो मौजूदा Profiles की जाँच में account_type = customer मिला था।
+
+========================================
+10. SELLERS TABLE
+========================================
+
+इस Table के Columns:
+
+id
+shop_name
+owner_name
+email
+phone
+description
+logo_url
+banner_url
+address
+city
+state
+pincode
+status
+is_verified
+created_at
+updated_at
+user_id
+
+Constraints:
+
+- sellers_id_fkey
+- sellers_pkey
+- sellers_status_check
+- sellers_user_id_fkey
+
+status के Allowed Values:
+
+pending
+approved
+rejected
+suspended
+
+SQL Query का Result:
+
+SELECT id,user_id,shop_name,owner_name,email,status,is_verified
+FROM public.sellers
+ORDER BY created_at DESC;
+
+Result:
+Success. No rows returned.
+
+अर्थात जाँच के समय Sellers Table खाली थी।
+
+========================================
+11. RETURNS TABLE
+========================================
+
+returns Table के Columns:
+
+id
+order_item_id
+customer_id
+reason
+description
+status
+created_at
+updated_at
+seller_id
+
+इसकी Admin Policies की जाँच की गई थी।
+
+महत्वपूर्ण:
+
+कुछ Existing Admin Policies में एक UUID Hardcode मिला था:
+
+44035d8b-894c-451a-a491-811176271a73
+
+इसे बिना जाँच बदला नहीं जाना चाहिए।
+
+========================================
+12. ADMIN_USERS TABLE
+========================================
+
+इस Table में ये Columns मिले:
+
+user_id
+created_at
+
+महत्वपूर्ण:
+
+इस Table में id Column नहीं है।
+
+इसलिए Seller Dashboard में Admin Check के लिए:
+
+.select("id")
+
+गलत है।
+
+सही:
+
+.select("user_id")
+
+========================================
+13. USER_BLOCKS TABLE
+========================================
+
+user_blocks Table मौजूद है।
+
+मुख्य Columns:
+
+id
+blocker_id
+blocked_id
+created_at
+
+========================================
+14. STORAGE BUCKETS
+========================================
+
+मौजूदा Storage Buckets की जाँच की गई थी।
+
+1. product-images
+   - Public Bucket
+
+2. profile-pictures
+   - Private Bucket
+
+इनके Existing Storage Policies पहले से सही थीं।
+
+इसलिए इन्हें दोबारा बनाने या Existing Policies हटाने की जरूरत नहीं है।
+
+========================================
+15. CHECKOUT RPC — SQL FUNCTION
+========================================
+
+मौजूदा RPC Function:
+
+place_marketplace_order
+
+Function Signature:
+
+place_marketplace_order(
+    text,
+    text,
+    text,
+    text,
+    text,
+    text,
+    text,
+    bigint[],
+    integer[]
+)
+
+पुराने Function में Stock Validation और Stock Decrement नहीं था।
+
+इसलिए इसे CREATE OR REPLACE FUNCTION से सुधारा गया।
+
+नए Function में ये सुविधाएँ जोड़ी गईं:
+
+1. Authentication Validation
+2. Customer Details Validation
+3. Product IDs Validation
+4. Duplicate Product ID Validation
+5. Maximum 50 Products की Validation
+6. Quantity Validation
+7. Product Status Validation
+8. Stock Availability Validation
+9. Product Row Locking
+10. Delivery Charge Calculation
+11. Free Delivery Calculation
+12. Orders Insert
+13. Order Items Insert
+14. Product Stock Decrement
+
+इसमें Search Path खाली रखा गया:
+
+SET search_path TO ''
+
+Tables और Functions को Schema के साथ Reference किया गया।
+
+इस दौरान ये SQL Errors आए थे:
+
+पहला Error:
+
+pg_catalog.trim(text)
+
+इसे pg_catalog.btrim से ठीक किया गया।
+
+दूसरा Error:
+
+function pg_catalog.unnest(bigint[], integer[]) does not exist
+
+इसे pg_catalog.generate_subscripts() के इस्तेमाल से ठीक किया गया।
+
+इसके बाद Function सफलतापूर्वक Execute हुआ।
+
+========================================
+16. RPC SECURITY DEFINER FIX
+========================================
+
+Checkout के दौरान यह Error आया:
+
+Stock update failed for product: Test Mobile.3695
+
+कारण:
+
+products Table की RLS Policies के कारण Customer के माध्यम से Stock Update नहीं हो पा रहा था।
+
+इसलिए RPC को SECURITY DEFINER किया गया।
+
+चलाया गया SQL:
+
+ALTER FUNCTION public.place_marketplace_order(
+ text,text,text,text,text,text,text,bigint[],integer[]
+) SECURITY DEFINER;
+
+Result:
+
+Success.
+
+इसके बाद Checkout सफल हुआ।
+
+========================================
+17. CHECKOUT का वास्तविक TEST RESULT
+========================================
+
+Order ID:
+
+13
+
+Customer:
+
+YASH
+
+Total Amount:
+
+336925
+
+Payment Method:
+
+COD
+
+Payment Status:
+
+Pending
+
+Order Status:
+
+Pending
+
+Product:
+
+Test Mobile.3695
+
+Quantity:
+
+1
+
+Line Total:
+
+336925
+
+Stock पहले:
+
+6
+
+Stock बाद में:
+
+5
+
+इससे पुष्टि हुई कि:
+
+- Order Insert सफल हुआ।
+- Order Items Insert सफल हुआ।
+- Product Stock कम हुआ।
+- Checkout Function काम कर रहा है।
+
+इस RPC को बिना वास्तविक समस्या के दोबारा नहीं बदलना है।
+
+========================================
+18. PRODUCTS TABLE की RLS POLICIES
+========================================
+
+जाँच में ये Policies मिली थीं:
+
+- Admins can update products
+- Admins view all
+- Anyone view active
+- Sellers add own
+- Sellers delete own
+- Sellers update own pending
+- Sellers view own
+
+महत्वपूर्ण:
+
+Products Stock Update के लिए RPC को SECURITY DEFINER करना पड़ा था।
+
+बिना जाँच नई Policies नहीं बनानी हैं।
+
+========================================
+19. SELLERS TABLE और PROFILES की जाँच
+========================================
+
+दो मौजूदा Profile IDs:
+
+44035d8b-894c-451a-a491-811176271a73
+
+f4808908-56dc-49a3-aa61-39264774f07d
+
+दोनों का account_type customer मिला।
+
+Products में इन IDs को seller_id के रूप में इस्तेमाल किया गया था।
+
+लेकिन Sellers Table में इनके लिए कोई Seller Record नहीं मिला।
+
+इसलिए Seller Dashboard में Sellers Table के खाली होने के कारण Login या Dashboard को Block नहीं करना है।
+
+========================================
+20. SQL EDITOR में अभी तक की स्थिति
+========================================
+
+अब तक पुष्टि किए गए Database काम:
+
+1. notifications Table बनाई गई।
+2. notifications Table में RLS Enabled किया गया।
+3. Notifications की SELECT Policy बनाई गई।
+4. Notifications की INSERT Policy बनाई गई।
+5. Notifications की UPDATE Policy बनाई गई।
+6. Notifications की DELETE Policy मौजूद है।
+7. place_marketplace_order RPC को Stock Validation के साथ Replace किया गया।
+8. RPC में Stock Locking और Decrement जोड़ा गया।
+9. RPC को SECURITY DEFINER किया गया।
+10. Products Table की RLS Policies की जाँच की गई।
+11. order_tracking की RLS Policies की जाँच की गई।
+12. returns की Admin Policies की जाँच की गई।
+13. Sellers Table का Schema और Constraints जाँचे गए।
+14. Storage Buckets और उनकी Policies जाँची गईं।
+
+महत्वपूर्ण:
+
+ऊपर दिए गए कामों के अलावा कोई SQL Object बनाया गया है या नहीं, इसकी पुष्टि बिना वर्तमान Database से दोबारा जाँच किए नहीं करनी है।
+
+सभी SQL Editor Queries का पूरा ऐतिहासिक रिकॉर्ड उपलब्ध नहीं है। इसलिए कोई अतिरिक्त Function, Trigger, Policy या Table बनाई गई होने का अनुमान नहीं लगाना है।
+
+========================================
+21. नई CHAT के लिए SQL से जुड़े निर्देश
+========================================
+
+1. पहले से उपलब्ध Database Schema का इस्तेमाल करो।
+2. वही SQL Query दोबारा चलाने के लिए मत कहो जिसका Result पहले मिल चुका है।
+3. Destructive SQL मत चलाना।
+4. DROP TABLE, DROP POLICY या DROP FUNCTION बिना स्पष्ट जरूरत और अनुमति के मत चलाना।
+5. Existing RLS Policies को बिना जाँच मत बदलना।
+6. Existing Storage Policies को दोबारा मत बनाना।
+7. Checkout RPC को अनावश्यक रूप से मत बदलना।
+8. SECURITY DEFINER Function की सुरक्षा और Permissions को ध्यान में रखना।
+9. Service Role Key Frontend में कभी मत डालना।
+10. SQL में कोई बदलाव जरूरी हो तो पहले बताना कि क्या बदलना है और क्यों।
+11. SQL Editor में सफल Query के बाद उसके Result को स्पष्ट रूप से दर्ज करना।
+12. जो चीज़ जाँची नहीं गई है, उसे Confirmed नहीं बताना।
+13. अगर कोई Policy या Function मौजूद है, तो पहले उसकी Definition पढ़नी है।
+14. Existing Database को सुरक्षित रखते हुए ही आगे का काम करना है।
+
+========================================
+22. अभी DATABASE से जुड़े बाकी काम
+========================================
+
+1. Seller Registration की RLS Policies जाँचना।
+2. Seller Dashboard के Database Queries की जाँच।
+3. get_seller_orders RPC की Definition और Permissions जाँचना।
+4. Customer Order History की जाँच।
+5. Customer Order Tracking की जाँच।
+6. Returns System की पूरी Functionality जाँचना।
+7. Admin Dashboard की बाकी SQL Dependencies जाँचना।
+8. Notifications को अन्य आवश्यक Events से जोड़ना।
+9. Payment Gateway के लिए आवश्यक Edge Function और Webhook तैयार करना।
+
+========================================
+FINAL INSTRUCTION
+========================================
+
+इस SQL HANDOVER को ध्यान से पढ़कर आगे काम करना।
+
+Database में जो चीजें पहले से बन चुकी हैं, उन्हें दोबारा बनाने की जरूरत नहीं है।
+
+पहले से सफल Checkout RPC और Notifications System को सुरक्षित रखना है।
+
+बिना जाँच SQL चलाने या Existing Policies बदलने से बचना है।
+
+मौजूदा Database Schema और वास्तविक SQL Results के आधार पर ही आगे का काम करना है।     ned
+
