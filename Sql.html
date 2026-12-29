@@ -3,6 +3,58 @@
 
 
 
+कोई बात नहीं। accept="image/jpeg,image/png,image/webp" वाला बदलाव जरूरी नहीं है।
+
+सिर्फ यह कोड खोजकर बदलो:
+
+पुराना कोड:
+
+if(file.size>5*1024*1024){
+ showMessage("Image must be 5 MB or less.");
+ input.value="";
+ return;
+}
+
+नया कोड:
+
+if(file.size>15*1024*1024){
+ showMessage("Image must be 15 MB or less.");
+ input.value="";
+ return;
+}
+
+बस इतना बदलाव काफी है।
+
+
+
+
+
+यह समस्या इसलिए आ रही है क्योंकि अभी testber.html में फोटो की अधिकतम सीमा 5 MB रखी गई है। कैमरे से ली गई फोटो 5 MB से बड़ी हो सकती है।
+
+इसे ठीक करने के लिए:
+
+1. यह टेक्स्ट खोजो:
+
+if(file.size>5*1024*1024){
+
+2. इसे इससे बदल दो:
+
+if(file.size>15*1024*1024){
+ showMessage("Image must be 15 MB or less.");
+ input.value="";
+ return;
+}
+
+3. फिर यह टेक्स्ट खोजो:
+
+accept="image/jpeg,image/png,image/webp"
+
+इसे बदलने की जरूरत नहीं है।
+
+अब कैमरा और गैलरी से अधिकतम 15 MB की फोटो स्वीकार होगी। Supabase Storage की अधिकतम फ़ाइल सीमा भी 15 MB या उससे अधिक होनी चाहिए।
+
+इसके बाद index.html की फाइल भेज देना।
+
 
 
 
