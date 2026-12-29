@@ -1239,37 +1239,27 @@ loginForm.addEventListener("submit",async event=>{
    throw new Error("Login failed. Please try again.");
   }
 
-  let photoResult;
+  showMessage("Login successful!");
+
+  /* Photo upload must never block login. */
 
   try{
 
-   photoResult=await uploadPendingPhotos(data.user);
+   const photoResult=await uploadPendingPhotos(data.user);
+
+   if(photoResult.status==="uploaded"){
+    console.log("Pending photos uploaded successfully.");
+   }
+
+   if(photoResult.status==="email-mismatch"){
+    console.log("Pending photos belong to another email. Login will continue.");
+   }
 
   }catch(photoError){
 
-   console.error("Photo upload error:",photoError);
-
-   showMessage(
-    "Login successful, but photo upload failed. Please try again. "+photoError.message
-   );
-
-   button.disabled=false;
-   return;
+   console.error("Photo upload will be retried later:",photoError);
 
   }
-
-  if(photoResult.status==="email-mismatch"){
-
-   showMessage(
-    "Login successful. Pending photos belong to a different email address, so they were not uploaded."
-   );
-
-   button.disabled=false;
-   return;
-
-  }
-
-  showMessage("Login successful!");
 
   setTimeout(()=>{
    window.location.replace("index.html");
@@ -1395,25 +1385,26 @@ signupForm.addEventListener("submit",async event=>{
 
     if(photoResult.status==="email-mismatch"){
      showMessage(
-      "Account created, but pending photos belong to a different email."
+      "Account created. Pending photos belong to a different email. You can continue."
      );
-     return;
+    }else{
+
+     showMessage(
+      "Account created successfully! Opening Home Page..."
+     );
+
+     setTimeout(()=>{
+      window.location.replace("index.html");
+     },1200);
+
     }
-
-    showMessage(
-     "Account created successfully! Opening Home Page..."
-    );
-
-    setTimeout(()=>{
-     window.location.replace("index.html");
-    },1200);
 
    }catch(photoError){
 
     console.error("Signup photo upload error:",photoError);
 
     showMessage(
-     "Account created successfully, but photo upload failed. Please login again to retry. "+photoError.message
+     "Account created successfully. Photo upload will be retried after login."
     );
 
     loginTab.click();
