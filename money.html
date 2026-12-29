@@ -1,7 +1,56 @@
 PROJECT HANDOVER — ALL-IN-ONE MARKETPLACE
 
+अभी आपको कुछ भी SQL चलाने या अपलोड करने की जरूरत नहीं है।
+
+अगला काम मेरी तरफ से है:
+
+1. GitHub से मौजूदा seller.html की पूरी फाइल पढ़ना।
+2. money.html में मौजूद पुराने Seller Dashboard Versions से तुलना करना।
+3. पुराने और मौजूदा कोड में गायब Features की रिपोर्ट बनाना।
+4. Accept, Reject, Customer Notification और Delivery Details की Database Compatibility जाँचना।
+5. फिर आपकी सभी शर्तों के अनुसार पूरी seller.html तैयार करना।
+
+अभी आप कोई बदलाव मत कीजिए। अगला कदम seller.html का पूरा Audit है।
 
 
+
+
+
+
+हाँ। मैंने GitHub की main ब्रांच से money.html को दोबारा खोला और पहली लाइन से आखिरी लाइन तक पढ़ा है। अब अगला काम शुरू करने के लिए आपके पास दोबारा SQL चलाने की कोई जरूरत नहीं है।
+
+MONEY.HTML की ताजा जाँच:
+- कुल लाइनें: 20,116
+- SHA: 024e3440cb029356f356cf6c7eb48233363cf16d
+- फाइल: https://github.com/oldelectronic/all-in-one-marketplace/blob/main/money.html
+
+जाँच में एक जरूरी बात मिली:
+1. आपने जो पूरा SQL Audit चलाने वाला Script दिया था, वह money.html में मौजूद है।
+2. उसमें Tables, Columns, Foreign Keys, RLS Policies, Functions, Triggers और Permissions की जाँच शामिल है।
+3. शुरुआत में update_seller_return_status की वास्तविक Function Definition भी मौजूद है।
+4. लेकिन get_seller_orders और update_seller_order_status की पूरी वास्तविक Definition का परिणाम मुझे इस नई कॉपी में नहीं मिला। उनकी जाँच करने वाली SQL Query जरूर मौजूद है।
+5. इसका मतलब यह नहीं कि मैं आपसे वही SQL दोबारा चलवाऊँगा। पहले से मौजूद पुराने Audit और बातचीत के रिकॉर्ड का इस्तेमाल करूँगा।
+
+अब अगला कदम:
+
+1. GitHub से मौजूदा seller.html की पूरी फाइल पढ़ूँगा।
+2. money.html में मौजूद पुराने तीन Seller Dashboard Versions से उसकी तुलना करूँगा।
+3. पुराने Code में कौन-से Features हैं और मौजूदा फाइल में क्या मौजूद है, इसकी सूची बनाऊँगा।
+4. Order Accept और Reject की Database Compatibility जाँचूँगा।
+5. Reject में ये कारण रखूँगा:
+   - Product not available
+   - Product damaged
+   - Out of stock
+   - Other reason
+6. कारण Confirm होने के बाद Customer को Notification भेजने की व्यवस्था जोड़ूँगा।
+7. Accept होने के बाद अलग Delivery Details बटन दिखेगा। Form उसी बटन पर क्लिक करने से खुलेगा।
+8. Hamburger Menu में Notifications लिंक जोड़ूँगा।
+9. Login / Sign Up साधारण लाल Text Link ही रहेगा, बटन नहीं।
+10. बाकी Layout, रंग, बटन और मौजूदा सुविधाएँ सुरक्षित रखूँगा।
+
+इसके बाद पहले आपको तुलना और जाँच का परिणाम दूँगा। फिर पूरी seller.html तैयार करूँगा। कोई SQL दोबारा चलाने या GitHub पर बदलाव करने की जरूरत अभी नहीं है।
+
+आपका अगला काम: अभी कुछ नहीं। अब मैं मौजूदा seller.html की जाँच और पुराने Versions से तुलना शुरू करूँगा।
 
 
 | update_seller_return_status_definition                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
