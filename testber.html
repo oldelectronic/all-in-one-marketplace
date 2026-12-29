@@ -4,671 +4,558 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102a56">
-<title>Login / Sign Up | All In One Market</title>
+<title>ALL IN ONE MARKET | Online Marketplace</title>
 
 <style>
 *{
+ margin:0;
+ padding:0;
  box-sizing:border-box;
  font-family:Arial,sans-serif;
 }
 
 body{
- margin:0;
  background:#f5f7fb;
- color:#17243b;
- min-height:100vh;
+ color:#202b3c;
+ padding-bottom:85px;
 }
 
 header{
  background:#102a56;
  color:white;
- padding:25px 5%;
- text-align:center;
+ padding:10px 5%;
+ position:sticky;
+ top:0;
+ z-index:1000;
+}
+
+.header-top{
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-height:55px;
 }
 
 .logo{
- font-size:clamp(36px,6vw,39px);
+ font-size:clamp(17px,4.5vw,32px);
  font-weight:900;
- line-height:1.2;
-}
-
-.container{
- max-width:460px;
- margin:25px auto;
- padding:15px;
-}
-
-.box{
- background:white;
- padding:24px;
- border-radius:12px;
- box-shadow:0 3px 15px #0001;
-}
-
-.profile-area{
- margin-bottom:22px;
-}
-
-.cover-area{
- height:125px;
- background:#e8edf4;
- border:1px solid #d5dce7;
- border-radius:10px;
- position:relative;
- overflow:hidden;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-
-.cover-area img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:none;
-}
-
-.cover-placeholder{
- color:#667085;
- font-size:13px;
-}
-
-.avatar-area{
- width:108px;
- height:108px;
- margin:-48px auto 12px;
- position:relative;
- border-radius:50%;
- background:#e8edf4;
- border:4px solid white;
- box-shadow:0 2px 8px #0002;
- z-index:2;
-}
-
-.avatar-area img{
- width:100%;
- height:100%;
- border-radius:50%;
- object-fit:cover;
- display:none;
-}
-
-.avatar-placeholder{
- width:100%;
- height:100%;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:38px;
- color:#102a56;
-}
-
-.edit-photo{
- position:absolute;
- right:-5px;
- bottom:2px;
- width:34px;
- height:34px;
- border-radius:50%;
- border:2px solid white;
- background:#1769aa;
- color:white;
- font-size:19px;
- display:flex;
- align-items:center;
- justify-content:center;
- cursor:pointer;
-}
-
-.cover-edit{
- position:absolute;
- right:10px;
- bottom:10px;
-}
-
-.photo-caption{
+ letter-spacing:1px;
+ white-space:nowrap;
  text-align:center;
- font-size:12px;
- color:#667085;
- margin:5px 0 14px;
 }
 
-.photo-menu{
- display:none;
- background:#fff;
- border:1px solid #d5dce7;
- border-radius:8px;
- padding:10px;
- margin:8px 0;
- box-shadow:0 3px 10px #0001;
-}
-
-.photo-menu.show{
- display:flex;
- gap:10px;
-}
-
-.photo-menu button{
- flex:1;
- display:flex;
- align-items:center;
- justify-content:center;
- gap:9px;
- padding:12px 8px;
- border:1px solid #d5dce7;
- border-radius:8px;
- background:#f8f9fb;
- color:#667085;
- font-weight:600;
- font-size:14px;
-}
-
-.photo-menu button svg{
- width:22px;
- height:22px;
- flex-shrink:0;
- stroke:#98a2b3;
- fill:none;
- stroke-width:1.8;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-
-.photo-menu button:active{
- background:#e8edf4;
-}
-
-h2{
- text-align:center;
- color:#102a56;
- margin:18px 0;
-}
-
-.subtitle{
- text-align:center;
- color:#667085;
- font-size:13px;
- line-height:1.5;
- margin-bottom:20px;
-}
-
-.tabs{
- display:flex;
- gap:10px;
-}
-
-.tabs button{
- flex:1;
- padding:13px;
- background:#1769aa;
- color:white;
- border:0;
- border-radius:6px;
- font-weight:bold;
- cursor:pointer;
- transition:background .2s ease;
-}
-
-.tabs button:hover{
- background:#102a56;
-}
-
-.tabs button.active{
- background:#1769aa;
- color:white;
-}
-
-label{
- display:block;
- font-size:14px;
- font-weight:bold;
- margin-top:12px;
-}
-
-input{
- width:100%;
- padding:13px;
- margin:8px 0 12px;
- border:1px solid #ccd3df;
- border-radius:6px;
- font-size:15px;
- background:white;
-}
-
-input:focus{
- outline:2px solid #1769aa;
- border-color:#1769aa;
-}
-
-button{
- cursor:pointer;
-}
-
-.submit{
- width:100%;
- background:#1769aa;
- color:white;
- border:0;
- border-radius:6px;
- padding:14px;
- font-weight:bold;
- font-size:15px;
- margin-top:12px;
- transition:background .2s ease;
-}
-
-.submit:hover{
- background:#102a56;
-}
-
-.submit:disabled{
- opacity:.6;
- cursor:not-allowed;
-}
-
-.password-box{
- position:relative;
- display:flex;
- align-items:center;
- width:100%;
-}
-
-.password-box input{
- flex:1;
- min-width:0;
- width:100%;
- padding-right:58px;
-}
-
-.password-box .eye-toggle{
+.settings-wrapper{
  position:absolute;
- right:1px;
- top:8px;
- width:46px;
- height:43px;
- flex-shrink:0;
+ right:0;
+ top:50%;
+ transform:translateY(-50%);
+}
+
+.settings-button{
+ width:38px;
+ height:42px;
  display:flex;
- align-items:center;
+ flex-direction:column;
  justify-content:center;
- padding:0;
- border:0;
- border-radius:5px;
+ align-items:center;
+ gap:6px;
  background:transparent;
- color:#102a56;
- transition:background .2s ease, color .2s ease;
+ border:0;
+ border-radius:0;
+ cursor:pointer;
+ padding:0;
+}
+
+.settings-button span{
+ display:block;
+ width:25px;
+ height:2.5px;
+ background:white;
+ border-radius:5px;
+ transition:.2s;
+}
+
+.menu-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(9,22,42,.55);
+ z-index:1998;
+ opacity:0;
+ visibility:hidden;
+ transition:.25s;
+}
+
+.menu-overlay.show{
+ opacity:1;
+ visibility:visible;
+}
+
+.settings-menu{
+ position:fixed;
+ top:0;
+ right:0;
+ width:min(340px,88vw);
+ height:100vh;
+ height:100dvh;
+ background:white;
+ z-index:1999;
+ overflow-y:auto;
+ transform:translateX(105%);
+ transition:transform .28s ease;
+ box-shadow:-8px 0 30px #00000025;
+ padding-bottom:25px;
+}
+
+.settings-menu.show{
+ transform:translateX(0);
+}
+
+.menu-top{
+ background:#102a56;
+ color:white;
+ padding:22px 18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
  z-index:2;
 }
 
-.password-box .eye-toggle:hover{
- background:#e8edf4;
+.menu-brand{
+ font-size:17px;
+ font-weight:900;
+}
+
+.menu-close{
+ width:35px;
+ height:35px;
+ border:1px solid #ffffff55;
+ border-radius:8px;
+ background:#ffffff12;
+ color:white;
+ font-size:23px;
+ cursor:pointer;
+}
+
+.menu-section{
+ padding:15px 14px 5px;
+}
+
+.menu-title{
+ color:#7b8798;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1.2px;
+ padding:0 10px 8px;
+}
+
+.settings-menu a{
+ min-height:43px;
+ display:flex;
+ align-items:center;
+ padding:10px;
+ color:#26364d;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:600;
+ border-radius:7px;
+ margin-bottom:3px;
+}
+
+.settings-menu a:hover{
+ background:#edf3fa;
  color:#1769aa;
 }
 
-.eye-toggle svg{
- width:22px;
- height:22px;
- display:block;
+.menu-divider{
+ height:1px;
+ background:#e9edf3;
+ margin:8px 14px;
 }
 
-.hidden{
+.logout-link{
+ color:#c0392b!important;
+ background:transparent!important;
+}
+
+.logout-link:hover{
+ color:#c0392b!important;
+ background:transparent!important;
+}
+
+.admin-link{
  display:none!important;
 }
 
-#message{
- margin-top:15px;
- line-height:1.5;
+.admin-link.visible{
+ display:flex!important;
+}
+
+/* SEARCH */
+
+.search-area{
+ background:white;
+ padding:14px 5%;
+ display:flex;
+ gap:9px;
+ border-bottom:1px solid #e5eaf2;
+}
+
+.search-area input{
+ flex:1;
+ min-width:0;
+ padding:13px 13px 13px 42px;
+ border:1px solid #ccd3dd;
+ border-radius:6px;
+ font-size:15px;
+ outline:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;
+ background-position:14px center;
+ background-size:18px 18px;
+}
+
+.search-area input:focus{
+ border-color:#1769aa;
+}
+
+/* PRODUCTS */
+
+.section{
+ padding:22px 5%;
+}
+
+.section h2{
+ margin-bottom:18px;
+ font-size:22px;
+ color:#102a56;
+}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:17px;
+}
+
+.product{
+ background:white;
+ border:1px solid #e5eaf2;
+ border-radius:8px;
+ padding:13px;
+ overflow:hidden;
+ min-width:0;
+}
+
+.product-image{
+ width:100%;
+ height:175px;
+ background:#edf2f8;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ margin-bottom:12px;
+ border-radius:6px;
+ overflow:hidden;
+}
+
+.product-image img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.product h3{
+ margin-bottom:8px;
+ font-size:16px;
  overflow-wrap:anywhere;
- font-size:14px;
- text-align:center;
 }
 
-.photo-note{
- font-size:12px;
+.condition,.product-category{
  color:#667085;
- line-height:1.5;
-}
-
-.forgot{
- display:block;
- text-align:right;
- color:#1769aa;
- text-decoration:none;
  font-size:13px;
- margin:0 0 10px;
+ margin-top:5px;
 }
 
-.forgot:hover{
- text-decoration:underline;
+.price{
+ color:#16804a;
+ font-size:19px;
+ font-weight:bold;
+ margin:12px 0;
 }
 
-.divider{
- height:1px;
- background:#e9edf3;
- margin:20px 0;
-}
-
-.footer-note{
+.product a{
+ display:block;
+ background:#1769aa;
+ color:white;
  text-align:center;
+ padding:11px;
+ text-decoration:none;
+ border-radius:5px;
+ font-size:14px;
+}
+
+.product a:hover{
+ background:#102a56;
+}
+
+.empty-products{
+ grid-column:1/-1;
+ background:white;
+ padding:30px 15px;
+ text-align:center;
+ border:1px solid #e5eaf2;
+ border-radius:7px;
  color:#667085;
- font-size:12px;
- line-height:1.6;
- margin-top:20px;
+}
+
+.loading{
+ grid-column:1/-1;
+ text-align:center;
+ padding:30px;
+ color:#667085;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:68px;
+ background:white;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ border-top:1px solid #dce2eb;
+ box-shadow:0 -2px 10px #00000012;
+ z-index:1500;
+ padding-bottom:env(safe-area-inset-bottom);
+}
+
+.bottom-nav a{
+ flex:1;
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ text-decoration:none;
+ color:#64748b;
+}
+
+.bottom-nav a svg{
+ width:23px;
+ height:23px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ flex-shrink:0;
+}
+
+.bottom-nav a small{
+ font-size:11px;
+ font-weight:600;
+}
+
+.bottom-nav a.active{
+ color:#193b68;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+ .products{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+ }
+
+ .product{padding:9px}
+ .product-image{height:130px}
+ .section{padding:18px 3%}
+ .section h2{font-size:20px}
+ .search-area{padding:12px 3%}
 }
 
 @media(max-width:380px){
- .container{padding:10px}
- .box{padding:17px}
+ .logo{
+  font-size:16px;
+  letter-spacing:0;
+ }
+
+ .settings-button{
+  width:32px;
+  height:36px;
+ }
+
+ .settings-button span{
+  width:22px;
+ }
+
+ .product-image{height:110px}
+ .bottom-nav a small{font-size:10px}
+
+ .bottom-nav a svg{
+  width:23px;
+  height:23px;
+ }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
- <div class="logo">ALL IN ONE MARKET</div>
+ <div class="header-top">
+
+  <div class="logo">ALL IN ONE MARKET</div>
+
+  <div class="settings-wrapper">
+   <button class="settings-button"
+    id="settingsButton"
+    type="button"
+    aria-label="Open Menu"
+    aria-expanded="false"
+    aria-controls="settingsMenu">
+
+    <span></span>
+    <span></span>
+    <span></span>
+
+   </button>
+  </div>
+
+ </div>
 </header>
 
-<div class="container">
-<div class="box">
+<!-- MENU OVERLAY -->
 
- <div class="profile-area">
+<div class="menu-overlay" id="menuOverlay"></div>
 
-  <div class="cover-area">
-   <span class="cover-placeholder" id="coverPlaceholder">
-    Add Background / Cover Photo
-   </span>
+<!-- COMPACT MENU -->
 
-   <img id="coverPreview" alt="Cover Photo">
+<aside class="settings-menu" id="settingsMenu">
 
-   <button type="button"
-    class="edit-photo cover-edit"
-    id="coverEdit"
-    aria-label="Edit cover photo">✎</button>
-  </div>
+ <div class="menu-top">
+  <div class="menu-brand">MENU</div>
 
-  <div class="avatar-area">
-
-   <div class="avatar-placeholder" id="avatarPlaceholder">
-    👤
-   </div>
-
-   <img id="avatarPreview" alt="Profile Photo">
-
-   <button type="button"
-    class="edit-photo"
-    id="avatarEdit"
-    aria-label="Edit profile photo">✎</button>
-
-  </div>
-
-  <p class="photo-caption">
-   Profile Photo
-  </p>
-
-  <div class="photo-menu" id="avatarMenu">
-
-   <button type="button" data-photo="avatar" data-source="camera">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-     <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
-     <circle cx="12" cy="13" r="4"/>
-    </svg>
-    Camera
-   </button>
-
-   <button type="button" data-photo="avatar" data-source="gallery">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-     <rect x="3" y="3" width="18" height="18" rx="2"/>
-     <circle cx="8.5" cy="8.5" r="1.5"/>
-     <path d="m21 15-5-5L5 21"/>
-    </svg>
-    Gallery
-   </button>
-
-  </div>
-
-  <div class="photo-menu" id="coverMenu">
-
-   <button type="button" data-photo="cover" data-source="camera">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-     <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
-     <circle cx="12" cy="13" r="4"/>
-    </svg>
-    Camera
-   </button>
-
-   <button type="button" data-photo="cover" data-source="gallery">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-     <rect x="3" y="3" width="18" height="18" rx="2"/>
-     <circle cx="8.5" cy="8.5" r="1.5"/>
-     <path d="m21 15-5-5L5 21"/>
-    </svg>
-    Gallery
-   </button>
-
-  </div>
-
-  <input type="file"
-   id="avatarCamera"
-   accept="image/*"
-   capture="user"
-   hidden>
-
-  <input type="file"
-   id="avatarGallery"
-   accept="image/jpeg,image/png,image/webp"
-   hidden>
-
-  <input type="file"
-   id="coverCamera"
-   accept="image/*"
-   capture="environment"
-   hidden>
-
-  <input type="file"
-   id="coverGallery"
-   accept="image/jpeg,image/png,image/webp"
-   hidden>
-
+  <button class="menu-close"
+   id="menuClose"
+   type="button"
+   aria-label="Close Menu">×</button>
  </div>
 
- <div class="tabs">
-  <button id="loginTab" class="active" type="button">
-   Login
-  </button>
+ <div class="menu-section">
+  <div class="menu-title">MAIN MENU</div>
 
-  <button id="signupTab" type="button">
-   Sign Up
-  </button>
- </div>
+  <a href="index.html">Home</a>
+  <a href="products.html">Explore All Products</a>
+  <a href="products.html?category=Second%20Hand">Second-Hand Products</a>
+  <a href="cart.html">My Cart</a>
+  <a href="notifications.html">Notifications</a>
+  <a href="seller.html">Seller Center</a>
 
- <form id="loginForm">
-
-  <h2>Welcome Back</h2>
-
-  <p class="subtitle">
-   Login to your All In One Market account.
-  </p>
-
-  <label for="loginEmail">Email Address</label>
-  <input id="loginEmail"
-   type="email"
-   placeholder="Enter your email"
-   autocomplete="email"
-   required>
-
-  <label for="loginPassword">Password</label>
-
-  <div class="password-box">
-   <input id="loginPassword"
-    type="password"
-    placeholder="Enter password"
-    autocomplete="current-password"
-    required>
-
-   <button type="button"
-    class="eye-toggle"
-    data-password="loginPassword"
-    aria-label="Show password"
-    aria-pressed="false">
-
-    <svg viewBox="0 0 24 24" fill="none"
-     stroke="currentColor" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round"
-     aria-hidden="true">
-     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
-     <circle cx="12" cy="12" r="3"/>
-    </svg>
-
-   </button>
-  </div>
-
-  <a href="#" class="forgot" id="forgotPassword">
-   Forgot Password?
+  <a href="admin.html" id="adminLink" class="admin-link">
+   Admin Dashboard
   </a>
+ </div>
 
-  <button class="submit" type="submit">
-   Login
-  </button>
+ <div class="menu-divider"></div>
 
- </form>
+ <div class="menu-section">
+  <div class="menu-title">ACCOUNT</div>
 
- <form id="signupForm" class="hidden">
+  <a href="profile.html" id="profileLink">My Profile</a>
 
-  <h2>Create Your Account</h2>
+  <a href="settings.html">Settings</a>
 
-  <p class="subtitle">
-   Create one account to buy and sell products.
-  </p>
+  <a href="#" class="logout-link" id="logoutLink"
+   style="display:none">Logout</a>
+ </div>
 
-  <label for="fullName">Full Name</label>
-  <input id="fullName"
-   type="text"
-   placeholder="Enter your full name"
-   autocomplete="name"
-   maxlength="100"
-   required>
+</aside>
 
-  <label for="username">Username</label>
+<!-- SEARCH -->
 
-  <input id="username"
-   type="text"
-   placeholder="Choose a username"
-   autocomplete="username"
-   minlength="3"
-   maxlength="30"
-   pattern="[A-Za-z0-9_]{3,30}"
-   title="Use only English letters, numbers and underscore."
-   required>
-
-  <p class="photo-note">
-   Username में केवल English letters, numbers और underscore (_) इस्तेमाल करें।
-  </p>
-
-  <label for="mobileNumber">Mobile Number</label>
-  <input id="mobileNumber"
-   type="tel"
-   placeholder="Enter mobile number"
-   autocomplete="tel"
-   maxlength="15"
-   required>
-
-  <label for="signupEmail">Email Address</label>
-  <input id="signupEmail"
-   type="email"
-   placeholder="Enter your email"
-   autocomplete="email"
-   required>
-
-  <label for="signupPassword">Password</label>
-
-  <div class="password-box">
-   <input id="signupPassword"
-    type="password"
-    placeholder="Create password"
-    minlength="8"
-    autocomplete="new-password"
-    required>
-
-   <button type="button"
-    class="eye-toggle"
-    data-password="signupPassword"
-    aria-label="Show password"
-    aria-pressed="false">
-
-    <svg viewBox="0 0 24 24" fill="none"
-     stroke="currentColor" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round"
-     aria-hidden="true">
-     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
-     <circle cx="12" cy="12" r="3"/>
-    </svg>
-
-   </button>
-  </div>
-
-  <label for="confirmPassword">Confirm Password</label>
-
-  <div class="password-box">
-   <input id="confirmPassword"
-    type="password"
-    placeholder="Confirm password"
-    minlength="8"
-    autocomplete="new-password"
-    required>
-
-   <button type="button"
-    class="eye-toggle"
-    data-password="confirmPassword"
-    aria-label="Show password"
-    aria-pressed="false">
-
-    <svg viewBox="0 0 24 24" fill="none"
-     stroke="currentColor" stroke-width="2"
-     stroke-linecap="round" stroke-linejoin="round"
-     aria-hidden="true">
-     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
-     <circle cx="12" cy="12" r="3"/>
-    </svg>
-
-   </button>
-  </div>
-
-  <button class="submit" type="submit">
-   Create Account
-  </button>
-
-  <div class="divider"></div>
-
-  <p class="photo-note">
-   आपका अकाउंट Customer के रूप में बनेगा।
-   इसी अकाउंट से आप खरीदारी कर सकेंगे और बाद में Seller
-   सुविधाएँ भी इस्तेमाल कर सकेंगे।
-  </p>
-
-  <p class="photo-note">
-   Email confirmation आपके Supabase Authentication
-   सेटिंग के अनुसार होगा। Mobile OTP verification
-   के लिए Phone Authentication और SMS Provider का
-   Backend सेटअप भी आवश्यक है।
-  </p>
-
- </form>
-
- <p id="message" role="status" aria-live="polite"></p>
-
+<div class="search-area">
+ <input type="search" id="homeSearch"
+  placeholder="Search products..."
+  aria-label="Search products">
 </div>
 
-<p class="footer-note">
- All In One Market<br>
- One Account. Buy and Sell.
-</p>
+<!-- AVAILABLE PRODUCTS -->
 
-</div>
+<section class="section">
+ <h2>Available Products</h2>
+
+ <div class="products" id="featuredProducts">
+  <div class="loading">Loading products...</div>
+ </div>
+</section>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+ <a href="index.html" class="active" aria-current="page">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="m3 10 9-7 9 7"/>
+   <path d="M5 9v12h14V9"/>
+   <path d="M9 21v-7h6v7"/>
+  </svg>
+  <small>Home</small>
+ </a>
+
+ <a href="products.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <rect x="3" y="3" width="8" height="8" rx="1"/>
+   <rect x="13" y="3" width="8" height="8" rx="1"/>
+   <rect x="3" y="13" width="8" height="8" rx="1"/>
+   <rect x="13" y="13" width="8" height="8" rx="1"/>
+  </svg>
+  <small>Products</small>
+ </a>
+
+ <a href="seller.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <circle cx="12" cy="8" r="4"/>
+   <path d="M4 21a8 8 0 0 1 16 0"/>
+  </svg>
+  <small>Seller</small>
+ </a>
+
+ <a href="cart.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M3 3h2l2.5 12h11L21 7H6"/>
+   <circle cx="9" cy="20" r="1"/>
+   <circle cx="18" cy="20" r="1"/>
+  </svg>
+  <small>Cart</small>
+ </a>
+
+ <a href="settings.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+   <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+  </svg>
+  <small>Settings</small>
+ </a>
+
+</nav>
+
+<!-- JAVASCRIPT -->
 
 <script type="module">
 
-import {createClient}
-from "https://esm.sh/@supabase/supabase-js@2";
+import {createClient} from
+"https://esm.sh/@supabase/supabase-js@2";
 
 const SUPABASE_URL =
 "https://idbhxadgsqcjhiiuduli.supabase.co";
@@ -676,855 +563,293 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 
-const supabase=createClient(
+const supabase = createClient(
  SUPABASE_URL,
  SUPABASE_KEY
 );
 
-const loginForm=document.getElementById("loginForm");
-const signupForm=document.getElementById("signupForm");
+/* MENU */
 
-const loginTab=document.getElementById("loginTab");
-const signupTab=document.getElementById("signupTab");
+const menu=document.getElementById("settingsMenu");
+const menuButton=document.getElementById("settingsButton");
+const menuClose=document.getElementById("menuClose");
+const menuOverlay=document.getElementById("menuOverlay");
 
-const message=document.getElementById("message");
-
-const avatarPreview=document.getElementById("avatarPreview");
-const coverPreview=document.getElementById("coverPreview");
-
-function showMessage(text){
- message.textContent=text;
+function openMenu(){
+ menu.classList.add("show");
+ menuOverlay.classList.add("show");
+ menuButton.setAttribute("aria-expanded","true");
+ document.body.style.overflow="hidden";
 }
 
-function getLoginPageURL(){
- return new URL("login.html",window.location.href).href;
+function closeMenu(){
+ menu.classList.remove("show");
+ menuOverlay.classList.remove("show");
+ menuButton.setAttribute("aria-expanded","false");
+ document.body.style.overflow="";
 }
 
-/* SHOW SAVED PROFILE PHOTO */
+menuButton.addEventListener("click",()=>{
+ if(menu.classList.contains("show")){
+  closeMenu();
+ }else{
+  openMenu();
+ }
+});
 
-async function showSavedProfilePhotos(user){
+menuClose.addEventListener("click",closeMenu);
+menuOverlay.addEventListener("click",closeMenu);
 
- if(!user || !user.id){
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape") closeMenu();
+});
+
+menu.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",closeMenu);
+});
+
+/* SEARCH */
+
+function searchProducts(){
+ const search=document.getElementById("homeSearch").value.trim();
+
+ if(!search) return;
+
+ location.href="products.html?search="+encodeURIComponent(search);
+}
+
+document.getElementById("homeSearch")
+.addEventListener("keydown",event=>{
+ if(event.key==="Enter") searchProducts();
+});
+
+/* LOGIN AND ADMIN STATUS */
+
+const profileLink=document.getElementById("profileLink");
+const logoutLink=document.getElementById("logoutLink");
+const adminLink=document.getElementById("adminLink");
+
+async function checkLogin(){
+
+ const {data,error}=await supabase.auth.getSession();
+
+ if(error){
+  console.error("Login check error:",error.message);
   return;
  }
 
- const {data:profile,error:profileError}=await supabase
-  .from("profiles")
-  .select("profile_picture,cover_photo")
-  .eq("id",user.id)
-  .maybeSingle();
+ const user=data.session?.user;
+ const loggedIn=!!user;
 
- if(profileError){
-  console.error("Profile photo record could not be loaded:",profileError);
+ profileLink.style.display=loggedIn?"flex":"none";
+ logoutLink.style.display=loggedIn?"flex":"none";
+
+ adminLink.classList.remove("visible");
+
+ if(!user) return;
+
+ try{
+
+  const {data:adminRecord,error:adminError}=await supabase
+   .from("admin_users")
+   .select("user_id")
+   .eq("user_id",user.id)
+   .maybeSingle();
+
+  if(!adminError && adminRecord){
+   adminLink.classList.add("visible");
+  }
+
+ }catch(error){
+
+  console.error("Admin verification error:",error);
+
+ }
+
+}
+
+checkLogin();
+
+supabase.auth.onAuthStateChange(()=>{
+ checkLogin();
+});
+
+/* LOGOUT */
+
+logoutLink.addEventListener("click",async event=>{
+
+ event.preventDefault();
+
+ if(!confirm("Are you sure you want to logout?")) return;
+
+ const {error}=await supabase.auth.signOut();
+
+ if(error){
+  alert("Logout failed: "+error.message);
   return;
  }
 
- if(!profile){
-  console.log("Profile record not found.");
-  return;
- }
+ location.href="login.html";
 
- async function loadStorageImage(path,preview,type){
+});
 
-  if(!path) return;
+/* HTML SAFETY */
 
-  let imageUrl=null;
-
-  const {data:signedData,error:signedError}=await supabase.storage
-   .from("profile-pictures")
-   .createSignedUrl(path,3600);
-
-  if(!signedError && signedData){
-   imageUrl=signedData.signedUrl;
-  }
-
-  if(!imageUrl){
-   const {data:publicData}=supabase.storage
-    .from("profile-pictures")
-    .getPublicUrl(path);
-
-   imageUrl=publicData?.publicUrl || null;
-  }
-
-  if(!imageUrl) return;
-
-  preview.onload=()=>{
-   preview.style.display="block";
-
-   if(type==="avatar"){
-    document.getElementById("avatarPlaceholder").style.display="none";
-   }else{
-    document.getElementById("coverPlaceholder").style.display="none";
-   }
-  };
-
-  preview.onerror=()=>{
-   console.error("Saved image could not be displayed:",path);
-  };
-
-  preview.src=imageUrl;
- }
-
- await Promise.all([
-  loadStorageImage(
-   profile.profile_picture,
-   avatarPreview,
-   "avatar"
-  ),
-  loadStorageImage(
-   profile.cover_photo,
-   coverPreview,
-   "cover"
-  )
- ]);
-
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
 }
 
-/* TAB SWITCHING */
-
-loginTab.addEventListener("click",()=>{
- loginForm.classList.remove("hidden");
- signupForm.classList.add("hidden");
-
- loginTab.classList.add("active");
- signupTab.classList.remove("active");
-
- showMessage("");
-});
-
-signupTab.addEventListener("click",()=>{
- signupForm.classList.remove("hidden");
- loginForm.classList.add("hidden");
-
- signupTab.classList.add("active");
- loginTab.classList.remove("active");
-
- showMessage("");
-});
-
-/* PASSWORD SHOW / HIDE */
-
-const eyeOpenIcon=`
-<svg viewBox="0 0 24 24" fill="none"
- stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round"
- aria-hidden="true">
- <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
- <circle cx="12" cy="12" r="3"/>
-</svg>`;
-
-const eyeClosedIcon=`
-<svg viewBox="0 0 24 24" fill="none"
- stroke="currentColor" stroke-width="2"
- stroke-linecap="round" stroke-linejoin="round"
- aria-hidden="true">
- <path d="M3 3l18 18"/>
- <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
- <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.1 3.8"/>
- <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8"/>
-</svg>`;
-
-document.querySelectorAll("[data-password]").forEach(button=>{
-
- button.addEventListener("click",()=>{
-
-  const input=document.getElementById(button.dataset.password);
-  const isPasswordHidden=input.type==="password";
-
-  if(isPasswordHidden){
-   input.type="text";
-   button.innerHTML=eyeClosedIcon;
-   button.setAttribute("aria-label","Hide password");
-   button.setAttribute("aria-pressed","true");
-  }else{
-   input.type="password";
-   button.innerHTML=eyeOpenIcon;
-   button.setAttribute("aria-label","Show password");
-   button.setAttribute("aria-pressed","false");
-  }
-
- });
-
-});
-
-/* PHOTO MENU */
-
-const avatarMenu=document.getElementById("avatarMenu");
-const coverMenu=document.getElementById("coverMenu");
-
-document.getElementById("avatarEdit").addEventListener("click",()=>{
- avatarMenu.classList.toggle("show");
- coverMenu.classList.remove("show");
-});
-
-document.getElementById("coverEdit").addEventListener("click",()=>{
- coverMenu.classList.toggle("show");
- avatarMenu.classList.remove("show");
-});
-
-/* CAMERA AND GALLERY */
-
-document.querySelectorAll("[data-photo][data-source]").forEach(button=>{
-
- button.addEventListener("click",()=>{
-
-  const type=button.dataset.photo;
-  const source=button.dataset.source;
-
-  const input=document.getElementById(
-   type+(source==="camera"?"Camera":"Gallery")
-  );
-
-  input.click();
-
- });
-
-});
-
-/* PHOTO PREVIEW AND VALIDATION */
-
-const photoFiles={
- avatar:null,
- cover:null
-};
-
-function handlePhoto(input,type){
-
- input.addEventListener("change",()=>{
-
-  const file=input.files[0];
-
-  if(!file) return;
-
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-   showMessage("Please select JPG, PNG or WEBP image.");
-   input.value="";
-   return;
-  }
-
-  if(file.size>15*1024*1024){
-   showMessage("Image must be 15 MB or less.");
-   input.value="";
-   return;
-  }
-
-  photoFiles[type]=file;
-
-  const preview=document.getElementById(
-   type==="avatar"?"avatarPreview":"coverPreview"
-  );
-
-  if(preview.dataset.objectUrl){
-   URL.revokeObjectURL(preview.dataset.objectUrl);
-  }
-
-  const objectUrl=URL.createObjectURL(file);
-  preview.src=objectUrl;
-  preview.dataset.objectUrl=objectUrl;
-  preview.style.display="block";
-
-  if(type==="avatar"){
-   document.getElementById("avatarPlaceholder").style.display="none";
-   avatarMenu.classList.remove("show");
-  }else{
-   document.getElementById("coverPlaceholder").style.display="none";
-   coverMenu.classList.remove("show");
-  }
-
-  showMessage("");
-
- });
-
-}
-
-[
- "avatarCamera",
- "avatarGallery"
-].forEach(id=>{
- handlePhoto(document.getElementById(id),"avatar");
-});
-
-[
- "coverCamera",
- "coverGallery"
-].forEach(id=>{
- handlePhoto(document.getElementById(id),"cover");
-});
-
-/* INDEXED DB FOR PENDING PHOTOS */
-
-const DB_NAME="AllInOneMarketPending";
-const STORE_NAME="photos";
-
-const PENDING_EMAIL_KEY="pendingEmail";
-const PENDING_AVATAR_KEY="pendingAvatar";
-const PENDING_COVER_KEY="pendingCover";
-
-function openPhotoDB(){
-
- return new Promise((resolve,reject)=>{
-
-  if(!window.indexedDB){
-   reject(new Error("इस browser में photo storage उपलब्ध नहीं है।"));
-   return;
-  }
-
-  const request=indexedDB.open(DB_NAME,1);
-
-  request.onupgradeneeded=()=>{
-   const db=request.result;
-
-   if(!db.objectStoreNames.contains(STORE_NAME)){
-    db.createObjectStore(STORE_NAME);
-   }
-  };
-
-  request.onsuccess=()=>{
-   resolve(request.result);
-  };
-
-  request.onerror=()=>{
-   reject(request.error || new Error("Photo database नहीं खुल पाया।"));
-  };
-
-  request.onblocked=()=>{
-   reject(new Error("Photo database blocked है। कृपया page reload करें।"));
-  };
-
- });
-
-}
-
-/* SAVE SELECTED PHOTOS AND EMAIL TOGETHER */
-
-async function saveSelectedPhotos(email){
-
- const hasAvatar=!!photoFiles.avatar;
- const hasCover=!!photoFiles.cover;
-
- if(!hasAvatar && !hasCover){
-  return;
- }
-
- const normalizedEmail=email.trim().toLowerCase();
-
- if(!normalizedEmail){
-  throw new Error("Photo save करने के लिए email आवश्यक है।");
- }
-
- const db=await openPhotoDB();
-
- return new Promise((resolve,reject)=>{
-
-  let transaction;
-
-  try{
-   transaction=db.transaction(STORE_NAME,"readwrite");
-  }catch(error){
-   db.close();
-   reject(error);
-   return;
-  }
-
-  const store=transaction.objectStore(STORE_NAME);
-
-  store.put(normalizedEmail,PENDING_EMAIL_KEY);
-
-  if(hasAvatar){
-   store.put(photoFiles.avatar,PENDING_AVATAR_KEY);
-  }
-
-  if(hasCover){
-   store.put(photoFiles.cover,PENDING_COVER_KEY);
-  }
-
-  transaction.oncomplete=()=>{
-   db.close();
-   resolve();
-  };
-
-  transaction.onerror=()=>{
-   const error=transaction.error || new Error("Selected photos save नहीं हो पाए।");
-   db.close();
-   reject(error);
-  };
-
-  transaction.onabort=()=>{
-   const error=transaction.error || new Error("Photo saving cancel हो गई।");
-   db.close();
-   reject(error);
-  };
-
- });
-
-}
-
-/* READ PENDING PHOTOS AND EMAIL */
-
-async function getPendingPhotos(){
-
- const db=await openPhotoDB();
-
- return new Promise((resolve,reject)=>{
-
-  let transaction;
-
-  try{
-   transaction=db.transaction(STORE_NAME,"readonly");
-  }catch(error){
-   db.close();
-   reject(error);
-   return;
-  }
-
-  const store=transaction.objectStore(STORE_NAME);
-
-  const emailRequest=store.get(PENDING_EMAIL_KEY);
-  const avatarRequest=store.get(PENDING_AVATAR_KEY);
-  const coverRequest=store.get(PENDING_COVER_KEY);
-
-  const result={
-   email:null,
-   avatar:null,
-   cover:null
-  };
-
-  let completed=0;
-  let failed=false;
-
-  function finish(){
-   completed++;
-
-   if(completed===3 && !failed){
-    db.close();
-    resolve(result);
-   }
-  }
-
-  emailRequest.onsuccess=()=>{
-   result.email=emailRequest.result || null;
-   finish();
-  };
-
-  avatarRequest.onsuccess=()=>{
-   result.avatar=avatarRequest.result || null;
-   finish();
-  };
-
-  coverRequest.onsuccess=()=>{
-   result.cover=coverRequest.result || null;
-   finish();
-  };
-
-  [emailRequest,avatarRequest,coverRequest].forEach(request=>{
-   request.onerror=()=>{
-    if(failed) return;
-    failed=true;
-    db.close();
-    reject(request.error || new Error("Pending photo पढ़ी नहीं जा सकी।"));
-   };
-  });
-
-  transaction.onabort=()=>{
-   if(failed) return;
-   failed=true;
-   db.close();
-   reject(transaction.error || new Error("Photo database read failed."));
-  };
-
- });
-
-}
-
-/* DELETE A PENDING PHOTO */
-
-async function clearPendingPhoto(key){
-
- const db=await openPhotoDB();
-
- return new Promise((resolve,reject)=>{
-
-  let transaction;
-
-  try{
-   transaction=db.transaction(STORE_NAME,"readwrite");
-  }catch(error){
-   db.close();
-   reject(error);
-   return;
-  }
-
-  transaction.objectStore(STORE_NAME).delete(key);
-
-  transaction.oncomplete=()=>{
-   db.close();
-   resolve();
-  };
-
-  transaction.onerror=()=>{
-   const error=transaction.error || new Error("Pending photo delete नहीं हो सकी।");
-   db.close();
-   reject(error);
-  };
-
-  transaction.onabort=()=>{
-   const error=transaction.error || new Error("Pending photo delete cancel हुई।");
-   db.close();
-   reject(error);
-  };
-
- });
-
-}
-
-/* CLEAR PENDING EMAIL ONLY WHEN BOTH PHOTOS ARE GONE */
-
-async function clearPendingEmailIfEmpty(){
-
- const pending=await getPendingPhotos();
-
- if(!pending.avatar && !pending.cover){
-
-  await clearPendingPhoto(PENDING_EMAIL_KEY);
-
-  return true;
- }
-
- return false;
-
-}
-
-/* UPLOAD PENDING PHOTOS TO SUPABASE */
-
-async function uploadPendingPhotos(user){
-
- if(!user || !user.email){
-  return {status:"none"};
- }
-
- const pending=await getPendingPhotos();
-
- if(!pending.avatar && !pending.cover){
-  return {status:"none"};
- }
-
- const userEmail=user.email.trim().toLowerCase();
- const pendingEmail=(pending.email || "").trim().toLowerCase();
-
- if(!pendingEmail || pendingEmail!==userEmail){
-  return {status:"email-mismatch"};
- }
-
- const photoTypes=[
-  {
-   key:PENDING_AVATAR_KEY,
-   file:pending.avatar,
-   column:"profile_picture",
-   prefix:"avatar"
-  },
-  {
-   key:PENDING_COVER_KEY,
-   file:pending.cover,
-   column:"cover_photo",
-   prefix:"cover"
-  }
- ];
-
- let uploadedCount=0;
-
- for(const item of photoTypes){
-
-  if(!item.file) continue;
-
-  const extension=
-   item.file.type==="image/png"?"png":
-   item.file.type==="image/webp"?"webp":"jpg";
-
-  const path=
-   user.id+"/"+item.prefix+"-"+crypto.randomUUID()+"."+extension;
-
-  const {error:uploadError}=await supabase.storage
-   .from("profile-pictures")
-   .upload(path,item.file,{
-    contentType:item.file.type,
-    upsert:false
-   });
-
-  if(uploadError){
-   throw new Error(
-    item.prefix==="avatar"
-     ?"Profile photo upload failed: "+uploadError.message
-     :"Cover photo upload failed: "+uploadError.message
-   );
-  }
-
-  const {error:profileError}=await supabase
-   .from("profiles")
-   .update({
-    [item.column]:path
-   })
-   .eq("id",user.id);
-
-  if(profileError){
-
-   try{
-    await supabase.storage
-     .from("profile-pictures")
-     .remove([path]);
-   }catch(removeError){
-    console.error("Uploaded photo cleanup failed:",removeError);
-   }
-
-   throw new Error(
-    "Photo uploaded but profile update failed: "+profileError.message
-   );
-  }
-
-  await clearPendingPhoto(item.key);
-
-  uploadedCount++;
-
- }
-
- await clearPendingEmailIfEmpty();
-
- return {
-  status:uploadedCount>0?"uploaded":"none",
-  count:uploadedCount
+/* CONDITION LABELS */
+
+function getCondition(condition){
+
+ const labels={
+  new:"Brand New",
+  brand_new:"Brand New",
+  used:"Second Hand",
+  like_new:"Like New",
+  excellent:"Excellent",
+  good:"Good",
+  fair:"Fair",
+  refurbished:"Refurbished",
+  damaged:"Damaged",
+  for_parts:"For Parts",
+  non_working:"Non Working",
+  open_box:"Open Box"
  };
 
+ return labels[condition]||condition||"Not specified";
 }
 
-/* LOGIN */
+/* LOAD PRODUCTS */
 
-loginForm.addEventListener("submit",async event=>{
+let loadingProducts=false;
 
- event.preventDefault();
+async function loadFeaturedProducts(){
 
- const button=loginForm.querySelector(".submit");
+ if(loadingProducts) return;
 
- button.disabled=true;
- showMessage("Please wait...");
+ loadingProducts=true;
+
+ const container=document.getElementById("featuredProducts");
+
+ container.innerHTML=
+  '<div class="loading">Loading products...</div>';
 
  try{
 
-  const email=document.getElementById("loginEmail").value.trim();
-  const password=document.getElementById("loginPassword").value;
-
-  const {data,error}=await supabase.auth.signInWithPassword({
-   email,
-   password
-  });
+  const {data:products,error}=await supabase
+   .from("products")
+   .select("id,name,description,price,condition,image_url,image_urls,category,status,created_at")
+   .eq("status","active")
+   .order("created_at",{ascending:false})
+   .limit(12);
 
   if(error) throw error;
 
-  if(!data.user){
-   throw new Error("Login failed. Please try again.");
+  if(!products||products.length===0){
+
+   container.innerHTML=
+    '<div class="empty-products">No approved products available right now.</div>';
+
+   return;
   }
 
-  showMessage("Login successful! Loading your profile photo...");
+  container.innerHTML="";
 
-  /* Upload pending photos if available. */
+  products.forEach(product=>{
 
-  try{
+   const card=document.createElement("div");
+   card.className="product";
 
-   const photoResult=await uploadPendingPhotos(data.user);
+   let image="";
 
-   if(photoResult.status==="uploaded"){
-    console.log("Pending photos uploaded successfully.");
+   if(Array.isArray(product.image_urls)&&product.image_urls.length){
+    image=product.image_urls[0];
+   }else if(product.image_url){
+    image=product.image_url;
    }
 
-   if(photoResult.status==="email-mismatch"){
-    console.log("Pending photos belong to another email.");
+   const imageHTML=image
+    ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">`
+    : '<span style="font-size:14px;color:#667085">Image unavailable</span>';
+
+   const numericPrice=Number(product.price);
+
+   const price=Number.isFinite(numericPrice)
+    ? numericPrice.toLocaleString("en-IN")
+    : "Price unavailable";
+
+   card.innerHTML=`
+    <div class="product-image">${imageHTML}</div>
+    <h3>${escapeHTML(product.name)}</h3>
+    <p class="condition">${escapeHTML(getCondition(product.condition))}</p>
+    <p class="product-category">${escapeHTML(product.category||"Other")}</p>
+    <p class="price">₹${price}</p>
+    <a href="product-details.html?id=${encodeURIComponent(product.id)}">View Product</a>
+   `;
+
+   const img=card.querySelector("img");
+
+   if(img){
+    img.addEventListener("error",function(){
+     this.style.display="none";
+     this.parentElement.innerHTML=
+      '<span style="font-size:14px;color:#667085">Image unavailable</span>';
+    });
    }
 
-  }catch(photoError){
+   container.appendChild(card);
 
-   console.error("Pending photo upload error:",photoError);
-
-  }
-
-  /* Load saved profile and cover photos. */
-
-  await showSavedProfilePhotos(data.user);
-
-  showMessage("Login successful! Opening Home Page...");
-
-  setTimeout(()=>{
-   window.location.replace("index.html");
-  },2000);
+  });
 
  }catch(error){
 
-  showMessage(error.message || "Login failed. Please try again.");
+  console.error("Product loading error:",error);
+
+  container.innerHTML=`
+   <div class="empty-products">
+    Products could not be loaded. Please refresh the page.
+   </div>
+  `;
 
  }finally{
-
-  button.disabled=false;
-
+  loadingProducts=false;
  }
 
-});
+}
 
-/* FORGOT PASSWORD */
+/* INITIAL LOAD */
 
-document.getElementById("forgotPassword")
-.addEventListener("click",async event=>{
+loadFeaturedProducts();
 
- event.preventDefault();
+/* REALTIME UPDATES */
 
- const email=document.getElementById("loginEmail").value.trim();
-
- if(!email){
-  showMessage("Please enter your email address first.");
-  return;
- }
-
- showMessage("Sending password reset email...");
-
- try{
-
-  const {error}=await supabase.auth.resetPasswordForEmail(email,{
-   redirectTo:getLoginPageURL()
-  });
-
-  if(error) throw error;
-
-  showMessage("Password reset link sent. Please check your email.");
-
- }catch(error){
-
-  showMessage(error.message);
-
- }
-
-});
-
-/* SIGNUP */
-
-signupForm.addEventListener("submit",async event=>{
-
- event.preventDefault();
-
- const button=signupForm.querySelector(".submit");
-
- const fullName=document.getElementById("fullName").value.trim();
- const username=document.getElementById("username").value.trim();
- const mobile=document.getElementById("mobileNumber").value.trim();
- const email=document.getElementById("signupEmail").value.trim();
- const password=document.getElementById("signupPassword").value;
- const confirmPassword=document.getElementById("confirmPassword").value;
-
- if(password!==confirmPassword){
-  showMessage("Passwords do not match.");
-  return;
- }
-
- if(password.length<8){
-  showMessage("Password must be at least 8 characters.");
-  return;
- }
-
- if(!/^[A-Za-z0-9_]{3,30}$/.test(username)){
-  showMessage(
-   "Username must be 3-30 characters using letters, numbers or underscore."
-  );
-  return;
- }
-
- if(!/^[0-9+()\-\s]{8,15}$/.test(mobile)){
-  showMessage("Please enter a valid mobile number.");
-  return;
- }
-
- button.disabled=true;
- showMessage("Creating your account...");
-
- try{
-
-  await saveSelectedPhotos(email);
-
-  const {data,error}=await supabase.auth.signUp({
-
-   email,
-   password,
-
-   options:{
-    emailRedirectTo:getLoginPageURL(),
-
-    data:{
-     full_name:fullName,
-     username:username,
-     mobile_number:mobile,
-     account_type:"customer"
-    }
-   }
-
-  });
-
-  if(error) throw error;
-
-  if(data.session && data.user){
-
-   try{
-
-    const photoResult=await uploadPendingPhotos(data.user);
-
-    if(photoResult.status==="email-mismatch"){
-     showMessage(
-      "Account created. Pending photos belong to a different email. You can continue."
-     );
-    }else{
-
-     showMessage(
-      "Account created successfully! Opening Home Page..."
-     );
-
-     setTimeout(()=>{
-      window.location.replace("index.html");
-     },1200);
-
-    }
-
-   }catch(photoError){
-
-    console.error("Signup photo upload error:",photoError);
-
-    showMessage(
-     "Account created successfully. Photo upload will be retried after login."
-    );
-
-    loginTab.click();
-    document.getElementById("loginEmail").value=email;
-
-   }
-
-  }else{
-
-   showMessage(
-    "Account created! Please confirm your email. Then login from this same browser with the same email to complete your profile photos."
-   );
-
-   document.getElementById("loginEmail").value=email;
-
-   loginTab.click();
-
+const productChannel=supabase
+ .channel("homepage-products-live")
+ .on(
+  "postgres_changes",
+  {
+   event:"*",
+   schema:"public",
+   table:"products"
+  },
+  ()=>{
+   loadFeaturedProducts();
   }
+ )
+ .subscribe(status=>{
+  console.log("Product realtime status:",status);
+ });
 
- }catch(error){
-
-  console.error("Signup error:",error);
-
-  showMessage(
-   error.message || "Account creation failed. Please try again."
-  );
-
- }finally{
-
-  button.disabled=false;
-
- }
-
+window.addEventListener("beforeunload",()=>{
+ supabase.removeChannel(productChannel);
 });
 
 </script>
