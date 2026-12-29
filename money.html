@@ -3,6 +3,245 @@ PROJECT HANDOVER — ALL-IN-ONE MARKETPLACE
 
 
 
+ठीक है। Admin Dashboard वाला लिंक हटाने की बात मेरी गलती थी। तुम्हारा निर्देश अब स्पष्ट है:
+
+THREE-LINE HAMBURGER MENU के अंदर Admin Dashboard का विकल्प रहना चाहिए। उसे हटाना नहीं है। Admin यूज़र को यह विकल्प दिखाई देना चाहिए।
+
+अब money.html की GitHub वाली पूरी मौजूदा फाइल दोबारा पढ़ी है।
+
+फाइल: money.html
+ब्रांच: main
+कुल लाइनें: 25,522
+SHA: 5605977f315ab6c7577709070f4a7da65a7a5429
+अभी कोई फाइल या डेटाबेस अपडेट नहीं किया है।
+
+━━━━━━━━━━━━━━━━━━
+MONEY.HTML में दर्ज कामों की सूची
+━━━━━━━━━━━━━━━━━━
+
+A. WEBSITE और NAVIGATION
+
+1. Homepage और वेबसाइट का मुख्य ढाँचा।
+2. Products Page।
+3. Product Details Page।
+4. Seller Dashboard।
+5. Admin Dashboard।
+6. Notifications Page।
+7. Login / Sign Up व्यवस्था।
+8. Settings Page के लिए Navigation।
+9. Hamburger Menu में अलग-अलग पेजों के Links।
+10. Notifications के Navigation Links।
+
+B. PRODUCTS SYSTEM
+
+11. Products को Supabase से Load करना।
+12. Product Search और Filters।
+13. Second-Hand Products के लिए condition=used से संबंधित सुधार।
+14. Product Details में Product Information दिखाना।
+15. Product Images के लिए product-images Storage Bucket।
+16. Product Images को Public URL से दिखाने की व्यवस्था।
+17. Product Add / Edit / Delete का Seller Dashboard Code।
+18. Product Stock से संबंधित Database Fields की जाँच।
+19. Product के वास्तविक Columns की जानकारी:
+    - name
+    - stock_quantity
+    - warranty_status
+    - accessories_available
+    - image_urls
+
+C. SELLER SYSTEM
+
+20. Seller Dashboard का पुराना पूरा Layout।
+21. My Products।
+22. Add / Edit Product।
+23. Delete Product।
+24. Orders Section।
+25. Returns Section।
+26. Seller Profile से संबंधित जाँच।
+27. Seller Approval Status से संबंधित Code।
+28. Seller Registration पर पहले काम हुआ, लेकिन RLS और वास्तविक Registration Flow की पुष्टि बाकी दर्ज है।
+29. Order Accept / Reject Workflow का पुराना Code।
+30. Delivery Tracking से संबंधित पुराना Code।
+31. Shop Profile, Earnings और Payouts को पुराने Dashboard में सुरक्षित रखने की आवश्यकता दर्ज है।
+32. Customer Messages से संबंधित पुराने Dashboard Features सुरक्षित रखने की आवश्यकता दर्ज है।
+
+D. ORDERS और CHECKOUT
+
+33. Cart से Checkout तक Order बनाने की व्यवस्था।
+34. COD Payment Option।
+35. place_marketplace_order RPC का पुराना सफल परीक्षण दर्ज है।
+36. Order Number Generate करने की व्यवस्था।
+37. Order Items सेव करने की व्यवस्था।
+38. Order बनने पर Product Stock कम करने का परीक्षण पहले सफल दर्ज है।
+39. Stock Management के लिए सुरक्षित Function पर काम दर्ज है।
+40. Concurrent Orders के दौरान Stock Locking की जरूरत दर्ज है।
+41. Delivery Charges की मौजूदा व्यवस्था सुरक्षित रखने का निर्देश दर्ज है।
+42. Order Tracking Table और उसके Columns की जानकारी।
+43. get_seller_orders RPC का अस्तित्व पहले दर्ज है, लेकिन उसकी वर्तमान Definition और Permissions की पुष्टि बाकी है।
+
+E. NOTIFICATIONS
+
+44. Notifications Table।
+45. Notifications की RLS Policies का काम पहले पूरा दर्ज है।
+46. Notifications Page।
+47. Individual Notification Delete।
+48. Delete All।
+49. Mark All as Read।
+50. Homepage, Products और Product Details में Notifications Links।
+51. Notifications Realtime से संबंधित Configuration का काम दर्ज है।
+52. Order, Payment और दूसरे Marketplace Events से Automatic Notifications जोड़ने का काम बाकी दर्ज है।
+
+F. ADMIN SYSTEM
+
+53. Admin Dashboard का मौजूदा काम।
+54. Admin द्वारा Product Approve / Reject।
+55. Admin द्वारा Returns Status Update।
+56. Admin Notifications से संबंधित RPC और Permissions।
+57. Admin Users की जाँच।
+58. Admin Dashboard को Hamburger Menu में उपलब्ध रखने का निर्देश।
+
+महत्त्वपूर्ण Database जानकारी:
+admin_users Table में user_id और created_at हैं। उसमें id Column मानकर Query नहीं लिखनी है।
+
+G. RETURNS और TRACKING
+
+59. Seller Returns Section।
+60. Admin Returns Status Update।
+61. update_seller_return_status RPC का उल्लेख।
+62. order_tracking Table।
+63. Tracking Number और Courier Details के Columns।
+64. Customer Order Tracking की पूरी जाँच बाकी दर्ज है।
+65. Returns की पूरी End-to-End Testing बाकी दर्ज है।
+
+H. DATABASE और SECURITY
+
+66. Supabase की कई Tables और Columns का Audit दर्ज है।
+67. RLS Policies से संबंधित काम और जाँच दर्ज हैं।
+68. is_admin() Helper Function का SQL दर्ज है।
+69. is_seller() Helper Function का SQL दर्ज है।
+70. is_blocked() और chat_blocked() Functions का SQL दर्ज है।
+71. Profiles और Sellers Security Policies का SQL दर्ज है।
+72. Products Security Policies का SQL दर्ज है।
+73. Storage Policies का SQL दर्ज है।
+74. Product Images Upload Permissions का SQL दर्ज है।
+75. Notifications Realtime Configuration का SQL दर्ज है।
+76. Service Role Key को Frontend में नहीं रखने का निर्देश दर्ज है।
+
+I. STORAGE
+
+77. product-images Bucket Public दर्ज है।
+78. profile-pictures Bucket Private दर्ज है।
+79. Product Image Upload और Storage Policies का काम दर्ज है।
+80. Banner Images के लिए Admin-only Storage Permissions का SQL दर्ज है।
+
+━━━━━━━━━━━━━━━━━━
+अभी अधूरे या दोबारा जाँचने वाले काम
+━━━━━━━━━━━━━━━━━━
+
+1. Seller Registration और उसकी RLS Permissions।
+2. Seller Approval का वास्तविक Database Flow।
+3. get_seller_orders RPC की Definition और Permissions।
+4. update_seller_order_status RPC की Definition और Permissions।
+5. Seller Dashboard के सभी Product Columns की Compatibility।
+6. Accept और Reject का वास्तविक Database Test।
+7. Reject Reason के साथ Customer Notification।
+8. Accept के बाद अलग Delivery Details Button।
+9. Delivery Form से order_tracking में सुरक्षित INSERT।
+10. Customer Order History।
+11. Customer Order Tracking।
+12. Returns का पूरा Workflow।
+13. Cart का Supabase Backend।
+14. Product Details का Contact Seller Feature।
+15. UPI और Card Payment Gateway।
+16. Payment Gateway की Edge Function और Webhook।
+17. Chat और Messages।
+18. Seller Payouts।
+19. Settings, Coupons, Refund और Support Features।
+20. Marketplace Events से Automatic Notifications।
+
+━━━━━━━━━━━━━━━━━━
+SELLER.HTML में अब तुम्हारे निर्देश
+━━━━━━━━━━━━━━━━━━
+
+1. Hamburger Menu में Admin Dashboard रहेगा। हटेगा नहीं।
+2. Notifications Link भी रहेगा।
+3. Accept और Reject बटन रहेंगे।
+4. Reject के अंदर ही Cancel का विकल्प होगा। अलग Cancel बटन नहीं होगा।
+5. Reject Reason चुनने पर उसका विवरण अपने-आप भरेगा।
+6. Accept के बाद अलग Delivery Details बटन आएगा।
+7. Delivery Form केवल उस बटन पर क्लिक करने से खुलेगा।
+8. Add Product और Update Status के मौजूदा रंग नहीं बदलेंगे।
+9. Product Photo के लिए Camera और Gallery दोनों विकल्प होंगे।
+10. पुराना Layout, रंग, सुविधाएँ और Functions सुरक्षित रहेंगे।
+11. पुरानी फाइल की कोई उपयोगी सुविधा बिना अनुमति नहीं हटेगी।
+12. पूरी फाइल ही तैयार होगी, छोटा Script या अधूरा HTML नहीं।
+
+━━━━━━━━━━━━━━━━━━
+एक जरूरी स्पष्टीकरण
+━━━━━━━━━━━━━━━━━━
+
+ऊपर की सूची money.html में दर्ज प्रोजेक्ट रिकॉर्ड के आधार पर बनाई गई है। जहाँ पुराने रिकॉर्ड में किसी काम को Tested या Successful लिखा गया है, वहाँ उसका उल्लेख किया है। SQL का मौजूद होना अपने-आप यह साबित नहीं करता कि वह Supabase पर सफलतापूर्वक चलाया गया था। इसलिए अधूरे Database कामों को पूरा बताकर शामिल नहीं किया है।
+
+अभी तुम्हें money.html में ऊपर की सूची दोबारा दर्ज करके अपलोड करनी है तो कर सकते हो। उसके बाद उसी नई फाइल को आधार बनाकर आगे काम करेंगे।
+
+और Admin Dashboard को हटाने वाली गलती दोबारा नहीं होगी।
+
+
+
+
+
+अबे उसके अंदर एडमिन का बटन जोड़ना है, हटाना नहीं है। मादरचोद तुमने हटा दिया है सूअर। बहनचोद, जो काम करने के लिए बोले वो काम नहीं कर रहा है, ऊटपटांग काम करके दे रहा है। और पूरी के पूरी, क्या बोलते हैं, money.html फाइल में जितte भी काम हो गए हैं, उसकी पूरी लिस्ट बनाकर दो, मैं दोबारा से money.html में अपलोड कर दूँगा, फिर उसके बाद काम आगे करेंगे, ठीक है?
+
+
+
+
+
+
+
+
+
+
+
+
+हाँ, मैं पुरानी चैट का संदर्भ और GitHub पर मौजूद money.html तथा seller.html दोनों पढ़ पा रहा हूँ। मैंने दोनों फाइलें दोबारा देखी हैं।
+
+तुम्हारी बताई गलतियाँ स्पष्ट हैं:
+
+1. Hamburger menu से Admin Dashboard का लिंक हटेगा।
+2. Pending order में अलग Cancel बटन नहीं होगा। केवल Accept और Reject दिखेंगे। Reject खोलने पर उसी के अंदर Reject या Cancel करने का विकल्प मिलेगा।
+3. Add Product और Update Status जैसे मौजूदा बटनों के रंग और स्टाइल पहले जैसे ही रहेंगे। उन्हें डार्क ब्लू नहीं किया जाएगा।
+4. Product Photos में अलग-अलग Camera और Gallery विकल्प होंगे। दोनों का प्रोफेशनल UI रहेगा।
+5. Reject reason चुनते ही उससे जुड़ा टेक्स्ट अपने-आप भरेगा; Other reason चुनने पर लिखने की जगह मिलेगी।
+6. Accept होने के बाद ही अलग Delivery Details बटन दिखेगा। उसी पर क्लिक करने से Delivery Form खुलेगा।
+
+money.html में database audit की SQL queries तो हैं, लेकिन get_seller_orders और update_seller_order_status के वास्तविक function results मौजूद नहीं हैं। इसलिए मैं उनके database व्यवहार को जाँचा हुआ बताकर दावा नहीं करूँगा।
+
+मैं मौजूदा seller.html का layout और बाकी सुविधाएँ बचाकर ही बदलाव करूँगा। बिना जाँचे database के लिए नई assumptions जोड़ना ठीक नहीं होगा।
+
+हाँ, मैं पुरानी चैट का संदर्भ और GitHub पर मौजूद money.html तथा seller.html दोनों पढ़ पा रहा हूँ। मैंने दोनों फाइलें दोबारा देखी हैं।
+
+तुम्हारी बताई गलतियाँ स्पष्ट हैं:
+
+1. Hamburger menu से Admin Dashboard का लिंक हटेगा।
+2. Pending order में अलग Cancel बटन नहीं होगा। केवल Accept और Reject दिखेंगे। Reject खोलने पर उसी के अंदर Reject या Cancel करने का विकल्प मिलेगा।
+3. Add Product और Update Status जैसे मौजूदा बटनों के रंग और स्टाइल पहले जैसे ही रहेंगे। उन्हें डार्क ब्लू नहीं किया जाएगा।
+4. Product Photos में अलग-अलग Camera और Gallery विकल्प होंगे। दोनों का प्रोफेशनल UI रहेगा।
+5. Reject reason चुनते ही उससे जुड़ा टेक्स्ट अपने-आप भरेगा; Other reason चुनने पर लिखने की जगह मिलेगी।
+6. Accept होने के बाद ही अलग Delivery Details बटन दिखेगा। उसी पर क्लिक करने से Delivery Form खुलेगा।
+
+money.html में database audit की SQL queries तो हैं, लेकिन get_seller_orders और update_seller_order_status के वास्तविक function results मौजूद नहीं हैं। इसलिए मैं उनके database व्यवहार को जाँचा हुआ बताकर दावा नहीं करूँगा।
+
+मैं मौजूदा seller.html का layout और बाकी सुविधाएँ बचाकर ही बदलाव करूँगा। बिना जाँचे database के लिए नई assumptions जोड़ना ठीक नहीं होगा।
+
+
+
+
+
+
+
+इस फाइल में दो-तीन गलतियाँ। पहली बात तो तुमने एडमिन का बटन नहीं हटा दिया थ्री लाइन के अंदर से, ठीक है। दूसरी चीज, जो ऑर्डर कैंसल वाला बटन आ रहा है, या तो कैंसल का बटन आए, या तो रिजेक्ट का बटन आए। रिजेक्ट के बटन के अंदर ही कैंसल का बटन आना चाहिए, अलग से कैंसल बटन नहीं हो, ठीक है। और जो ऑर्डर ऐड करने वाला है और ऑर्डर स्विच करने वाला बटन है, वो भी तुमने डार्क ब्लू कर दिया है, उसको भी बिल्कुल सेम रखना है, ठीक है। और दूसरी चीज प्रोडक्ट जो ऐड करते हो, प्रोडक्ट की फोटो डालने के लिए कैमरे का भी ऑप्शन होना चाहिए और गैलरी का भी ऑप्शन होना चाहिए, वो भी प्रोफेशनल वाले, ठीक है। और जो मतलब रिजेक्ट के अंदर ऑप्शन आ रहा है, उसमें लिखने का ऑप्शन आ रहा है, अगर कोई ऊपर से सिलेक्ट कर ले कि जैसे स्टॉक आउट, तो वो ऑटो फिल होना चाहिए, समझे? और एक्सेप्ट करने के बाद, एक्सेप्ट करने के बाद अलग से एक बटन होना चाहिए जो उसका डिलीवरी फॉर्म का हो, ठीक है। अब ये गलतियाँ सुधार के फिर से बगैर बात किए मेरे को पूरी फाइल नई बनाके दो और बहुत सी चीजें इसमें मतलब दिक्कतें आ रही हैं। क्या तुम पुरानी चैट नहीं पढ़ पा रहे हो? money.html.
+
+
 
 
 
