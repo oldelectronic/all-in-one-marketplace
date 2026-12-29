@@ -623,6 +623,7 @@ const loginLink=document.getElementById("loginLink");
  const profileLink=document.querySelector('a[href="profile.html"]');
 const logoutLink=document.getElementById("logoutLink");
 const adminLink=document.getElementById("adminLink");
+ adminLink.style.display=isAdmin?"flex":"none";
 
 async function checkLogin(){
 
