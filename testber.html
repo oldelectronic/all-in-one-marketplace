@@ -66,6 +66,8 @@ header{
   white-space:nowrap;
 }
 
+/* HOMEPAGE STYLE HAMBURGER - NO BOX */
+
 .hamb{
   position:absolute;
   right:0;
@@ -86,7 +88,9 @@ header{
   cursor:pointer;
 }
 
-.hamb:hover,.hamb:focus,.hamb:active{
+.hamb:hover,
+.hamb:focus,
+.hamb:active{
   background:transparent;
   border:0;
   box-shadow:none;
@@ -149,15 +153,22 @@ main{
 }
 
 .hero button:hover{background:#eaf2fc}
+
 .hero .outline{
   background:transparent;
   color:white;
   border:1px solid #ffffff88;
 }
+
 .hero .outline:hover{background:#ffffff20}
 
 h1,h2{color:var(--navy)}
-h2{font-size:19px;margin:0 0 16px}
+
+h2{
+  font-size:19px;
+  margin:0 0 16px;
+}
+
 .muted{color:var(--muted)}
 
 button{
@@ -188,7 +199,12 @@ button:disabled{opacity:.6;cursor:not-allowed}
   box-shadow:var(--shadow);
 }
 
-.stat{position:relative;overflow:hidden;min-height:120px}
+.stat{
+  position:relative;
+  overflow:hidden;
+  min-height:120px;
+}
+
 .stat:after{
   content:"";
   position:absolute;
@@ -291,7 +307,11 @@ textarea{min-height:100px;resize:vertical}
   margin-top:16px;
 }
 
-.secondary{background:#eaf2fc;color:var(--navy)}
+.secondary{
+  background:#eaf2fc;
+  color:var(--navy);
+}
+
 .secondary:hover{background:#dce9f8}
 .danger{background:var(--danger)}
 .danger:hover{background:#a51d1d}
@@ -349,6 +369,8 @@ textarea{min-height:100px;resize:vertical}
   border-radius:8px;
 }
 
+/* HOMEPAGE MATCHING BOTTOM NAVIGATION */
+
 .bottom-nav{
   position:fixed;
   bottom:0;
@@ -388,8 +410,16 @@ textarea{min-height:100px;resize:vertical}
   flex-shrink:0;
 }
 
-.bottom-nav a small{font-size:11px;font-weight:600}
-.bottom-nav a.active{color:#193b68}
+.bottom-nav a small{
+  font-size:11px;
+  font-weight:600;
+}
+
+.bottom-nav a.active{
+  color:#193b68;
+}
+
+/* SIDE MENU */
 
 .menu-overlay{
   position:fixed;
@@ -401,7 +431,10 @@ textarea{min-height:100px;resize:vertical}
   transition:.25s;
 }
 
-.menu-overlay.show{opacity:1;visibility:visible}
+.menu-overlay.show{
+  opacity:1;
+  visibility:visible;
+}
 
 .settings-menu{
   position:fixed;
@@ -471,8 +504,6 @@ textarea{min-height:100px;resize:vertical}
   background:#edf2f8;
   color:var(--blue);
 }
-
-#logoutButton{color:#c0392b!important}
 
 .dialog{
   position:fixed;
@@ -708,7 +739,7 @@ textarea{min-height:100px;resize:vertical}
 <div class="field">
 <label for="bill">Bill Available?</label>
 <select id="bill">
-<option value="">Select</option><option value="true">Yes</option><option value="false">No</option>
+<option value="">Select</option><option>Yes</option><option>No</option>
 </select>
 </div>
 
@@ -761,6 +792,8 @@ Images are compressed before upload. Maximum 6 photos.
 </section>
 
 </main>
+
+<!-- BOTTOM NAVIGATION: SAME SVG ICONS AS HOMEPAGE -->
 
 <nav class="bottom-nav">
 
@@ -935,7 +968,7 @@ async function loadMyProducts() {
   products = data || [];
   $("statProducts").textContent = products.length;
   $("statActive").textContent =
-  products.filter(p => p.status === "active").length;
+  products.filter(p => p.status === "active" || !p.status).length;
 
   renderProducts();
 }
@@ -993,8 +1026,7 @@ async function editProduct(id) {
   $("productType").value = p.product_type || "";
   $("condition").value = p.condition || "";
   $("warranty").value = p.warranty_status || "";
-  $("bill").value = p.bill_available === true ? "true" :
-                    p.bill_available === false ? "false" : "";
+  $("bill").value = p.bill_available === true ? "Yes" : p.bill_available === false ? "No" : "";
   $("accessories").value = p.accessories_available || "";
   $("stock").value = p.stock_quantity ?? 1;
   $("description").value = p.description || "";
@@ -1149,16 +1181,14 @@ $("productForm").addEventListener("submit",async e => {
       name:$("productName").value.trim(),
       price:Number($("price").value),
       category:$("category").value,
-      subcategory:$("subcategory").value.trim() || null,
-      brand:$("brand").value.trim() || null,
-      model:$("model").value.trim() || null,
-      product_type:$("productType").value || null,
-      condition:$("condition").value || null,
-      warranty_status:$("warranty").value.trim() || null,
-      bill_available:$("bill").value === ""
-        ? null
-        : $("bill").value === "true",
-      accessories_available:$("accessories").value.trim() || null,
+      subcategory:$("subcategory").value.trim(),
+      brand:$("brand").value.trim(),
+      model:$("model").value.trim(),
+      product_type:$("productType").value,
+      condition:$("condition").value,
+      warranty_status:$("warranty").value.trim(),
+      bill_available:$("bill").value === "Yes",
+      accessories_available:$("accessories").value.trim(),
       stock_quantity:Number($("stock").value || 0),
       description:$("description").value.trim(),
       image_urls:images,
@@ -1376,15 +1406,11 @@ async function init() {
   $("loginLink").classList.add("hidden");
   $("logoutButton").classList.remove("hidden");
 
-  const {data:admin,error:adminError} = await supabase
+  const {data:admin} = await supabase
     .from("admin_users")
     .select("user_id")
     .eq("user_id",currentUser.id)
     .maybeSingle();
-
-  if(adminError) {
-    console.error("Admin check:",adminError.message);
-  }
 
   if(admin) $("adminMenu").classList.remove("hidden");
 
