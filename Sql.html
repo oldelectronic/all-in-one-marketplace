@@ -1,7 +1,154 @@
 
 
 
+आपकी नाराज़गी जायज़ है। हमने एक ही कोड के आसपास बार-बार खोज की, जबकि मुझे पहले ही पूरी समस्या को व्यवस्थित तरीके से देखना चाहिए था।
 
+1. अभी तक की बातचीत का कॉपी-पेस्ट योग्य रिकॉर्ड
+
+प्रोजेक्ट: All In One Marketplace
+फाइल: login.html
+
+समस्या नंबर 1:
+login.html खोलने पर लॉगिन बटन दबाने के बजाय यूज़र अपने-आप index.html पर चला जाता था।
+
+किए गए बदलाव:
+इस पूरे कोड को हटाया गया:
+
+/* EXISTING SESSION CHECK */
+
+async function checkExistingSession(){
+
+ const {data,error}=await supabase.auth.getSession();
+
+ if(error){
+  console.error(error);
+  return;
+ }
+
+ if(data.session){
+  window.location.replace("index.html");
+ }
+
+}
+
+checkExistingSession();
+
+समस्या नंबर 2:
+यूज़र लॉगिन करते समय उसकी प्रोफाइल इमेज दिखाई नहीं देती।
+
+मौजूदा Login Handler:
+
+loginForm.addEventListener("submit",async event=>{
+
+ event.preventDefault();
+
+ const button=loginForm.querySelector(".submit");
+
+ button.disabled=true;
+ showMessage("Please wait...");
+
+ try{
+
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+
+  const {data,error}=await supabase.auth.signInWithPassword({
+   email,
+   password
+  });
+
+  if(error) throw error;
+
+  if(!data.user){
+   throw new Error("Login failed. Please try again.");
+  }
+
+  showMessage("Login successful!");
+
+  try{
+
+   const photoResult=await uploadPendingPhotos(data.user);
+
+   if(photoResult.status==="uploaded"){
+    console.log("Pending photos uploaded successfully.");
+   }
+
+   if(photoResult.status==="email-mismatch"){
+    console.log("Pending photos belong to another email. Login will continue.");
+   }
+
+  }catch(photoError){
+
+   console.error("Photo upload will be retried later:",photoError);
+
+  }
+
+  setTimeout(()=>{
+   window.location.replace("index.html");
+  },800);
+
+ }catch(error){
+
+  showMessage(error.message || "Login failed. Please try again.");
+
+ }finally{
+
+  button.disabled=false;
+
+ }
+
+});
+
+प्रोफाइल फोटो का HTML:
+
+<div class="avatar-area">
+
+ <div class="avatar-placeholder" id="avatarPlaceholder">
+  👤
+ </div>
+
+ <img id="avatarPreview" alt="Profile Photo">
+
+ <button type="button"
+  class="edit-photo"
+  id="avatarEdit"
+  aria-label="Edit profile photo">✎</button>
+
+</div>
+
+फोटो अपलोड करने वाला फ़ंक्शन:
+uploadPendingPhotos(user)
+
+Supabase Storage Bucket:
+profile-pictures
+
+Supabase profiles टेबल में फोटो का कॉलम:
+profile_picture
+
+लक्ष्य:
+1. यूज़र ईमेल और पासवर्ड से लॉगिन करे।
+2. Supabase Auth से यूज़र की पहचान हो।
+3. profiles टेबल से उसकी profile_picture प्राप्त हो।
+4. Supabase Storage से फोटो का URL प्राप्त हो।
+5. सही यूज़र की प्रोफाइल इमेज दिखाई दे।
+6. मौजूदा डिजाइन, रंग, बटन और अन्य सुविधाएँ न बदलें।
+
+2. अगला कदम
+
+हाँ, पूरी login.html फाइल दोबारा भेज दो।
+
+मैं पूरी फाइल देखकर:
+
+फोटो लोड करने की सही जगह तय करूँगा।
+
+Supabase से प्रोफाइल फोटो प्राप्त करने का कोड जोड़ूँगा।
+
+मौजूदा Login और Signup सिस्टम सुरक्षित रखूँगा।
+
+बिना जरूरत डिजाइन या दूसरे फीचर्स नहीं बदलूँगा।
+
+
+तुम्हें बार-बार Find करके कोड ढूँढने की जरूरत नहीं पड़ेगी। पूरी फाइल मिलने के बाद मैं पूरी संशोधित फाइल एक ही बार में दूँगा।
 
 
 
