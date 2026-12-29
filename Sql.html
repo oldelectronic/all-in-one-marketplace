@@ -1,5 +1,144 @@
 
 
+
+
+
+PROJECT NAME:
+All In One Marketplace
+
+GITHUB REPOSITORY:
+oldelectronic/all-in-one-marketplace
+
+BRANCH:
+main
+
+WEBSITE:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+TEST PAGE:
+https://oldelectronic.github.io/all-in-one-marketplace/testber.html
+
+IMPORTANT FILES:
+1. index.html — Homepage
+2. login.html — Login और Signup
+3. profile.html — User Profile
+4. Sql.html — Database Documentation
+5. testber.html — Test Page
+
+SUPABASE:
+Project URL:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+DATABASE TABLES:
+1. admin_users
+2. categories
+3. delivery_settings
+4. notifications
+5. order_items
+6. order_tracking
+7. orders
+8. products
+9. profiles
+10. returns
+11. sellers
+12. user_blocks
+
+STORAGE BUCKETS:
+1. product-images
+2. profile-pictures
+
+PROFILES TABLE COLUMNS:
+id
+full_name
+account_type
+profile_picture
+cover_photo
+created_at
+updated_at
+mobile_number
+is_blocked
+username
+
+HOMEPAGE FEATURES:
+- Active products Supabase से लोड होते हैं।
+- Realtime product updates मौजूद हैं।
+- Login और Logout functionality मौजूद है।
+- Admin role admin_users table से चेक होता है।
+- Notifications का लिंक मौजूद है।
+
+MY PROFILE MENU:
+Homepage के hamburger menu में My Profile का लिंक जोड़ा गया था।
+
+HTML:
+<a href="profile.html">My Profile</a>
+
+JAVASCRIPT:
+const profileLink=document.querySelector('a[href="profile.html"]');
+
+Login state के अनुसार:
+profileLink.style.display=loggedIn?"flex":"none";
+
+ADMIN DASHBOARD:
+Homepage में Admin Dashboard का menu link पहले से मौजूद था।
+
+HTML:
+<a href="admin.html" id="adminLink" class="admin-link">
+ Admin Dashboard
+</a>
+
+JAVASCRIPT:
+const adminLink=document.getElementById("adminLink");
+
+Admin user के लिए:
+adminLink.style.display=isAdmin?"flex":"none";
+
+LOGIN AND SIGNUP:
+- Email और Password authentication इस्तेमाल हो रहा है।
+- Supabase Auth इस्तेमाल किया जा रहा है।
+- OTP फिलहाल इस्तेमाल नहीं करना है।
+- Password को profiles table में स्टोर नहीं करना है।
+- Signup के समय Profile Photo और Cover Photo चुनने का विकल्प है।
+
+PHOTO UPLOAD SYSTEM:
+- Profile Photo और Cover Photo Supabase Storage में सेव होने चाहिए।
+- Bucket का नाम profile-pictures है।
+- Photos यूजर के Supabase user ID के अंतर्गत सेव होनी चाहिए।
+- profiles table में profile_picture और cover_photo अपडेट होने चाहिए।
+- Signup के समय चुनी गई फोटो बार-बार नहीं मांगनी चाहिए।
+- Login के समय फोटो अपलोड की समस्या के कारण Login रुकना नहीं चाहिए।
+- Email confirmation के कारण Signup के तुरंत बाद session न मिलने पर भी फोटो बाद में सही यूजर के पहले Login पर अपलोड होनी चाहिए।
+- फोटो सफलतापूर्वक सेव होने के बाद ही Pending Photo हटनी चाहिए।
+
+CURRENT LOGIN ISSUE:
+Login करने पर यह संदेश दिखाई देता था:
+
+"Login successful. Pending photos belong to a different email address, so they were not uploaded."
+
+इसके बाद Login और Eye Button दोनों में समस्या आने की शिकायत की गई थी।
+
+इसलिए login.html का मौजूदा कोड देखे बिना उसमें आगे बदलाव नहीं करना है।
+
+IMPORTANT WORKING RULES:
+1. वेबसाइट का मौजूदा Design नहीं बदलना है।
+2. मौजूदा Colors और Layout नहीं बदलने हैं।
+3. Buttons का Design नहीं बदलना है।
+4. जो Functionality पहले से काम कर रही है, उसे नहीं तोड़ना है।
+5. केवल मांगा गया बदलाव करना है।
+6. Code Editing में एक बार में केवल एक Find String देना है।
+7. पहले Find String बताना है और फिर मेरे Confirm करने पर अगला बदलाव बताना है।
+8. बिना जांचे यह नहीं कहना है कि Code ठीक हो गया है।
+9. GitHub पर बदलाव तभी हुआ मानना है जब वास्तव में सफलतापूर्वक Save हो।
+10. GitHub Integration में पहले 403 Permission Error आया था।
+
+CURRENT PRIORITY:
+login.html की Login और Eye Button वाली समस्या ठीक करनी है।
+Profile Photo और Cover Photo का Upload System भी सही करना है।
+बाकी वेबसाइट का Design और Functionality सुरक्षित रखनी है।
+
+
+
+
+
 Worked for 43s
 
 तुम्हारी index.html और GitHub की main ब्रांच वाली फाइल जाँच ली है। Sql.html में दर्ज 12 टेबल और पहले के Backend काम की जानकारी भी देखी है।
