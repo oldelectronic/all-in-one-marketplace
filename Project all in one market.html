@@ -1,1 +1,770 @@
 data store
+SUPABASE DATABASE AUDIT DOCUMENTATION Project: Marketplace Prepared from
+SQL audit results shared in this conversation Purpose: Reference
+documentation for money.html and future development
+
+============================================================ 1.
+IMPORTANT NOTES
+============================================================
+
+1.  This document records the schema, relationships, RLS policies,
+    Storage configuration, functions, triggers, indexes, constraints and
+    permissions that were actually returned by the audit queries.
+2.  Do not treat an item marked â€œnot yet verifiedâ€ as absent. It means
+    the corresponding query result has not yet been supplied or checked.
+3.  This is documentation only. Do not paste database secrets, Supabase
+    service-role keys, customer records, access tokens or private
+    credentials into money.html.
+4.  money.html is a frontend file. It must never contain a service-role
+    key or perform privileged database operations directly.
+5.  RLS being enabled does not automatically mean every policy is safe.
+    Review policy logic and SECURITY DEFINER functions before changing
+    anything.
+6.  No database changes are authorized by this audit. Do not run ALTER,
+    DROP, DELETE, REVOKE or CREATE statements based only on this
+    document.
+
+============================================================ 2. TABLES
+FOUND ============================================================
+
+The following 12 public tables were confirmed:
+
+1.  admin_users
+2.  categories
+3.  delivery_settings
+4.  notifications
+5.  order_items
+6.  order_tracking
+7.  orders
+8.  products
+9.  profiles
+10. returns
+11. sellers
+12. user_blocks
+
+RLS was confirmed enabled on all 12 tables.
+
+  -----------------
+  2.1 admin_users
+  -----------------
+
+Columns: - user_id uuid NOT NULL - created_at timestamptz NULL DEFAULT
+now()
+
+Purpose: Stores the user IDs that have administrator access.
+
+Keys / relationships: - Primary key: user_id - Foreign key: user_id ->
+auth.users.id - ON DELETE CASCADE
+
+RLS policy received: - Authenticated users can SELECT their own
+admin_users row where user_id = auth.uid().
+
+  ----------------
+  2.2 categories
+  ----------------
+
+Columns: - id bigint NOT NULL - name text NOT NULL - created_at
+timestamptz NULL DEFAULT now()
+
+Purpose: Stores marketplace product categories.
+
+Keys / indexes: - Primary key: id - Unique constraint/index:
+categories_name_key on name
+
+RLS policy received: - anon and authenticated users can SELECT
+categories (USING true).
+
+  -----------------------
+  2.3 delivery_settings
+  -----------------------
+
+Columns: - id bigint NOT NULL - setting_name text NOT NULL -
+delivery_charge numeric NOT NULL DEFAULT 60 - free_delivery_above
+numeric NULL - is_active boolean NOT NULL DEFAULT true - updated_at
+timestamptz NOT NULL DEFAULT now()
+
+Purpose: Stores delivery fee and free-delivery threshold settings used
+by order placement.
+
+Keys / indexes: - Primary key: id - Unique constraint/index:
+delivery_settings_setting_name_key on setting_name
+
+RLS policies received: - Authenticated admin users can perform ALL
+operations when an admin_users row exists for auth.uid(). - anon and
+authenticated users can SELECT active settings where is_active = true.
+
+  -------------------
+  2.4 notifications
+  -------------------
+
+Columns: - id uuid NOT NULL DEFAULT gen_random_uuid() - user_id uuid NOT
+NULL - title text NOT NULL - message text NOT NULL - type text NOT NULL
+DEFAULT â€˜generalâ€™ - link text NULL - is_read boolean NOT NULL DEFAULT
+false - created_at timestamptz NOT NULL DEFAULT now()
+
+Purpose: Stores user-specific notifications and read/unread status.
+
+Keys / indexes: - Primary key: id - Index on (user_id, created_at
+DESC) - Index on (user_id, is_read)
+
+RLS policies received: - Authenticated users can INSERT, SELECT, UPDATE
+and DELETE only their own notifications where user_id = auth.uid().
+
+  -----------------
+  2.5 order_items
+  -----------------
+
+Columns: - id bigint NOT NULL - order_id bigint NOT NULL - product_id
+bigint NULL - product_name text NOT NULL - image_url text NULL -
+unit_price numeric NOT NULL - quantity integer NOT NULL DEFAULT 1 -
+line_total numeric NOT NULL - created_at timestamptz NULL DEFAULT now()
+
+Purpose: Stores the individual products/items included in each order.
+Product name, image and price are stored as an order-time snapshot.
+
+Keys / relationships: - Primary key: id - order_id -> orders.id, ON
+DELETE CASCADE - product_id -> products.id, ON DELETE SET NULL
+
+RLS policies received: - Admin can SELECT all order_items. - Customer
+can INSERT order_items only when the parent order belongs to
+auth.uid(). - Customer can SELECT items belonging to their own orders. -
+Seller can SELECT items associated with their own products.
+
+Check constraints: - line_total >= 0 - quantity > 0 - unit_price >= 0
+
+  --------------------
+  2.6 order_tracking
+  --------------------
+
+Columns: - id bigint NOT NULL - order_id bigint NOT NULL - status text
+NOT NULL DEFAULT â€˜Order Placedâ€™ - tracking_number text NULL -
+courier_name text NULL - location text NULL - note text NULL -
+updated_by uuid NULL - created_at timestamptz NULL DEFAULT now() -
+order_item_id bigint NULL - seller_id uuid NULL - cancellation_reason
+text NULL - cancellation_note text NULL - cancelled_by uuid NULL -
+cancelled_at timestamptz NULL
+
+Purpose: Stores tracking/status updates for orders or individual order
+items, including seller and cancellation information.
+
+Keys / relationships: - Primary key: id - order_id -> orders.id, ON
+DELETE CASCADE - order_item_id -> order_items.id, ON DELETE CASCADE -
+seller_id -> auth.users.id, ON DELETE NO ACTION - updated_by ->
+auth.users.id, ON DELETE NO ACTION
+
+RLS policies received: - Admin can INSERT and SELECT tracking rows. -
+Customer can SELECT tracking for their own orders/order items. - Seller
+can INSERT tracking updates for their own order items. - Seller can
+SELECT tracking associated with their own items/orders.
+
+Check constraint: status must be one of: - Order Placed - Order
+Confirmed - Processing - Shipped - Out for Delivery - Delivered -
+Cancelled - Pending - Accepted - Rejected
+
+Indexes received: - Index on created_at - Index on order_id - Index on
+order_item_id - Index on seller_id
+
+Audit note: The status vocabulary in order_tracking is not identical to
+orders.order_status. The application should not assume these two columns
+always contain the same status.
+
+  ------------
+  2.7 orders
+  ------------
+
+Columns: - id bigint NOT NULL - user_id uuid NOT NULL - customer_name
+text NOT NULL - mobile text NOT NULL - email text NULL - address text
+NOT NULL - city text NOT NULL - state text NOT NULL - pincode text NOT
+NULL - subtotal numeric NOT NULL DEFAULT 0 - shipping_fee numeric NOT
+NULL DEFAULT 0 - total_amount numeric NOT NULL DEFAULT 0 -
+payment_method text NOT NULL DEFAULT â€˜CODâ€™ - payment_status text NOT
+NULL DEFAULT â€˜pendingâ€™ - order_status text NOT NULL DEFAULT â€˜pendingâ€™ -
+created_at timestamptz NULL DEFAULT now()
+
+Purpose: Stores the main customer order and delivery/payment summary.
+
+Keys / relationships: - Primary key: id - user_id -> auth.users.id, ON
+DELETE NO ACTION - order_items.order_id references orders.id with ON
+DELETE CASCADE - order_tracking.order_id references orders.id with ON
+DELETE CASCADE
+
+RLS policies received: - Admin can SELECT all orders. - Authenticated
+customer can INSERT their own order when user_id = auth.uid(). -
+Authenticated customer can SELECT their own orders.
+
+Check constraints: - order_status allowed values: pending, accepted,
+processing, shipped, delivered, cancelled - payment_method is restricted
+to COD
+
+  --------------
+  2.8 products
+  --------------
+
+Columns: - id bigint NOT NULL - seller_id uuid NULL - name text NOT
+NULL - description text NULL - price numeric NOT NULL - condition text
+NULL - image_url text NULL - status text NULL DEFAULT â€˜pendingâ€™ -
+created_at timestamptz NULL DEFAULT now() - category text NULL -
+subcategory text NULL - brand text NULL - model text NULL - product_type
+text NULL - warranty_status text NULL - bill_available boolean NULL
+DEFAULT false - accessories_available boolean NULL DEFAULT false -
+image_urls text[] NULL DEFAULT â€˜{}â€™ - stock_quantity integer NOT NULL
+DEFAULT 0
+
+Purpose: Stores marketplace product listings, seller ownership, product
+attributes, images, listing status and available stock.
+
+Keys / relationships: - Primary key: id - seller_id -> auth.users.id, ON
+DELETE NO ACTION - order_items.product_id references products.id with ON
+DELETE SET NULL
+
+RLS policies received: - anon and authenticated users can SELECT active
+products. - Seller can INSERT their own product where seller_id =
+auth.uid(). - Seller can DELETE their own product. - Seller can UPDATE
+their own pending products. - Seller can SELECT their own products. -
+Admin can SELECT and UPDATE products.
+
+Check constraints: - price >= 0 - stock_quantity >= 0 - status in
+pending, active, rejected, sold - condition in new, used, brand_new,
+like_new, excellent, good, fair, refurbished, damaged, for_parts,
+non_working, open_box
+
+  --------------
+  2.9 profiles
+  --------------
+
+Columns: - id uuid NOT NULL - full_name text NULL - account_type text
+NULL - profile_picture text NULL - cover_photo text NULL - created_at
+timestamptz NULL DEFAULT now() - updated_at timestamptz NULL DEFAULT
+now() - mobile_number text NULL - is_blocked boolean NOT NULL DEFAULT
+false
+
+Purpose: Stores user profile information and account type.
+
+Keys / relationships: - Primary key: id - id -> auth.users.id, ON DELETE
+CASCADE
+
+RLS policies received: - User can INSERT their own profile where id =
+auth.uid(). - User can UPDATE their own profile where id = auth.uid().
+
+Check constraint: - account_type in customer, seller
+
+Important: A separate AFTER INSERT trigger on auth.users was confirmed.
+It executes handle_new_user(), which inserts a corresponding profile
+row.
+
+  --------------
+  2.10 returns
+  --------------
+
+Columns: - id bigint NOT NULL - order_item_id bigint NOT NULL -
+customer_id uuid NOT NULL - reason text NOT NULL - description text
+NULL - status text NOT NULL DEFAULT â€˜Return Requestedâ€™ - created_at
+timestamptz NOT NULL DEFAULT now() - updated_at timestamptz NOT NULL
+DEFAULT now() - seller_id uuid NULL
+
+Purpose: Stores customer return requests and seller/admin processing
+status.
+
+Keys / relationships: - Primary key: id - order_item_id ->
+order_items.id, ON DELETE CASCADE - customer_id -> auth.users.id, ON
+DELETE CASCADE - seller_id -> auth.users.id, ON DELETE NO ACTION
+
+RLS policies received: - Admin can SELECT all returns, using a specific
+hard-coded administrator UUID in the policy condition. - Admin can
+UPDATE returns, using the same hard-coded administrator UUID in USING
+and WITH CHECK. - Customer can INSERT a return only when customer_id =
+auth.uid() and the related order item belongs to one of their orders. -
+Customer can SELECT their own returns where customer_id = auth.uid(). -
+Seller can SELECT returns where seller_id = auth.uid().
+
+Check constraint: status in: - Return Requested - Under Review - Return
+Approved - Return Rejected - Pickup Scheduled - Product Received -
+Refund Processing - Refund Completed
+
+Important security review: The admin return policies use a hard-coded
+UUID instead of checking admin_users. Review whether this is intentional
+and whether it should be made consistent with the admin authorization
+pattern used elsewhere. Do not change it until the intended admin model
+is confirmed.
+
+  --------------
+  2.11 sellers
+  --------------
+
+Columns: - id uuid NOT NULL - shop_name text NOT NULL - owner_name text
+NULL - email text NULL - phone text NULL - description text NULL -
+logo_url text NULL - banner_url text NULL - address text NULL - city
+text NULL - state text NULL - pincode text NULL - status text NOT NULL
+DEFAULT â€˜pendingâ€™ - is_verified boolean NULL DEFAULT false - created_at
+timestamptz NULL DEFAULT now() - updated_at timestamptz NULL DEFAULT
+now() - user_id uuid NULL
+
+Purpose: Stores seller shop/business profile information.
+
+Keys / relationships: - Primary key: id - id -> auth.users.id, ON DELETE
+CASCADE - user_id -> auth.users.id, ON DELETE CASCADE - sellers.user_id
+has a unique index. - sellers.id and sellers.user_id are two distinct
+columns and both reference auth.users.id. Their application meanings
+should be confirmed before changing either.
+
+RLS policies received: - Authenticated seller can INSERT when id =
+auth.uid(). - Authenticated seller can SELECT their own row where id =
+auth.uid(). - Authenticated seller can UPDATE their own row where id =
+auth.uid().
+
+Check constraint: status in pending, approved, rejected, suspended
+
+Audit note: The seller policies use id = auth.uid(), not user_id =
+auth.uid(). Confirm that application code consistently uses the intended
+column for seller ownership.
+
+  ------------------
+  2.12 user_blocks
+  ------------------
+
+Columns: - id uuid NOT NULL DEFAULT gen_random_uuid() - blocker_id uuid
+NOT NULL - blocked_id uuid NOT NULL - created_at timestamptz NULL
+DEFAULT now()
+
+Purpose: Stores which user has blocked which other user.
+
+Keys / relationships: - Primary key: id - blocker_id -> auth.users.id,
+ON DELETE CASCADE - blocked_id -> auth.users.id, ON DELETE CASCADE -
+Unique composite index on (blocker_id, blocked_id)
+
+Check constraint: - blocker_id <> blocked_id
+
+RLS: - RLS is enabled. - The policy query returned no policies for
+user_blocks. - Therefore normal client access through RLS is denied
+unless access is provided through another authorized server-side
+mechanism or a later policy is added.
+
+============================================================ 3. FOREIGN
+KEY RELATIONSHIPS
+============================================================
+
+Confirmed foreign keys:
+
+-   admin_users.user_id -> auth.users.id (CASCADE)
+-   profiles.id -> auth.users.id (CASCADE)
+-   sellers.id -> auth.users.id (CASCADE)
+-   sellers.user_id -> auth.users.id (CASCADE)
+-   orders.user_id -> auth.users.id (NO ACTION)
+-   products.seller_id -> auth.users.id (NO ACTION)
+-   order_tracking.seller_id -> auth.users.id (NO ACTION)
+-   order_tracking.updated_by -> auth.users.id (NO ACTION)
+-   returns.customer_id -> auth.users.id (CASCADE)
+-   returns.seller_id -> auth.users.id (NO ACTION)
+-   user_blocks.blocker_id -> auth.users.id (CASCADE)
+-   user_blocks.blocked_id -> auth.users.id (CASCADE)
+-   order_items.order_id -> orders.id (CASCADE)
+-   order_items.product_id -> products.id (SET NULL)
+-   order_tracking.order_id -> orders.id (CASCADE)
+-   order_tracking.order_item_id -> order_items.id (CASCADE)
+-   returns.order_item_id -> order_items.id (CASCADE)
+
+============================================================ 4. STORAGE
+BUCKETS AND POLICIES
+============================================================
+
+Buckets confirmed:
+
+A. product-images - Public bucket: true - File size limit: not set
+(NULL) - Allowed MIME types: not restricted (NULL) - 17 JPEG files were
+observed in the bucket. - File paths use a user UUID as the first folder
+segment, followed by a filename.
+
+Policies received: - Public can SELECT/view objects in product-images. -
+Seller can INSERT objects when the first folder segment equals
+auth.uid(). - Seller can DELETE objects when the first folder segment
+equals auth.uid(). - No product-images UPDATE policy was shown.
+
+B. profile-pictures - Public bucket: false - File size limit: 5 MB -
+Allowed MIME types: image/jpeg, image/png, image/webp
+
+Policies received: - User can SELECT/view own objects when first folder
+segment equals auth.uid(). - User can INSERT own objects when first
+folder segment equals auth.uid(). - User can UPDATE own objects when
+first folder segment equals auth.uid(), with matching USING and WITH
+CHECK conditions. - User can DELETE own objects when first folder
+segment equals auth.uid().
+
+Audit note: Consider whether product-images should also have file-size
+and MIME-type restrictions. This is a possible hardening improvement,
+not proof of an existing vulnerability.
+
+============================================================ 5.
+FUNCTIONS ============================================================
+
+Eight public functions were returned by the function audit.
+
+  ---------------------
+  5.1 get_my_orders()
+  ---------------------
+
+Returns: SETOF orders
+
+Behavior: Returns orders where user_id = auth.uid(), sorted newest
+first.
+
+Security: - Not SECURITY DEFINER. - search_path was reported empty.
+
+  -------------------------
+  5.2 get_seller_orders()
+  -------------------------
+
+Returns: TABLE of seller order/product/customer/address/payment/tracking
+information.
+
+Behavior: - Joins order_items, orders and products. - Filters products
+to p.seller_id = auth.uid(). - Left joins order_tracking for the seller
+and order item. - Uses COALESCE(ot.status, â€˜Pendingâ€™) as
+tracking_status.
+
+Security: - SECURITY DEFINER. - search_path = public.
+
+Audit notes: - tracking_status is from order_tracking, not
+orders.order_status. - Multiple matching tracking records could
+duplicate output rows if more than one exists for an order item/seller.
+No uniqueness constraint for that pair was confirmed.
+
+  -----------------------
+  5.3 handle_new_user()
+  -----------------------
+
+Returns: trigger
+
+Behavior: - Inserts into public.profiles. - Uses NEW.id as
+profiles.id. - Reads full_name and account_type from
+NEW.raw_user_meta_data.
+
+Security: - SECURITY DEFINER. - search_path reported empty.
+
+Trigger confirmed: - Trigger name: on_auth_user_created - Table:
+auth.users - Timing: AFTER INSERT - Event: INSERT - Executes
+handle_new_user()
+
+This confirms automatic profile creation is attached to new auth user
+insertion.
+
+  --------------------------------
+  5.4 place_marketplace_order(â€¦)
+  --------------------------------
+
+Parameters: - p_customer_name text - p_mobile text - p_email text -
+p_address text - p_city text - p_state text - p_pincode text -
+p_product_ids bigint[] - p_quantities integer[]
+
+Returns: bigint (new order ID)
+
+Behavior confirmed from function definition: - Requires auth.uid(). -
+Checks arrays are present, non-empty and equal length. - Limits the
+order to at most 50 product entries. - Rejects null product IDs and
+duplicate product IDs. - Validates customer name, Indian mobile number
+format and PIN code format. - Requires quantities from 1 to 20. - Locks
+product rows FOR UPDATE. - Requires each product to exist, be active and
+have enough stock. - Calculates subtotal. - Reads active
+delivery_settings row with setting_name = â€˜defaultâ€™. - Applies
+delivery_charge and free_delivery_above. - Inserts order using COD,
+payment_status pending and order_status pending. - Inserts
+order_items. - Decrements product stock. - Returns the new order ID.
+
+Security: - SECURITY DEFINER. - search_path reported empty.
+
+Audit notes: - Address, city, state and email validation may be less
+strict than name/mobile/PIN validation; review requirements. - EXECUTE
+access was reported as available to anon, authenticated and
+service_role. The function internally requires auth.uid(), but anon
+EXECUTE should still be reviewed and normally restricted to
+authenticated if public checkout is not intended. - Confirm function
+ownership and fully-qualified object references because it is SECURITY
+DEFINER.
+
+  -----------------------
+  5.5 rls_auto_enable()
+  -----------------------
+
+Returns: event_trigger
+
+Behavior: Enables RLS for newly created tables in the public schema,
+based on the function body returned.
+
+Security: - SECURITY DEFINER. - search_path = pg_catalog, pg_temp.
+
+Important: The function exists, but its event trigger attachment has not
+yet been verified. Do not claim automatic RLS enforcement on future
+tables until the event trigger itself is checked.
+
+  -------------------------
+  5.6 set_return_seller()
+  -------------------------
+
+Returns: trigger
+
+Behavior: - Looks up the seller_id through order_items -> products for
+NEW.order_item_id. - Sets NEW.seller_id. - Raises an exception if a
+seller cannot be found.
+
+Security: - SECURITY DEFINER. - search_path = public.
+
+Trigger confirmed: - public.returns.set_return_seller_trigger - BEFORE
+INSERT on public.returns - Executes set_return_seller()
+
+  -----------------------------------
+  5.7 update_seller_order_status(â€¦)
+  -----------------------------------
+
+Parameters: - p_order_item_id bigint - p_status text - p_tracking_number
+text DEFAULT NULL - p_courier_name text DEFAULT NULL - p_location text
+DEFAULT NULL - p_note text DEFAULT NULL
+
+Returns: boolean
+
+Behavior: - Requires auth.uid(). - Allows statuses Accepted, Processing,
+Shipped, Delivered, Rejected and Cancelled. - Verifies the order item
+belongs to a product owned by the current seller. - Reads a matching
+tracking row for the order item and seller. - Enforces transitions: -
+Pending -> Accepted or Rejected - Accepted -> Processing or Cancelled -
+Processing -> Shipped or Cancelled - Shipped -> Delivered - Cancelled
+requires a non-empty note. - Updates or inserts order_tracking.
+
+Security: - SECURITY DEFINER. - search_path = public.
+
+Audit notes: - Does not update orders.order_status. - Does not create a
+notification. - Rejected reason is not separately captured by the
+function. - It uses LIMIT 1 when reading a tracking row. If multiple
+matching rows exist, the selected row may be arbitrary. - No unique
+constraint on (order_item_id, seller_id) was confirmed.
+
+  ------------------------------------
+  5.8 update_seller_return_status(â€¦)
+  ------------------------------------
+
+Parameters: - p_return_id bigint - p_status text
+
+Returns: returns
+
+Behavior: - Requires auth.uid(). - Allows Under Review, Return Approved,
+Return Rejected, Pickup Scheduled and Product Received. - Updates only a
+return belonging to seller_id = auth.uid(). - Sets updated_at = NOW(). -
+Raises an error if no matching seller-owned return is found.
+
+Security: - SECURITY DEFINER. - search_path = public.
+
+Audit note: The returns status CHECK constraint also permits Refund
+Processing and Refund Completed, but this function does not permit those
+statuses.
+
+============================================================ 6. FUNCTION
+EXECUTE PERMISSIONS
+============================================================
+
+The has_function_privilege audit returned:
+
+-   get_my_orders: anon YES, authenticated YES, service_role YES;
+    SECURITY DEFINER NO
+-   get_seller_orders: anon NO, authenticated YES, service_role NO;
+    SECURITY DEFINER YES
+-   handle_new_user: anon YES, authenticated YES, service_role YES;
+    SECURITY DEFINER YES
+-   place_marketplace_order: anon YES, authenticated YES, service_role
+    YES; SECURITY DEFINER YES
+-   rls_auto_enable: anon YES, authenticated YES, service_role YES;
+    SECURITY DEFINER YES
+-   set_return_seller: anon YES, authenticated YES, service_role YES;
+    SECURITY DEFINER YES
+-   update_seller_order_status: anon NO, authenticated YES, service_role
+    NO; SECURITY DEFINER YES
+-   update_seller_return_status: anon NO, authenticated YES,
+    service_role NO; SECURITY DEFINER YES
+
+Important interpretation: has_function_privilege reports effective
+EXECUTE access, which can be inherited through PUBLIC. It does not by
+itself prove that an explicit GRANT was made to each listed role.
+
+Security review priority: Trigger and event-trigger functions such as
+handle_new_user, set_return_seller and rls_auto_enable generally should
+not be exposed as ordinary RPC functions. Verify trigger/event-trigger
+attachment, ownership and dependencies before considering any privilege
+changes. Do not revoke permissions until the complete dependency audit
+is done.
+
+============================================================ 7. TRIGGERS
+============================================================
+
+Confirmed public table trigger: - returns.set_return_seller_trigger -
+BEFORE INSERT on public.returns - Executes set_return_seller()
+
+Confirmed auth trigger: - on_auth_user_created - AFTER INSERT on
+auth.users - Executes handle_new_user()
+
+Not yet verified: - Whether rls_auto_enable() is attached to an event
+trigger. - Whether any additional event triggers exist.
+
+============================================================ 8. INDEXES
+AND CONSTRAINTS
+============================================================
+
+Indexes confirmed: - Primary key indexes on all 12 public tables. -
+categories_name_key: unique on categories.name. -
+delivery_settings_setting_name_key: unique on
+delivery_settings.setting_name. - notifications index on (user_id,
+created_at DESC). - notifications index on (user_id, is_read). -
+sellers_user_id_idx: unique on sellers.user_id. -
+user_blocks_blocker_id_blocked_id_key: unique on (blocker_id,
+blocked_id). - order_tracking indexes on created_at, order_id,
+order_item_id and seller_id.
+
+No non-primary-key indexes were shown for: - orders - order_items -
+products - returns
+
+PostgreSQL does not automatically create indexes on the referencing side
+of foreign keys. Indexes may be useful for query performance, but do not
+create them blindly. First review actual query patterns, data volume and
+existing index definitions.
+
+Check constraints confirmed:
+
+order_items: - line_total >= 0 - quantity > 0 - unit_price >= 0
+
+order_tracking: - status in Order Placed, Order Confirmed, Processing,
+Shipped, Out for Delivery, Delivered, Cancelled, Pending, Accepted,
+Rejected
+
+orders: - order_status in pending, accepted, processing, shipped,
+delivered, cancelled - payment_method = COD
+
+products: - price >= 0 - stock_quantity >= 0 - status in pending,
+active, rejected, sold - condition in new, used, brand_new, like_new,
+excellent, good, fair, refurbished, damaged, for_parts, non_working,
+open_box
+
+profiles: - account_type in customer, seller
+
+returns: - status in Return Requested, Under Review, Return Approved,
+Return Rejected, Pickup Scheduled, Product Received, Refund Processing,
+Refund Completed
+
+sellers: - status in pending, approved, rejected, suspended
+
+user_blocks: - blocker_id <> blocked_id
+
+============================================================ 9.
+IMPORTANT AUDIT OBSERVATIONS / ITEMS TO REVIEW
+============================================================
+
+Priority 1 â€” user_blocks has no RLS policies: RLS is enabled, but no
+policies were returned. Decide whether users should be able to create,
+view and remove their own block relationships. If yes, design narrowly
+scoped policies.
+
+Priority 2 â€” admin authorization consistency: Most admin policies use
+admin_users. The returns admin policies use a hard-coded administrator
+UUID. Consider standardizing the authorization model after confirming
+the intended admin accounts.
+
+Priority 3 â€” SECURITY DEFINER function permissions: Review effective
+EXECUTE access for place_marketplace_order, handle_new_user,
+set_return_seller and rls_auto_enable. Confirm only intended roles can
+invoke them directly. Do not change grants before checking dependencies
+and trigger attachment.
+
+Priority 4 â€” seller identity columns: sellers.id and sellers.user_id
+both reference auth.users.id. Seller RLS policies use id = auth.uid(),
+while other parts of the schema also use seller_id and user_id. Confirm
+the intended meaning and keep application logic consistent.
+
+Priority 5 â€” order status synchronization: update_seller_order_status
+updates order_tracking but not orders.order_status. Decide whether the
+customer-facing order status should be synchronized and define a single
+source of truth.
+
+Priority 6 â€” tracking row uniqueness: The seller order functions may
+behave unpredictably if multiple tracking rows exist for the same order
+item and seller. Check for duplicates and confirm the intended tracking
+model before adding any unique constraint.
+
+Priority 7 â€” returns status workflow: The returns CHECK constraint
+permits Refund Processing and Refund Completed, but
+update_seller_return_status does not. Confirm whether those later stages
+are handled by another admin/payment workflow.
+
+Priority 8 â€” Storage restrictions: product-images has no configured size
+or MIME type restriction in the bucket result. Consider appropriate
+limits and image MIME types if compatible with the upload flow.
+
+Priority 9 â€” product image update policy: No UPDATE policy for
+product-images was shown. Confirm whether the app needs object
+replacement/metadata updates or whether delete-and-reupload is intended.
+
+Priority 10 â€” indexes: Review indexes on common lookup columns in
+orders, order_items, products and returns using actual query plans and
+workload. Avoid duplicate or unnecessary indexes.
+
+Priority 11 â€” validation: Review whether place_marketplace_order should
+validate blank address, city, state and email according to the
+marketplaceâ€™s business requirements.
+
+Priority 12 â€” future-table RLS automation: rls_auto_enable() exists, but
+its event trigger attachment is not yet confirmed.
+
+============================================================ 10. QUERY
+AUDIT PROGRESS
+============================================================
+
+The conversation has covered the following audit areas: - Public table
+inventory - Table column definitions - Primary keys and foreign keys -
+RLS enabled status - RLS policies - Storage buckets and Storage
+policies - Storage object inventory (aggregate/path-level review) -
+Public table triggers - Function definitions - Function EXECUTE
+privileges - Indexes - Check constraints - auth.users trigger
+
+Some query outputs may not have been supplied in full in the
+conversation. This document includes the results that were explicitly
+received and summarized. It does not claim that unreturned query results
+were empty.
+
+============================================================ 11. NEXT
+AUDIT STEPS ============================================================
+
+Continue the audit one SQL query at a time:
+
+1.  Check PostgreSQL event triggers and confirm whether
+    rls_auto_enable() is actually attached.
+2.  Check whether duplicate order_tracking rows exist for the same
+    order_item_id and seller_id.
+3.  Inspect table-level grants, sequence privileges and default
+    privileges.
+4.  Confirm any remaining policies and trigger details if required.
+5.  Review function ownership and exact SECURITY DEFINER configuration.
+6.  After the audit is complete, prepare a final issue list and proposed
+    fixes.
+7.  Apply changes only after the database owner reviews and explicitly
+    approves each change.
+8.  Retest RLS, customer order placement, seller order updates, returns,
+    image uploads and admin access after any approved changes.
+
+============================================================ 12. HOW
+money.html SHOULD USE THIS DOCUMENT
+============================================================
+
+This documentation is a reference for development and future assistant
+sessions. It is not executable SQL and must not be treated as
+authorization to bypass RLS.
+
+Recommended use: - Keep this text in a clearly labelled
+documentation/comment section or a separate project documentation
+file. - If placing it inside money.html, use an HTML comment or a
+documentation panel that does not interfere with page JavaScript. - Do
+not expose internal admin identifiers, customer data, credentials or
+secret keys in a public page. - Frontend requests should use the
+Supabase client with the userâ€™s authenticated session. - Sensitive
+operations should be enforced by RLS and carefully reviewed server-side
+functions. - Never put the Supabase service-role key in HTML, JavaScript
+delivered to browsers, GitHub or any public repository.
+
+END OF AUDIT DOCUMENT
+
+
+
+  
