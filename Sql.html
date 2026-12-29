@@ -1,7 +1,115 @@
 
 
+अब अगला काम login.html का कोड ठीक करना है। तुम्हें अभी Supabase में कुछ भी बदलने की जरूरत नहीं है।
+
+काम का क्रम
+
+1. GitHub में oldelectronic/all-in-one-marketplace खोलेंगे।
 
 
+2. main Branch की login.html को आधार बनाएँगे।
+
+
+3. Signup से पहले फोटो सेव होने वाली समस्या ठीक करेंगे।
+
+
+4. Email Confirmation के बाद फोटो Upload पूरा करने की व्यवस्था करेंगे।
+
+
+5. Login के बाद profiles से पुरानी Profile Photo और Cover Photo लोड करेंगे।
+
+
+6. मौजूदा डिज़ाइन और सभी सुविधाएँ सुरक्षित रखेंगे।
+
+
+7. पूरी फाइल की जाँच करके अपडेटेड login.html तैयार करेंगे।
+
+
+8. फिर Signup, Email Confirmation और Login की टेस्टिंग करेंगे।
+
+
+
+तुम्हें अभी कोई SQL चलाना, Dashboard खोलना या स्क्रीनशॉट भेजना नहीं है।
+
+मैं पहले कोड तैयार करूँगा। GitHub पर सीधे सेव करने की अनुमति न मिली तो पूरी अपडेटेड फाइल दूँगा।
+
+
+
+Worked for 19s
+
+समझ गया। मैंने तुम्हारी पूरी Sql.html फाइल (68,210 अक्षर) दोबारा पढ़ी है। अब वही SQL या Supabase Dashboard की जाँच तुमसे दोबारा नहीं करवाऊँगा।
+
+Sql.html में पहले से दर्ज काम
+
+1. Supabase में 12 Tables का Audit दर्ज है।
+
+
+2. profiles में username और mobile_number कॉलम मौजूद हैं।
+
+
+3. handle_new_user() Function को Full Name, Username, Mobile Number और Account Type सेव करने के लिए अपडेट किया गया है।
+
+
+4. on_auth_user_created Trigger दर्ज है।
+
+
+5. profile-pictures और product-images Buckets दर्ज हैं।
+
+
+6. पहले लगभग 20–22 SQL Queries चलाए जाने और Database, RLS, Triggers तथा Functions की जाँच होने का उल्लेख है।
+
+
+7. Documentation में स्पष्ट है कि अब बिना वास्तविक जरूरत के SQL दोबारा नहीं चलाना है।
+
+
+
+एक जरूरी अंतर: Storage Policies और Auth URL Configuration की जाँच करने के निर्देश तो लिखे हैं, लेकिन उनके वास्तविक परिणाम इस Documentation में दर्ज नहीं मिले। इसलिए मैं यह दावा नहीं करूँगा कि उन दोनों की पुष्टि हो चुकी है।
+
+अब मैंने असली login.html भी दोबारा खोली है
+
+GitHub की main Branch में मौजूदा फाइल का SHA 3867f099f901bd8997e47c3fa33a6d0f820709ea है।
+
+इसमें ये समस्याएँ मिली हैं:
+
+हिस्सा	मौजूदा समस्या
+
+Profile/Cover Photo	विकल्प Login और Signup दोनों में दिखते हैं
+Login	Login करते समय चुनी हुई फोटो IndexedDB में सेव करने की कोशिश होती है
+Signup	Auth Signup से पहले फोटो सेव होती है; इसमें रुकावट आ सकती है
+Email Confirmation	फोटो उसी ब्राउज़र की IndexedDB में बची रहने पर निर्भर है
+पुरानी Profile Photo	Login के बाद profiles से फोटो का रास्ता पढ़ने की व्यवस्था नहीं है
+Redirect	URL को स्थायी रूप से login.html पर सेट किया गया है
+Upload Error	फोटो Upload असफल होने पर उपयोगकर्ता को पूरी समस्या स्पष्ट नहीं होती
+
+
+अब अगला कदम
+
+अब Supabase Dashboard नहीं खोलना है। कोई SQL नहीं चलाना है।
+
+मैं सीधे मौजूदा login.html में Backend की कमियाँ ठीक करने पर काम करूँगा:
+
+1. Login और Signup में फोटो चुनने का व्यवहार सही करना।
+
+
+2. Signup के साथ फोटो सुरक्षित रखने की प्रक्रिया सुधारना।
+
+
+3. Email Confirmation के बाद फोटो Upload पूरा करना।
+
+
+4. profiles से पहले से सेव Profile और Cover Photo पढ़ना।
+
+
+5. मौजूदा UI, रंग, Layout और बाकी सुविधाएँ सुरक्षित रखना।
+
+
+
+काम सिर्फ login.html में होगा। testber.html और बाकी फाइलें नहीं छुऊँगा। GitHub पर बदलाव तभी बताऊँगा जब वास्तव में सेव हो जाए।
+
+
+
+
+ये सब सुपर स्पेस वाला जो डैशबोर्ड तुम खुलवा रहे हो, ये पहले भी तुमने चेक कर चुके हो ना? SQL.html में खूब सारा चैटिंग का डेटा पड़ा हुआ है, जाके चेक कर लो। समझ गए? फिर आके बात करना। सत्रह बार यही काम नहीं करवाओ। फ़ाइल में एडिट वाला सब कुछ पड़ा हुआ है।
 
 
 
