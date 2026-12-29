@@ -1,6 +1,211 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+login.html को सही करने के लिए ये स्टेप इसी क्रम में पूरे करने हैं। अभी GitHub पर कोई दूसरी फाइल बदलने की जरूरत नहीं है।
+
+स्टेप 1: GitHub पर सही फाइल खोलो
+
+1. GitHub में oldelectronic/all-in-one-marketplace Repository खोलो।
+
+
+2. main Branch चुनो।
+
+
+3. login.html खोलो।
+
+
+4. Edit (पेंसिल) पर क्लिक मत करना, अभी सिर्फ फाइल की पहचान पक्की रखो।
+
+
+
+स्टेप 2: Supabase Storage चेक करो
+
+Supabase Dashboard खोलो।
+
+1. Storage → Buckets में जाओ।
+
+
+2. profile-pictures Bucket मौजूद होना चाहिए।
+
+
+3. Bucket की Policies में देखो कि Login किए हुए User को अपनी फोटो Upload करने और पढ़ने की अनुमति है।
+
+
+4. किसी भी Policy को अभी Delete या Modify मत करना।
+
+
+
+स्टेप 3: Supabase Authentication चेक करो
+
+1. Authentication → URL Configuration खोलो।
+
+
+2. Site URL में अपनी वेबसाइट का सही GitHub Pages URL रखो।
+
+
+3. Redirect URLs में यह URL जोड़ो:
+
+
+
+https://oldelectronic.github.io/all-in-one-marketplace/login.html
+
+4. Authentication → Email Templates में Confirmation लिंक का व्यवहार देखो।
+
+
+5. Email Confirmation चालू है या बंद, यह नोट करो।
+
+
+
+स्टेप 4: login.html के कोड में सुधार
+
+इसमें छह बदलाव करने हैं:
+
+क्रम	सुधार
+
+1	Confirmation Redirect को सही login.html URL पर भेजना
+2	Signup से पहले फोटो सेव करने की समस्या ठीक करना
+3	Signup सफल होने पर फोटो Upload करना
+4	Confirmation के बाद Login पर फोटो Upload पूरा करना
+5	Login के बाद profiles से फोटो के रास्ते पढ़ना
+6	Storage से फोटो लोड करके Preview दिखाना
+
+
+स्टेप 5: टेस्टिंग
+
+इन स्थितियों में टेस्ट करना है:
+
+नया अकाउंट बिना फोटो के।
+
+नया अकाउंट Profile Photo के साथ।
+
+नया अकाउंट Profile और Cover दोनों फोटो के साथ।
+
+Email Confirmation के बाद Login।
+
+दोबारा Login करने पर पुरानी फोटो दिखाई देना।
+
+फोटो Upload असफल होने पर सही Error दिखना।
+
+
+
+---
+
+अभी तुम्हें सिर्फ एक काम करना है
+
+Supabase Dashboard → Storage → profile-pictures → Policies खोलो।
+
+वहाँ की Policies का स्क्रीनशॉट भेज दो।
+
+उसके बाद मैं मौजूदा Policies देखकर बताऊँगा कि वे फोटो Upload और पढ़ने के लिए पर्याप्त हैं या नहीं। फिर login.html का पूरा सुधारा हुआ कोड तैयार करेंगे।
+
+
+
+
+
+
+
+Worked for 6s
+
+समझ गया। सही फाइल login.html है। testber.html पुरानी कॉपी है और उस पर काम नहीं करना है। मैंने अभी GitHub की मौजूदा login.html पूरी जाँची है।
+
+1. login.html में क्या मिला
+
+हिस्सा	मौजूदा स्थिति	समस्या
+
+Profile Photo UI	मौजूद है	Signup और Login दोनों के ऊपर दिखता है
+Cover Photo UI	मौजूद है	Signup और Login दोनों के ऊपर दिखता है
+Camera / Gallery	मौजूद है	फोटो चुनी जा सकती है
+फोटो का Preview	मौजूद है	सिर्फ चुनी हुई फोटो दिखती है
+फोटो सेव करना	IndexedDB इस्तेमाल हो रहा है	Signup से पहले सेव होता है
+Supabase Upload	कोड मौजूद है	Login के समय भी pending फोटो अपलोड करने की कोशिश होती है
+Profile में फोटो का रास्ता	profile_picture, cover_photo में सेव होता है	मौजूदा Login कोड पुरानी फोटो पढ़कर Preview में नहीं दिखाता
+Email Confirmation	Supabase पर निर्भर	Redirect URL में गड़बड़ी की संभावना है
+
+
+मिली हुई मुख्य समस्याएँ
+
+1. Confirmation Redirect गलत तरीके से तय है।
+
+अभी यह कोड हमेशा login.html पर भेजता है:
+
+function getLoginPageURL(){
+ return window.location.origin+
+  "/all-in-one-marketplace/login.html";
+}
+
+इससे दूसरे टेस्ट पेज पर चलाने पर भी Confirmation लिंक login.html पर लौटेगा।
+
+2. फोटो Upload का क्रम कमजोर है।
+
+Signup से पहले फोटो IndexedDB में सेव होती है। अगर IndexedDB में कोई समस्या हुई, तो अकाउंट बनाने की प्रक्रिया वहीं रुक सकती है।
+
+3. Email Confirmation के बाद फोटो Upload अधूरा रह सकता है।
+
+जब Signup के बाद data.session नहीं मिलता, तो कोड Login करने को कहता है। फिर Login के समय pending फोटो अपलोड होती हैं। यह तरीका उसी ब्राउज़र की IndexedDB में फोटो उपलब्ध रहने पर निर्भर है।
+
+4. पहले से सेव फोटो पढ़ने का कोड नहीं है।
+
+मौजूदा Login handler सफल Login के बाद सीधे index.html पर भेजता है। उसमें profiles से पुरानी फोटो पढ़कर दिखाने की व्यवस्था नहीं है।
+
+5. “Email not confirmed” का कारण अभी पूरी तरह निश्चित नहीं है।
+
+कोड में Confirmation redirect की समस्या दिख रही है, लेकिन Email Confirmation की Supabase Auth सेटिंग देखे बिना यह कहना सही नहीं होगा कि यही अकेला कारण है।
+
+
+---
+
+2. अगला काम क्या होगा
+
+अब सिर्फ login.html में ये बदलाव करने हैं:
+
+1. Signup के समय Profile Photo और Cover Photo चुनने की सुविधा ठीक करना।
+
+
+2. Signup सफल होने के बाद फोटो सही User ID के अंतर्गत Upload करना।
+
+
+3. Email Confirmation के बाद सही login.html पर लौटना।
+
+
+4. Login के बाद profiles से Profile Photo और Cover Photo पढ़ना।
+
+
+5. फोटो को Supabase Storage से सही तरीके से लोड करना।
+
+
+6. Upload असफल होने पर स्पष्ट Error दिखाना, ताकि फोटो चुपचाप छूट न जाए।
+
+
+
+Database में नया SQL चलाने की अभी जरूरत नहीं दिखती। पहले से मौजूद profiles के फोटो कॉलम और profile-pictures bucket का उपयोग किया जा सकता है। Storage की मौजूदा Policies की पुष्टि किए बिना उनमें बदलाव नहीं करेंगे।
+
+3. अभी मेरी अगली कार्रवाई
+
+मैं login.html का पूरा संशोधित संस्करण तैयार करूँगा। मौजूदा डिजाइन, रंग, बटन, Layout और बाकी सुविधाएँ जस की तस रहेंगी। testber.html को नहीं छेड़ेंगे।
+
+एक जरूरी बात: GitHub पर फाइल पढ़ने की सुविधा काम कर रही है, लेकिन पहले GitHub पर सीधे फाइल अपडेट करने की कोशिश में अनुमति संबंधी Error आया था। इसलिए मैं अपडेट सफल होने का दावा नहीं करूँगा जब तक वह वास्तव में सेव न हो जाए।
+
+
+
+
+अभी ये फाइल टेस्ट बार.HTML में नहीं डली है। ये लॉगिन.HTML में डली है फाइल। समझे? वहाँ से मैंने अलग कर दिया था। वो जो डली है, वो पुरानी है। ये लॉगिन.HTML वाली फाइल नहीं है। इसमें चेक करना है तुमको। ठीक है? और चेक करके पूरा बताओ और अगला स्टेप बताओ साथ ही में। काम ज़्यादा करो, बात कम करो।
+
+
+
+
+
 Worked for a few seconds
 
 हाँ। मैंने GitHub पर मौजूद मौजूदा testber.html देख ली है। उसमें Profile Photo और Cover Photo चुनने का UI पहले से मौजूद है, लेकिन फोटो सेव करने का तरीका और Login के समय फोटो अपलोड करने वाला हिस्सा सही क्रम में नहीं है।
