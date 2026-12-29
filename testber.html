@@ -184,6 +184,21 @@ button{
 button:hover{background:var(--navy)}
 button:disabled{opacity:.6;cursor:not-allowed}
 
+.link-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  border-radius:8px;
+  padding:11px 15px;
+  font-weight:700;
+  background:#eaf2fc;
+  color:var(--navy);
+  transition:.2s;
+}
+
+.link-btn:hover{background:#dce9f8}
+
 .grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -291,13 +306,18 @@ input,select,textarea{
   color:var(--text);
 }
 
+input[readonly],textarea[readonly]{
+  background:#f5f8fd;
+  color:#26384d;
+}
+
 input:focus,select:focus,textarea:focus{
   outline:none;
   border-color:var(--blue);
   box-shadow:0 0 0 3px #1769aa18;
 }
 
-textarea{min-height:100px;resize:vertical}
+textarea{min-height:92px;resize:vertical}
 .field.full{grid-column:1/-1}
 
 .actions{
@@ -359,10 +379,24 @@ textarea{min-height:100px;resize:vertical}
   object-fit:cover;
   border-radius:9px;
   background:#eef1f5;
+  flex-shrink:0;
 }
 
 .row .grow{flex:1;min-width:0}
 .row strong{display:block;margin-bottom:7px}
+
+.order-customer-preview{
+  margin-top:6px;
+  font-size:13px;
+  color:#435267;
+  line-height:1.5;
+}
+
+.order-customer-preview a{
+  color:var(--blue);
+  font-weight:700;
+  text-decoration:none;
+}
 
 .row-actions{
   display:flex;
@@ -435,6 +469,64 @@ textarea{min-height:100px;resize:vertical}
 
 .preview-remove:hover{
   background:#a51d1d;
+}
+
+/* DELIVERY CUSTOMER AUTO-FILL BOX */
+
+.customer-box{
+  background:#f8faff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  margin:12px 0 16px;
+}
+
+.customer-box-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+  flex-wrap:wrap;
+}
+
+.customer-box-head strong{
+  color:var(--navy);
+  font-size:14px;
+}
+
+.customer-box-head button{
+  padding:7px 11px;
+  font-size:12px;
+}
+
+.dialog-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.dialog-grid .full{grid-column:1/-1}
+
+.dialog-grid label{
+  font-size:12px;
+  margin-bottom:4px;
+}
+
+.dialog-grid input,
+.dialog-grid textarea{
+  padding:9px 10px;
+  font-size:13px;
+}
+
+.dialog-grid textarea{
+  min-height:66px;
+}
+
+.section-divider{
+  border:0;
+  border-top:1px solid var(--border);
+  margin:14px 0;
 }
 
 /* HOMEPAGE MATCHING BOTTOM NAVIGATION */
@@ -573,6 +665,26 @@ textarea{min-height:100px;resize:vertical}
   color:var(--blue);
 }
 
+/* LOGIN & LOGOUT RED TEXT - NO BUTTON BOX */
+
+#loginLink,
+#logoutButton,
+.menu-group a#loginLink,
+.menu-group button#logoutButton{
+  color:var(--danger)!important;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+
+#loginLink:hover,
+#logoutButton:hover,
+.menu-group a#loginLink:hover,
+.menu-group button#logoutButton:hover{
+  color:#a51d1d!important;
+  background:#fff1f1;
+}
+
 .dialog{
   position:fixed;
   inset:0;
@@ -590,7 +702,7 @@ textarea{min-height:100px;resize:vertical}
   background:white;
   border-radius:13px;
   padding:22px;
-  width:min(440px,100%);
+  width:min(520px,100%);
   max-height:92vh;
   overflow-y:auto;
   box-shadow:0 10px 35px #0002;
@@ -611,15 +723,22 @@ textarea{min-height:100px;resize:vertical}
   border-radius:8px;
   color:#755c12;
   margin:10px 0;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.notice.info{
+  background:#eaf2fc;
+  color:var(--navy);
 }
 
 @media(max-width:700px){
   main{padding:0 12px;margin:17px auto}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .form-grid{grid-template-columns:1fr}
+  .form-grid,.dialog-grid{grid-template-columns:1fr}
   .row{align-items:flex-start;flex-wrap:wrap}
   .row-actions{width:100%}
-  .row-actions button{padding:9px 12px}
+  .row-actions button,.row-actions .link-btn{padding:9px 12px}
   .row-actions select{flex:1;min-width:130px}
   .hero{padding:20px;border-radius:14px}
   .hero h1{font-size:22px}
@@ -658,14 +777,14 @@ textarea{min-height:100px;resize:vertical}
 
 <div class="menu-head">
   <span>MENU</span>
-  <button class="menu-close" id="menuClose" type="button">×</button>
+  <button class="menu-close" id="menuClose" type="button" aria-label="Close menu">×</button>
 </div>
 
 <div class="menu-group">
 <h3>MAIN MENU</h3>
 <a href="index.html">Home</a>
 <a href="products.html">Explore All Products</a>
-<a href="products.html?category=Second-Hand">Second-Hand Products</a>
+<a href="products.html?condition=used">Second-Hand Products</a>
 <a href="cart.html">My Cart</a>
 <a href="notifications.html" id="notificationsLink">Notifications<span id="notifBadge" class="notif-count hidden">0</span></a>
 <a href="seller.html">Seller Center</a>
@@ -674,6 +793,9 @@ textarea{min-height:100px;resize:vertical}
 
 <div class="menu-group">
 <h3>ACCOUNT</h3>
+<a href="customer.html">Customer Dashboard</a>
+<a href="profile.html">My Profile</a>
+<a href="customer.html#ordersSection">My Orders</a>
 <a href="settings.html">Settings</a>
 <a href="login.html" id="loginLink">Login / Sign Up</a>
 <button id="logoutButton" class="hidden" type="button">Logout</button>
@@ -689,8 +811,8 @@ textarea{min-height:100px;resize:vertical}
     <p>Manage your products, track orders and handle customer return requests from one place.</p>
   </div>
   <div class="hero-actions">
-    <button id="addProductTop">＋ Add Product</button>
-    <button class="outline" id="viewProductsTop">View Products</button>
+    <button id="addProductTop" type="button">＋ Add Product</button>
+    <button class="outline" id="viewProductsTop" type="button">View Products</button>
   </div>
 </section>
 
@@ -724,10 +846,10 @@ textarea{min-height:100px;resize:vertical}
 </div>
 
 <div class="tabs">
-  <button class="active" data-tab="productsPanel">My Products</button>
-  <button data-tab="productFormPanel">Add / Edit Product</button>
-  <button data-tab="ordersPanel">Orders</button>
-  <button data-tab="returnsPanel">Returns</button>
+  <button class="active" data-tab="productsPanel" type="button">My Products</button>
+  <button data-tab="productFormPanel" type="button">Add / Edit Product</button>
+  <button data-tab="ordersPanel" type="button">Orders</button>
+  <button data-tab="returnsPanel" type="button">Returns</button>
 </div>
 
 <section class="panel" id="productsPanel">
@@ -957,8 +1079,56 @@ Images are compressed before upload. Maximum 6 photos.
 
 <div class="dialog" id="deliveryDialog">
 <div class="dialog-box">
-<h2>Delivery Details</h2>
-<p class="muted">Enter delivery information for this accepted order.</p>
+<h2 id="deliveryDialogTitle">Delivery Form</h2>
+<p class="muted" id="deliveryDialogSubtitle">Check auto-filled customer details and update courier tracking.</p>
+
+<div id="deliveryFetchNotice" class="notice hidden"></div>
+
+<div class="customer-box">
+  <div class="customer-box-head">
+    <strong>Customer Delivery Details (Auto-filled)</strong>
+    <button type="button" class="secondary" id="copyCustomerAddress">Copy Address</button>
+  </div>
+  <div class="dialog-grid">
+    <div>
+      <label for="deliveryCustomerName">Customer Name</label>
+      <input id="deliveryCustomerName" readonly placeholder="Not provided">
+    </div>
+    <div>
+      <label for="deliveryCustomerMobile">Mobile Number</label>
+      <input id="deliveryCustomerMobile" readonly placeholder="Not provided">
+    </div>
+    <div class="full">
+      <label for="deliveryCustomerEmail">Email</label>
+      <input id="deliveryCustomerEmail" readonly placeholder="Not provided">
+    </div>
+    <div class="full">
+      <label for="deliveryCustomerAddress">Delivery Address</label>
+      <textarea id="deliveryCustomerAddress" readonly placeholder="Not provided"></textarea>
+    </div>
+    <div>
+      <label for="deliveryCustomerCity">City</label>
+      <input id="deliveryCustomerCity" readonly placeholder="Not provided">
+    </div>
+    <div>
+      <label for="deliveryCustomerState">State</label>
+      <input id="deliveryCustomerState" readonly placeholder="Not provided">
+    </div>
+    <div>
+      <label for="deliveryCustomerPincode">Pincode</label>
+      <input id="deliveryCustomerPincode" readonly placeholder="Not provided">
+    </div>
+    <div>
+      <label for="deliveryPaymentInfo">Payment</label>
+      <input id="deliveryPaymentInfo" readonly placeholder="Not provided">
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<div id="trackingModeNotice" class="notice info hidden"></div>
+
 <label for="deliveryCourier">Courier / Delivery Partner *</label>
 <input id="deliveryCourier" maxlength="120" placeholder="e.g. Delhivery, BlueDart, India Post">
 <label for="deliveryTracking" style="margin-top:10px">Tracking Number *</label>
@@ -988,10 +1158,14 @@ let currentUser = null;
 let products = [];
 let orders = [];
 let returns = [];
+let orderDetailsCache = new Map();
+let trackingCache = new Map();
 let editingPhotos = [];
 let pendingPhotos = [];
 let rejectOrderId = null;
 let deliveryOrder = null;
+let deliveryCustomerRecord = null;
+let existingTrackingId = null;
 
 function openMenu() {
   $("settingsMenu").classList.add("show");
@@ -1072,6 +1246,41 @@ function getOrderId(o) {
   return o?.order_id ?? o?.id ?? "";
 }
 
+function getOrderStatus(o) {
+  return String(o?.order_status || o?.status || "pending").toLowerCase();
+}
+
+function getCustomerUserId(order, details = null) {
+  return (
+    order?.customer_user_id ||
+    order?.buyer_user_id ||
+    order?.customer_id ||
+    order?.buyer_id ||
+    order?.user_id ||
+    details?.user_id ||
+    null
+  );
+}
+
+function mergeCustomerFields(order, details = null) {
+  const src = details || {};
+  return {
+    name: order?.customer_name || order?.buyer_name || order?.full_name || src.customer_name || "",
+    mobile: order?.mobile || order?.customer_mobile || order?.phone || order?.shipping_mobile || src.mobile || "",
+    email: order?.email || order?.customer_email || src.email || "",
+    address: order?.address || order?.shipping_address || order?.customer_address || src.address || "",
+    city: order?.city || order?.shipping_city || src.city || "",
+    state: order?.state || order?.shipping_state || src.state || "",
+    pincode: order?.pincode || order?.shipping_pincode || order?.postal_code || order?.zip || src.pincode || "",
+    payment_method: order?.payment_method || src.payment_method || "",
+    payment_status: order?.payment_status || src.payment_status || ""
+  };
+}
+
+function hasAnyCustomerDetail(c) {
+  return Boolean(c.name || c.mobile || c.email || c.address || c.city || c.state || c.pincode);
+}
+
 function getProductPhotos(p) {
   if(Array.isArray(p?.image_urls) && p.image_urls.length) return p.image_urls;
   if(Array.isArray(p?.images) && p.images.length) return p.images;
@@ -1098,6 +1307,32 @@ async function loadUnreadNotifications() {
     }
   } catch(err) {
     console.warn("Notification count skipped:", err);
+  }
+}
+
+async function notifyCustomer(order, details, title, message) {
+  const customerId = getCustomerUserId(order, details);
+  if(!customerId) {
+    return {
+      skipped:true,
+      message:"Customer user ID was not returned by order data."
+    };
+  }
+
+  try {
+    const {error} = await supabase
+      .from("notifications")
+      .insert({
+        user_id:customerId,
+        title,
+        message,
+        is_read:false
+      });
+
+    if(error) return {error};
+    return {ok:true};
+  } catch(error) {
+    return {error};
   }
 }
 
@@ -1148,8 +1383,9 @@ function renderProducts() {
         </div>
       </div>
       <div class="row-actions">
-        <button class="secondary" data-edit="${escapeHtml(p.id)}">Edit</button>
-        <button class="danger" data-delete="${escapeHtml(p.id)}">Delete</button>
+        <a class="link-btn" href="product-details.html?id=${encodeURIComponent(p.id)}">View</a>
+        <button type="button" class="secondary" data-edit="${escapeHtml(p.id)}">Edit</button>
+        <button type="button" class="danger" data-delete="${escapeHtml(p.id)}">Delete</button>
       </div>
     </div>`;
   }).join("");
@@ -1421,6 +1657,101 @@ $("productForm").addEventListener("submit",async e => {
   }
 });
 
+async function fetchOrderCustomerDetails(order) {
+  const id = getOrderId(order);
+  if(!id) return {data:null, error:null};
+
+  const merged = mergeCustomerFields(order);
+  if(merged.name && merged.mobile && merged.address && merged.pincode) {
+    return {data:null, error:null};
+  }
+
+  try {
+    const {data,error} = await supabase
+      .from("orders")
+      .select("id,user_id,customer_name,mobile,email,address,city,state,pincode,payment_method,payment_status,order_status,subtotal,shipping_fee,total_amount")
+      .eq("id",id)
+      .maybeSingle();
+
+    if(error) {
+      return {data:null, error};
+    }
+
+    if(data) {
+      orderDetailsCache.set(String(id), data);
+    }
+
+    return {data:data || null, error:null};
+  } catch(error) {
+    return {data:null, error};
+  }
+}
+
+async function fetchExistingTracking(order) {
+  const id = getOrderId(order);
+  if(!id) return {data:null, error:null};
+
+  try {
+    let query = supabase
+      .from("order_tracking")
+      .select("*")
+      .eq("order_id",id)
+      .eq("seller_id",currentUser.id)
+      .order("created_at",{ascending:false})
+      .limit(1);
+
+    if(order.order_item_id) {
+      query = query.eq("order_item_id",order.order_item_id);
+    }
+
+    const {data,error} = await query;
+
+    if(error) return {data:null, error};
+
+    const row = data && data.length ? data[0] : null;
+    if(row) trackingCache.set(String(id), row);
+    return {data:row, error:null};
+  } catch(error) {
+    return {data:null, error};
+  }
+}
+
+async function prefetchOrderMeta() {
+  const ids = orders.map(o => getOrderId(o)).filter(id => id !== "");
+  if(!ids.length) return;
+
+  try {
+    const {data:orderRows} = await supabase
+      .from("orders")
+      .select("id,user_id,customer_name,mobile,email,address,city,state,pincode,payment_method,payment_status,order_status")
+      .in("id",ids);
+
+    if(Array.isArray(orderRows)) {
+      orderRows.forEach(r => orderDetailsCache.set(String(r.id), r));
+    }
+  } catch(err) {
+    console.warn("Order customer prefetch skipped:", err);
+  }
+
+  try {
+    const {data:trackingRows} = await supabase
+      .from("order_tracking")
+      .select("*")
+      .in("order_id",ids)
+      .eq("seller_id",currentUser.id)
+      .order("created_at",{ascending:false});
+
+    if(Array.isArray(trackingRows)) {
+      trackingRows.forEach(r => {
+        const key = String(r.order_id);
+        if(!trackingCache.has(key)) trackingCache.set(key, r);
+      });
+    }
+  } catch(err) {
+    console.warn("Tracking prefetch skipped:", err);
+  }
+}
+
 async function loadOrders() {
   $("ordersList").innerHTML =
   '<div class="empty">Loading orders…</div>';
@@ -1435,6 +1766,9 @@ async function loadOrders() {
 
   orders = data || [];
   $("statOrders").textContent = orders.length;
+  orderDetailsCache.clear();
+  trackingCache.clear();
+  await prefetchOrderMeta();
   renderOrders();
 }
 
@@ -1455,24 +1789,44 @@ function renderOrders() {
 
   $("ordersList").innerHTML = orders.map(o => {
     const id = getOrderId(o);
-    const status = String(o.status || "pending").toLowerCase();
+    const status = getOrderStatus(o);
     const isAccepted = acceptedStatuses.includes(status);
     const isFinished = finishedStatuses.includes(status);
+    const isCancelledOrRejected = status === "cancelled" || status === "rejected";
+    const details = orderDetailsCache.get(String(id)) || null;
+    const customer = mergeCustomerFields(o, details);
+    const tracking = trackingCache.get(String(id)) || null;
+
+    const locationSummary = [customer.city, customer.state, customer.pincode]
+      .filter(Boolean)
+      .join(", ");
+
+    const showDeliveryBtn = isAccepted || Boolean(tracking) || (!isCancelledOrRejected && (status === "delivered" || status === "completed"));
 
     return `
     <div class="row">
       <div class="grow">
         <strong>Order #${escapeHtml(o.order_number || id)}</strong>
-        <div>${escapeHtml(o.product_name || o.name || "Product")} · ${money(o.amount || o.total_amount || o.price)}</div>
-        <div class="muted">Status: <span class="badge">${escapeHtml(o.status || "pending")}</span></div>
+        <div>${escapeHtml(o.product_name || o.name || "Product")} · ${money(o.amount || o.total_amount || o.line_total || o.price)}</div>
+        <div class="muted" style="margin-top:4px">
+          Status: <span class="badge">${escapeHtml(o.order_status || o.status || "pending")}</span>
+          ${tracking && tracking.tracking_number ? ` · Tracking: ${escapeHtml(tracking.tracking_number)}` : ""}
+        </div>
+        ${hasAnyCustomerDetail(customer) ? `
+          <div class="order-customer-preview">
+            ${customer.name ? `<strong>${escapeHtml(customer.name)}</strong>` : ""}
+            ${customer.mobile ? ` · <a href="tel:${escapeHtml(customer.mobile)}">${escapeHtml(customer.mobile)}</a>` : ""}
+            ${locationSummary ? `<div>${escapeHtml(locationSummary)}</div>` : ""}
+          </div>
+        ` : ""}
       </div>
       <div class="row-actions">
         ${!isAccepted && !isFinished ? `
           <button type="button" data-accept="${escapeHtml(id)}">Accept</button>
           <button type="button" class="danger" data-reject="${escapeHtml(id)}">Reject</button>
         ` : ""}
-        ${isAccepted ? `
-          <button type="button" class="secondary" data-delivery="${escapeHtml(id)}">Delivery Details</button>
+        ${showDeliveryBtn ? `
+          <button type="button" data-delivery="${escapeHtml(id)}">${tracking ? "Check Delivery Form" : "Delivery Form"}</button>
         ` : ""}
         ${isAccepted && !isFinished ? `
           <select data-status="${escapeHtml(id)}">
@@ -1489,10 +1843,28 @@ function renderOrders() {
 
   $("ordersList").querySelectorAll("[data-accept]").forEach(b => {
     b.onclick = async () => {
-      if(!confirm("Accept this order? You can fill delivery details using the Delivery Details button.")) return;
+      if(!confirm("Accept this order? After accepting, use the Delivery Form button beside this order to check customer details and save delivery info.")) return;
       b.disabled = true;
-      await updateOrderStatus(b.dataset.accept,"processing");
+      const order = orders.find(o => String(getOrderId(o)) === String(b.dataset.accept));
+      const details = order ? orderDetailsCache.get(String(getOrderId(order))) : null;
+      const ok = await updateOrderStatus(b.dataset.accept,"processing");
       b.disabled = false;
+
+      if(ok && order) {
+        const notif = await notifyCustomer(
+          order,
+          details,
+          "Order Accepted",
+          `Your order #${order.order_number || getOrderId(order)} has been accepted by the seller.`
+        );
+        if(notif.error) {
+          alert("Order accepted, but customer notification could not be sent: " + notif.error.message);
+        } else if(notif.skipped) {
+          alert("Order accepted. Click the Delivery Form button to check customer details and update tracking.");
+        } else {
+          alert("Order accepted and customer notified.");
+        }
+      }
     };
   });
 
@@ -1501,33 +1873,133 @@ function renderOrders() {
       rejectOrderId = b.dataset.reject;
       $("rejectReason").value = "";
       $("rejectNote").value = "";
+      $("rejectNote").placeholder = "Additional details (optional)";
       $("rejectDialog").classList.add("show");
     };
   });
 
   $("ordersList").querySelectorAll("[data-delivery]").forEach(b => {
-    b.onclick = () => {
-      deliveryOrder = orders.find(o =>
-        String(getOrderId(o)) === String(b.dataset.delivery)
-      );
-      if(!deliveryOrder) {
-        alert("Order not found.");
-        return;
-      }
-      $("deliveryCourier").value = "";
-      $("deliveryTracking").value = "";
-      $("deliveryLocation").value = "";
-      $("deliveryNote").value = "";
-      $("deliveryDialog").classList.add("show");
-    };
+    b.onclick = () => openDeliveryDialog(b.dataset.delivery);
   });
 
   $("ordersList").querySelectorAll("[data-status]").forEach(s => {
     s.onchange = async () => {
-      if(s.value) await updateOrderStatus(s.dataset.status,s.value);
+      if(!s.value) return;
+      await updateOrderStatus(s.dataset.status,s.value);
     };
   });
 }
+
+async function openDeliveryDialog(orderId) {
+  deliveryOrder = orders.find(o => String(getOrderId(o)) === String(orderId));
+  if(!deliveryOrder) {
+    alert("Order not found.");
+    return;
+  }
+
+  deliveryCustomerRecord = orderDetailsCache.get(String(orderId)) || null;
+  existingTrackingId = null;
+
+  $("deliveryDialogTitle").textContent = `Delivery Form — Order #${deliveryOrder.order_number || getOrderId(deliveryOrder)}`;
+  $("deliveryFetchNotice").classList.add("hidden");
+  $("trackingModeNotice").classList.add("hidden");
+
+  // Immediately show what we already have in memory
+  fillCustomerFormFields(mergeCustomerFields(deliveryOrder, deliveryCustomerRecord));
+  $("deliveryCourier").value = "";
+  $("deliveryTracking").value = "";
+  $("deliveryLocation").value = "";
+  $("deliveryNote").value = "";
+  $("saveDeliveryDetails").textContent = "Save Delivery Details";
+
+  $("deliveryDialog").classList.add("show");
+
+  // Fetch latest customer details from orders table if missing & existing tracking from order_tracking
+  const [custResult, trackResult] = await Promise.all([
+    fetchOrderCustomerDetails(deliveryOrder),
+    fetchExistingTracking(deliveryOrder)
+  ]);
+
+  if(custResult.data) {
+    deliveryCustomerRecord = custResult.data;
+  }
+
+  const customer = mergeCustomerFields(deliveryOrder, deliveryCustomerRecord);
+  fillCustomerFormFields(customer);
+
+  const notices = [];
+  if(!hasAnyCustomerDetail(customer)) {
+    if(custResult.error) {
+      notices.push("Customer details could not be loaded from orders table: " + custResult.error.message);
+    } else {
+      notices.push("Customer delivery details were not returned by get_seller_orders or orders RLS policy.");
+    }
+  }
+
+  if(trackResult.error) {
+    notices.push("Existing tracking record could not be checked: " + trackResult.error.message);
+  }
+
+  if(notices.length) {
+    $("deliveryFetchNotice").textContent = notices.join(" ");
+    $("deliveryFetchNotice").classList.remove("hidden");
+  }
+
+  if(trackResult.data) {
+    existingTrackingId = trackResult.data.id;
+    $("deliveryCourier").value = trackResult.data.courier_name || "";
+    $("deliveryTracking").value = trackResult.data.tracking_number || "";
+    $("deliveryLocation").value = trackResult.data.location || "";
+    $("deliveryNote").value = trackResult.data.note || "";
+    $("saveDeliveryDetails").textContent = "Update Delivery Details";
+    $("trackingModeNotice").textContent = "Existing tracking record loaded. Saving will update it instead of creating a duplicate.";
+    $("trackingModeNotice").classList.remove("hidden");
+  } else {
+    // Auto-fill current location placeholder from customer city/state only if empty
+    const dest = [customer.city, customer.state, customer.pincode].filter(Boolean).join(", ");
+    if(dest && !$("deliveryLocation").value) {
+      $("deliveryLocation").placeholder = "Destination: " + dest;
+    }
+    $("trackingModeNotice").textContent = "No tracking saved yet. Enter courier name and tracking number to save.";
+    $("trackingModeNotice").classList.remove("hidden");
+  }
+}
+
+function fillCustomerFormFields(customer) {
+  $("deliveryCustomerName").value = customer.name || "";
+  $("deliveryCustomerMobile").value = customer.mobile || "";
+  $("deliveryCustomerEmail").value = customer.email || "";
+  $("deliveryCustomerAddress").value = customer.address || "";
+  $("deliveryCustomerCity").value = customer.city || "";
+  $("deliveryCustomerState").value = customer.state || "";
+  $("deliveryCustomerPincode").value = customer.pincode || "";
+  const paymentParts = [customer.payment_method, customer.payment_status].filter(Boolean);
+  $("deliveryPaymentInfo").value = paymentParts.join(" · ");
+}
+
+$("copyCustomerAddress").onclick = async () => {
+  const lines = [
+    $("deliveryCustomerName").value ? "Name: " + $("deliveryCustomerName").value : "",
+    $("deliveryCustomerMobile").value ? "Mobile: " + $("deliveryCustomerMobile").value : "",
+    $("deliveryCustomerEmail").value ? "Email: " + $("deliveryCustomerEmail").value : "",
+    $("deliveryCustomerAddress").value ? "Address: " + $("deliveryCustomerAddress").value : "",
+    $("deliveryCustomerCity").value ? "City: " + $("deliveryCustomerCity").value : "",
+    $("deliveryCustomerState").value ? "State: " + $("deliveryCustomerState").value : "",
+    $("deliveryCustomerPincode").value ? "Pincode: " + $("deliveryCustomerPincode").value : ""
+  ].filter(Boolean);
+
+  if(!lines.length) {
+    alert("No customer address details available to copy.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(lines.join("\n"));
+    alert("Customer delivery address copied.");
+  } catch(err) {
+    alert(lines.join("\n"));
+  }
+};
 
 async function updateOrderStatus(id,status,reason = null) {
   const params = {p_order_id:id,p_status:status};
@@ -1589,6 +2061,9 @@ async function submitRejectOrCancel(actionLabel) {
     return;
   }
 
+  const order = orders.find(o => String(getOrderId(o)) === String(rejectOrderId));
+  const detailsRec = order ? orderDetailsCache.get(String(getOrderId(order))) : null;
+
   const details = reason === "Other"
     ? note
     : reason + (note ? " - " + note : "");
@@ -1603,11 +2078,26 @@ async function submitRejectOrCancel(actionLabel) {
 
   if(!success) return;
 
+  let notifMsg = "";
+  if(order) {
+    const notif = await notifyCustomer(
+      order,
+      detailsRec,
+      actionLabel === "rejected" ? "Order Rejected" : "Order Cancelled",
+      `Your order #${order.order_number || getOrderId(order)} was ${actionLabel} by the seller. Reason: ${details}`
+    );
+    if(notif.error) {
+      notifMsg = " (Customer notification error: " + notif.error.message + ")";
+    } else if(notif.skipped) {
+      notifMsg = " (Customer ID unavailable for notification.)";
+    }
+  }
+
   $("rejectDialog").classList.remove("show");
   $("rejectReason").value = "";
   $("rejectNote").value = "";
   rejectOrderId = null;
-  alert(`Order ${actionLabel} successfully.`);
+  alert(`Order ${actionLabel} successfully.` + notifMsg);
 }
 
 $("confirmReject").onclick = () => submitRejectOrCancel("rejected");
@@ -1616,6 +2106,8 @@ $("confirmCancelInReject").onclick = () => submitRejectOrCancel("cancelled");
 $("closeDelivery").onclick = () => {
   $("deliveryDialog").classList.remove("show");
   deliveryOrder = null;
+  deliveryCustomerRecord = null;
+  existingTrackingId = null;
 };
 
 $("saveDeliveryDetails").onclick = async () => {
@@ -1632,10 +2124,11 @@ $("saveDeliveryDetails").onclick = async () => {
     return;
   }
 
+  const orderId = getOrderId(deliveryOrder);
   const payload = {
-    order_id:getOrderId(deliveryOrder),
+    order_id:orderId,
     seller_id:currentUser.id,
-    status:deliveryOrder.status || "processing",
+    status:deliveryOrder.order_status || deliveryOrder.status || "processing",
     tracking_number:tracking,
     courier_name:courier,
     location:$("deliveryLocation").value.trim() || null,
@@ -1650,20 +2143,52 @@ $("saveDeliveryDetails").onclick = async () => {
   const button = $("saveDeliveryDetails");
   button.disabled = true;
 
-  const {error} = await supabase
-    .from("order_tracking")
-    .insert(payload);
+  let saveError = null;
+  let action = "saved";
+
+  if(existingTrackingId) {
+    const {error} = await supabase
+      .from("order_tracking")
+      .update(payload)
+      .eq("id",existingTrackingId)
+      .eq("seller_id",currentUser.id);
+    saveError = error;
+    action = "updated";
+  } else {
+    const {error} = await supabase
+      .from("order_tracking")
+      .insert(payload);
+    saveError = error;
+    action = "saved";
+  }
 
   button.disabled = false;
 
-  if(error) {
-    alert("Delivery details could not be saved: " + error.message);
+  if(saveError) {
+    alert("Delivery details could not be saved: " + saveError.message);
     return;
+  }
+
+  const notif = await notifyCustomer(
+    deliveryOrder,
+    deliveryCustomerRecord,
+    "Delivery Details Updated",
+    `Delivery info updated for order #${deliveryOrder.order_number || orderId}. Courier: ${courier}, Tracking: ${tracking}.`
+  );
+
+  let extra = "";
+  if(notif.error) {
+    extra = " (Customer notification error: " + notif.error.message + ")";
+  } else if(notif.skipped) {
+    extra = " (Customer ID unavailable for notification.)";
   }
 
   $("deliveryDialog").classList.remove("show");
   deliveryOrder = null;
-  alert("Delivery details saved successfully.");
+  deliveryCustomerRecord = null;
+  existingTrackingId = null;
+  await loadOrders();
+  alert(`Delivery details ${action} successfully.` + extra);
 };
 
 async function loadReturns() {
@@ -1715,10 +2240,14 @@ function renderReturns() {
     s.onchange = async () => {
       if(!s.value) return;
 
+      const returnId = /^\d+$/.test(String(s.dataset.return))
+        ? Number(s.dataset.return)
+        : s.dataset.return;
+
       const {error} = await supabase.rpc(
         "update_seller_return_status",
         {
-          p_return_id:s.dataset.return,
+          p_return_id:returnId,
           p_status:s.value
         }
       );
