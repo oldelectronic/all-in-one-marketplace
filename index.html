@@ -311,7 +311,7 @@ header{
  color:#667085;
 }
 
-/* BOTTOM NAVIGATION - ORIGINAL FIVE ICONS */
+/* BOTTOM NAVIGATION */
 
 .bottom-nav{
  position:fixed;
@@ -404,11 +404,8 @@ header{
 
 <body>
 
-<!-- HEADER -->
-
 <header>
  <div class="header-top">
-
   <div class="logo">ALL IN ONE MARKET</div>
 
   <div class="settings-wrapper">
@@ -418,28 +415,20 @@ header{
     aria-label="Open Menu"
     aria-expanded="false"
     aria-controls="settingsMenu">
-
     <span></span>
     <span></span>
     <span></span>
-
    </button>
   </div>
-
  </div>
 </header>
 
-<!-- MENU OVERLAY -->
-
 <div class="menu-overlay" id="menuOverlay"></div>
-
-<!-- COMPACT MENU -->
 
 <aside class="settings-menu" id="settingsMenu">
 
  <div class="menu-top">
   <div class="menu-brand">MENU</div>
-
   <button class="menu-close"
    id="menuClose"
    type="button"
@@ -450,8 +439,13 @@ header{
   <div class="menu-title">MAIN MENU</div>
 
   <a href="index.html">Home</a>
+
+  <!-- सभी प्रोडक्ट -->
   <a href="products.html">Explore All Products</a>
-  <a href="products.html?category=Second%20Hand">Second-Hand Products</a>
+
+  <!-- केवल सेकंड हैंड प्रोडक्ट -->
+  <a href="products.html?condition=used">Second-Hand Products</a>
+
   <a href="cart.html">My Cart</a>
   <a href="notifications.html">Notifications</a>
   <a href="seller.html">Seller Center</a>
@@ -476,15 +470,11 @@ header{
 
 </aside>
 
-<!-- SEARCH -->
-
 <div class="search-area">
  <input type="search" id="homeSearch"
   placeholder="Search products..."
   aria-label="Search products">
 </div>
-
-<!-- AVAILABLE PRODUCTS -->
 
 <section class="section">
  <h2>Available Products</h2>
@@ -493,8 +483,6 @@ header{
   <div class="loading">Loading products...</div>
  </div>
 </section>
-
-<!-- BOTTOM NAVIGATION - FIVE ORIGINAL ICONS -->
 
 <nav class="bottom-nav">
 
@@ -537,14 +525,12 @@ header{
  <a href="settings.html">
   <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-   <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+   <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l-2-1.5 2-3.5-2.4-1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
   </svg>
   <small>Settings</small>
  </a>
 
 </nav>
-
-<!-- JAVASCRIPT -->
 
 <script type="module">
 
@@ -606,7 +592,6 @@ menu.querySelectorAll("a").forEach(link=>{
 
 function searchProducts(){
  const search=document.getElementById("homeSearch").value.trim();
-
  if(!search) return;
 
  location.href="products.html?search="+encodeURIComponent(search);
@@ -620,10 +605,9 @@ document.getElementById("homeSearch")
 /* LOGIN AND ADMIN STATUS */
 
 const loginLink=document.getElementById("loginLink");
- const profileLink=document.querySelector('a[href="profile.html"]');
+const profileLink=document.querySelector('a[href="profile.html"]');
 const logoutLink=document.getElementById("logoutLink");
 const adminLink=document.getElementById("adminLink");
- adminLink.style.display=isAdmin?"flex":"none";
 
 async function checkLogin(){
 
@@ -658,9 +642,7 @@ async function checkLogin(){
   }
 
  }catch(error){
-
   console.error("Admin verification error:",error);
-
  }
 
 }
