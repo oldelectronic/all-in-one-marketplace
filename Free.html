@@ -20,6 +20,175 @@
 
 
 
+PROJECT: ALL-IN-ONE MARKETPLACE
+
+GITHUB REPOSITORY:
+oldelectronic/all-in-one-marketplace
+
+BRANCH:
+main
+
+LIVE WEBSITE:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+MAIN FILES:
+seller.html
+Free.html
+Sql.html
+
+PROJECT GOAL:
+एक Professional Multi-Vendor Marketplace बनाना है।
+इसमें Customer, Seller, Buyer+Seller और Admin की सुविधाएँ हों।
+
+मुख्य सुविधाएँ:
+1. नया और सेकंडहैंड सामान बेचना।
+2. Seller Product Add, Edit और Delete कर सके।
+3. Product की कई फोटो अपलोड कर सके।
+4. Camera और Gallery दोनों से फोटो चुन सके।
+5. अधिकतम 6 फोटो अपलोड हों।
+6. Cart और Checkout।
+7. Orders और Order Tracking।
+8. Buyer-Seller Chat।
+9. Returns और Payments।
+10. Seller और Admin Dashboard।
+11. भविष्य में Mobile App बनाना।
+
+IMPORTANT DATABASE RULES:
+
+Supabase products table में पहले से ये कॉलम हैं:
+
+id = bigint
+seller_id = uuid
+name = text
+description = text
+price = numeric(12,2)
+condition = text
+image_url = text
+status = text
+created_at = timestamptz
+category = text
+subcategory = text
+brand = text
+model = text
+product_type = text
+warranty_status = text
+bill_available = boolean
+accessories_available = boolean
+image_urls = ARRAY
+stock_quantity = integer
+
+नए कॉलम या टेबल नहीं बनाने हैं।
+पहले से मौजूद कॉलम ही इस्तेमाल करने हैं।
+
+PRICE RULES:
+
+500 = 500
+2K = 2000
+25K = 25000
+1L = 100000
+2.5L = 250000
+1Cr = 10000000
+
+Price database limit:
+9999999999.99
+
+Stock database limit:
+2147483647
+
+STOCK INPUT:
+Default value 369 रखा गया है।
+
+CONDITION VALUES:
+new
+used
+brand_new
+like_new
+excellent
+good
+fair
+refurbished
+damaged
+for_parts
+non_working
+open_box
+
+PRICE AND STOCK CHANGES:
+Price shorthand parser लगाया गया है।
+Stock Quantity input में value 369 है।
+इन बदलावों को GitHub पर commit किया जा चुका है।
+
+CURRENT IMAGE UPLOAD PROBLEM:
+
+Product की फोटो अपलोड करते समय यह Error आता है:
+
+Image format not supported.
+Please select JPG, PNG or WebP.
+
+हम चाहते हैं कि:
+- Android से फोटो अपलोड हो।
+- iPhone से फोटो अपलोड हो।
+- पुराने और सस्ते मोबाइल से भी फोटो अपलोड हो।
+- JPG, PNG, WebP, HEIC/HEIF और अन्य समर्थित इमेज फॉर्मेट संभाले जाएँ।
+- Camera और Gallery दोनों काम करें।
+- कुल अधिकतम 6 फोटो हों।
+
+CURRENT IMAGE CODE:
+seller.html में compressImage(file) function मौजूद है।
+इसमें createImageBitmap और Image object का उपयोग होता है।
+यह हर फॉर्मेट को सपोर्ट नहीं करता।
+HEIC/HEIF जैसी फोटो में समस्या हो सकती है।
+
+uploadPhotos() function Supabase Storage में JPG अपलोड करता है।
+
+IMPORTANT:
+सिर्फ accept="image/*" लगाने से सभी फॉर्मेट अपलोड नहीं होंगे।
+जरूरत के अनुसार Image Format Conversion व्यवस्था बनानी होगी।
+पुराने Android मोबाइल की क्षमता का भी ध्यान रखना है।
+सर्वर-साइड कन्वर्ज़न की जरूरत पड़ सकती है।
+
+LATEST CHECKED seller.html SHA:
+32d547591305deccb374c2c26b2cdc2086dd016b
+
+WORKING RULES:
+1. पहले GitHub की मौजूदा फाइल चेक करनी है।
+2. बिना अनुमति GitHub में बदलाव या Commit नहीं करना है।
+3. Supabase में नया कॉलम या टेबल नहीं बनाना है।
+4. एक बार में सिर्फ एक स्टेप बताना है।
+5. पूरा Code Block देना है, जब पुराना Code बदलना हो।
+6. सही लाइन नंबर मौजूदा फाइल देखकर बताने हैं।
+7. मोबाइल पर काम करना है, इसलिए आसान निर्देश देने हैं।
+8. पुराने कोड को बिना जाँच डिलीट नहीं करना है।
+9. हर बदलाव के बाद टेस्ट करना है।
+10. अनुमान लगाकर यह नहीं कहना कि समस्या ठीक हो गई है।
+
+अगला स्टेप बताओ और अपनी जितनी बातचीत हुई है उसका सबका एक कोड बनाके दे दो कॉपी पेस्ट करने के लिए टेक्स्ट में लिख के दे दो जितनी भी अपनी बातचीत हुई है उसका ठीक है और इसका अगला स्टेप बताओ.
+
+Worked for 4s
+
+आपकी बात सही है। Marketplace में फोटो अपलोड की सुविधा ऐसी होनी चाहिए कि ग्राहक या Seller किसी भी मोबाइल से फोटो चुने, तो वह अपलोड हो सके।
+
+इसके लिए सिर्फ accept="image/*" लगाना पर्याप्त नहीं है। अलग-अलग मोबाइल और कैमरे अलग-अलग इमेज फॉर्मेट देते हैं:
+
+Android: JPG, PNG, WebP और कुछ डिवाइस पर HEIC/HEIF।
+
+iPhone: JPG और HEIC/HEIF।
+
+नए डिवाइस: AVIF जैसे फॉर्मेट भी मिल सकते हैं।
+
+
+सही समाधान क्या होगा?
+
+हमें फोटो अपलोड करने से पहले एक Image Format Conversion व्यवस्था बनानी होगी, जो समर्थित फॉर्मेट को JPG में बदले और फिर Supabase Storage में अपलोड करे।
+
+एक बात ध्यान देने योग्य है: पुराने और कम क्षमता वाले मोबाइल में भी यह प्रक्रिया हल्की रखनी होगी। हर संभव फॉर्मेट को केवल ब्राउज़र के भरोसे संभालना विश्वसनीय नहीं होगा। जरूरत पड़ने पर सर्वर-साइड कन्वर्ज़न बेहतर रहेगा।
+
+अभी अगला कदम
+
+मैं पहले आपके मौजूदा seller.html में फोटो अपलोड की पूरी प्रक्रिया जाँचूँगा, फिर उसी के अनुसार बदलाव बताऊँगा। आपकी मौजूदा Supabase टेबल में कोई नया कॉलम या टेबल नहीं बनाएँगे।
+
+अभी कोई कोड डिलीट या बदलने की जरूरत नहीं है।
+
+
 बिल्कुल। अब हम एक-एक स्टेप करेंगे। मैं आपको एक साथ कई काम नहीं बताऊँगा। आप एक स्टेप पूरा करेंगे, फिर मैं अगला बताऊँगा।
 
 पहले समझिए: टेक्स्ट फ़ाइल क्या है?
