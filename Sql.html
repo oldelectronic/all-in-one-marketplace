@@ -2,6 +2,181 @@
 
 
 
+Worked for 50s
+
+GitHub की main ब्रांच की सभी 15 HTML फाइलें चेक की हैं।
+
+जाँच का नतीजा
+
+फाइल	स्थिति
+
+login.html	Login केवल Form Submit पर चलता है। पेज खुलते ही Login नहीं करता।
+index.html	पुराना Session चेक करता है, नया अकाउंट नहीं बनाता।
+testber.html	index.html जैसा Session चेक करता है।
+admin.html	Admin Login जाँचता है और जरूरत पर Login पेज भेजता है।
+customer.html	Login Session जाँचता है।
+seller.html	Login Session जाँचता है।
+settings.html	Login Session जाँचता है।
+बाकी HTML फाइलें	जाँच में अपने-आप Signup करने वाला कोड नहीं मिला।
+
+
+अभी किस फाइल में समस्या की आशंका है?
+
+पहले index.html और testber.html जाँचेंगे। इनमें Session जाँचने वाला कोड है, लेकिन अपने-आप Signup या Login करने वाला कोड नहीं मिला।
+
+एक जरूरी बात: Supabase पुराना Session सेव रखता है। इसलिए पुराना Session मौजूद होने पर वेबसाइट दोबारा खोलने पर उपयोगकर्ता पहले से Login दिख सकता है। यह अपने-आप नया Login होना नहीं है।
+
+आप पहले index.html का पूरा कोड दीजिए।
+
+
+---
+
+बातचीत आगे जारी रखने के लिए कॉपी-पेस्ट नोट
+
+नीचे का पूरा नोट कॉपी करके नई चैट में डाल सकते हैं:
+
+PROJECT: ALL IN ONE MARKETPLACE
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+Branch: main
+
+Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+Supabase पहले से बना हुआ है।
+नया Backend या Database नहीं बनाना है।
+
+मुख्य नियम:
+1. मौजूदा डिजाइन नहीं बदलना।
+2. Profile Photo और Cover Photo फीचर सुरक्षित रखना।
+3. पुराने काम करने वाले फीचर नहीं हटाने।
+4. बिना जाँच कोई नया SQL या Database बदलाव नहीं करना।
+5. हर समस्या पहले GitHub कोड में जाँचनी है।
+6. Login केवल Login बटन दबाने पर होना चाहिए।
+7. Signup केवल Create Account बटन दबाने पर होना चाहिए।
+8. ईमेल टाइप करने से अपने-आप Signup या Login नहीं होना चाहिए।
+9. Login सफल होने पर ही Home Page खुलना चाहिए।
+
+अब तक की Login समस्या:
+login.html में signInWithPassword केवल Login Form Submit पर है।
+signUp केवल Signup Form Submit पर है।
+Signup के बाद signOut मौजूद है।
+पेज खुलने पर signOut या signInWithPassword नहीं मिला।
+
+GitHub में कुल 15 HTML फाइलें मिलीं:
+1. Project all in one market.html
+2. Sql.html
+3. admin.html
+4. cart.html
+5. checkout.html
+6. customer.html
+7. index.html
+8. login.html
+9. notifications.html
+10. product-details.html
+11. products.html
+12. profile.html
+13. seller.html
+14. settings.html
+15. testber.html
+
+प्रारंभिक जाँच में index.html और testber.html
+Session जाँचते हैं, लेकिन Signup नहीं करते।
+
+अगला काम:
+index.html की पूरी जाँच करनी है।
+फिर जरूरत के अनुसार testber.html की जाँच करनी है।
+ऑटोमैटिक Login की असली वजह पता करके ही बदलाव करना है।
+
+उपयोगकर्ता को छोटे और सीधे जवाब देने हैं।
+अनावश्यक बातें नहीं करनी हैं।
+
+अब index.html का कोड भेजिए।
+
+
+
+
+आपके कोड में समस्या यह है कि Supabase पुराना Login Session सेव रखता है। उसे Login पेज खुलते ही साफ करना होगा। Login केवल Login बटन दबाने पर होगा।
+
+आपके दिए कोड में यह बदलाव करें।
+
+1. यह हिस्सा खोजें
+
+const supabase=createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+2. इसे इस कोड से बदलें
+
+const supabase = createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY,
+ {
+  auth: {
+   autoRefreshToken: true,
+   persistSession: true,
+   detectSessionInUrl: true
+  }
+ }
+);
+
+/*
+LOGIN PAGE SESSION CLEANUP
+पुराना Login Session हटेगा।
+नया Login केवल Login बटन दबाने पर होगा।
+*/
+
+const loginPageSessionCleanup = supabase.auth.signOut({
+ scope: "local"
+});
+
+3. Login Form में यह लाइन खोजें
+
+event.preventDefault();
+
+const button=loginForm.querySelector(".submit");
+
+इसे बदलें:
+
+event.preventDefault();
+
+await loginPageSessionCleanup;
+
+const button=loginForm.querySelector(".submit");
+
+4. Signup Form में भी यही करें
+
+यह खोजें:
+
+event.preventDefault();
+
+const button=signupForm.querySelector(".submit");
+
+इसे बदलें:
+
+event.preventDefault();
+
+await loginPageSessionCleanup;
+
+const button=signupForm.querySelector(".submit");
+
+बाकी कोड, डिजाइन, फोटो अपलोड, पासवर्ड और प्रोफाइल वाले फीचर न बदलें।
+
+ध्यान दें: आपके भेजे कोड में ईमेल टाइप करते ही Signup चलाने वाला कोई कोड नहीं दिख रहा। यह बदलाव पुराने सेव किए हुए Session को साफ करेगा। index.html में भी अपने-आप Signup या अनचाहा Redirect नहीं होना चाहिए।
+
+
+आपके पूरे कोड में ऑटोमैटिक लॉगिन रोकने के लिए Supabase का पुराना सेव किया हुआ Session साफ करना जरूरी है। लेकिन Login बटन दबाने पर नया Session सेव रहेगा और उसके बाद ही Home Page खुलेगा।
+
+एक जरूरी बात: आपके दिए हुए HTML में अपने-आप Login करने वाला कोई signInWithPassword() कॉल नहीं है। वह केवल Login Form Submit होने पर चलता है।
+
+मैं आपका मौजूदा पूरा कोड यहाँ दोबारा लिखकर उसमें फोटो, प्रोफाइल और दूसरे फीचर गलती से हटाना नहीं चाहता। इसलिए पहले एक बात स्पष्ट है: क्या आप चाहते हैं कि login.html खुलते ही पुराना Login Session साफ हो जाए, भले ही उपयोगकर्ता पहले से लॉगिन हो?
+
+
+
+
 
 
 
