@@ -8,6 +8,507 @@
 
 
 
+PROJECT: ALL IN ONE MARKET
+FILE TO REPAIR: seller.html
+GITHUB BRANCH: main
+
+OBJECTIVE:
+पूरी seller.html फाइल की जाँच और मरम्मत करनी है।
+किसी एक error को ठीक करके दूसरे functions को खराब नहीं करना है।
+सभी मौजूदा जरूरी features और design को सुरक्षित रखना है।
+
+IMPORTANT RULES:
+
+1. मौजूदा UI, layout, colors, navigation और form fields को बिना
+   आवश्यकता नहीं बदलना है।
+
+2. Supabase की मौजूदा tables, RPC functions, Storage buckets,
+   RLS policies और authentication logic को बिना पुष्टि नहीं बदलना है।
+
+3. कोई नया login button या अनावश्यक feature नहीं जोड़ना है।
+
+4. पुराने Free.html, Sql.html और testber.html के code से तुलना करनी है।
+   पुराने code को सीधे copy नहीं करना है।
+
+5. Project all in one market.html में दर्ज database schema को
+   reference मानना है, लेकिन उसे live database का अंतिम प्रमाण
+   नहीं मानना है। Live schema की पुष्टि जरूरी है।
+
+6. किसी भी column का नाम अनुमान से नहीं बदलना है।
+   पहले वास्तविक schema और दूसरे pages में उसका उपयोग मिलाना है।
+
+A. PRODUCT FORM AND DATABASE
+
+1. Product insert payload की जाँच।
+2. Product update payload की जाँच।
+3. Database column names का सही मिलान।
+4. product_name जैसे अतिरिक्त/अनुपलब्ध columns की जाँच।
+5. warranty और warranty_status का मिलान।
+6. accessories और accessories_available का मिलान।
+7. stock और stock_quantity का मिलान।
+8. images और image_urls का मिलान।
+9. bill_available को Boolean true/false के अनुसार संभालना।
+10. पुराने products को edit form में सही भरना।
+11. Product list में सही image, stock, price और status दिखाना।
+12. Product delete और उसके image storage cleanup की जाँच।
+13. Required fields, numeric values और validation की जाँच।
+14. Product save failure पर गलत या अधूरा data नहीं छोड़ना।
+
+B. CAMERA, GALLERY AND IMAGE UPLOAD
+
+1. Camera और Gallery दोनों के file inputs की जाँच।
+2. JPEG, PNG और WebP के लिए सही validation।
+3. Unsupported formats पर स्पष्ट error message।
+4. Invalid image error का वास्तविक कारण ठीक करना।
+5. Image compression को सुरक्षित बनाना।
+6. Canvas और toBlob failure को संभालना।
+7. Object URL को सही समय पर revoke करना।
+8. अधिकतम 6 images की सीमा लागू करना।
+9. Existing images और newly selected images की state अलग रखना।
+10. Preview में सही images दिखाना।
+11. Image remove करने पर सही image ही हटाना।
+12. Edit के समय पुरानी images सुरक्षित रखना।
+13. Storage upload error को स्पष्ट दिखाना।
+14. Product save failure पर orphan uploaded images की सफाई।
+15. Storage path में seller की सही UUID इस्तेमाल करना।
+16. product-images bucket और उसकी मौजूदा policies को सुरक्षित रखना।
+17. MIME type और uploaded file extension में consistency रखना।
+18. बिना पुष्टि Storage bucket या policy नहीं बदलना।
+
+C. PRODUCT LIST AND EDIT
+
+1. loadMyProducts() की जाँच।
+2. renderProducts() की जाँच।
+3. editProduct() की जाँच।
+4. deleteProduct() की जाँच।
+5. resetProductForm() की जाँच।
+6. Existing product images की जाँच।
+7. Product status और seller ownership की जाँच।
+8. RLS द्वारा अनुमत update behavior के अनुसार UI संभालना।
+
+D. ORDERS
+
+1. get_seller_orders RPC का मौजूदा नाम और response fields सुरक्षित रखना।
+2. update_seller_order_status RPC का मौजूदा नाम सुरक्षित रखना।
+3. p_order_item_id parameter को सुरक्षित रखना।
+4. Accept Order की जाँच।
+5. Reject Order की जाँच।
+6. Processing की जाँच।
+7. Delivery form की जाँच।
+8. Tracking number की जाँच।
+9. Courier name की जाँच।
+10. Location और note की जाँच।
+11. Shipped status की जाँच।
+12. Delivered status की जाँच।
+13. Cancel Order की जाँच।
+14. Cancellation reason और note की जाँच।
+15. गलत status transition को संभालना।
+16. Order item ID और order ID में अंतर सुरक्षित रखना।
+17. RPC error पर सही message दिखाना।
+
+E. RETURNS
+
+1. loadReturns() की जाँच।
+2. renderReturns() की जाँच।
+3. update_seller_return_status RPC की जाँच।
+4. p_return_id और p_status parameters सुरक्षित रखना।
+5. सभी अनुमत seller return statuses की जाँच।
+6. RPC failure पर सही error message दिखाना।
+7. Refund Processing और Refund Completed को seller द्वारा
+   बदलने योग्य तभी बनाना जब backend इसकी अनुमति देता हो।
+
+F. AUTHENTICATION AND SECURITY
+
+1. Supabase session की जाँच।
+2. बिना login seller dashboard access रोकना।
+3. Logout की जाँच।
+4. Auth state change की जाँच।
+5. Seller ownership filter की जाँच।
+6. Admin menu visibility की जाँच।
+7. RLS के विरुद्ध कोई frontend bypass नहीं करना।
+8. Service-role key या secret key HTML में नहीं डालना।
+
+G. DASHBOARD AND UI
+
+1. Total Products count।
+2. Active Products count।
+3. Orders count।
+4. Return Requests count।
+5. Tabs switching।
+6. Mobile responsive layout।
+7. Settings menu।
+8. Bottom navigation।
+9. Cancel dialog।
+10. Delivery dialog।
+11. Escape key behavior।
+12. सभी buttons और event listeners।
+13. सभी HTML IDs और JavaScript selectors का मिलान।
+14. Console errors और null element references की जाँच।
+
+H. CROSS-FILE COMPATIBILITY
+
+seller.html को इन pages से मिलाना है:
+- index.html
+- products.html
+- product-details.html
+- cart.html
+- checkout.html
+- customer.html
+- login.html
+- profile.html
+- settings.html
+- notifications.html
+- admin.html
+
+इन चीजों का मिलान करना है:
+- Product field names
+- Image fields
+- Stock fields
+- Product status
+- Seller ID
+- Order IDs
+- Order item IDs
+- Tracking status
+- Return status
+- Authentication session
+- Navigation links
+
+I. DATABASE AND RPC PRESERVATION
+
+मौजूदा backend structure को बिना अनुमति नहीं बदलना है।
+
+Documented RPC functions:
+- get_seller_orders()
+- update_seller_order_status(...)
+- update_seller_return_status(...)
+
+इनके नाम और parameters सुरक्षित रखने हैं।
+Live database से पुष्टि किए बिना SQL migration नहीं बनानी है।
+
+J. FINAL TESTING
+
+Replacement देने से पहले:
+1. HTML structure जाँचना।
+2. JavaScript syntax जाँचना।
+3. सभी element IDs का मिलान।
+4. सभी event listeners का मिलान।
+5. सभी Supabase queries का मिलान।
+6. सभी RPC names और parameters का मिलान।
+7. Product insert/update/delete flow की जाँच।
+8. Camera और Gallery flow की जाँच।
+9. Image compression और upload flow की जाँच।
+10. Existing images edit flow की जाँच।
+11. Orders और Returns flow की जाँच।
+12. Authentication और Logout flow की जाँच।
+13. Mobile layout की जाँच।
+14. दूसरे pages के साथ compatibility की जाँच।
+
+FINAL OUTPUT:
+
+1. पूरी seller.html को ठीक करना है।
+2. Code को ठीक दो parts में देना है।
+3. Part 1 और Part 2 क्रम में continuous होने चाहिए।
+4. कोई function बीच में छूटना नहीं चाहिए।
+5. कोई duplicate script या duplicate function नहीं होना चाहिए।
+6. दोनों parts जोड़ने पर एक पूरी valid HTML file बननी चाहिए।
+7. कोई मौजूदा जरूरी feature हटाना नहीं है।
+8. केवल verified समस्याएँ ठीक करनी हैं।
+9. जो समस्या frontend से ठीक नहीं हो सकती, उसे स्पष्ट बताना है।
+10. GitHub पर कोई बदलाव बिना मेरी स्पष्ट अनुमति के नहीं करना है।
+
+Worked for 35s
+
+मैंने GitHub के main ब्रांच से सभी 16 उपलब्ध HTML फाइलें दोबारा fetch की हैं। seller.html को पूरा पढ़ा है और उसके product, photo upload, order, return तथा login वाले हिस्सों को Free.html, Sql.html, testber.html और Project all in one market.html में मौजूद पुराने कोड और डेटाबेस ऑडिट से मिलाया है।
+
+एक बात साफ रखता हूँ: GitHub की फाइलें जाँची हैं, लेकिन लाइव वेबसाइट पर हर बटन और Supabase operation चलाकर टेस्ट नहीं किया है। इसलिए नीचे कोड में दिख रही समस्याएँ, डेटाबेस ऑडिट से सामने आए अंतर, और जिन बातों की लाइव पुष्टि बाकी है—इनको अलग रखा है।
+
+जाँच में मिली मुख्य समस्याएँ
+
+1. Product के कॉलम के नाम मेल नहीं खाते।
+seller.html में warranty, accessories, stock, images और product_name भेजे जा रहे हैं। डेटाबेस ऑडिट में इनके अनुरूप warranty_status, accessories_available, stock_quantity, image_urls दर्ज हैं। product_name भी उस ऑडिट की products कॉलम सूची में नहीं है। इससे product save या update असफल हो सकता है।
+
+
+2. Bill Available का डेटा टाइप अलग है।
+HTML में Yes/No भेजा जाता है, जबकि डेटाबेस ऑडिट में bill_available Boolean है। इसे true/false में बदलना होगा।
+
+
+3. Edit Product में भी वही कॉलम समस्या है।
+पुरानी product जानकारी भरते समय कोड warranty, accessories, stock और images पढ़ता है। डेटाबेस में दर्ज नाम अलग हैं। साथ ही Boolean bill value को Yes/No वाले select में सीधे डालने से सही विकल्प नहीं चुनेगा।
+
+
+4. Invalid image का कारण कोड में स्पष्ट है।
+compressImage() में img.onerror पर यह error आता है। यानी ब्राउज़र चुनी हुई फाइल को image के रूप में decode नहीं कर पा रहा। HEIC/HEIF जैसी camera formats, खराब/अधूरी फाइल या असमर्थित image format इसकी वजह हो सकती है। अभी कोड उपयोगकर्ता को यह नहीं बताता कि कौन-सी फाइल अस्वीकार हुई।
+
+
+5. Camera और Gallery के file rules अलग हैं।
+Camera input image/* स्वीकार करता है, जबकि Gallery input केवल JPEG, PNG और WebP स्वीकार करता है। दोनों के लिए एक समान और स्पष्ट validation चाहिए।
+
+
+6. Image upload और product save एक साथ सुरक्षित नहीं हैं।
+पहले Storage में फोटो upload होती हैं, फिर product row save होती है। अगर database save विफल हुआ तो Storage में बिना product से जुड़ी फोटो रह सकती हैं। इसके लिए failure cleanup या सुरक्षित retry व्यवस्था चाहिए।
+
+
+7. Photo removal में Storage cleanup नहीं है।
+Edit करते समय पुरानी फोटो preview से हटाई जाती है, लेकिन Storage से file हटाने का कोई code नहीं दिखता। इससे अनावश्यक files जमा हो सकती हैं। इसे ownership और बाकी products में URL के उपयोग की जाँच के साथ ठीक करना होगा।
+
+
+8. Product list और form में पुराने field names हैं।
+Product list images और stock पढ़ती है; उसे डेटाबेस के वास्तविक image और stock columns के अनुरूप करना होगा।
+
+
+9. Product update पर RLS की सीमा है।
+डेटाबेस ऑडिट के अनुसार seller को अपने pending products update करने की policy दर्ज है। लेकिन seller.html हर अपने product को update करने का प्रयास करता है। Active product edit करने पर RLS रोक सकता है। इसे UI और database policy के वास्तविक नियम के अनुसार संभालना होगा—बिना अनुमति policy बदलने के नहीं।
+
+
+10. Orders और Returns के RPC को सुरक्षित रखते हुए मिलान करना होगा।
+Seller orders get_seller_orders से आते हैं और status update update_seller_order_status में p_order_item_id भेजता है। यह parameter पुराने SQL दस्तावेज़ में दर्ज signature से मेल खाता है। Return update भी update_seller_return_status के documented parameters से मेल खाता है। इन RPC को बिना जरूरत बदलना नहीं है।
+
+
+11. Order status का एक अलग backend मुद्दा है।
+डेटाबेस ऑडिट में दर्ज है कि update_seller_order_status tracking status बदलता है, लेकिन orders.order_status को नहीं बदलता। इससे customer और seller को अलग-अलग status दिखने की आशंका है। इसे केवल seller.html बदलकर पूरी तरह ठीक नहीं किया जा सकता।
+
+
+12. Returns के आगे के status की सीमा है।
+ऑडिट में returns table के CHECK constraint में Refund Processing और Refund Completed भी हैं, लेकिन seller RPC इन status को स्वीकार नहीं करता। Seller UI में अभी पाँच status हैं। Refund workflow किसके जिम्मे है, इसकी पुष्टि जरूरी है।
+
+
+13. Photo upload error को बेहतर तरीके से दिखाना होगा।
+अभी upload या compression में error आने पर केवल Error: ... दिखता है। हमें file name, image decode failure, compression failure और Storage upload failure के लिए अलग-अलग स्पष्ट messages चाहिए।
+
+
+14. Save के दौरान form protection अधूरी है।
+Save button disable होता है, लेकिन फोटो चयन, form reset और दूसरे interactions के दौरान state को और सुरक्षित रखना होगा, ताकि एक ही समय में अलग-अलग operations से data mismatch न हो।
+
+
+15. Product delete के बाद Storage photos का व्यवहार तय करना होगा।
+Product delete query row हटाती है, लेकिन उससे जुड़ी Storage photos हटाने का code नहीं दिखता। इसे सुरक्षित तरीके से जोड़ना होगा।
+
+
+16. पुराने versions में photo handling अलग-अलग है।
+Free.html, Sql.html और testber.html में photo upload के पुराने implementations हैं। उनमें कहीं file list सीधे input से आती है और कहीं अलग newPhotoFiles state इस्तेमाल होती है। हमें पुराने code से उपयोगी व्यवहार बचाना है, लेकिन अलग-अलग versions के functions को बिना मिलान किए copy नहीं करना है।
+
+
+
+
+---
+
+कॉपी करने के लिए पूरा काम और निर्देश
+
+नीचे का टेक्स्ट कॉपी करके रख लीजिए। जब आप seller.html और यह सूची साथ भेजेंगे, तब इसी के आधार पर दो हिस्सों में replacement तैयार किया जाएगा।
+
+PROJECT: ALL IN ONE MARKET
+FILE TO REPAIR: seller.html
+GITHUB BRANCH: main
+
+OBJECTIVE:
+पूरी seller.html फाइल की जाँच और मरम्मत करनी है।
+किसी एक error को ठीक करके दूसरे functions को खराब नहीं करना है।
+सभी मौजूदा जरूरी features और design को सुरक्षित रखना है।
+
+IMPORTANT RULES:
+
+1. मौजूदा UI, layout, colors, navigation और form fields को बिना
+   आवश्यकता नहीं बदलना है।
+
+2. Supabase की मौजूदा tables, RPC functions, Storage buckets,
+   RLS policies और authentication logic को बिना पुष्टि नहीं बदलना है।
+
+3. कोई नया login button या अनावश्यक feature नहीं जोड़ना है।
+
+4. पुराने Free.html, Sql.html और testber.html के code से तुलना करनी है।
+   पुराने code को सीधे copy नहीं करना है।
+
+5. Project all in one market.html में दर्ज database schema को
+   reference मानना है, लेकिन उसे live database का अंतिम प्रमाण
+   नहीं मानना है। Live schema की पुष्टि जरूरी है।
+
+6. किसी भी column का नाम अनुमान से नहीं बदलना है।
+   पहले वास्तविक schema और दूसरे pages में उसका उपयोग मिलाना है।
+
+A. PRODUCT FORM AND DATABASE
+
+1. Product insert payload की जाँच।
+2. Product update payload की जाँच।
+3. Database column names का सही मिलान।
+4. product_name जैसे अतिरिक्त/अनुपलब्ध columns की जाँच।
+5. warranty और warranty_status का मिलान।
+6. accessories और accessories_available का मिलान।
+7. stock और stock_quantity का मिलान।
+8. images और image_urls का मिलान।
+9. bill_available को Boolean true/false के अनुसार संभालना।
+10. पुराने products को edit form में सही भरना।
+11. Product list में सही image, stock, price और status दिखाना।
+12. Product delete और उसके image storage cleanup की जाँच।
+13. Required fields, numeric values और validation की जाँच।
+14. Product save failure पर गलत या अधूरा data नहीं छोड़ना।
+
+B. CAMERA, GALLERY AND IMAGE UPLOAD
+
+1. Camera और Gallery दोनों के file inputs की जाँच।
+2. JPEG, PNG और WebP के लिए सही validation।
+3. Unsupported formats पर स्पष्ट error message।
+4. Invalid image error का वास्तविक कारण ठीक करना।
+5. Image compression को सुरक्षित बनाना।
+6. Canvas और toBlob failure को संभालना।
+7. Object URL को सही समय पर revoke करना।
+8. अधिकतम 6 images की सीमा लागू करना।
+9. Existing images और newly selected images की state अलग रखना।
+10. Preview में सही images दिखाना।
+11. Image remove करने पर सही image ही हटाना।
+12. Edit के समय पुरानी images सुरक्षित रखना।
+13. Storage upload error को स्पष्ट दिखाना।
+14. Product save failure पर orphan uploaded images की सफाई।
+15. Storage path में seller की सही UUID इस्तेमाल करना।
+16. product-images bucket और उसकी मौजूदा policies को सुरक्षित रखना।
+17. MIME type और uploaded file extension में consistency रखना।
+18. बिना पुष्टि Storage bucket या policy नहीं बदलना।
+
+C. PRODUCT LIST AND EDIT
+
+1. loadMyProducts() की जाँच।
+2. renderProducts() की जाँच।
+3. editProduct() की जाँच।
+4. deleteProduct() की जाँच।
+5. resetProductForm() की जाँच।
+6. Existing product images की जाँच।
+7. Product status और seller ownership की जाँच।
+8. RLS द्वारा अनुमत update behavior के अनुसार UI संभालना।
+
+D. ORDERS
+
+1. get_seller_orders RPC का मौजूदा नाम और response fields सुरक्षित रखना।
+2. update_seller_order_status RPC का मौजूदा नाम सुरक्षित रखना।
+3. p_order_item_id parameter को सुरक्षित रखना।
+4. Accept Order की जाँच।
+5. Reject Order की जाँच।
+6. Processing की जाँच।
+7. Delivery form की जाँच।
+8. Tracking number की जाँच।
+9. Courier name की जाँच।
+10. Location और note की जाँच।
+11. Shipped status की जाँच।
+12. Delivered status की जाँच।
+13. Cancel Order की जाँच।
+14. Cancellation reason और note की जाँच।
+15. गलत status transition को संभालना।
+16. Order item ID और order ID में अंतर सुरक्षित रखना।
+17. RPC error पर सही message दिखाना।
+
+E. RETURNS
+
+1. loadReturns() की जाँच।
+2. renderReturns() की जाँच।
+3. update_seller_return_status RPC की जाँच।
+4. p_return_id और p_status parameters सुरक्षित रखना।
+5. सभी अनुमत seller return statuses की जाँच।
+6. RPC failure पर सही error message दिखाना।
+7. Refund Processing और Refund Completed को seller द्वारा
+   बदलने योग्य तभी बनाना जब backend इसकी अनुमति देता हो।
+
+F. AUTHENTICATION AND SECURITY
+
+1. Supabase session की जाँच।
+2. बिना login seller dashboard access रोकना।
+3. Logout की जाँच।
+4. Auth state change की जाँच।
+5. Seller ownership filter की जाँच।
+6. Admin menu visibility की जाँच।
+7. RLS के विरुद्ध कोई frontend bypass नहीं करना।
+8. Service-role key या secret key HTML में नहीं डालना।
+
+G. DASHBOARD AND UI
+
+1. Total Products count।
+2. Active Products count।
+3. Orders count।
+4. Return Requests count।
+5. Tabs switching।
+6. Mobile responsive layout।
+7. Settings menu।
+8. Bottom navigation।
+9. Cancel dialog।
+10. Delivery dialog।
+11. Escape key behavior।
+12. सभी buttons और event listeners।
+13. सभी HTML IDs और JavaScript selectors का मिलान।
+14. Console errors और null element references की जाँच।
+
+H. CROSS-FILE COMPATIBILITY
+
+seller.html को इन pages से मिलाना है:
+- index.html
+- products.html
+- product-details.html
+- cart.html
+- checkout.html
+- customer.html
+- login.html
+- profile.html
+- settings.html
+- notifications.html
+- admin.html
+
+इन चीजों का मिलान करना है:
+- Product field names
+- Image fields
+- Stock fields
+- Product status
+- Seller ID
+- Order IDs
+- Order item IDs
+- Tracking status
+- Return status
+- Authentication session
+- Navigation links
+
+I. DATABASE AND RPC PRESERVATION
+
+मौजूदा backend structure को बिना अनुमति नहीं बदलना है।
+
+Documented RPC functions:
+- get_seller_orders()
+- update_seller_order_status(...)
+- update_seller_return_status(...)
+
+इनके नाम और parameters सुरक्षित रखने हैं।
+Live database से पुष्टि किए बिना SQL migration नहीं बनानी है।
+
+J. FINAL TESTING
+
+Replacement देने से पहले:
+1. HTML structure जाँचना।
+2. JavaScript syntax जाँचना।
+3. सभी element IDs का मिलान।
+4. सभी event listeners का मिलान।
+5. सभी Supabase queries का मिलान।
+6. सभी RPC names और parameters का मिलान।
+7. Product insert/update/delete flow की जाँच।
+8. Camera और Gallery flow की जाँच।
+9. Image compression और upload flow की जाँच।
+10. Existing images edit flow की जाँच।
+11. Orders और Returns flow की जाँच।
+12. Authentication और Logout flow की जाँच।
+13. Mobile layout की जाँच।
+14. दूसरे pages के साथ compatibility की जाँच।
+
+FINAL OUTPUT:
+
+1. पूरी seller.html को ठीक करना है।
+2. Code को ठीक दो parts में देना है।
+3. Part 1 और Part 2 क्रम में continuous होने चाहिए।
+4. कोई function बीच में छूटना नहीं चाहिए।
+5. कोई duplicate script या duplicate function नहीं होना चाहिए।
+6. दोनों parts जोड़ने पर एक पूरी valid HTML file बननी चाहिए।
+7. कोई मौजूदा जरूरी feature हटाना नहीं है।
+8. केवल verified समस्याएँ ठीक करनी हैं।
+9. जो समस्या frontend से ठीक नहीं हो सकती, उसे स्पष्ट बताना है।
+10. GitHub पर कोई बदलाव बिना मेरी स्पष्ट अनुमति के नहीं करना है।
+
+अब आगे क्या करना है
+
+आपने कहा है कि आप फाइल और गलतियों की सूची साथ भेजेंगे। वही सही अगला कदम है। मैं इस सूची के आधार पर seller.html का दो भागों में replacement तैयार करूँगा।
+
+एक जरूरी बात: GitHub पर मौजूद seller.html का SHA अभी 7efc14f025a58904b0a1f230b17a835bd53749f4 है। आप जब फाइल भेजें, तो यह भी देखना होगा कि वह इसी version की है या आपने बीच में कोई बदलाव किया है। इससे गलत version पर काम करने से बचेंगे।
 
 
 ये जितनी भी समस्याएँ हैं, इनको सबको ठीक करना है एक साथ। तो उसके लिए क्या करें? उत्तम, सजीवन होते न तो इतने जूते मारते न तुमको, क्या बताएँ। ये बताओ तुम हमको, इसको पूरी फाइल को अच्छे से ठीक करना है, जिसमें सब फंक्शन काम करें और GitHub में जाके ऊपर से लेके नीचे तक की हर एक फाइल चेक करके आओ, हर एक वर्ड चेक करके आओ, ठीक है? उसके बाद हमें बताओ ये seller.html फाइल कैसे ठीक होगी? और ठीक होगी तो कैसे ठीक होगी, ये बताओ। अब पहले जाके एक-एक पॉइंट चेक करके आओ GitHub पे जाके, फिर उसके बाद हमसे बात करना। और जितनी भी गलतियाँ हैं इस फाइल के अंदर, उसको एक टेक्स्ट में बनाके दे देना हमको, जिसको हम कॉपी पेस्ट कर सकें। फिर उसके बाद हम तुमको फाइल और वो गलतियाँ साथ में भेज देंगे, तो तुम उसको दो पार्ट में एडिट करके दे देना.
