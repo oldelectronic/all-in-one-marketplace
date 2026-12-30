@@ -851,39 +851,95 @@ Images are compressed before upload. Maximum 6 photos.
 </nav>
 
 <div class="dialog" id="cancelDialog">
-<div class="dialog-box">
-<h2>Cancel Order</h2>
-<label for="cancelReason">Cancellation reason</label>
-<select id="cancelReason">
-<option selected>Out of Stock</option>
-<option>Unable to Deliver</option>
-<option>Customer Requested Cancellation</option>
-<option>Other</option>
-</select>
-<textarea id="cancelNote" placeholder="Additional details (optional)" style="margin-top:10px"></textarea>
-<div class="actions">
-<button class="danger" id="confirmCancel">Confirm Cancellation</button>
-<button class="secondary" id="closeCancel">Close</button>
-</div>
+  <div class="dialog-box">
+    <h2>Cancel Order</h2>
+
+    <label for="cancelReason">Cancellation reason</label>
+    <input
+      id="cancelReason"
+      type="text"
+      list="cancelReasonOptions"
+      value="Out of Stock"
+      placeholder="Select or type a reason"
+      autocomplete="on"
+    >
+
+    <datalist id="cancelReasonOptions">
+      <option value="Out of Stock">
+      <option value="Product Unavailable">
+      <option value="Inventory Mismatch">
+      <option value="Product Damaged">
+      <option value="Quality Issue">
+      <option value="Incorrect Product Details">
+      <option value="Incorrect Price">
+      <option value="Pricing Error">
+      <option value="Seller Unable to Fulfill">
+      <option value="Courier Service Unavailable">
+      <option value="Delivery Location Not Serviceable">
+      <option value="Unable to Deliver">
+      <option value="Customer Requested Cancellation">
+      <option value="Payment Issue">
+      <option value="Duplicate Order">
+      <option value="Other">
+    </datalist>
+
+    <textarea
+      id="cancelNote"
+      placeholder="Additional details (optional)"
+      style="margin-top:10px"
+    ></textarea>
+
+    <div class="actions">
+      <button class="danger" id="confirmCancel" type="button">
+        Confirm Cancellation
+      </button>
+      <button class="secondary" id="closeCancel" type="button">
+        Close
+      </button>
+    </div>
+  </div>
 </div>
 </div>
 
 <div class="dialog" id="deliveryDialog">
-<div class="dialog-box">
-<h2>Delivery Details</h2>
-<label for="deliveryTracking">Tracking Number</label>
-<input id="deliveryTracking" type="text" placeholder="Tracking number">
-<label for="deliveryCourier" style="margin-top:12px">Courier Name</label>
-<input id="deliveryCourier" type="text" placeholder="Courier name" required>
-<label for="deliveryLocation" style="margin-top:12px">Location</label>
-<input id="deliveryLocation" type="text" placeholder="Current location">
-<label for="deliveryNote" style="margin-top:12px">Note</label>
-<textarea id="deliveryNote" placeholder="Delivery note (optional)"></textarea>
-<div class="actions">
-<button id="submitDelivery" type="button">Start Processing</button>
-<button class="secondary" id="closeDelivery" type="button">Cancel</button>
-</div>
-</div>
+  <div class="dialog-box">
+    <h2>Delivery Details</h2>
+
+    <h3>Customer Details</h3>
+
+    <label for="deliveryCustomerName">Customer Name</label>
+    <input id="deliveryCustomerName" type="text" readonly>
+
+    <label for="deliveryCustomerMobile">Mobile Number</label>
+    <input id="deliveryCustomerMobile" type="text" readonly>
+
+    <label for="deliveryCustomerEmail">Email</label>
+    <input id="deliveryCustomerEmail" type="text" readonly>
+
+    <label for="deliveryCustomerAddress">Delivery Address</label>
+    <textarea id="deliveryCustomerAddress" readonly></textarea>
+
+    <hr style="margin:18px 0;border:0;border-top:1px solid #e1e8f2">
+
+    <h3>Delivery Information</h3>
+
+    <label for="deliveryTracking">Tracking Number</label>
+    <input id="deliveryTracking" type="text" placeholder="Tracking number">
+
+    <label for="deliveryCourier" style="margin-top:12px">Courier Name</label>
+    <input id="deliveryCourier" type="text" placeholder="Courier name" required>
+
+    <label for="deliveryLocation" style="margin-top:12px">Location</label>
+    <input id="deliveryLocation" type="text" placeholder="Current location">
+
+    <label for="deliveryNote" style="margin-top:12px">Note</label>
+    <textarea id="deliveryNote" placeholder="Delivery note (optional)"></textarea>
+
+    <div class="actions">
+      <button id="submitDelivery" type="button">Start Processing</button>
+      <button class="secondary" id="closeDelivery" type="button">Cancel</button>
+    </div>
+  </div>
 </div>
 
 <script type="module">
@@ -1396,11 +1452,29 @@ function openDeliveryDialog(orderItemId) {
     String(x.order_item_id) === String(orderItemId)
   );
 
+  if (!row) {
+    alert("Order details not found. Please reload orders.");
+    return;
+  }
+
   deliveryOrderItemId = orderItemId;
-  $("deliveryTracking").value = row?.tracking_number || "";
-  $("deliveryCourier").value = row?.courier_name || "";
-  $("deliveryLocation").value = row?.location || "";
-  $("deliveryNote").value = row?.tracking_note || "";
+
+  $("deliveryCustomerName").value = row.customer_name || "";
+  $("deliveryCustomerMobile").value = row.mobile || "";
+  $("deliveryCustomerEmail").value = row.email || "";
+
+  $("deliveryCustomerAddress").value = [
+    row.address,
+    row.city,
+    row.state,
+    row.pincode
+  ].filter(Boolean).join(", ");
+
+  $("deliveryTracking").value = row.tracking_number || "";
+  $("deliveryCourier").value = row.courier_name || "";
+  $("deliveryLocation").value = row.location || "";
+  $("deliveryNote").value = row.tracking_note || "";
+
   $("deliveryDialog").classList.add("show");
 }
 
