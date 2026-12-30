@@ -28,9 +28,1306 @@
 
 
 
+Worked for 8m 14s
+
+GitHub कनेक्शन काम कर रहा है। मैंने आपकी Repository की तीनों फाइलें खोलकर चेक की हैं।
+
+1. मिली हुई फाइलें
+
+फाइल	स्थिति
+
+Free.html	पूरी बातचीत और प्रोजेक्ट रिकॉर्ड मिला
+Sql.html	पुरानी जाँच और निर्देश मिले
+seller.html	मौजूदा कोड मिला
+
+
+Repository: oldelectronic/all-in-one-marketplace
+
+2. गालियों की गिनती
+
+Free.html और Sql.html में गाली वाले शब्दों के 106 कच्चे मिलान मिले हैं। इसमें दोहराई गई बातचीत और उद्धृत संदेश भी शामिल हैं, इसलिए इसे आपके द्वारा भेजी गई गालियों की सटीक संख्या नहीं कह सकता।
+
+3. मौजूदा seller.html की जाँच
+
+वर्तमान फाइल:
+
+SHA: 7efc14f025a58904b0a1f230b17a835bd53749f4
+
+आकार: 44,981 अक्षर
+
+लाइनें: 1,752
+
+
+ये चीजें पहले से मौजूद हैं:
+
+1. Seller Dashboard का मौजूदा डिजाइन।
+
+
+2. Hamburger Menu और Bottom Navigation।
+
+
+3. Product Add, Edit और Delete।
+
+
+4. Camera और Gallery।
+
+
+5. अधिकतम 6 फोटो।
+
+
+6. Image Compression और Supabase Storage।
+
+
+7. Orders और Returns।
+
+
+8. Customer Details Autofill।
+
+
+9. Cancellation Reasons।
+
+
+10. Supabase RPC Connections।
 
 
 
+4. मिली हुई महत्वपूर्ण बातें
+
+पहली: Sql.html में दर्ज पुरानी seller.html का SHA c1768172... है, जबकि अभी GitHub पर 7efc14f... है। यानी पुरानी जाँच मौजूदा फाइल की जाँच नहीं है।
+
+दूसरी: मौजूदा seller.html में addProductTop और viewProductsTop वाली पुरानी Missing ID समस्या नहीं मिली।
+
+तीसरी: मौजूदा Product Code में ये डेटाबेस फील्ड इस्तेमाल हो रहे हैं:
+
+name, product_name, warranty, bill_available, accessories, stock, images, image_url
+
+इन्हें बिना वास्तविक डेटाबेस स्कीमा जाँचे बदलना गलत होगा।
+
+चौथी: Order RPC में p_order_item_id इस्तेमाल हो रहा है, जो Sql.html के निर्देशों के अनुरूप है।
+
+5. अब seller.html में क्या बाकी है?
+
+Supabase के वास्तविक कॉलम टाइप सत्यापित करना।
+
+bill_available का वास्तविक डेटा टाइप जाँचना।
+
+RPC के वास्तविक पैरामीटर सत्यापित करना।
+
+Storage और RLS permissions की जाँच।
+
+Camera/Gallery से लेकर Product Save तक वास्तविक परीक्षण।
+
+
+अभी GitHub पर मैंने कोई बदलाव नहीं किया है।
+
+जरूरी लिंक
+
+[Free.html](https://github.com/oldelectronic/all-in-one-marketplace/blob/main/Free.html?utm_source=chatgpt.com)
+
+[Sql.html](https://github.com/oldelectronic/all-in-one-marketplace/blob/main/Sql.html?utm_source=chatgpt.com)
+
+[seller.html](https://github.com/oldelectronic/all-in-one-marketplace/blob/main/seller.html?utm_source=chatgpt.com)
+
+
+निष्कर्ष: अब सही आधार मौजूदा 1,752 लाइनों वाली seller.html है। इसे छोटा करके नया Dashboard नहीं बनाना है। पूरी मौजूदा functionality सुरक्षित रखकर ही सुधार करना है।
+
+
+# आख़िरी योद्धा - लिखकर खेलने वाला गेम (Python)
+import random                      # मॉड्यूल
+def attack(low, high):             # फ़ंक्शन
+    return random.randint(low, high)
+health = 100                       # वेरिएबल
+enemies = ["लाल", "काला", "पीला"]   # लिस्ट
+medkits = 2
+while health > 0 and enemies:      # लूप
+    enemy = enemies[0]
+    enemy_hp = 50
+    print(f"\n{enemy} दुश्मन सामने है!")
+    while enemy_hp > 0 and health > 0:
+        print(f"आपकी जान: {health} | दुश्मन की जान: {enemy_hp}")
+        choice = input("1 = गोली, 2 = दवा: ")
+        if choice == "1":          # शर्त (if-else)
+            enemy_hp -= attack(15, 30)
+        elif choice == "2" and medkits > 0:
+            health = min(100, health + 35)
+            medkits -= 1
+        else:
+            print("यह नहीं हो सकता")
+            continue
+        if enemy_hp > 0:
+            health -= attack(5, 18)
+    if enemy_hp <= 0:
+        enemies.remove(enemy)
+        print("दुश्मन हार गया!")
+print("\nआप जीत गए!" if health > 0 else "\nआप हार गए।")
+
+
+
+-- =====================================================================
+-- ALL IN ONE MARKET - SUPABASE BACKEND HARDENING & BUG FIXES
+-- इसे अपने मौजूदा SQL के बाद उसी SQL Editor में RUN करें।
+-- मौजूदा tables, products, orders और user data delete नहीं होंगे।
+-- =====================================================================
+begin;
+create extension if not exists pgcrypto;
+-- =====================================================================
+-- 1. SECURITY: FUNCTION SEARCH PATH + EXECUTION PERMISSIONS
+-- =====================================================================
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from public.admin_users
+    where user_id = auth.uid()
+  );
+$$;
+create or replace function public.is_seller()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from public.sellers
+    where user_id = auth.uid()
+      and status = 'approved'
+  );
+$$;
+create or replace function public.is_blocked(p_uid uuid default auth.uid())
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce(
+    (select is_blocked from public.profiles where id = p_uid),
+    false
+  );
+$$;
+create or replace function public.chat_blocked(a uuid, b uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from public.user_blocks
+    where (blocker_id = a and blocked_id = b)
+       or (blocker_id = b and blocked_id = a)
+  );
+$$;
+revoke all on function public.is_admin() from public, anon;
+revoke all on function public.is_seller() from public, anon;
+revoke all on function public.is_blocked(uuid) from public, anon;
+revoke all on function public.chat_blocked(uuid,uuid) from public, anon;
+grant execute on function public.is_admin() to authenticated;
+grant execute on function public.is_seller() to authenticated;
+grant execute on function public.is_blocked(uuid) to authenticated;
+grant execute on function public.chat_blocked(uuid,uuid) to authenticated;
+-- =====================================================================
+-- 2. PROFILES: PRIVATE DATA PROTECTION
+-- =====================================================================
+drop policy if exists profiles_select on public.profiles;
+create policy profiles_select
+on public.profiles
+for select
+to authenticated
+using (
+  id = auth.uid()
+  or public.is_admin()
+);
+drop policy if exists profiles_insert on public.profiles;
+create policy profiles_insert
+on public.profiles
+for insert
+to authenticated
+with check (
+  id = auth.uid()
+);
+drop policy if exists profiles_update on public.profiles;
+create policy profiles_update
+on public.profiles
+for update
+to authenticated
+using (
+  id = auth.uid()
+  or public.is_admin()
+)
+with check (
+  id = auth.uid()
+  or public.is_admin()
+);
+drop policy if exists profiles_delete on public.profiles;
+create policy profiles_delete
+on public.profiles
+for delete
+to authenticated
+using (public.is_admin());
+-- Public profile view केवल सुरक्षित fields दिखाएगा।
+drop view if exists public.public_profiles;
+create view public.public_profiles
+with (security_invoker = false)
+as
+select
+  id,
+  full_name,
+  avatar_url
+from public.profiles;
+grant select on public.public_profiles to anon, authenticated;
+-- =====================================================================
+-- 3. SELLER SECURITY
+-- =====================================================================
+drop policy if exists sellers_select on public.sellers;
+create policy sellers_select
+on public.sellers
+for select
+to authenticated
+using (
+  user_id = auth.uid()
+  or public.is_admin()
+);
+drop policy if exists sellers_insert on public.sellers;
+create policy sellers_insert
+on public.sellers
+for insert
+to authenticated
+with check (
+  user_id = auth.uid()
+  and not public.is_blocked()
+);
+drop policy if exists sellers_update on public.sellers;
+create policy sellers_update
+on public.sellers
+for update
+to authenticated
+using (
+  user_id = auth.uid()
+  or public.is_admin()
+)
+with check (
+  user_id = auth.uid()
+  or public.is_admin()
+);
+-- Public seller view में केवल approved sellers दिखेंगे।
+drop view if exists public.public_sellers;
+create view public.public_sellers
+with (security_invoker = false)
+as
+select
+  id,
+  user_id,
+  shop_name,
+  shop_description,
+  shop_logo_url,
+  city,
+  state,
+  created_at
+from public.sellers
+where status = 'approved';
+grant select on public.public_sellers to anon, authenticated;
+-- =====================================================================
+-- 4. PRODUCT SECURITY
+-- =====================================================================
+drop policy if exists products_select on public.products;
+create policy products_select
+on public.products
+for select
+to anon, authenticated
+using (
+  status in ('approved','sold')
+  or seller_id = auth.uid()
+  or public.is_admin()
+);
+drop policy if exists products_insert on public.products;
+create policy products_insert
+on public.products
+for insert
+to authenticated
+with check (
+  seller_id = auth.uid()
+  and not public.is_blocked()
+  and (
+    product_type = 'second-hand'
+    or public.is_seller()
+  )
+);
+drop policy if exists products_update on public.products;
+create policy products_update
+on public.products
+for update
+to authenticated
+using (
+  seller_id = auth.uid()
+  or public.is_admin()
+)
+with check (
+  seller_id = auth.uid()
+  or public.is_admin()
+);
+drop policy if exists products_delete on public.products;
+create policy products_delete
+on public.products
+for delete
+to authenticated
+using (
+  seller_id = auth.uid()
+  or public.is_admin()
+);
+-- =====================================================================
+-- 5. ORDER NUMBER UNIQUENESS
+-- =====================================================================
+create or replace function public.generate_order_number()
+returns text
+language plpgsql
+as $$
+declare
+  v_number text;
+begin
+  loop
+    v_number :=
+      'AIO'
+      || to_char(now(), 'YYMMDD')
+      || upper(substr(encode(gen_random_bytes(8), 'hex'), 1, 10));
+    exit when not exists (
+      select 1
+      from public.orders
+      where order_number = v_number
+    );
+  end loop;
+  return v_number;
+end;
+$$;
+alter table public.orders
+  alter column order_number
+  set default public.generate_order_number();
+create unique index if not exists orders_order_number_uq
+on public.orders(order_number)
+where order_number is not null;
+-- =====================================================================
+-- 6. CHECKOUT VALIDATION
+-- =====================================================================
+create or replace function public.place_order(
+  p_address jsonb,
+  p_items jsonb default null,
+  p_coupon text default null,
+  p_payment_method text default 'cod'
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  uid uuid := auth.uid();
+  v_items jsonb;
+  it jsonb;
+  p record;
+  v_order uuid;
+  v_qty int;
+  v_sub numeric := 0;
+  v_disc numeric := 0;
+  v_ship numeric := 0;
+  v_rate numeric;
+  v_def_rate numeric;
+  v_cpn jsonb;
+  v_fee numeric;
+  v_free numeric;
+  v_method text;
+  v_address_owner uuid;
+begin
+  if uid is null then
+    raise exception 'Please login first';
+  end if;
+  if public.is_blocked(uid) then
+    raise exception 'Your account is blocked';
+  end if;
+  if p_address is null
+     or coalesce(trim(p_address->>'line1'), '') = ''
+     or coalesce(trim(p_address->>'full_name'), '') = ''
+     or coalesce(trim(p_address->>'phone'), '') = ''
+     or coalesce(trim(p_address->>'pincode'), '') = '' then
+    raise exception 'Complete delivery address is required';
+  end if;
+  if p_items is not null
+     and jsonb_typeof(p_items) <> 'array' then
+    raise exception 'Invalid items format';
+  end if;
+  v_items := coalesce(
+    p_items,
+    (
+      select jsonb_agg(
+        jsonb_build_object(
+          'product_id', product_id,
+          'quantity', quantity
+        )
+      )
+      from public.cart_items
+      where user_id = uid
+    )
+  );
+  if v_items is null
+     or jsonb_typeof(v_items) <> 'array'
+     or jsonb_array_length(v_items) = 0 then
+    raise exception 'No items to order';
+  end if;
+  if jsonb_array_length(v_items) > 50 then
+    raise exception 'Too many items in one order';
+  end if;
+  v_method := lower(coalesce(p_payment_method, 'cod'));
+  if v_method not in ('cod','upi','card','online') then
+    raise exception 'Invalid payment method';
+  end if;
+  v_def_rate := coalesce(
+    (
+      select (value #>> '{}')::numeric
+      from public.site_settings
+      where key = 'commission_rate'
+    ),
+    10
+  );
+  if v_def_rate < 0 or v_def_rate > 100 then
+    raise exception 'Invalid commission configuration';
+  end if;
+  insert into public.orders (
+    user_id,
+    address,
+    payment_method,
+    payment_status,
+    status
+  )
+  values (
+    uid,
+    p_address,
+    v_method,
+    'pending',
+    'placed'
+  )
+  returning id into v_order;
+  for it in
+    select value from jsonb_array_elements(v_items)
+  loop
+    if coalesce(it->>'product_id','') = '' then
+      raise exception 'Product ID is required';
+    end if;
+    begin
+      v_qty := (it->>'quantity')::int;
+    exception when others then
+      raise exception 'Invalid product quantity';
+    end;
+    if v_qty is null or v_qty < 1 or v_qty > 100 then
+      raise exception 'Invalid product quantity';
+    end if;
+    select *
+    into p
+    from public.products
+    where id = (it->>'product_id')::uuid
+    for update;
+    if not found or p.status <> 'approved' then
+      raise exception 'Product not available';
+    end if;
+    if p.seller_id = uid then
+      raise exception 'You cannot buy your own product';
+    end if;
+    if coalesce(p.stock,0) < v_qty then
+      raise exception 'Insufficient stock for %', p.name;
+    end if;
+    if coalesce(p.price,0) <= 0 then
+      raise exception 'Invalid product price';
+    end if;
+    v_rate := coalesce(
+      (
+        select commission_rate
+        from public.sellers
+        where user_id = p.seller_id
+          and status = 'approved'
+      ),
+      v_def_rate
+    );
+    if v_rate < 0 or v_rate > 100 then
+      raise exception 'Invalid seller commission';
+    end if;
+    insert into public.order_items (
+      order_id,
+      buyer_id,
+      seller_id,
+      product_id,
+      product_name,
+      image_url,
+      price,
+      quantity,
+      commission_rate,
+      commission_amount,
+      status
+    )
+    values (
+      v_order,
+      uid,
+      p.seller_id,
+      p.id,
+      p.name,
+      p.images[1],
+      p.price,
+      v_qty,
+      v_rate,
+      round(p.price * v_qty * v_rate / 100, 2),
+      'placed'
+    );
+    update public.products
+    set
+      stock = stock - v_qty,
+      status = case
+        when product_type = 'second-hand'
+             and stock - v_qty <= 0
+        then 'sold'
+        else status
+      end
+    where id = p.id;
+    v_sub := v_sub + p.price * v_qty;
+  end loop;
+  if p_coupon is not null and trim(p_coupon) <> '' then
+    v_cpn := public.apply_coupon(p_coupon, v_sub);
+    if not coalesce((v_cpn->>'valid')::boolean, false) then
+      raise exception '%', v_cpn->>'message';
+    end if;
+    v_disc := coalesce((v_cpn->>'discount')::numeric, 0);
+    update public.coupons
+    set used_count = coalesce(used_count,0) + 1
+    where upper(code) = upper(trim(p_coupon))
+      and (
+        usage_limit is null
+        or used_count < usage_limit
+      );
+    if not found then
+      raise exception 'Coupon usage limit reached';
+    end if;
+  end if;
+  v_fee := coalesce(
+    (
+      select (value #>> '{}')::numeric
+      from public.site_settings
+      where key = 'shipping_fee'
+    ),
+    0
+  );
+  v_free := coalesce(
+    (
+      select (value #>> '{}')::numeric
+      from public.site_settings
+      where key = 'free_shipping_above'
+    ),
+    999999999
+  );
+  if v_fee < 0 or v_free < 0 then
+    raise exception 'Invalid shipping configuration';
+  end if;
+  v_ship := case
+    when v_sub - v_disc >= v_free then 0
+    else v_fee
+  end;
+  update public.orders
+  set
+    subtotal = v_sub,
+    discount = v_disc,
+    shipping_fee = v_ship,
+    total = v_sub - v_disc + v_ship,
+    coupon_code = nullif(upper(trim(coalesce(p_coupon,''))),'')
+  where id = v_order;
+  insert into public.payments (
+    order_id,
+    user_id,
+    amount,
+    method,
+    status
+  )
+  values (
+    v_order,
+    uid,
+    v_sub - v_disc + v_ship,
+    v_method,
+    'pending'
+  );
+  delete from public.cart_items
+  where user_id = uid
+    and product_id in (
+      select (value->>'product_id')::uuid
+      from jsonb_array_elements(v_items)
+    );
+  perform public.push_notification(
+    uid,
+    'Order placed',
+    'Your order has been placed successfully',
+    'order_new',
+    'customer.html#ordersSection'
+  );
+  return v_order;
+end;
+$$;
+revoke all on function public.place_order(jsonb,jsonb,text,text)
+from public, anon;
+grant execute on function public.place_order(jsonb,jsonb,text,text)
+to authenticated;
+-- =====================================================================
+-- 7. COUPON VALIDATION
+-- =====================================================================
+create or replace function public.apply_coupon(
+  p_code text,
+  p_subtotal numeric
+)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  c record;
+  d numeric;
+begin
+  if p_code is null or trim(p_code) = '' then
+    return jsonb_build_object(
+      'valid',false,
+      'discount',0,
+      'message','Enter a coupon code'
+    );
+  end if;
+  if p_subtotal is null or p_subtotal <= 0 then
+    return jsonb_build_object(
+      'valid',false,
+      'discount',0,
+      'message','Invalid order amount'
+    );
+  end if;
+  select *
+  into c
+  from public.coupons
+  where upper(code) = upper(trim(p_code))
+    and coalesce(is_active,true)
+  limit 1;
+  if not found then
+    return jsonb_build_object(
+      'valid',false,
+      'discount',0,
+      'message','Invalid coupon'
+    );
+  end if;
+  if c.starts_at is not null and c.starts_at > now() then
+    return jsonb_build_object(
+      'valid',false,
+      'discount',0,
+      'message','Coupon not active yet'
+    );
+  end if;
+  if c.expires_at is not null and c.expires_at < now() then
+    return jsonb_build_object(
+      'valid',false,
+      'discount',0,
+      'message','Coupon expired'
+    );
+  end if;
+  if c.usage_limit is not null
+     and coalesce(c.used_count,0) >= c.usage_limit then
+    return jsonb_build_object(
+      'valid',false,
+      'discount',0,
+      'message','Coupon usage limit reached'
+    );
+  end if;
+  if p_subtotal < coalesce(c.min_order_amount,0) then
+    return jsonb_build_object(
+      'valid',false,
+      'discount',0,
+      'message','Minimum order amount is Rs.' || c.min_order_amount
+    );
+  end if;
+  if c.discount_value <= 0 then
+    return jsonb_build_object(
+      'valid',false,
+      'discount',0,
+      'message','Invalid coupon discount'
+    );
+  end if;
+  if c.discount_type = 'percent' then
+    d := p_subtotal * least(c.discount_value,100) / 100;
+  else
+    d := c.discount_value;
+  end if;
+  if c.max_discount is not null then
+    d := least(d,c.max_discount);
+  end if;
+  d := least(round(d,2),p_subtotal);
+  return jsonb_build_object(
+    'valid',true,
+    'discount',d,
+    'code',c.code,
+    'message','Coupon applied'
+  );
+end;
+$$;
+revoke all on function public.apply_coupon(text,numeric)
+from public, anon;
+grant execute on function public.apply_coupon(text,numeric)
+to authenticated;
+-- =====================================================================
+-- 8. MESSAGE SECURITY
+-- =====================================================================
+create or replace function public.messages_before()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'INSERT' then
+    if auth.uid() is null then
+      raise exception 'Login required';
+    end if;
+    new.sender_id := auth.uid();
+    new.is_read := false;
+    new.created_at := now();
+    if new.receiver_id is null
+       or new.receiver_id = auth.uid() then
+      raise exception 'Invalid receiver';
+    end if;
+    if public.is_blocked(auth.uid()) then
+      raise exception 'Your account is blocked';
+    end if;
+    if public.chat_blocked(auth.uid(),new.receiver_id) then
+      raise exception 'Messaging is blocked';
+    end if;
+    if coalesce(trim(new.body),'') = ''
+       and coalesce(trim(new.image_url),'') = '' then
+      raise exception 'Message cannot be empty';
+    end if;
+  elsif tg_op = 'UPDATE' then
+    if auth.uid() is not null then
+      if old.receiver_id <> auth.uid() then
+        raise exception 'Only receiver can update message read status';
+      end if;
+      new.sender_id := old.sender_id;
+      new.receiver_id := old.receiver_id;
+      new.body := old.body;
+      new.image_url := old.image_url;
+      new.product_id := old.product_id;
+      new.order_id := old.order_id;
+      new.created_at := old.created_at;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+-- =====================================================================
+-- 9. STORAGE SECURITY
+-- Upload path format: USER_UUID/filename.ext
+-- =====================================================================
+drop policy if exists aio_public_read on storage.objects;
+drop policy if exists aio_auth_upload on storage.objects;
+drop policy if exists aio_owner_update on storage.objects;
+drop policy if exists aio_owner_delete on storage.objects;
+drop policy if exists aio_banner_admin_insert on storage.objects;
+drop policy if exists aio_banner_admin_update on storage.objects;
+drop policy if exists aio_banner_admin_delete on storage.objects;
+drop policy if exists aio_chat_read on storage.objects;
+create policy aio_public_read
+on storage.objects
+for select
+to anon, authenticated
+using (
+  bucket_id in (
+    'product-images',
+    'avatars',
+    'shop-logos',
+    'banners'
+  )
+);
+create policy aio_auth_upload
+on storage.objects
+for insert
+to authenticated
+with check (
+  bucket_id in (
+    'product-images',
+    'avatars',
+    'shop-logos',
+    'chat-images'
+  )
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+create policy aio_owner_update
+on storage.objects
+for update
+to authenticated
+using (
+  bucket_id in (
+    'product-images',
+    'avatars',
+    'shop-logos',
+    'chat-images'
+  )
+  and owner_id = auth.uid()::text
+)
+with check (
+  bucket_id in (
+    'product-images',
+    'avatars',
+    'shop-logos',
+    'chat-images'
+  )
+  and owner_id = auth.uid()::text
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+create policy aio_owner_delete
+on storage.objects
+for delete
+to authenticated
+using (
+  bucket_id in (
+    'product-images',
+    'avatars',
+    'shop-logos',
+    'chat-images'
+  )
+  and (
+    owner_id = auth.uid()::text
+    or public.is_admin()
+  )
+);
+create policy aio_banner_admin_insert
+on storage.objects
+for insert
+to authenticated
+with check (
+  bucket_id = 'banners'
+  and public.is_admin()
+);
+create policy aio_banner_admin_update
+on storage.objects
+for update
+to authenticated
+using (
+  bucket_id = 'banners'
+  and public.is_admin()
+)
+with check (
+  bucket_id = 'banners'
+  and public.is_admin()
+);
+create policy aio_banner_admin_delete
+on storage.objects
+for delete
+to authenticated
+using (
+  bucket_id = 'banners'
+  and public.is_admin()
+);
+create policy aio_chat_read
+on storage.objects
+for select
+to authenticated
+using (
+  bucket_id = 'chat-images'
+  and (
+    owner_id = auth.uid()::text
+    or exists (
+      select 1
+      from public.messages m
+      where m.image_url is not null
+        and position(objects.name in m.image_url) > 0
+        and auth.uid() in (m.sender_id,m.receiver_id)
+    )
+  )
+);
+-- =====================================================================
+-- 10. PAYOUT BALANCE PROTECTION
+-- =====================================================================
+create or replace function public.payouts_before()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  avail numeric;
+begin
+  if tg_op = 'INSERT'
+     and auth.uid() is not null
+     and not public.is_admin() then
+    new.seller_id := auth.uid();
+    new.status := 'requested';
+    if not public.is_seller() then
+      raise exception 'Approved seller account required';
+    end if;
+    if coalesce(new.amount,0) <= 0 then
+      raise exception 'Invalid payout amount';
+    end if;
+    -- Seller row lock concurrent payout requests रोकता है।
+    perform 1
+    from public.sellers
+    where user_id = new.seller_id
+    for update;
+    select
+      coalesce(sum(price * quantity - coalesce(commission_amount,0)),0)
+    into avail
+    from public.order_items
+    where seller_id = new.seller_id
+      and status = 'delivered';
+    avail := avail - coalesce(
+      (
+        select sum(amount)
+        from public.seller_payouts
+        where seller_id = new.seller_id
+          and status in ('requested','processing','paid')
+      ),
+      0
+    );
+    if new.amount > avail then
+      raise exception 'Amount exceeds available balance (%)',avail;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists trg_payouts_before
+on public.seller_payouts;
+create trigger trg_payouts_before
+before insert on public.seller_payouts
+for each row
+execute function public.payouts_before();
+-- =====================================================================
+-- 11. PAYMENT FUNCTIONS: SERVICE ROLE ONLY
+-- =====================================================================
+create or replace function public.mark_payment_paid(
+  p_payment_id uuid,
+  p_gateway_payment_id text default null
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  pay record;
+begin
+  select *
+  into pay
+  from public.payments
+  where id = p_payment_id
+  for update;
+  if not found then
+    raise exception 'Payment not found';
+  end if;
+  if pay.status = 'paid' then
+    return;
+  end if;
+  if pay.status <> 'pending' then
+    raise exception 'Payment is not pending';
+  end if;
+  if p_gateway_payment_id is null
+     or trim(p_gateway_payment_id) = '' then
+    raise exception 'Verified gateway payment ID required';
+  end if;
+  update public.payments
+  set
+    status = 'paid',
+    gateway_payment_id = p_gateway_payment_id
+  where id = p_payment_id;
+  update public.orders
+  set payment_status = 'paid'
+  where id = pay.order_id;
+  insert into public.transactions (
+    user_id,
+    order_id,
+    type,
+    amount,
+    status,
+    reference
+  )
+  values (
+    pay.user_id,
+    pay.order_id,
+    'payment',
+    pay.amount,
+    'completed',
+    p_gateway_payment_id
+  );
+  perform public.push_notification(
+    pay.user_id,
+    'Payment successful',
+    'Payment of Rs.' || pay.amount || ' received',
+    'payment',
+    'customer.html#payments'
+  );
+end;
+$$;
+create or replace function public.mark_payment_failed(
+  p_payment_id uuid
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  pay record;
+begin
+  select *
+  into pay
+  from public.payments
+  where id = p_payment_id
+  for update;
+  if not found then
+    raise exception 'Payment not found';
+  end if;
+  if pay.status = 'paid' then
+    raise exception 'Paid payment cannot be marked failed';
+  end if;
+  if pay.status = 'failed' then
+    return;
+  end if;
+  update public.payments
+  set status = 'failed'
+  where id = p_payment_id;
+  update public.orders
+  set payment_status = 'failed'
+  where id = pay.order_id;
+  perform public.push_notification(
+    pay.user_id,
+    'Payment failed',
+    'Payment of Rs.' || pay.amount || ' failed',
+    'payment',
+    'customer.html#payments'
+  );
+end;
+$$;
+revoke all on function public.mark_payment_paid(uuid,text)
+from public, anon, authenticated;
+revoke all on function public.mark_payment_failed(uuid)
+from public, anon, authenticated;
+grant execute on function public.mark_payment_paid(uuid,text)
+to service_role;
+grant execute on function public.mark_payment_failed(uuid)
+to service_role;
+-- =====================================================================
+-- 12. NOTIFICATION RPC PERMISSIONS
+-- =====================================================================
+revoke all on function public.admin_send_notification(text,text,text,text)
+from public, anon;
+revoke all on function public.admin_dashboard_stats()
+from public, anon;
+revoke all on function public.mark_all_notifications_read()
+from public, anon;
+grant execute on function public.admin_send_notification(text,text,text,text)
+to authenticated;
+grant execute on function public.admin_dashboard_stats()
+to authenticated;
+grant execute on function public.mark_all_notifications_read()
+to authenticated;
+-- =====================================================================
+-- 13. RLS: ENABLE ON ALL MARKETPLACE TABLES
+-- =====================================================================
+do $$
+declare
+  t text;
+begin
+  foreach t in array array[
+    'profiles',
+    'admin_users',
+    'sellers',
+    'categories',
+    'brands',
+    'products',
+    'cart_items',
+    'wishlist',
+    'addresses',
+    'orders',
+    'order_items',
+    'order_tracking',
+    'payments',
+    'reviews',
+    'coupons',
+    'notifications',
+    'messages',
+    'user_blocks',
+    'enquiries',
+    'returns',
+    'refunds',
+    'seller_payouts',
+    'transactions',
+    'support_tickets',
+    'contact_messages',
+    'product_reports',
+    'user_reports',
+    'banners',
+    'offers',
+    'site_settings',
+    'static_pages'
+  ]
+  loop
+    execute format(
+      'alter table public.%I enable row level security',
+      t
+    );
+  end loop;
+end;
+$$;
+-- =====================================================================
+-- 14. REQUIRED INDEXES
+-- =====================================================================
+create index if not exists products_seller_idx
+on public.products(seller_id);
+create index if not exists products_status_idx
+on public.products(status);
+create index if not exists products_category_idx
+on public.products(category_id);
+create index if not exists orders_user_created_idx
+on public.orders(user_id,created_at desc);
+create index if not exists order_items_seller_status_idx
+on public.order_items(seller_id,status);
+create index if not exists order_items_buyer_idx
+on public.order_items(buyer_id);
+create index if not exists order_tracking_order_idx
+on public.order_tracking(order_id,created_at);
+create index if not exists payments_order_idx
+on public.payments(order_id);
+create index if not exists reviews_product_idx
+on public.reviews(product_id);
+create index if not exists messages_receiver_idx
+on public.messages(receiver_id,created_at desc);
+create index if not exists messages_sender_idx
+on public.messages(sender_id,created_at desc);
+create index if not exists returns_user_idx
+on public.returns(user_id,created_at desc);
+create index if not exists refunds_user_idx
+on public.refunds(user_id,created_at desc);
+create index if not exists payouts_seller_idx
+on public.seller_payouts(seller_id,status);
+-- =====================================================================
+-- 15. DEFAULT SETTINGS
+-- =====================================================================
+insert into public.site_settings(key,value)
+values
+  ('site_name',to_jsonb('All In One Market'::text)),
+  ('commission_rate',to_jsonb(10)),
+  ('shipping_fee',to_jsonb(40)),
+  ('free_shipping_above',to_jsonb(499)),
+  ('cancellation_before_shipping',to_jsonb(true)),
+  ('return_window_days',to_jsonb(7))
+on conflict (key) do nothing;
+-- =====================================================================
+-- 16. REALTIME
+-- =====================================================================
+do $$
+begin
+  begin
+    alter publication supabase_realtime
+    add table public.messages;
+  exception when duplicate_object then
+    null;
+  when others then
+    raise notice 'messages realtime: %',sqlerrm;
+  end;
+  begin
+    alter publication supabase_realtime
+    add table public.notifications;
+  exception when duplicate_object then
+    null;
+  when others then
+    raise notice 'notifications realtime: %',sqlerrm;
+  end;
+  begin
+    alter publication supabase_realtime
+    add table public.order_tracking;
+  exception when duplicate_object then
+    null;
+  when others then
+    raise notice 'order_tracking realtime: %',sqlerrm;
+  end;
+end;
+$$;
+commit;
+-- =====================================================================
+-- 17. ADMIN ACCOUNT SETUP
+-- इसे अपने वास्तविक registered email से अलग से RUN करें।
+-- =====================================================================
+-- insert into public.admin_users(user_id)
+-- select id
+-- from auth.users
+-- where email = 'YOUR_EMAIL@example.com'
+-- on conflict (user_id) do nothing;
+-- update public.profiles
+-- set role = 'admin'
+-- where email = 'YOUR_EMAIL@example.com';
+-- =====================================================================
+-- IMPORTANT FRONTEND STORAGE PATHS
+--
+-- Product image:  product-images/USER_UUID/filename.jpg
+-- Avatar:         avatars/USER_UUID/filename.jpg
+-- Shop logo:      shop-logos/USER_UUID/filename.jpg
+-- Chat image:     chat-images/USER_UUID/filename.jpg
+-- Banner:         banners/filename.jpg (admin only)
+--
+-- Payment gateway verification must happen on a trusted server/Edge
+-- Function. Never put the Supabase service_role key in frontend HTML.
+-- =====================================================================. Run
+
+
+
+
+ALL-IN-ONE MARKETPLACE — BACKEND फीचर लिस्ट
+[ ] User Signup / Login
+[ ] User Profile Settings
+[ ] Seller Registration
+[ ] Seller Dashboard
+[ ] Product Add / Edit / Delete
+[ ] Product Image Upload
+[ ] Categories
+[ ] Brands
+[ ] Search / Product Listing
+[ ] Shopping Cart
+[ ] Wishlist
+[ ] Address Management
+[ ] Place Order
+[ ] Order History
+[ ] Order Tracking
+[ ] Payment Status
+[ ] Cancel Order
+[ ] Product Reviews / Ratings
+[ ] Coupon Apply
+[ ] Notifications
+[ ] Real-time Chat
+[ ] Chat Image Upload
+[ ] User Block / Unblock
+[ ] Seller Enquiries
+[ ] Return Requests
+[ ] Refund Management
+[ ] Seller Payouts
+[ ] Seller Earnings / Balance
+[ ] Support Tickets
+[ ] Contact Messages
+[ ] Product Reports
+[ ] User Reports
+[ ] Website Banners
+[ ] Offers Management
+[ ] Website Settings
+[ ] Static Pages
+[ ] Admin Dashboard
+[ ] Admin Notifications
+[ ] Sales Reports
+[ ] Order Reports
+[ ] Payment Reports
+[ ] Seller Sales Reports
+[ ] Storage Buckets
+[ ] Realtime Updates
+[ ] Row Level Security (RLS)
 
 
 
