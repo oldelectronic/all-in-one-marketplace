@@ -66,8 +66,6 @@ header{
   white-space:nowrap;
 }
 
-/* HOMEPAGE STYLE HAMBURGER - NO BOX */
-
 .hamb{
   position:absolute;
   right:0;
@@ -88,9 +86,7 @@ header{
   cursor:pointer;
 }
 
-.hamb:hover,
-.hamb:focus,
-.hamb:active{
+.hamb:hover,.hamb:focus,.hamb:active{
   background:transparent;
   border:0;
   box-shadow:none;
@@ -181,7 +177,7 @@ button{
   transition:.2s;
 }
 
-button:hover{background:var(--navy)}
+button:hover{background:var(--blue2)}
 button:disabled{opacity:.6;cursor:not-allowed}
 
 .grid{
@@ -252,17 +248,22 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 .tabs button{
   white-space:nowrap;
-  background:white;
-  color:var(--navy);
-  border:1px solid var(--border);
+  background:var(--blue);
+  color:white;
+  border:1px solid var(--blue);
   border-radius:9px;
   box-shadow:0 2px 6px #102a5608;
 }
 
+.tabs button:hover{
+  background:var(--blue2);
+  border-color:var(--blue2);
+}
+
 .tabs button.active{
-  background:var(--navy);
+  background:var(--blue);
   color:white;
-  border-color:var(--navy);
+  border-color:var(--blue);
 }
 
 .panel{margin:14px 0}
@@ -313,9 +314,25 @@ textarea{min-height:100px;resize:vertical}
 }
 
 .secondary:hover{background:#dce9f8}
-.danger{background:var(--danger)}
-.danger:hover{background:#a51d1d}
-.success{background:var(--green)}
+
+.danger,.success{
+  background:var(--blue);
+  color:white;
+}
+
+.danger:hover,.success:hover{background:var(--blue2)}
+
+/* Logout text remains red; button background stays transparent */
+#logoutButton{
+  color:#c62828!important;
+  background:transparent!important;
+  border:0;
+}
+
+#logoutButton:hover{
+  background:#fff1f1!important;
+  color:#a51d1d!important;
+}
 
 .list{display:grid;gap:12px}
 
@@ -355,6 +372,51 @@ textarea{min-height:100px;resize:vertical}
   font-size:12px;
 }
 
+.photo-menu{
+ display:none;
+ background:#fff;
+ border:1px solid #d5dce7;
+ border-radius:8px;
+ padding:10px;
+ margin:8px 0;
+ box-shadow:0 3px 10px #0001;
+}
+
+.photo-menu.show{
+ display:flex;
+ gap:10px;
+}
+
+.photo-menu button{
+ flex:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:12px 8px;
+ border:1px solid #d5dce7;
+ border-radius:8px;
+ background:#f8f9fb;
+ color:#667085;
+ font-weight:600;
+ font-size:14px;
+}
+
+.photo-menu button svg{
+ width:22px;
+ height:22px;
+ flex-shrink:0;
+ stroke:#98a2b3;
+ fill:none;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.photo-menu button:active{
+ background:#e8edf4;
+}
+
 #photoPreview{
   display:flex;
   gap:8px;
@@ -369,7 +431,7 @@ textarea{min-height:100px;resize:vertical}
   border-radius:8px;
 }
 
-/* HOMEPAGE MATCHING BOTTOM NAVIGATION */
+/* BOTTOM NAVIGATION */
 
 .bottom-nav{
   position:fixed;
@@ -415,9 +477,7 @@ textarea{min-height:100px;resize:vertical}
   font-weight:600;
 }
 
-.bottom-nav a.active{
-  color:#193b68;
-}
+.bottom-nav a.active{color:#193b68}
 
 /* SIDE MENU */
 
@@ -596,11 +656,12 @@ textarea{min-height:100px;resize:vertical}
 <a href="products.html?category=Second-Hand">Second-Hand Products</a>
 <a href="cart.html">My Cart</a>
 <a href="seller.html">Seller Center</a>
-<a href="admin.html" id="adminMenu">Admin Dashboard</a>
+<a href="admin.html" id="adminMenu" class="hidden">Admin Dashboard</a>
 </div>
 
 <div class="menu-group">
 <h3>ACCOUNT</h3>
+<a href="profile.html" id="profileLink">My Profile</a>
 <a href="settings.html">Settings</a>
 <a href="login.html" id="loginLink">Login / Sign Up</a>
 <button id="logoutButton" class="hidden" type="button">Logout</button>
@@ -753,18 +814,53 @@ textarea{min-height:100px;resize:vertical}
 </div>
 
 <div class="field full">
-<label for="description">Description *</label>
-<textarea id="description" required></textarea>
+  <label for="description">Description *</label>
+  <textarea id="description" required></textarea>
 </div>
 
 <div class="field full">
-<label for="productPhotos">Product Photos (up to 6)</label>
-<input id="productPhotos" type="file" accept="image/*" multiple>
-<div id="photoPreview"></div>
-<div class="muted" style="font-size:12px;margin-top:6px">
-Images are compressed before upload. Maximum 6 photos.
-</div>
-</div>
+  <label>Product Photos (up to 6)</label>
+
+  <div class="photo-menu show" id="productPhotoMenu">
+    <button type="button" id="openProductCamera">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+      Camera
+    </button>
+
+    <button type="button" id="openProductGallery">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="m21 15-5-5L5 21"/>
+      </svg>
+      Gallery
+    </button>
+  </div>
+
+  <input
+    type="file"
+    id="productPhotosCamera"
+    accept="image/*"
+    capture="environment"
+    hidden
+  >
+
+  <input
+    type="file"
+    id="productPhotos"
+    accept="image/jpeg,image/png,image/webp"
+    multiple
+    hidden
+  >
+
+  <div id="photoPreview"></div>
+
+  <div class="muted" style="font-size:12px;margin-top:6px">
+    Images are compressed before upload. Maximum 6 photos.
+  </div>
 </div>
 
 <div class="actions">
@@ -791,8 +887,6 @@ Images are compressed before upload. Maximum 6 photos.
 </section>
 
 </main>
-
-<!-- BOTTOM NAVIGATION: SAME SVG ICONS AS HOMEPAGE -->
 
 <nav class="bottom-nav">
 
@@ -835,7 +929,7 @@ Images are compressed before upload. Maximum 6 photos.
 <a href="settings.html">
 <svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-<path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+<path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l-2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
 </svg>
 <small>Settings</small>
 </a>
@@ -843,23 +937,92 @@ Images are compressed before upload. Maximum 6 photos.
 </nav>
 
 <div class="dialog" id="cancelDialog">
-<div class="dialog-box">
-<h2>Cancel Order</h2>
-<label for="cancelReason">Cancellation reason</label>
-<select id="cancelReason">
-<option value="">Select reason</option>
-<option>Out of stock</option>
-<option>Unable to deliver</option>
-<option>Customer requested cancellation</option>
-<option>Other</option>
-</select>
-<textarea id="cancelNote" placeholder="Additional details (optional)" style="margin-top:10px"></textarea>
-<div class="actions">
-<button class="danger" id="confirmCancel">Confirm Cancellation</button>
-<button class="secondary" id="closeCancel">Close</button>
+  <div class="dialog-box">
+    <h2>Cancel Order</h2>
+
+    <label for="cancelReason">Cancellation reason</label>
+    <select id="cancelReason">
+      <option value="">Select cancellation reason</option>
+      <option value="Product Damaged">Product Damaged</option>
+      <option value="Product Broken">Product Broken</option>
+      <option value="Product Quality Issue">Product Quality Issue</option>
+      <option value="Out of Stock">Out of Stock</option>
+      <option value="Product Unavailable">Product Unavailable</option>
+      <option value="Inventory Mismatch">Inventory Mismatch</option>
+      <option value="Delivery Delay">Delivery Delay</option>
+      <option value="Courier Service Unavailable">Courier Service Unavailable</option>
+      <option value="Delivery Location Not Serviceable">Delivery Location Not Serviceable</option>
+      <option value="Unable to Deliver">Unable to Deliver</option>
+      <option value="Seller Unable to Fulfill">Seller Unable to Fulfill</option>
+      <option value="Incorrect Product Details">Incorrect Product Details</option>
+      <option value="Incorrect Price">Incorrect Price</option>
+      <option value="Customer Requested Cancellation">Customer Requested Cancellation</option>
+      <option value="Payment Issue">Payment Issue</option>
+      <option value="Duplicate Order">Duplicate Order</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <button type="button" class="secondary" id="cancelWriteToggle"
+      style="margin-top:10px">Write a Note</button>
+
+    <textarea
+      id="cancelNote"
+      placeholder="Write additional details..."
+      style="margin-top:10px;display:none"
+    ></textarea>
+
+    <div class="actions">
+      <button class="danger" id="confirmCancel" type="button">
+        Confirm Cancellation
+      </button>
+      <button class="secondary" id="closeCancel" type="button">
+        Close
+      </button>
+    </div>
+  </div>
 </div>
+
+<div class="dialog" id="deliveryDialog">
+  <div class="dialog-box">
+    <h2>Delivery Details</h2>
+
+    <h3>Customer Details</h3>
+
+    <label for="deliveryCustomerName">Customer Name</label>
+    <input id="deliveryCustomerName" type="text" readonly>
+
+    <label for="deliveryCustomerMobile">Mobile Number</label>
+    <input id="deliveryCustomerMobile" type="text" readonly>
+
+    <label for="deliveryCustomerEmail">Email</label>
+    <input id="deliveryCustomerEmail" type="text" readonly>
+
+    <label for="deliveryCustomerAddress">Delivery Address</label>
+    <textarea id="deliveryCustomerAddress" readonly></textarea>
+
+    <hr style="margin:18px 0;border:0;border-top:1px solid #e1e8f2">
+
+    <h3>Delivery Information</h3>
+
+    <label for="deliveryTracking">Tracking Number</label>
+    <input id="deliveryTracking" type="text" placeholder="Tracking number">
+
+    <label for="deliveryCourier" style="margin-top:12px">Courier Name</label>
+    <input id="deliveryCourier" type="text" placeholder="Courier name" required>
+
+    <label for="deliveryLocation" style="margin-top:12px">Location</label>
+    <input id="deliveryLocation" type="text" placeholder="Current location">
+
+    <label for="deliveryNote" style="margin-top:12px">Note</label>
+    <textarea id="deliveryNote" placeholder="Delivery note (optional)"></textarea>
+
+    <div class="actions">
+      <button id="submitDelivery" type="button">Start Processing</button>
+      <button class="secondary" id="closeDelivery" type="button">Cancel</button>
+    </div>
+  </div>
 </div>
-</div>
+
 
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -877,6 +1040,7 @@ let orders = [];
 let returns = [];
 let editingPhotos = [];
 let cancelOrderId = null;
+let deliveryOrderItemId = null;
 
 function openMenu() {
   $("settingsMenu").classList.add("show");
@@ -898,6 +1062,7 @@ document.addEventListener("keydown", e => {
   if(e.key === "Escape") {
     closeMenu();
     $("cancelDialog").classList.remove("show");
+    $("deliveryDialog").classList.remove("show");
   }
 });
 
@@ -1064,6 +1229,7 @@ function resetProductForm() {
   $("stock").value = 1;
   editingPhotos = [];
   $("productPhotos").value = "";
+  $("productPhotosCamera").value = "";
   $("formTitle").textContent = "Add New Product";
   $("saveProductButton").textContent = "Save Product";
   $("photoPreview").innerHTML = "";
@@ -1140,6 +1306,35 @@ function renderPhotoPreview() {
     `<img src="${escapeHtml(url)}" alt="Product photo">`
   ).join("");
 }
+
+$("openProductCamera").addEventListener("click", () => {
+  $("productPhotosCamera").click();
+});
+
+$("openProductGallery").addEventListener("click", () => {
+  $("productPhotos").click();
+});
+
+$("productPhotosCamera").addEventListener("change", e => {
+  const captured = [...e.target.files];
+  if(!captured.length) return;
+
+  const galleryInput = $("productPhotos");
+  const combined = [...galleryInput.files, ...captured];
+
+  if(combined.length + editingPhotos.length > 6) {
+    alert("Maximum 6 photos allowed.");
+    e.target.value = "";
+    return;
+  }
+
+  const transfer = new DataTransfer();
+  combined.forEach(file => transfer.items.add(file));
+  galleryInput.files = transfer.files;
+
+  e.target.value = "";
+  galleryInput.dispatchEvent(new Event("change",{bubbles:true}));
+});
 
 $("productPhotos").addEventListener("change",async e => {
   const files = [...e.target.files];
@@ -1231,8 +1426,12 @@ async function loadOrders() {
   }
 
   orders = data || [];
-  $("statOrders").textContent = orders.length;
+  $("statOrders").textContent = new Set(orders.map(order => order.order_id)).size;
   renderOrders();
+}
+
+function orderActionButton(label, action, itemId) {
+  return `<button type="button" data-order-action="${action}" data-item-id="${escapeHtml(itemId)}">${label}</button>`;
 }
 
 function renderOrders() {
@@ -1242,55 +1441,209 @@ function renderOrders() {
     return;
   }
 
-  $("ordersList").innerHTML = orders.map(o => `
-  <div class="row">
-    <div class="grow">
-      <strong>Order #${escapeHtml(o.order_id || o.id || "")}</strong>
-      <div>${escapeHtml(o.product_name || o.name || "Product")} · ${money(o.amount || o.total_amount || o.price)}</div>
-      <div class="muted">Status: ${escapeHtml(o.status || "pending")}</div>
-    </div>
-    <div class="row-actions">
-      <select data-status="${escapeHtml(o.id || o.order_id)}">
-        <option value="">Update status</option>
-        <option value="processing">Processing</option>
-        <option value="shipped">Shipped</option>
-        <option value="delivered">Delivered</option>
-        <option value="cancelled">Cancelled</option>
-      </select>
-      <button class="danger" data-cancel="${escapeHtml(o.id || o.order_id)}">Cancel</button>
-    </div>
-  </div>`).join("");
+  $("ordersList").innerHTML = orders.map(o => {
+    const status = String(o.tracking_status || "Pending");
+    const itemId = o.order_item_id;
+    let actions = "";
 
-  $("ordersList").querySelectorAll("[data-status]").forEach(s => {
-    s.onchange = async () => {
-      if(s.value) await updateOrderStatus(s.dataset.status,s.value);
-    };
-  });
+    if(status === "Pending") {
+      actions =
+        orderActionButton("Accept Order","accept",itemId) +
+        orderActionButton("Reject Order","reject",itemId);
+    } else if(status === "Accepted") {
+      actions =
+        orderActionButton("Delivery Form","delivery",itemId) +
+        orderActionButton("Cancel Order","cancel",itemId);
+    } else if(status === "Processing") {
+      actions =
+        orderActionButton("Mark Shipped","shipped",itemId) +
+        orderActionButton("Cancel Order","cancel",itemId);
+    } else if(status === "Shipped") {
+      actions = orderActionButton("Mark Delivered","delivered",itemId);
+    }
 
-  $("ordersList").querySelectorAll("[data-cancel]").forEach(b => {
-    b.onclick = () => {
-      cancelOrderId = b.dataset.cancel;
-      $("cancelDialog").classList.add("show");
+    const address = [o.address,o.city,o.state,o.pincode]
+      .filter(Boolean).join(", ");
+
+    return `
+    <div class="row">
+      ${o.image_url ? `<img src="${escapeHtml(o.image_url)}" alt="">` : ""}
+      <div class="grow">
+        <strong>Order #${escapeHtml(o.order_id)} · Item #${escapeHtml(itemId)}</strong>
+        <div>${escapeHtml(o.product_name || "Product")} · ${money(o.unit_price)} × ${escapeHtml(o.quantity)} = ${money(o.line_total)}</div>
+        <div class="muted">Customer: ${escapeHtml(o.customer_name || "")} · ${escapeHtml(o.mobile || "")}</div>
+        <div class="muted">${escapeHtml(address)}</div>
+        <div class="muted">Payment: ${escapeHtml(o.payment_method || "")} / ${escapeHtml(o.payment_status || "")}</div>
+        <div class="muted">Status: <span class="badge">${escapeHtml(status)}</span></div>
+        ${o.tracking_number ? `<div class="muted">Tracking: ${escapeHtml(o.tracking_number)}</div>` : ""}
+        ${o.courier_name ? `<div class="muted">Courier: ${escapeHtml(o.courier_name)}</div>` : ""}
+        ${o.location ? `<div class="muted">Location: ${escapeHtml(o.location)}</div>` : ""}
+        ${o.tracking_note ? `<div class="muted">Note: ${escapeHtml(o.tracking_note)}</div>` : ""}
+      </div>
+      <div class="row-actions">${actions || '<span class="badge">No further action</span>'}</div>
+    </div>`;
+  }).join("");
+
+  $("ordersList").querySelectorAll("[data-order-action]").forEach(button => {
+    button.onclick = async () => {
+      const id = button.dataset.itemId;
+      const action = button.dataset.orderAction;
+
+      if(action === "accept") {
+        await updateOrderStatus(id,"Accepted");
+
+      } else if(action === "reject") {
+        const reason = prompt("Enter rejection reason:");
+        if(reason && reason.trim()) {
+          await updateOrderStatus(id,"Rejected",{
+            p_note:reason.trim()
+          });
+        }
+
+      } else if(action === "delivery") {
+        openDeliveryDialog(id);
+
+      } else if(action === "shipped") {
+        const row = orders.find(x =>
+          String(x.order_item_id) === String(id)
+        );
+
+        await updateOrderStatus(id,"Shipped",{
+          p_tracking_number:row?.tracking_number || null,
+          p_courier_name:row?.courier_name || null,
+          p_location:row?.location || null,
+          p_note:row?.tracking_note || null
+        });
+
+      } else if(action === "delivered") {
+        const row = orders.find(x =>
+          String(x.order_item_id) === String(id)
+        );
+
+        await updateOrderStatus(id,"Delivered",{
+          p_tracking_number:row?.tracking_number || null,
+          p_courier_name:row?.courier_name || null,
+          p_location:row?.location || null,
+          p_note:row?.tracking_note || null
+        });
+
+      } else if(action === "cancel") {
+        cancelOrderId = id;
+        $("cancelReason").value = "";
+        $("cancelNote").value = "";
+        $("cancelNote").style.display = "none";
+        $("cancelWriteToggle").textContent = "Write a Note";
+        $("cancelDialog").classList.add("show");
+      }
     };
   });
 }
 
-async function updateOrderStatus(id,status) {
+async function updateOrderStatus(orderItemId,status,extra = {}) {
   const {error} = await supabase.rpc(
     "update_seller_order_status",
-    {p_order_id:id,p_status:status}
+    {
+      p_order_item_id:Number(orderItemId),
+      p_status:status,
+      p_tracking_number:extra.p_tracking_number ?? null,
+      p_courier_name:extra.p_courier_name ?? null,
+      p_location:extra.p_location ?? null,
+      p_note:extra.p_note ?? null
+    }
   );
 
   if(error) {
-    alert("Status update failed: " + error.message);
-    return;
+    alert("Order update failed: " + error.message);
+    return false;
   }
 
   await loadOrders();
+  return true;
 }
 
-$("closeCancel").onclick = () =>
-$("cancelDialog").classList.remove("show");
+function openDeliveryDialog(orderItemId) {
+  const row = orders.find(x =>
+    String(x.order_item_id) === String(orderItemId)
+  );
+
+  if (!row) {
+    alert("Order details not found. Please reload orders.");
+    return;
+  }
+
+  deliveryOrderItemId = orderItemId;
+
+  $("deliveryCustomerName").value = row.customer_name || "";
+  $("deliveryCustomerMobile").value = row.mobile || "";
+  $("deliveryCustomerEmail").value = row.email || "";
+
+  $("deliveryCustomerAddress").value = [
+    row.address,
+    row.city,
+    row.state,
+    row.pincode
+  ].filter(Boolean).join(", ");
+
+  $("deliveryTracking").value = row.tracking_number || "";
+  $("deliveryCourier").value = row.courier_name || "";
+  $("deliveryLocation").value = row.location || "";
+  $("deliveryNote").value = row.tracking_note || "";
+
+  $("deliveryDialog").classList.add("show");
+}
+
+$("closeDelivery").onclick = () => {
+  $("deliveryDialog").classList.remove("show");
+  deliveryOrderItemId = null;
+};
+
+$("submitDelivery").onclick = async () => {
+  if(!deliveryOrderItemId) return;
+
+  const courier = $("deliveryCourier").value.trim();
+
+  if(!courier) {
+    alert("Please enter courier name.");
+    return;
+  }
+
+  const button = $("submitDelivery");
+  button.disabled = true;
+
+  const ok = await updateOrderStatus(
+    deliveryOrderItemId,
+    "Processing",
+    {
+      p_tracking_number:$("deliveryTracking").value.trim() || null,
+      p_courier_name:courier,
+      p_location:$("deliveryLocation").value.trim() || null,
+      p_note:$("deliveryNote").value.trim() || null
+    }
+  );
+
+  button.disabled = false;
+
+  if(ok) {
+    $("deliveryDialog").classList.remove("show");
+    deliveryOrderItemId = null;
+  }
+};
+
+$("cancelWriteToggle").onclick = () => {
+  const noteBox = $("cancelNote");
+  const isHidden = noteBox.style.display === "none";
+
+  noteBox.style.display = isHidden ? "block" : "none";
+  $("cancelWriteToggle").textContent =
+    isHidden ? "Hide Note" : "Write a Note";
+
+  if(isHidden) noteBox.focus();
+};
+
+$("closeCancel").onclick = () => {
+  $("cancelDialog").classList.remove("show");
+  cancelOrderId = null;
+};
 
 $("confirmCancel").onclick = async () => {
   const reason = $("cancelReason").value;
@@ -1300,28 +1653,46 @@ $("confirmCancel").onclick = async () => {
     return;
   }
 
-  const {error} = await supabase.rpc(
-    "update_seller_order_status",
-    {
-      p_order_id:cancelOrderId,
-      p_status:"cancelled",
-      p_reason:reason + (
-        $("cancelNote").value
-        ? " - " + $("cancelNote").value
-        : ""
-      )
-    }
-  );
+  const detail = $("cancelNote").value.trim();
 
-  if(error) {
-    alert("Cancellation failed: " + error.message);
+  if(reason === "Other" && !detail) {
+    alert("Please write a note for the selected Other reason.");
+    $("cancelNote").style.display = "block";
+    $("cancelWriteToggle").textContent = "Hide Note";
+    $("cancelNote").focus();
     return;
   }
 
-  $("cancelDialog").classList.remove("show");
-  $("cancelReason").value = "";
-  $("cancelNote").value = "";
-  await loadOrders();
+  const note = detail ? reason + " - " + detail : reason;
+
+  const row = orders.find(x =>
+    String(x.order_item_id) === String(cancelOrderId)
+  );
+
+  if(!row) {
+    alert("Order item not found. Reload orders and try again.");
+    return;
+  }
+
+  const ok = await updateOrderStatus(
+    cancelOrderId,
+    "Cancelled",
+    {
+      p_tracking_number:row.tracking_number || null,
+      p_courier_name:row.courier_name || null,
+      p_location:row.location || null,
+      p_note:note
+    }
+  );
+
+  if(ok) {
+    $("cancelDialog").classList.remove("show");
+    $("cancelReason").value = "";
+    $("cancelNote").value = "";
+    $("cancelNote").style.display = "none";
+    $("cancelWriteToggle").textContent = "Write a Note";
+    cancelOrderId = null;
+  }
 };
 
 async function loadReturns() {
@@ -1356,32 +1727,38 @@ function renderReturns() {
   <div class="row">
     <div class="grow">
       <strong>Return #${escapeHtml(r.id)}</strong>
-      <div>${escapeHtml(r.product_name || "Product")} · ${escapeHtml(r.reason || "No reason provided")}</div>
-      <div class="muted">Status: ${escapeHtml(r.status || "pending")}</div>
+      <div>Order Item #${escapeHtml(r.order_item_id)} · ${escapeHtml(r.reason || "No reason provided")}</div>
+      <div class="muted">Status: <span class="badge">${escapeHtml(r.status || "Return Requested")}</span></div>
+      ${r.description ? `<div class="muted">${escapeHtml(r.description)}</div>` : ""}
     </div>
     <div class="row-actions">
       <select data-return="${escapeHtml(r.id)}">
-        <option value="">Update</option>
-        <option value="approved">Approve</option>
-        <option value="rejected">Reject</option>
-        <option value="completed">Completed</option>
+        <option value="">Update status</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Return Approved">Return Approved</option>
+        <option value="Return Rejected">Return Rejected</option>
+        <option value="Pickup Scheduled">Pickup Scheduled</option>
+        <option value="Product Received">Product Received</option>
       </select>
     </div>
   </div>`).join("");
 
-  $("returnsList").querySelectorAll("[data-return]").forEach(s => {
-    s.onchange = async () => {
-      if(!s.value) return;
+  $("returnsList").querySelectorAll("[data-return]").forEach(select => {
+    select.onchange = async () => {
+      if(!select.value) return;
 
       const {error} = await supabase.rpc(
         "update_seller_return_status",
         {
-          p_return_id:s.dataset.return,
-          p_status:s.value
+          p_return_id:Number(select.dataset.return),
+          p_status:select.value
         }
       );
 
-      if(error) alert(error.message);
+      if(error) {
+        alert("Return update failed: " + error.message);
+      }
+
       await loadReturns();
     };
   });
@@ -1408,7 +1785,7 @@ async function init() {
 
   const {data:admin} = await supabase
     .from("admin_users")
-    .select("id")
+    .select("user_id")
     .eq("user_id",currentUser.id)
     .maybeSingle();
 
@@ -1427,7 +1804,9 @@ $("logoutButton").onclick = async () => {
 };
 
 supabase.auth.onAuthStateChange((_event,session) => {
-  if(!session && currentUser) location.href = "login.html";
+  if(!session && currentUser) {
+    location.href = "login.html";
+  }
 });
 
 init();
@@ -1435,3 +1814,18 @@ init();
 
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
