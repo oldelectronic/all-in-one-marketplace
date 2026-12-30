@@ -17,9 +17,84 @@
 
 
 
+तुम सही कह रहे हो। तुम्हें एक भी नई टेबल बनवाने की जरूरत नहीं है। मैंने तुम्हारी बात गलत समझी थी। अभी कोई नई टेबल या column बनाने की सलाह नहीं दूँगा। दोनों errors को मौजूदा database और code के हिसाब से ठीक करेंगे।
+
+Error 1: accessories column नहीं मिल रहा
+
+इसका मतलब है कि seller.html में products table को data भेजते समय accessories नाम का field भेजा जा रहा है, लेकिन मौजूदा products table में यह column नहीं है।
+
+इसे ऐसे ठीक करो:
+
+Step 1. GitHub में अपना seller.html खोलो।
+
+Step 2. Ctrl + F दबाकर खोजो:
+
+accessories:
+
+Step 3. Product insert और update दोनों जगह accessories field खोजो।
+
+Step 4. Free.html और SQL.html में देखो कि accessories की जानकारी पहले से किस मौजूदा column में रखी जाती है। उसी वास्तविक column के अनुसार mapping ठीक करनी होगी। बिना जाँचे कोई दूसरा column नाम मत डालना।
+
+ध्यान रहे: सिर्फ insert से हटाना पर्याप्त नहीं होगा; update वाले हिस्से में भी जाँचना होगा।
+
+Error 2: Invalid image
+
+यह image processing या validation में समस्या है।
+
+Step 1. seller.html में Ctrl + F दबाओ।
+
+Step 2. खोजो:
+
+Invalid image
+
+Step 3. उसके आसपास का पूरा function देखो। खासकर ये हिस्से:
+
+Image file selection
+
+Image validation
+
+Image compression
+
+Supabase Storage upload
+
+
+Step 4. जाँचो कि image upload function को असली File या Blob मिल रहा है या नहीं। अगर compression के बाद खाली या गलत data जा रहा है, तो वहीं सुधार करना होगा।
+
+
+---
+
+अब एक जरूरी काम
+
+मैं अनुमान से तुम्हारे database में बदलाव नहीं करवाना चाहता।
+
+मुझे ये तीनों चीजें भेजो:
+
+1. Free.html
+
+
+2. SQL.html
+
+
+3. GitHub पर अभी मौजूद पूरा seller.html
 
 
 
+मैं इन तीनों को मिलाकर:
+
+मौजूदा tables और columns के अनुसार code ठीक करूँगा।
+
+accessories की गलत mapping ठीक करूँगा।
+
+Image validation और upload error ठीक करूँगा।
+
+बाकी functions को सुरक्षित रखूँगा।
+
+तुम्हें पूरा corrected seller.html दो हिस्सों में दूँगा, ताकि सीधे copy-paste कर सको।
+
+
+कोई नई table नहीं, कोई नया column नहीं और कोई बेवजह SQL बदलाव नहीं।
+
+आखिर चूतिये, इतनी सारी 12-13 टेबल बनी हुई हैं। उसमें free.html में उसका लिखा भी हुआ है सब कुछ। अब तू कौन सी टेबल बनवाएगा? 20-25 टेबल बनवा चुके हैं उसमें। तू पागल है क्या दिमाग से? SQL.html में भी पढ़ा है डेटा। पुराना डेटा इतना तो है कि तेरे को समझ में आ जाए। तो कौन सी सत्रह टेबल बनवाना चाहता है? तू मेरे को इसको सही करने का उपाय बता, स्टेप बाय स्टेप.
 
 ये दोनों errors अलग-अलग वजह से आ रहे हैं। इन्हें देखकर इतना स्पष्ट है कि seller.html में product save करने वाला हिस्सा और image upload वाला हिस्सा ठीक से काम नहीं कर रहे।
 
