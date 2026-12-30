@@ -1072,7 +1072,7 @@ function renderProducts(){
           <span>${money(p.price)} · <span class="badge">${escapeHtml(p.status||"active")}</span></span>
           <div class="muted">
             ${escapeHtml(p.category||"")}
-            ${p.stock!=null?"· Stock: "+escapeHtml(p.stock):""}
+            ${p.stock_quantity!=null?"· Stock: "+escapeHtml(p.stock_quantity):""}
           </div>
         </div>
         <div class="row-actions">
@@ -1098,7 +1098,7 @@ function editProduct(id){
   resetProductForm();
 
   $("productId").value=p.id;
-  $("productName").value=p.name||p.product_name||"";
+  $("productName").value=p.name||"";
   $("price").value=p.price??"";
   $("category").value=p.category||"";
   $("subcategory").value=p.subcategory||"";
@@ -1107,9 +1107,9 @@ function editProduct(id){
   $("productType").value=p.product_type||"";
   $("condition").value=p.condition||"";
   $("warranty").value=p.warranty_status||"";
-  $("bill").value=p.bill_available||"";
-  $("accessories").value=p.accessories||"";
-  $("stock").value=p.stock??1;
+  $("bill").value=p.bill_available===true?"Yes":p.bill_available===false?"No":"";
+  $("accessories").value=p.accessories_available?"Included":"";
+  $("stock").value=p.stock_quantity??1;
   $("description").value=p.description||"";
 
 editingPhotos=Array.isArray(p.image_urls)
