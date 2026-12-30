@@ -17,6 +17,135 @@
 
 
 
+ठीक है। इसका मतलब seller.html में पुरानी images, वाली लाइन नहीं बची है।
+
+अब बिना और कोड बदले वेबसाइट का पुराना कैश हटाकर जाँचते हैं।
+
+अगला स्टेप
+
+मोबाइल Chrome में अपनी Marketplace वेबसाइट खोलो। ऊपर ⋮ दबाकर New incognito tab खोलो और उसमें अपनी वेबसाइट का लिंक खोलो।
+
+अभी प्रोडक्ट सेव करके देखना। इससे पता चलेगा कि वेबसाइट पुराना कोड चला रही थी या नहीं।
+
+
+प्रोजेक्ट: All-in-One Multi-Vendor Buy & Sell Marketplace
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+मुख्य उद्देश्य:
+एक प्रोफेशनल और responsive multi-vendor marketplace बनाना है।
+इसमें ग्राहक, seller, buyer+seller और admin roles होंगे।
+वेबसाइट के बाद Android और iOS ऐप भी बनाना है।
+सभी प्लेटफॉर्म एक ही backend और database से जुड़ेंगे।
+
+मुख्य सुविधाएँ:
+1. Customer और Seller Registration/Login
+2. Buyer और Seller दोनों की भूमिका
+3. New और Second-hand Products
+4. Product Upload और Multiple Photos
+5. Product Categories और Subcategories
+6. Brand, Model और Product Type
+7. Warranty और Bill Details
+8. Accessories Details
+9. Stock Quantity
+10. Shopping Cart और Checkout
+11. Orders और Order Management
+12. Buyer-Seller Chat
+13. Seller Dashboard
+14. Admin Dashboard
+15. Payment Integration
+16. Security और Responsive Design
+
+महत्वपूर्ण DATABASE नियम:
+नई table या column नहीं बनानी है।
+मौजूदा Supabase database schema का ही इस्तेमाल करना है।
+
+Supabase की products table में उपलब्ध columns:
+
+id                  bigint
+seller_id           uuid
+name                text
+description         text
+price               numeric
+condition           text
+image_url           text
+status              text
+created_at          timestamp with time zone
+category            text
+subcategory         text
+brand               text
+model               text
+product_type        text
+warranty_status     text
+bill_available      boolean
+accessories_available boolean
+image_urls          ARRAY
+stock_quantity      integer
+
+ध्यान दें:
+products table में product_name नाम का column नहीं है।
+warranty नाम का column नहीं है।
+stock नाम का column नहीं है।
+accessories नाम का column नहीं है।
+images नाम का column नहीं है।
+
+seller.html में अब तक किए गए सुधार:
+
+1. product_name वाली payload लाइन हटाई गई।
+अब name column का इस्तेमाल होना चाहिए।
+
+2. warranty वाली payload लाइन बदली गई:
+पुरानी:
+warranty:$("warranty").value.trim(),
+
+नई:
+warranty_status:$("warranty").value.trim(),
+
+3. stock वाली payload लाइन बदली गई:
+पुरानी:
+stock:Number($("stock").value||0),
+
+नई:
+stock_quantity:Number($("stock").value||0),
+
+4. Accessories के लिए:
+accessories_available:$("accessories").value.trim() !== "",
+
+यह boolean value भेजता है।
+ध्यान रहे कि database में accessories_available सिर्फ boolean है।
+इसमें accessories के नाम या पूरी सूची सुरक्षित नहीं हो सकती।
+
+5. Product images के लिए:
+image_urls: images,
+image_url: images[0] || null
+
+image_urls और image_url दोनों मौजूदा database columns हैं।
+
+6. Product display और edit में p.images को p.image_urls से बदला गया था।
+
+7. bill_available को boolean में बदलना आवश्यक है।
+इच्छित लाइन:
+bill_available:$("bill").value === "Yes",
+
+लेकिन GitHub की आखिरी जाँच में अभी पुरानी लाइन दिखी:
+bill_available:$("bill").value,
+
+इसे दोबारा ठीक करके Commit करना है।
+
+महत्वपूर्ण सावधानियाँ:
+- पहले से सही की हुई लाइनों को दोबारा न बदलें।
+- बिना जाँच के नया कोड न बदलवाएँ।
+- एक बार में सिर्फ एक बदलाव बताएं।
+- हर बदलाव में पुरानी और नई पूरी लाइन दिखाएँ।
+- नई database table या column न बनाएँ।
+- GitHub पर मेरी अनुमति के बिना कोई बदलाव या Commit न करें।
+- पूरी seller.html फ़ाइल और दूसरी संबंधित फ़ाइलें जाँचकर ही आगे के निर्देश दें।
+- Free.html और Sql.html की भी जाँच आवश्यक है।
+- सिर्फ seller.html जाँचकर पूरे प्रोजेक्ट को सही घोषित न करें।
+
+अभी तक मुख्य रूप से seller.html पर काम हुआ है।
+पूरी वेबसाइट और database integration का परीक्षण अभी बाकी है।
 
 अब मोबाइल से ये करो:
 
