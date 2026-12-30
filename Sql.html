@@ -1,6 +1,183 @@
 
 
 
+अगला काम क्या करना है?
+
+सबसे पहले Supabase में orders टेबल के कॉलम और update_seller_order_status RPC की वास्तविक जानकारी निकालनी है। उसके बाद seller.html को अपडेट करके पूरा नया कोड देना है।
+
+Supabase में:
+
+1. Database → Tables → orders → Columns खोलें और कॉलम की जानकारी भेजें।
+
+
+2. Database → Functions में update_seller_order_status खोलें और उसका Definition भेजें।
+
+
+
+इसके बाद डिलीवरी फॉर्म को डेटाबेस से सही तरीके से जोड़ना संभव होगा।
+
+
+---
+
+पूरी बातचीत का कॉपी-पेस्ट करने योग्य प्रोजेक्ट नोट
+
+नीचे दिया गया टेक्स्ट कॉपी करके सुरक्षित रख सकते हैं:
+
+PROJECT: ALL IN ONE MARKETPLACE
+
+GITHUB REPOSITORY:
+oldelectronic/all-in-one-marketplace
+
+BRANCH:
+main
+
+WEBSITE:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+SUPABASE:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+महत्वपूर्ण निर्देश:
+1. मौजूदा Supabase बैकएंड को ही इस्तेमाल करना है।
+2. नया Supabase प्रोजेक्ट या अनावश्यक टेबल नहीं बनानी हैं।
+3. वेबसाइट का मौजूदा डिजाइन और लेआउट सुरक्षित रखना है।
+4. प्रोफाइल फोटो और कवर फोटो के फीचर नहीं हटाने हैं।
+5. मौजूदा काम करने वाले फीचर्स को खराब नहीं करना है।
+6. किसी भी कॉलम, RPC, या डेटाबेस पॉलिसी का नाम अनुमान से नहीं लिखना है।
+7. बदलाव के बाद पूरी HTML फाइल देनी है, ताकि पुरानी फाइल को पूरी तरह बदलकर नई फाइल लगा सकें।
+
+GITHUB में मौजूद HTML FILES:
+1. Project all in one market.html
+2. Sql.html
+3. admin.html
+4. cart.html
+5. checkout.html
+6. customer.html
+7. index.html
+8. login.html
+9. notifications.html
+10. product-details.html
+11. products.html
+12. profile.html
+13. seller.html
+14. settings.html
+15. testber.html
+
+SUPABASE में दर्ज टेबल:
+admin_users
+categories
+delivery_settings
+notifications
+order_items
+order_tracking
+orders
+products
+profiles
+returns
+sellers
+user_blocks
+
+STORAGE BUCKETS:
+product-images
+profile-pictures
+
+LOGIN SYSTEM:
+1. पुराने यूजर को Email और Password डालकर Login बटन दबाना होगा।
+2. नया यूजर Sign Up टैब से फॉर्म भरेगा।
+3. Create Account दबाने पर ही अकाउंट बनेगा।
+4. Email और Password से लॉगिन होगा।
+5. OTP लॉगिन अभी नहीं चाहिए।
+6. लॉगिन सफल होने पर ही index.html खुले।
+7. Signup के बाद अपने आप लॉगिन नहीं होना चाहिए।
+8. प्रोफाइल फोटो और कवर फोटो के फीचर सुरक्षित रखने हैं।
+9. बिना बटन दबाए अकाउंट बनना या लॉगिन नहीं होना चाहिए।
+
+INDEX.HTML:
+GitHub main branch की जांच में Supabase कनेक्शन मिला।
+Products टेबल से प्रोडक्ट लोड होते हैं।
+Authentication session चेक होता है।
+Admin check और Realtime subscription मौजूद हैं।
+कोई अनावश्यक ऑटो-लॉगिन या होमपेज redirect नहीं मिला।
+
+SELLER.HTML:
+Supabase कनेक्शन मौजूद है।
+Products टेबल से प्रोडक्ट जोड़ने, बदलने और हटाने का कोड मौजूद है।
+Product images Storage में अपलोड होती हैं।
+Seller orders RPC से लोड होते हैं।
+Order status अपडेट करने का RPC मौजूद है।
+Returns लोड और अपडेट करने का कोड मौजूद है।
+
+SELLER DASHBOARD में जरूरी बदलाव:
+
+1. Accept Order का अलग बटन चाहिए।
+2. ऑर्डर स्वीकार होने के बाद Delivery Form का अलग बटन दिखना चाहिए।
+3. Delivery Form में डिलीवरी से संबंधित जानकारी भरने की सुविधा चाहिए।
+4. डिलीवरी जानकारी डेटाबेस में सेव होनी चाहिए।
+5. Cancel Order का अलग बटन होना चाहिए।
+6. Cancellation Reason का अलग विकल्प होना चाहिए।
+7. Cancellation Reason में Out of Stock, Unable to Deliver, Customer Requested Cancellation और Other जैसे विकल्प हों।
+8. Out of Stock चुनने पर कारण अपने आप भर सके।
+9. अतिरिक्त जानकारी लिखने के लिए नोट बॉक्स हो।
+10. सभी सामान्य बटन वेबसाइट की मौजूदा थीम के रंगों से मेल खाने चाहिए।
+11. Logout का टेक्स्ट लाल होना चाहिए।
+12. मौजूदा Seller Dashboard के बाकी फीचर सुरक्षित रखने हैं।
+13. Return status के वास्तविक डेटाबेस मानों की जांच करके ही विकल्प बनाने हैं।
+14. Admin check में सही कॉलम इस्तेमाल होना चाहिए।
+
+वर्तमान SELLER.HTML में:
+- Orders लोड करने के लिए get_seller_orders RPC है।
+- Order status बदलने के लिए update_seller_order_status RPC है।
+- Cancellation में p_order_id, p_status और p_reason भेजे जाते हैं।
+- Accept Order का अलग बटन अभी मौजूद नहीं है।
+- Delivery Form अभी मौजूद नहीं है।
+- Delivery details सेव करने की सुविधा अभी मौजूद नहीं है।
+- Cancellation के कारण चुनने का विकल्प मौजूद है, लेकिन इसे अलग और स्पष्ट विकल्प बनाना है।
+
+DATABASE में अभी जिन चीजों की पुष्टि बाकी है:
+1. orders टेबल के वास्तविक कॉलम।
+2. update_seller_order_status RPC की वास्तविक Definition और Parameters।
+3. Delivery details सेव करने के लिए उपलब्ध कॉलम या मौजूदा व्यवस्था।
+4. Accept Order के लिए सही status और backend प्रक्रिया।
+5. get_seller_orders RPC की वास्तविक Definition।
+6. update_seller_return_status RPC की वास्तविक Definition।
+7. returns.status की वास्तविक अनुमति प्राप्त Values।
+8. admin_users टेबल में वास्तविक कॉलम और सही Admin check।
+9. RLS Policies और Seller ownership की जांच।
+
+SETTINGS.HTML:
+इसका डिजाइन और बटन रंग Seller Dashboard से मेल खाने चाहिए।
+Settings के सभी बटन और विकल्प सही काम करने चाहिए।
+सिर्फ दूसरे पेज पर भेजना पर्याप्त नहीं है; जहां जरूरी हो वहां वास्तविक backend functionality होनी चाहिए।
+
+SQL.HTML:
+यह मुख्य रूप से प्रोजेक्ट की आवश्यकताओं और डेटाबेस संबंधी नोट्स का दस्तावेज है।
+इसे बिना जांचे पूरा SQL Script समझकर Supabase में चलाना नहीं है।
+
+अगला निर्धारित काम:
+1. Supabase में orders टेबल के Columns की जानकारी प्राप्त करना।
+2. update_seller_order_status RPC का Definition प्राप्त करना।
+3. वास्तविक डेटाबेस संरचना के अनुसार seller.html अपडेट करना।
+4. Accept Order बटन जोड़ना।
+5. Accept होने के बाद Delivery Form दिखाना।
+6. Delivery details सेव करना।
+7. Cancellation Reason को अलग विकल्प बनाना।
+8. सभी बटनों के रंग वेबसाइट की थीम के अनुसार करना।
+9. Logout टेक्स्ट लाल करना।
+10. बाकी सभी मौजूदा फीचर सुरक्षित रखना।
+11. पूरी नई seller.html फाइल कॉपी-पेस्ट के लिए देना।
+12. GitHub पर बदलाव तभी सफल बताना जब वास्तव में सेव होने की पुष्टि हो।
+
+महत्वपूर्ण:
+कोई भी बदलाव करने से पहले संबंधित GitHub फाइल का नवीनतम संस्करण जांचना है।
+बिना परीक्षण के यह दावा नहीं करना है कि Supabase या वेबसाइट पर फीचर पूरी तरह काम कर रहा है।
+
+अभी आपका अगला कदम: Supabase से orders Columns और update_seller_order_status Definition भेजना है। उसके बाद Seller Dashboard का पूरा अपडेटेड कोड तैयार किया जा सकता है।
+
+
+
+
+
+
 
 Worked for 50s
 
