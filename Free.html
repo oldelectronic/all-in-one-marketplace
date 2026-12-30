@@ -16,7 +16,92 @@
 
 
 
+Worked for 45s
 
+मैंने आपके GitHub Repository की सभी 16 HTML फाइलें जाँच ली हैं। फोटो अपलोड से संबंधित कोड कई फाइलों में मिला है। अब सही स्थिति बता रहा हूँ।
+
+1. पुराना फोटो Compress करने वाला कोड कहाँ मिला?
+
+ये फाइलें मिली हैं:
+
+फाइल	क्या मिला
+
+seller.html	Product फोटो Compress और Upload
+testber.html	पुराना Product फोटो Compress और Upload
+Sql.html	पुराना Compression और Upload कोड
+Free.html	Compression और Upload कोड
+login.html	Profile और Cover फोटो के लिए 15 MB की सीमा
+profile.html	Profile फोटो के लिए 5 MB की सीमा
+
+
+2. पुराना Compression सिस्टम कैसे काम करता था?
+
+testber.html, Sql.html और Free.html में मुझे पुराना Compression Function मिला है।
+
+इसमें:
+
+फोटो की अधिकतम लंबाई/चौड़ाई 1600 पिक्सेल रखी जाती है।
+
+Canvas से फोटो छोटी की जाती है।
+
+JPG में Convert किया जाता है।
+
+JPG Quality 0.82 रखी जाती है।
+
+फिर Supabase Storage में Upload किया जाता है।
+
+
+महत्त्वपूर्ण बात: seller.html में पहले भी लगभग यही Compression सिस्टम था। बाद में इसमें createImageBitmap() वाला विकल्प जोड़ा गया।
+
+इसलिए पुराना कोड वापस लगाने भर से HEIC वाली समस्या ठीक होने की गारंटी नहीं है।
+
+3. 15 MB और 5 MB की वास्तविक स्थिति
+
+मुझे login.html में Profile और Cover फोटो के लिए 15 MB की सीमा मिली है।
+
+profile.html में Profile फोटो के लिए 5 MB की सीमा मिली है।
+
+ये Product फोटो की सीमा नहीं हैं।
+
+Product फोटो में पहले Compression होता है और फिर compressed JPG Supabase में भेजी जाती है।
+
+Supabase के वास्तविक Storage Bucket की मौजूदा Upload Limit मैं इन HTML फाइलों से प्रमाणित नहीं कर सकता।
+
+4. अब हमारा सही समाधान
+
+हमें Product फोटो के लिए ऐसा सिस्टम बनाना चाहिए:
+
+1. 15–25 MB तक की Original फोटो चुनी जा सके।
+
+
+2. JPG, PNG, WebP और HEIC/HEIF जैसे फॉर्मेट संभाले जाएँ।
+
+
+3. जरूरत के अनुसार फोटो Convert हो।
+
+
+4. फोटो Compress होकर 5 MB से कम हो।
+
+
+5. फिर Supabase Storage में Upload हो।
+
+
+6. Camera और Gallery दोनों काम करें।
+
+
+7. अधिकतम 6 फोटो रहें।
+
+
+
+पुराने Android मोबाइल की सीमित RAM का भी ध्यान रखना होगा।
+
+अगला स्टेप
+
+अभी seller.html का पुराना Compression Function वापस मत लगाइए। उससे समस्या दोबारा आ सकती है।
+
+पहले हम HEIC/HEIF Conversion और Compression का समाधान तैयार करेंगे, ताकि iPhone की फोटो भी समर्थित हो और Android की फोटो भी।
+
+मैं मौजूदा Database में कोई नया कॉलम या टेबल नहीं बनाऊँगा।
 
 
 
