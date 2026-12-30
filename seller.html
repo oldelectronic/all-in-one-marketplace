@@ -1267,11 +1267,85 @@ function resetProductForm(){
 
         img.onerror = () => reject(
           new Error("This image format is not supported by your browser.")
-        );
 
-        img.src = url;
-      });
+async function compressImage(file){
+  let url = null;
+  let bitmap = null;
+
+  try {
+    if (!file) {
+      throw new Error("Please select an image.");
     }
+
+    let workingFile = file;
+    let source = null;
+
+    async function decodeImage(inputFile){
+      if (window.createImageBitmap) {
+        try {
+          const imageBitmap = await createImageBitmap(inputFile);
+          return {
+            source: imageBitmap,
+            bitmap: imageBitmap,
+            url: null
+          };
+        } catch (err) {}
+      }
+
+      const objectUrl = URL.createObjectURL(inputFile);
+
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error("Image decode failed."));
+          image.src = objectUrl;
+        });
+
+        return {
+          source: img,
+          bitmap: null,
+          url: objectUrl
+        };
+
+      } catch (err) {
+        URL.revokeObjectURL(objectUrl);
+        throw err;
+      }
+    }
+
+    let decoded;
+
+    try {
+      decoded = await decodeImage(workingFile);
+
+    } catch (firstError) {
+      if (typeof window.heic2any !== "function") {
+        throw new Error("Photo converter is unavailable. Please refresh the page.");
+      }
+
+      const converted = await window.heic2any({
+        blob: file,
+        toType: "image/jpeg",
+        quality: 0.85
+      });
+
+      const convertedBlob = Array.isArray(converted)
+        ? converted[0]
+        : converted;
+
+      workingFile = new File(
+        [convertedBlob],
+        "converted-image.jpg",
+        { type: "image/jpeg" }
+      );
+
+      decoded = await decodeImage(workingFile);
+    }
+
+    source = decoded.source;
+    bitmap = decoded.bitmap;
+    url = decoded.url;
 
     const max = 1600;
 
@@ -1281,7 +1355,6 @@ function resetProductForm(){
     );
 
     const canvas = document.createElement("canvas");
-
     canvas.width = Math.round(source.width * scale);
     canvas.height = Math.round(source.height * scale);
 
@@ -1309,7 +1382,7 @@ function resetProductForm(){
 
     return new File(
       [blob],
-      workingFile.name.replace(/\.[^.]+$/, "") + ".jpg",
+      "product-image.jpg",
       { type: "image/jpeg" }
     );
 
@@ -1321,7 +1394,6 @@ function resetProductForm(){
     if (url) URL.revokeObjectURL(url);
   }
 }
-
 async function uploadPhotos(){
   const urls=[...editingPhotos];
 
