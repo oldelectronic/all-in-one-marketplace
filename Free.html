@@ -20,10 +20,327 @@
 
 
 
+बिल्कुल। अब हम एक-एक स्टेप करेंगे। मैं आपको एक साथ कई काम नहीं बताऊँगा। आप एक स्टेप पूरा करेंगे, फिर मैं अगला बताऊँगा।
+
+पहले समझिए: टेक्स्ट फ़ाइल क्या है?
+
+यह आपके Marketplace प्रोजेक्ट की जानकारी का रिकॉर्ड है। इसमें लिखा है:
+
+आपका प्रोजेक्ट क्या है और उसका GitHub लिंक।
+
+Supabase में कौन-कौन से कॉलम पहले से मौजूद हैं।
+
+Price और Stock की अधिकतम सीमा।
+
+Product की फोटो अपलोड करने में आ रही समस्या।
+
+K, L और Cr से कीमत डालने का नया फीचर।
+
+आगे कोड में कौन-कौन से बदलाव करने हैं।
+
+
+इसे आप कॉपी करके किसी दूसरी ChatGPT चैट में भी दे सकते हैं, ताकि वहाँ प्रोजेक्ट का संदर्भ समझ में आ जाए।
+
+1. पूरी जानकारी — कॉपी-पेस्ट करने के लिए
+
+नीचे दिए गए बॉक्स में लिखे टेक्स्ट को कॉपी कर लीजिए।
+
+PROJECT NAME: ALL-IN-ONE-MARKETPLACE
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+Branch:
+main
+
+Live Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+IMPORTANT:
+हम एक Professional Multi-Vendor Marketplace बना रहे हैं।
+
+हमारी जरूरतें:
+1. Customer और Seller के अलग-अलग विकल्प।
+2. Buyer और Seller दोनों की भूमिका।
+3. Admin Dashboard।
+4. New और Secondhand Products।
+5. Product Add, Edit और Delete।
+6. Multiple Product Photos।
+7. Camera और Gallery से फोटो अपलोड।
+8. Cart और Checkout।
+9. Orders और Payments।
+10. Chat और Returns।
+11. Seller Dashboard।
+12. भविष्य में Mobile App।
+
+IMPORTANT RULES:
+- Supabase में नई Table नहीं बनानी है।
+- कोई नया Column नहीं बनाना है।
+- मौजूदा Database Schema का ही इस्तेमाल करना है।
+- GitHub पर बिना अनुमति कोई Commit नहीं करना है।
+- मोबाइल पर काम करना आसान रखने के लिए एक बार में एक ही स्टेप बताना है।
+
+EXISTING PRODUCTS TABLE:
+
+id = bigint
+seller_id = uuid
+name = text
+description = text
+price = numeric(12,2)
+condition = text
+image_url = text
+status = text
+created_at = timestamptz
+category = text
+subcategory = text
+brand = text
+model = text
+product_type = text
+warranty_status = text
+bill_available = boolean
+accessories_available = boolean
+image_urls = array
+stock_quantity = integer
+
+DATABASE LIMITS:
+
+Maximum Price:
+9999999999.99
+
+Maximum Stock:
+2147483647
+
+CONDITION VALUES:
+new
+used
+brand_new
+like_new
+excellent
+good
+fair
+refurbished
+damaged
+for_parts
+non_working
+open_box
+
+PRICE SHORT FORMAT FEATURE:
+
+Seller को Price में ये लिखने की सुविधा चाहिए:
+
+500 = ₹500
+2K = ₹2,000
+25K = ₹25,000
+1L = ₹1,00,000
+2.5L = ₹2,50,000
+1Cr = ₹1,00,00,000
+
+K = Thousand
+L = Lakh
+Cr = Crore
+
+Normal numbers भी स्वीकार होने चाहिए।
+
+Converted numeric price को मौजूदा Supabase products.price कॉलम में सेव करना है।
+
+IMPORTANT:
+Database की अधिकतम सीमा से ज्यादा कीमत स्वीकार नहीं होनी चाहिए।
+
+CURRENT ISSUES:
+
+1. Product Add करते समय numeric field overflow की समस्या आई थी।
+2. Gallery और Camera से फोटो अपलोड करते समय Invalid image की समस्या आई थी।
+3. Existing product Edit और नई Product Add की फोटो प्रक्रिया अलग-अलग जाँचनी है।
+
+FILES:
+seller.html
+Free.html
+Sql.html
+
+CURRENT WORK:
+seller.html में Price के लिए K, L और Cr का सपोर्ट जोड़ना है।
+Price Converter JavaScript में जोड़ना है।
+Save और Edit दोनों में सही कीमत दिखनी चाहिए।
+Stock की सीमा सही करनी है।
+
+USER INSTRUCTIONS:
+- पहले GitHub की नवीनतम फ़ाइल चेक करें।
+- गलत लाइन या गलत कोड न बताएं।
+- एक बार में सिर्फ एक स्टेप बताएं।
+- हर स्टेप पूरा होने के बाद अगला स्टेप दें।
+- बिना अनुमति GitHub में बदलाव या Commit न करें।
+
+
+---
+
+अब असली काम शुरू करते हैं
+
+स्टेप 1 — Price बॉक्स बदलना
+
+1. GitHub खोलिए।
+
+
+2. अपनी Repository all-in-one-marketplace खोलिए।
+
+
+3. seller.html खोलिए।
+
+
+4. Edit (पेंसिल) पर टैप कीजिए।
+
+
+5. Find में यह खोजिए:
 
 
 
+id="price"
 
+आपको Price की पुरानी लाइन मिलेगी।
+
+उसे हटाकर यह पूरा कोड लगाना है:
+
+<div class="field">
+  <label for="price">Price (₹) *</label>
+  <input
+    id="price"
+    type="text"
+    inputmode="decimal"
+    placeholder="e.g. 500, 2K, 1.5L, 1Cr"
+    autocomplete="off"
+    required
+  >
+  <small>Enter a number, K (thousand), L (lakh), or Cr (crore).</small>
+</div>
+
+अभी सिर्फ इतना ही करना है।
+
+इसे सेव करने से पहले मुझे बता दीजिए कि पुरानी Price लाइन मिल गई है या नहीं। उसके बाद मैं स्टेप 2 बताऊँगा।
+
+
+PROJECT NAME: ALL-IN-ONE-MARKETPLACE
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+Branch:
+main
+
+Live Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+IMPORTANT:
+हम एक Professional Multi-Vendor Marketplace बना रहे हैं।
+
+हमारी जरूरतें:
+1. Customer और Seller के अलग-अलग विकल्प।
+2. Buyer और Seller दोनों की भूमिका।
+3. Admin Dashboard।
+4. New और Secondhand Products।
+5. Product Add, Edit और Delete।
+6. Multiple Product Photos।
+7. Camera और Gallery से फोटो अपलोड।
+8. Cart और Checkout।
+9. Orders और Payments।
+10. Chat और Returns।
+11. Seller Dashboard।
+12. भविष्य में Mobile App।
+
+IMPORTANT RULES:
+- Supabase में नई Table नहीं बनानी है।
+- कोई नया Column नहीं बनाना है।
+- मौजूदा Database Schema का ही इस्तेमाल करना है।
+- GitHub पर बिना अनुमति कोई Commit नहीं करना है।
+- मोबाइल पर काम करना आसान रखने के लिए एक बार में एक ही स्टेप बताना है।
+
+EXISTING PRODUCTS TABLE:
+
+id = bigint
+seller_id = uuid
+name = text
+description = text
+price = numeric(12,2)
+condition = text
+image_url = text
+status = text
+created_at = timestamptz
+category = text
+subcategory = text
+brand = text
+model = text
+product_type = text
+warranty_status = text
+bill_available = boolean
+accessories_available = boolean
+image_urls = array
+stock_quantity = integer
+
+DATABASE LIMITS:
+
+Maximum Price:
+9999999999.99
+
+Maximum Stock:
+2147483647
+
+CONDITION VALUES:
+new
+used
+brand_new
+like_new
+excellent
+good
+fair
+refurbished
+damaged
+for_parts
+non_working
+open_box
+
+PRICE SHORT FORMAT FEATURE:
+
+Seller को Price में ये लिखने की सुविधा चाहिए:
+
+500 = ₹500
+2K = ₹2,000
+25K = ₹25,000
+1L = ₹1,00,000
+2.5L = ₹2,50,000
+1Cr = ₹1,00,00,000
+
+K = Thousand
+L = Lakh
+Cr = Crore
+
+Normal numbers भी स्वीकार होने चाहिए।
+
+Converted numeric price को मौजूदा Supabase products.price कॉलम में सेव करना है।
+
+IMPORTANT:
+Database की अधिकतम सीमा से ज्यादा कीमत स्वीकार नहीं होनी चाहिए।
+
+CURRENT ISSUES:
+
+1. Product Add करते समय numeric field overflow की समस्या आई थी।
+2. Gallery और Camera से फोटो अपलोड करते समय Invalid image की समस्या आई थी।
+3. Existing product Edit और नई Product Add की फोटो प्रक्रिया अलग-अलग जाँचनी है।
+
+FILES:
+seller.html
+Free.html
+Sql.html
+
+CURRENT WORK:
+seller.html में Price के लिए K, L और Cr का सपोर्ट जोड़ना है।
+Price Converter JavaScript में जोड़ना है।
+Save और Edit दोनों में सही कीमत दिखनी चाहिए।
+Stock की सीमा सही करनी है।
+
+USER INSTRUCTIONS:
+- पहले GitHub की नवीनतम फ़ाइल चेक करें।
+- गलत लाइन या गलत कोड न बताएं।
+- एक बार में सिर्फ एक स्टेप बताएं।
+- हर स्टेप पूरा होने के बाद अगला स्टेप दें।
+- बिना अनुमति GitHub में बदलाव या Commit न करें।
 
 PROJECT: ALL-IN-ONE MULTI-VENDOR MARKETPLACE
 GITHUB REPOSITORY:
