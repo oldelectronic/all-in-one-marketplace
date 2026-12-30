@@ -1115,7 +1115,7 @@ function editProduct(id){
   $("brand").value=p.brand||"";
   $("model").value=p.model||"";
   $("productType").value=p.product_type||"";
-  $("condition").value=p.condition||"";
+  $("condition").value=(p.condition||"").toLowerCase();
   $("warranty").value=p.warranty_status||"";
   $("bill").value=p.bill_available===true?"Yes":p.bill_available===false?"No":"";
   $("accessories").value=p.accessories_available?"Included":"";
