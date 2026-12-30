@@ -367,6 +367,51 @@ textarea{min-height:100px;resize:vertical}
   font-size:12px;
 }
 
+.photo-menu{
+ display:none;
+ background:#fff;
+ border:1px solid #d5dce7;
+ border-radius:8px;
+ padding:10px;
+ margin:8px 0;
+ box-shadow:0 3px 10px #0001;
+}
+
+.photo-menu.show{
+ display:flex;
+ gap:10px;
+}
+
+.photo-menu button{
+ flex:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:12px 8px;
+ border:1px solid #d5dce7;
+ border-radius:8px;
+ background:#f8f9fb;
+ color:#667085;
+ font-weight:600;
+ font-size:14px;
+}
+
+.photo-menu button svg{
+ width:22px;
+ height:22px;
+ flex-shrink:0;
+ stroke:#98a2b3;
+ fill:none;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.photo-menu button:active{
+ background:#e8edf4;
+}
+  
 #photoPreview{
   display:flex;
   gap:8px;
