@@ -1060,8 +1060,8 @@ function renderProducts(){
   }
 
   $("productsList").innerHTML=products.map(p=>{
-    const pics=Array.isArray(p.images)
-      ?p.images
+    const pics=Array.isArray(p.image_urls)
+      ?p.image_urls
       :(p.image_url?[p.image_url]:[]);
 
     return `
@@ -1112,8 +1112,8 @@ function editProduct(id){
   $("stock").value=p.stock??1;
   $("description").value=p.description||"";
 
-  editingPhotos=Array.isArray(p.images)
-    ?[...p.images]
+editingPhotos=Array.isArray(p.image_urls)
+    ?[...p.image_urls]
     :(p.image_url?[p.image_url]:[]);
 
   renderPhotoPreview();
