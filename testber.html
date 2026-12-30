@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -90,19 +91,7 @@ textarea{min-height:100px;resize:vertical}
 .menu-close{background:#ffffff18;color:white;font-size:23px;padding:3px 11px;border:1px solid #ffffff55}
 .menu-group{padding:14px 14px 8px;border-bottom:1px solid var(--border)}
 .menu-group h3{font-size:12px;color:#8290a2;letter-spacing:.8px;margin:0 0 8px}
-
-.menu-group a,.menu-group button{
-  display:block;
-  width:100%;
-  text-align:left;
-  text-decoration:none;
-  color:#26384d;
-  background:none;
-  padding:11px 10px;
-  border-radius:7px;
-  font-size:14px;
-  font-weight:600;
-}
+.menu-group a,.menu-group button{display:block;width:100%;text-align:left;text-decoration:none;color:#26384d;background:none;padding:11px 10px;border-radius:7px;font-size:14px;font-weight:600}
 .menu-group a:hover,.menu-group button:hover{background:#edf2f8;color:var(--blue)}
 .dialog{position:fixed;inset:0;background:#101c2c88;display:none;align-items:center;justify-content:center;padding:15px;z-index:2000}
 .dialog.show{display:flex}
@@ -110,24 +99,25 @@ textarea{min-height:100px;resize:vertical}
 .empty{text-align:center;color:var(--muted);padding:30px 15px;background:#f8faff;border:1px dashed #d5deeb;border-radius:10px}
 .notice{padding:10px 12px;background:#fff8df;border-radius:8px;color:#755c12;margin:10px 0}
 @media(max-width:700px){
-  main{padding:0 12px;margin:17px auto}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .form-grid{grid-template-columns:1fr}
-  .row{align-items:flex-start;flex-wrap:wrap}
-  .row-actions{width:100%}
-  .row-actions button{padding:9px}
-  .stat{padding:14px;min-height:105px}
-  .stat strong{font-size:25px}
+ main{padding:0 12px;margin:17px auto}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .form-grid{grid-template-columns:1fr}
+ .row{align-items:flex-start;flex-wrap:wrap}
+ .row-actions{width:100%}
+ .row-actions button{padding:9px}
+ .stat{padding:14px;min-height:105px}
+ .stat strong{font-size:25px}
 }
 @media(max-width:380px){
-  .brand{font-size:16px;letter-spacing:0}
-  .hamb{width:32px;height:36px}
-  .hamb span{width:22px}
-  .bottom-nav a small{font-size:10px}
+ .brand{font-size:16px;letter-spacing:0}
+ .hamb{width:32px;height:36px}
+ .hamb span{width:22px}
+ .bottom-nav a small{font-size:10px}
 }
 </style>
 </head>
 <body>
+
 <header>
   <div class="header-inner">
     <div class="brand">SELLER DASHBOARD</div>
@@ -139,10 +129,7 @@ textarea{min-height:100px;resize:vertical}
 
 <div class="menu-overlay" id="menuOverlay"></div>
 <aside class="settings-menu" id="settingsMenu">
-  <div class="menu-head">
-    <span>MENU</span>
-    <button class="menu-close" id="menuClose" type="button">×</button>
-  </div>
+  <div class="menu-head"><span>MENU</span><button class="menu-close" id="menuClose" type="button">×</button></div>
   <div class="menu-group">
     <h3>MAIN MENU</h3>
     <a href="index.html">Home</a>
@@ -150,6 +137,7 @@ textarea{min-height:100px;resize:vertical}
     <a href="products.html?category=Second-Hand">Second-Hand Products</a>
     <a href="cart.html">My Cart</a>
     <a href="seller.html">Seller Center</a>
+    <a href="notifications.html">Notifications</a>
     <a href="admin.html" id="adminMenu" class="hidden">Admin Dashboard</a>
   </div>
   <div class="menu-group">
@@ -162,20 +150,15 @@ textarea{min-height:100px;resize:vertical}
 </aside>
 
 <main>
-<div class="section-heading">
-  <h2>Dashboard Overview</h2>
-  <span class="muted">Your store at a glance</span>
-</div>
+<div class="section-heading"><h2>Dashboard Overview</h2><span class="muted">Your store at a glance</span></div>
 <div class="grid">
   <div class="card stat"><span class="stat-label">Total Products</span><strong id="statProducts">0</strong></div>
   <div class="card stat"><span class="stat-label">Active Products</span><strong id="statActive">0</strong></div>
   <div class="card stat"><span class="stat-label">Orders</span><strong id="statOrders">0</strong></div>
   <div class="card stat"><span class="stat-label">Return Requests</span><strong id="statReturns">0</strong></div>
 </div>
-<div class="section-heading">
-  <h2>Manage Your Store</h2>
-  <span class="muted">Products, orders and returns</span>
-</div>
+
+<div class="section-heading"><h2>Manage Your Store</h2><span class="muted">Products, orders and returns</span></div>
 <div class="tabs">
   <button class="active" data-tab="productsPanel">My Products</button>
   <button data-tab="productFormPanel">Add / Edit Product</button>
@@ -193,76 +176,37 @@ textarea{min-height:100px;resize:vertical}
   <form id="productForm">
     <input type="hidden" id="productId">
     <div class="form-grid">
-      <div class="field">
-        <label for="productName">Product Name *</label>
-        <input id="productName" required maxlength="150">
-      </div>
-      <div class="field">
-        <label for="price">Price (₹) *</label>
-        <input id="price" type="number" min="0" step="0.01" required>
-      </div>
+      <div class="field"><label for="productName">Product Name *</label><input id="productName" required maxlength="150"></div>
+      <div class="field"><label for="price">Price (₹) *</label><input id="price" type="number" min="0" step="0.01" required></div>
       <div class="field">
         <label for="category">Category *</label>
         <select id="category" required>
           <option value="">Select category</option>
-          <option>Mobiles</option><option>Electronics</option>
-          <option>Fashion</option><option>Kids Products</option>
-          <option>Footwear</option><option>Home & Kitchen</option>
-          <option>Furniture</option><option>Grocery</option>
-          <option>Beauty</option><option>Health</option>
-          <option>Sports</option><option>Toys</option>
-          <option>Books</option><option>Automobiles</option>
-          <option>Computers</option><option>Watches</option>
-          <option>Jewellery</option><option>Gifts</option>
-          <option>Other Products</option>
+          <option>Mobiles</option><option>Electronics</option><option>Fashion</option><option>Kids Products</option>
+          <option>Footwear</option><option>Home & Kitchen</option><option>Furniture</option><option>Grocery</option>
+          <option>Beauty</option><option>Health</option><option>Sports</option><option>Toys</option><option>Books</option>
+          <option>Automobiles</option><option>Computers</option><option>Watches</option><option>Jewellery</option>
+          <option>Gifts</option><option>Other Products</option>
         </select>
       </div>
       <div class="field"><label for="subcategory">Subcategory</label><input id="subcategory"></div>
       <div class="field"><label for="brand">Brand</label><input id="brand"></div>
       <div class="field"><label for="model">Model</label><input id="model"></div>
-      <div class="field">
-        <label for="productType">Product Type</label>
-        <select id="productType">
-          <option value="">Select</option>
-          <option>New</option><option>Used</option><option>Refurbished</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="condition">Condition</label>
-        <select id="condition">
-          <option value="">Select</option>
-          <option>Excellent</option><option>Good</option>
-          <option>Fair</option><option>Needs Repair</option>
-        </select>
-      </div>
+      <div class="field"><label for="productType">Product Type</label><select id="productType"><option value="">Select</option><option>New</option><option>Used</option><option>Refurbished</option></select></div>
+      <div class="field"><label for="condition">Condition</label><select id="condition"><option value="">Select</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs Repair</option></select></div>
       <div class="field"><label for="warranty">Warranty</label><input id="warranty" placeholder="e.g. 6 months / No warranty"></div>
-      <div class="field">
-        <label for="bill">Bill Available?</label>
-        <select id="bill"><option value="">Select</option><option>Yes</option><option>No</option></select>
-      </div>
+      <div class="field"><label for="bill">Bill Available?</label><select id="bill"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
       <div class="field"><label for="accessories">Accessories</label><input id="accessories" placeholder="Included accessories"></div>
       <div class="field"><label for="stock">Stock Quantity</label><input id="stock" type="number" min="0" value="1"></div>
-      <div class="field full">
-        <label for="description">Description *</label>
-        <textarea id="description" required></textarea>
-      </div>
+      <div class="field full"><label for="description">Description *</label><textarea id="description" required></textarea></div>
       <div class="field full">
         <label>Product Photos (up to 6)</label>
         <div class="photo-menu" id="productPhotoMenu">
           <button type="button" id="openProductCamera">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
-              <circle cx="12" cy="13" r="4"/>
-
-
-            </svg>Camera
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>Camera
           </button>
           <button type="button" id="openProductGallery">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <circle cx="8.5" cy="8.5" r="1.5"/>
-              <path d="m21 15-5-5L5 21"/>
-            </svg>Gallery
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Gallery
           </button>
         </div>
         <input type="file" id="productPhotosCamera" accept="image/*" capture="environment" hidden>
@@ -291,26 +235,11 @@ textarea{min-height:100px;resize:vertical}
 </main>
 
 <nav class="bottom-nav">
-  <a href="index.html">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
-    <small>Home</small>
-  </a>
-  <a href="products.html">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
-    <small>Products</small>
-  </a>
-  <a href="seller.html" class="active">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-    <small>Seller</small>
-  </a>
-  <a href="cart.html">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
-    <small>Cart</small>
-  </a>
-  <a href="settings.html">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l-2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/></svg>
-    <small>Settings</small>
-  </a>
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg><small>Home</small></a>
+  <a href="products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><small>Products</small></a>
+  <a href="seller.html" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><small>Seller</small></a>
+  <a href="cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><small>Cart</small></a>
+  <a href="settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l-2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/></svg><small>Settings</small></a>
 </nav>
 
 <div class="dialog" id="cancelDialog">
@@ -318,9 +247,23 @@ textarea{min-height:100px;resize:vertical}
     <h2>Cancel Order</h2>
     <label for="cancelReason">Cancellation reason</label>
     <select id="cancelReason">
-      <option value="Out of Stock" selected>Out of Stock</option>
+      <option value="">Select cancellation reason</option>
+      <option value="Product Damaged">Product Damaged</option>
+      <option value="Product Broken">Product Broken</option>
+      <option value="Product Quality Issue">Product Quality Issue</option>
+      <option value="Out of Stock">Out of Stock</option>
+      <option value="Product Unavailable">Product Unavailable</option>
+      <option value="Inventory Mismatch">Inventory Mismatch</option>
+      <option value="Delivery Delay">Delivery Delay</option>
+      <option value="Courier Service Unavailable">Courier Service Unavailable</option>
+      <option value="Delivery Location Not Serviceable">Delivery Location Not Serviceable</option>
       <option value="Unable to Deliver">Unable to Deliver</option>
+      <option value="Seller Unable to Fulfill">Seller Unable to Fulfill</option>
+      <option value="Incorrect Product Details">Incorrect Product Details</option>
+      <option value="Incorrect Price">Incorrect Price</option>
       <option value="Customer Requested Cancellation">Customer Requested Cancellation</option>
+      <option value="Payment Issue">Payment Issue</option>
+      <option value="Duplicate Order">Duplicate Order</option>
       <option value="Other">Other</option>
     </select>
     <button type="button" class="secondary" id="cancelWriteToggle" style="margin-top:10px">Write a Note</button>
@@ -336,38 +279,29 @@ textarea{min-height:100px;resize:vertical}
   <div class="dialog-box">
     <h2>Delivery Details</h2>
     <h3>Customer Details</h3>
-    <label for="deliveryCustomerName">Customer Name</label>
-    <input id="deliveryCustomerName" type="text" readonly>
-    <label for="deliveryCustomerMobile">Mobile Number</label>
-    <input id="deliveryCustomerMobile" type="text" readonly>
-    <label for="deliveryCustomerEmail">Email</label>
-    <input id="deliveryCustomerEmail" type="text" readonly>
-    <label for="deliveryCustomerAddress">Delivery Address</label>
-    <textarea id="deliveryCustomerAddress" readonly></textarea>
+    <label for="deliveryCustomerName">Customer Name</label><input id="deliveryCustomerName" type="text" readonly>
+    <label for="deliveryCustomerMobile">Mobile Number</label><input id="deliveryCustomerMobile" type="text" readonly>
+    <label for="deliveryCustomerEmail">Email</label><input id="deliveryCustomerEmail" type="text" readonly>
+    <label for="deliveryCustomerAddress">Delivery Address</label><textarea id="deliveryCustomerAddress" readonly></textarea>
     <hr style="margin:18px 0;border:0;border-top:1px solid #e1e8f2">
     <h3>Delivery Information</h3>
-    <label for="deliveryTracking">Tracking Number</label>
-    <input id="deliveryTracking" type="text" placeholder="Tracking number">
-    <label for="deliveryCourier" style="margin-top:12px">Courier Name</label>
-    <input id="deliveryCourier" type="text" placeholder="Courier name">
-    <label for="deliveryLocation" style="margin-top:12px">Location</label>
-    <input id="deliveryLocation" type="text" placeholder="Current location">
-    <label for="deliveryNote" style="margin-top:12px">Note</label>
-    <textarea id="deliveryNote" placeholder="Delivery note (optional)"></textarea>
+    <label for="deliveryTracking">Tracking Number</label><input id="deliveryTracking" type="text" placeholder="Tracking number">
+    <label for="deliveryCourier" style="margin-top:12px">Courier Name</label><input id="deliveryCourier" type="text" placeholder="Courier name">
+    <label for="deliveryLocation" style="margin-top:12px">Location</label><input id="deliveryLocation" type="text" placeholder="Current location">
+    <label for="deliveryNote" style="margin-top:12px">Note</label><textarea id="deliveryNote" placeholder="Delivery note (optional)"></textarea>
     <div class="actions">
       <button id="submitDelivery" type="button">Start Processing</button>
       <button class="secondary" id="closeDelivery" type="button">Cancel</button>
     </div>
   </div>
 </div>
-
+  
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const SUPABASE_URL = "https://idbhxadgsqcjhiiuduli.supabase.co";
 const SUPABASE_KEY = "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
 const STORAGE_BUCKET = "product-images";
-
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 
@@ -391,9 +325,9 @@ function closeMenu(){
   $("menuOverlay").classList.remove("show");
   $("settingsButton").setAttribute("aria-expanded","false");
 }
-$("settingsButton").onclick = openMenu;
-$("menuClose").onclick = closeMenu;
-$("menuOverlay").onclick = closeMenu;
+$("settingsButton").onclick=openMenu;
+$("menuClose").onclick=closeMenu;
+$("menuOverlay").onclick=closeMenu;
 
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){
@@ -402,13 +336,11 @@ document.addEventListener("keydown",e=>{
     $("deliveryDialog").classList.remove("show");
   }
 });
-document.querySelectorAll(".settings-menu a").forEach(link=>{
-  link.addEventListener("click",closeMenu);
-});
+document.querySelectorAll(".settings-menu a").forEach(link=>link.addEventListener("click",closeMenu));
 
 function showTab(id){
-  const button = document.querySelector(`.tabs button[data-tab="${id}"]`);
-  if(!button) return;
+  const button=document.querySelector(`.tabs button[data-tab="${id}"]`);
+  if(!button)return;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
   button.classList.add("active");
   ["productsPanel","productFormPanel","ordersPanel","returnsPanel"].forEach(panelId=>{
@@ -416,15 +348,13 @@ function showTab(id){
   });
   window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll(".tabs button").forEach(btn=>{
-  btn.addEventListener("click",()=>showTab(btn.dataset.tab));
-});
+document.querySelectorAll(".tabs button").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.tab)));
 
-$("cancelEdit").onclick = ()=>{
+$("cancelEdit").onclick=()=>{
   resetProductForm();
   showTab("productsPanel");
 };
-$("resetForm").onclick = resetProductForm;
+$("resetForm").onclick=resetProductForm;
 
 function escapeHtml(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
@@ -450,12 +380,14 @@ function renderPhotoPreview(){
   clearPreviewUrls();
   const preview=$("photoPreview");
   preview.innerHTML="";
+
   editingPhotos.forEach((url,index)=>{
     const item=document.createElement("div");
     item.className="photo-item";
     const img=document.createElement("img");
     img.src=url;
     img.alt="Product photo";
+
     const remove=document.createElement("button");
     remove.type="button";
     remove.className="photo-remove";
@@ -468,6 +400,7 @@ function renderPhotoPreview(){
     item.append(img,remove);
     preview.appendChild(item);
   });
+
   newPhotoFiles.forEach((file,index)=>{
     const item=document.createElement("div");
     item.className="photo-item";
@@ -476,6 +409,7 @@ function renderPhotoPreview(){
     previewUrls.push(url);
     img.src=url;
     img.alt="New product photo";
+
     const remove=document.createElement("button");
     remove.type="button";
     remove.className="photo-remove";
@@ -492,39 +426,35 @@ function renderPhotoPreview(){
 
 async function loadMyProducts(){
   $("productsList").innerHTML='<div class="empty">Loading products…</div>';
-  const {data,error}=await supabase
-    .from("products")
-    .select("*")
+  const {data,error}=await supabase.from("products").select("*")
     .eq("seller_id",currentUser.id)
     .order("created_at",{ascending:false});
+
   if(error){
     $("productsList").innerHTML=`<div class="empty">Could not load products: ${escapeHtml(error.message)}</div>`;
     return;
   }
   products=data||[];
   $("statProducts").textContent=products.length;
-  $("statActive").textContent=products.filter(p=>p.status==="active"||!p.status).length;
+  $("statActive").textContent=products.filter(p=>String(p.status||"active").toLowerCase()==="active").length;
   renderProducts();
 }
-
 
 function renderProducts(){
   if(!products.length){
     $("productsList").innerHTML='<div class="empty">You have not added any products yet.</div>';
     return;
   }
+
   $("productsList").innerHTML=products.map(p=>{
     const pics=Array.isArray(p.images)?p.images:(p.image_url?[p.image_url]:[]);
     return `
       <div class="row">
-        <img src="${escapeHtml(pics[0]||"")}" alt="">
+        ${pics[0]?`<img src="${escapeHtml(pics[0])}" alt="">`:""}
         <div class="grow">
           <strong>${escapeHtml(p.name||p.product_name||"Unnamed product")}</strong>
           <span>${money(p.price)} · <span class="badge">${escapeHtml(p.status||"active")}</span></span>
-          <div class="muted">
-            ${escapeHtml(p.category||"")}
-            ${p.stock!=null?"· Stock: "+escapeHtml(p.stock):""}
-          </div>
+          <div class="muted">${escapeHtml(p.category||"")}${p.stock!=null?" · Stock: "+escapeHtml(p.stock):""}</div>
         </div>
         <div class="row-actions">
           <button class="secondary" data-edit="${escapeHtml(p.id)}">Edit</button>
@@ -532,6 +462,7 @@ function renderProducts(){
         </div>
       </div>`;
   }).join("");
+
   $("productsList").querySelectorAll("[data-edit]").forEach(button=>{
     button.onclick=()=>editProduct(button.dataset.edit);
   });
@@ -542,8 +473,9 @@ function renderProducts(){
 
 function editProduct(id){
   const p=products.find(item=>String(item.id)===String(id));
-  if(!p) return;
+  if(!p)return;
   resetProductForm();
+
   $("productId").value=p.id;
   $("productName").value=p.name||p.product_name||"";
   $("price").value=p.price??"";
@@ -558,6 +490,7 @@ function editProduct(id){
   $("accessories").value=p.accessories||"";
   $("stock").value=p.stock??1;
   $("description").value=p.description||"";
+
   editingPhotos=Array.isArray(p.images)?[...p.images]:(p.image_url?[p.image_url]:[]);
   renderPhotoPreview();
   $("formTitle").textContent="Edit Product";
@@ -567,9 +500,9 @@ function editProduct(id){
 }
 
 async function deleteProduct(id){
-  if(!confirm("Are you sure you want to delete this product?")) return;
-  const {error}=await supabase.from("products")
-    .delete().eq("id",id).eq("seller_id",currentUser.id);
+  if(!confirm("Are you sure you want to delete this product?"))return;
+  const {error}=await supabase.from("products").delete()
+    .eq("id",id).eq("seller_id",currentUser.id);
   if(error){
     alert("Delete failed: "+error.message);
     return;
@@ -608,81 +541,135 @@ async function compressImage(file){
         reject(new Error("Image processing is not supported."));
         return;
       }
-      context.drawImage(img,0,0,canvas.width,canvas.height);
-      canvas.toBlob(blob=>{
-        URL.revokeObjectURL(url);
-        if(blob){
-          resolve(new File([blob],file.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}));
-        }else{
-          reject(new Error("Image compression failed"));
-        }
-      },"image/jpeg",.82);
-    };
-    img.onerror=()=>{
+      context.draw
+
+
+
+
+
       URL.revokeObjectURL(url);
-      reject(new Error("Invalid image"));
+      reject(new Error("Could not read the selected image."));
     };
     img.src=url;
   });
 }
 
-async function uploadPhotos(){
-  const urls=[...editingPhotos];
+async function uploadProductPhotos(){
+  const uploadedUrls=[];
+
   for(const file of newPhotoFiles){
     const compressed=await compressImage(file);
-    const path=`${currentUser.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
-    const {error}=await supabase.storage.from(STORAGE_BUCKET).upload(path,compressed,{
-      contentType:"image/jpeg",upsert:false
-    });
-    if(error) throw error;
-    const {data}=supabase.storage.from(STORAGE_BUCKET).getPublicUrl(path);
-    urls.push(data.publicUrl);
+    const extension="jpg";
+    const fileName=`${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+
+    const {error:uploadError}=await supabase.storage
+      .from(STORAGE_BUCKET)
+      .upload(fileName,compressed,{
+        contentType:"image/jpeg",
+        upsert:false
+      });
+
+    if(uploadError)throw uploadError;
+
+    const {data}=supabase.storage
+      .from(STORAGE_BUCKET)
+      .getPublicUrl(fileName);
+
+    if(!data?.publicUrl){
+      throw new Error("Could not get uploaded image URL.");
+    }
+
+    uploadedUrls.push(data.publicUrl);
   }
-  return urls;
+
+  return uploadedUrls;
 }
 
-async function addSelectedPhotos(files){
-  const selected=[...files].filter(file=>file.type.startsWith("image/"));
-  if(!selected.length) return;
-  if(getAllPhotoCount()+selected.length>6){
-    alert("Maximum 6 photos allowed.");
+$("openProductCamera").onclick=()=>$("productPhotosCamera").click();
+$("openProductGallery").onclick=()=>$("productPhotos").click();
+
+function addSelectedPhotos(files){
+  const selected=Array.from(files||[]);
+  if(!selected.length)return;
+
+  const validFiles=selected.filter(file=>{
+    if(!file.type.startsWith("image/")){
+      alert(`${file.name} is not an image file.`);
+      return false;
+    }
+    return true;
+  });
+
+  const available=6-getAllPhotoCount();
+  if(available<=0){
+    alert("You can upload a maximum of 6 photos.");
     return;
   }
-  newPhotoFiles.push(...selected);
+
+  if(validFiles.length>available){
+    alert(`You can add only ${available} more photo(s).`);
+  }
+
+  newPhotoFiles.push(...validFiles.slice(0,available));
   renderPhotoPreview();
 }
 
-$("openProductCamera").addEventListener("click",()=>$("productPhotosCamera").click());
-$("openProductGallery").addEventListener("click",()=>$("productPhotos").click());
-
-$("productPhotosCamera").addEventListener("change",async e=>{
-  const files=[...e.target.files];
-  e.target.value="";
-  await addSelectedPhotos(files);
-});
-$("productPhotos").addEventListener("change",async e=>{
-  const files=[...e.target.files];
-  e.target.value="";
-  await addSelectedPhotos(files);
+$("productPhotos").addEventListener("change",event=>{
+  addSelectedPhotos(event.target.files);
+  event.target.value="";
 });
 
-$("productForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!currentUser) return;
-  if(getAllPhotoCount()>6){
-    setMessage("Maximum 6 photos allowed.",true);
+$("productPhotosCamera").addEventListener("change",event=>{
+  addSelectedPhotos(event.target.files);
+  event.target.value="";
+});
+
+$("productForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!currentUser){
+    alert("Please log in first.");
     return;
   }
-  const btn=$("saveProductButton");
-  btn.disabled=true;
-  setMessage("Saving product…");
+
+  const name=$("productName").value.trim();
+  const description=$("description").value.trim();
+  const price=Number($("price").value);
+  const stock=Number($("stock").value||0);
+
+  if(!name||!description||!$("category").value){
+    setMessage("Please fill all required fields.",true);
+    return;
+  }
+
+  if(!Number.isFinite(price)||price<0){
+    setMessage("Please enter a valid price.",true);
+    return;
+  }
+
+  if(!Number.isInteger(stock)||stock<0){
+    setMessage("Stock must be a valid non-negative whole number.",true);
+    return;
+  }
+
+  if(getAllPhotoCount()>6){
+    setMessage("Maximum 6 product photos are allowed.",true);
+    return;
+  }
+
+  const button=$("saveProductButton");
+  button.disabled=true;
+  button.textContent="Saving…";
+
   try{
-    const images=await uploadPhotos();
-    const payload={
+    const uploadedUrls=await uploadProductPhotos();
+    const finalImages=[...editingPhotos,...uploadedUrls];
+
+    const productData={
       seller_id:currentUser.id,
-      name:$("productName").value.trim(),
-      product_name:$("productName").value.trim(),
-      price:Number($("price").value),
+      name,
+      product_name:name,
+      price,
       category:$("category").value,
       subcategory:$("subcategory").value.trim(),
       brand:$("brand").value.trim(),
@@ -692,149 +679,228 @@ $("productForm").addEventListener("submit",async e=>{
       warranty:$("warranty").value.trim(),
       bill_available:$("bill").value,
       accessories:$("accessories").value.trim(),
-      stock:Number($("stock").value||0),
-      description:$("description").value.trim(),
-      images,
-      image_url:images[0]||null
+      stock,
+      description,
+      images:finalImages,
+      image_url:finalImages[0]||null
     };
-    const id=$("productId").value;
-    const result=id
-      ?await supabase.from("products").update(payload).eq("id",id).eq("seller_id",currentUser.id)
-      :await supabase.from("products").insert(payload);
-    if(result.error) throw result.error;
-    setMessage("Product saved successfully.");
 
+    const productId=$("productId").value;
+    let result;
+
+    if(productId){
+      result=await supabase.from("products")
+        .update(productData)
+        .eq("id",productId)
+        .eq("seller_id",currentUser.id);
+    }else{
+      result=await supabase.from("products").insert(productData);
+    }
+
+    if(result.error)throw result.error;
+
+    alert(productId?"Product updated successfully.":"Product added successfully.");
     resetProductForm();
     await loadMyProducts();
     showTab("productsPanel");
-  }catch(err){
-    setMessage("Error: "+(err.message||"Something went wrong"),true);
+
+  }catch(error){
+    console.error("Product save error:",error);
+    setMessage(error.message||"Could not save product.",true);
   }finally{
-    btn.disabled=false;
+    button.disabled=false;
+    button.textContent=$("productId").value?"Update Product":"Save Product";
   }
 });
 
-/* ORDERS */
-async function loadOrders(){
-  $("ordersList").innerHTML='<div class="empty">Loading orders…</div>';
-  const {data,error}=await supabase.rpc("get_seller_orders");
-  if(error){
-    $("ordersList").innerHTML=`<div class="empty">Could not load orders: ${escapeHtml(error.message)}</div>`;
-    return;
-  }
-  orders=data||[];
-  $("statOrders").textContent=new Set(orders.map(order=>order.order_id)).size;
-  renderOrders();
-}
 
-function orderActionButton(label,action,itemId){
-  return `<button type="button" data-order-action="${action}" data-item-id="${escapeHtml(itemId)}">${label}</button>`;
+/* -------------------- ORDERS -------------------- */
+
+function orderStatus(order){
+  return String(order.tracking_status||"Pending").trim();
 }
 
 function renderOrders(){
+  const container=$("ordersList");
+
   if(!orders.length){
-    $("ordersList").innerHTML='<div class="empty">No orders found.</div>';
+    container.innerHTML='<div class="empty">No orders found.</div>';
     return;
   }
-  $("ordersList").innerHTML=orders.map(o=>{
-    const status=String(o.tracking_status||"Pending");
-    const itemId=o.order_item_id;
-    let actions="";
-    if(status==="Pending"){
-      actions=orderActionButton("Accept Order","accept",itemId)+orderActionButton("Reject Order","reject",itemId);
-    }else if(status==="Accepted"){
-      actions=orderActionButton("Delivery Form","delivery",itemId)+orderActionButton("Cancel Order","cancel",itemId);
-    }else if(status==="Processing"){
-      actions=orderActionButton("Mark Shipped","shipped",itemId)+orderActionButton("Cancel Order","cancel",itemId);
-    }else if(status==="Shipped"){
-      actions=orderActionButton("Mark Delivered","delivered",itemId);
-    }
-    const address=[o.address,o.city,o.state,o.pincode].filter(Boolean).join(", ");
-    return `
-      <div class="row">
-        ${o.image_url?`<img src="${escapeHtml(o.image_url)}" alt="">`:""}
-        <div class="grow">
-          <strong>Order #${escapeHtml(o.order_id)} · Item #${escapeHtml(itemId)}</strong>
-          <div>${escapeHtml(o.product_name||"Product")} · ${money(o.unit_price)} × ${escapeHtml(o.quantity)} = ${money(o.line_total)}</div>
-          <div class="muted">Customer: ${escapeHtml(o.customer_name||"")} · ${escapeHtml(o.mobile||"")}</div>
-          <div class="muted">${escapeHtml(address)}</div>
-          <div class="muted">Payment: ${escapeHtml(o.payment_method||"")} / ${escapeHtml(o.payment_status||"")}</div>
-          <div class="muted">Status: <span class="badge">${escapeHtml(status)}</span></div>
-          ${o.tracking_number?`<div class="muted">Tracking: ${escapeHtml(o.tracking_number)}</div>`:""}
-          ${o.courier_name?`<div class="muted">Courier: ${escapeHtml(o.courier_name)}</div>`:""}
-          ${o.location?`<div class="muted">Location: ${escapeHtml(o.location)}</div>`:""}
-          ${o.tracking_note?`<div class="muted">Note: ${escapeHtml(o.tracking_note)}</div>`:""}
-        </div>
-        <div class="row-actions">${actions||'<span class="badge">No further action</span>'}</div>
 
-      </div>`;
+  container.innerHTML=orders.map(order=>{
+    const status=orderStatus(order);
+    const orderItemId=escapeHtml(order.order_item_id);
+    const orderId=escapeHtml(order.order_id);
+    const customer=escapeHtml(order.customer_name||"Customer");
+    const address=[
+      order.address,
+      order.city,
+      order.state,
+      order.pincode
+    ].filter(Boolean).join(", ");
+
+    let actionButtons="";
+
+    if(status==="Pending"){
+      actionButtons=`
+        <button class="success" data-order-action="accept" data-id="${orderItemId}">Accept Order</button>
+        <button class="danger" data-order-action="reject" data-id="${orderItemId}">Reject Order</button>`;
+    }else if(status==="Accepted"){
+      actionButtons=`
+        <button data-order-action="delivery" data-id="${orderItemId}">Enter Delivery Details</button>
+        <button class="danger" data-order-action="cancel" data-id="${orderItemId}">Cancel Order</button>`;
+    }else if(status==="Processing"){
+      actionButtons=`
+        <button data-order-action="ship" data-id="${orderItemId}">Mark Shipped</button>
+        <button class="danger" data-order-action="cancel" data-id="${orderItemId}">Cancel Order</button>`;
+    }else if(status==="Shipped"){
+      actionButtons=`
+        <button class="success" data-order-action="delivered" data-id="${orderItemId}">Mark Delivered</button>`;
+    }
+
+    return `
+      <article class="card">
+        <div class="section-heading">
+          <strong>Order #${orderId}</strong>
+          <span class="badge">${escapeHtml(status)}</span>
+        </div>
+
+        <p><strong>Customer:</strong> ${customer}</p>
+        <p><strong>Mobile:</strong> ${escapeHtml(order.mobile||"Not available")}</p>
+        <p><strong>Email:</strong> ${escapeHtml(order.email||"Not available")}</p>
+        <p><strong>Address:</strong> ${escapeHtml(address||"Not available")}</p>
+        <p><strong>Amount:</strong> ${money(order.line_total??order.unit_price)}</p>
+        <p><strong>Payment:</strong> ${escapeHtml(order.payment_method||"Not available")} · ${escapeHtml(order.payment_status||"")}</p>
+        <p><strong>Order Date:</strong> ${escapeHtml(order.order_date||"Not available")}</p>
+        ${order.tracking_number?`<p><strong>Tracking Number:</strong> ${escapeHtml(order.tracking_number)}</p>`:""}
+        ${order.courier_name?`<p><strong>Courier:</strong> ${escapeHtml(order.courier_name)}</p>`:""}
+        ${order.location?`<p><strong>Location:</strong> ${escapeHtml(order.location)}</p>`:""}
+        ${order.tracking_note?`<p><strong>Note:</strong> ${escapeHtml(order.tracking_note)}</p>`:""}
+
+        <div class="actions">${actionButtons||'<span class="muted">No further action available.</span>'}</div>
+      </article>`;
   }).join("");
 
-  $("ordersList").querySelectorAll("[data-order-action]").forEach(button=>{
-    button.onclick=async()=>{
-      const id=button.dataset.itemId;
-      const action=button.dataset.orderAction;
-      if(action==="accept"){
-        await updateOrderStatus(id,"Accepted");
-      }else if(action==="reject"){
-        const reason=prompt("Enter rejection reason:");
-        if(reason&&reason.trim()) await updateOrderStatus(id,"Rejected",{p_note:reason.trim()});
-      }else if(action==="delivery"){
-        openDeliveryDialog(id);
-      }else if(action==="shipped"||action==="delivered"){
-        const row=orders.find(x=>String(x.order_item_id)===String(id));
-        if(!row) return;
-        await updateOrderStatus(id,action==="shipped"?"Shipped":"Delivered",{
-          p_tracking_number:row.tracking_number||null,
-          p_courier_name:row.courier_name||null,
-          p_location:row.location||null,
-          p_note:row.tracking_note||null
-        });
-      }else if(action==="cancel"){
-        cancelOrderId=id;
-        $("cancelReason").value="Out of Stock";
-        $("cancelNote").value="";
-        $("cancelNote").style.display="none";
-        $("cancelWriteToggle").textContent="Write a Note";
-        $("cancelDialog").classList.add("show");
-      }
-    };
+  container.querySelectorAll("[data-order-action]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      handleOrderAction(button.dataset.orderAction,button.dataset.id);
+    });
   });
+}
+
+async function loadOrders(){
+  $("ordersList").innerHTML='<div class="empty">Loading orders…</div>';
+
+  const {data,error}=await supabase.rpc("get_seller_orders");
+
+  if(error){
+    console.error("Orders loading error:",error);
+    $("ordersList").innerHTML=
+      `<div class="empty">Could not load orders: ${escapeHtml(error.message)}</div>`;
+    $("statOrders").textContent="0";
+    return;
+  }
+
+  orders=Array.isArray(data)?data:[];
+  $("statOrders").textContent=orders.length;
+  renderOrders();
 }
 
 async function updateOrderStatus(orderItemId,status,extra={}){
-  const {error}=await supabase.rpc("update_seller_order_status",{
-    p_order_item_id:Number(orderItemId),
+  const payload={
+    p_order_item_id:orderItemId,
     p_status:status,
-    p_tracking_number:extra.p_tracking_number??null,
-    p_courier_name:extra.p_courier_name??null,
-    p_location:extra.p_location??null,
-    p_note:extra.p_note??null
-  });
-  if(error){
-    alert("Order update failed: "+error.message);
-    return false;
-  }
+    p_tracking_number:extra.trackingNumber??null,
+    p_courier_name:extra.courierName??null,
+    p_location:extra.location??null,
+    p_note:extra.note??null
+  };
+
+  const {error}=await supabase.rpc("update_seller_order_status",payload);
+
+  if(error)throw error;
+
   await loadOrders();
-  return true;
 }
 
-function openDeliveryDialog(orderItemId){
-  const row=orders.find(x=>String(x.order_item_id)===String(orderItemId));
-  if(!row){
-    alert("Order details not found. Please reload orders.");
+async function handleOrderAction(action,orderItemId){
+  const order=orders.find(item=>String(item.order_item_id)===String(orderItemId));
+  if(!order){
+    alert("Order information not found. Please refresh the page.");
     return;
   }
-  deliveryOrderItemId=orderItemId;
-  $("deliveryCustomerName").value=row.customer_name||"";
-  $("deliveryCustomerMobile").value=row.mobile||"";
-  $("deliveryCustomerEmail").value=row.email||"";
-  $("deliveryCustomerAddress").value=[row.address,row.city,row.state,row.pincode].filter(Boolean).join(", ");
-  $("deliveryTracking").value=row.tracking_number||"";
-  $("deliveryCourier").value=row.courier_name||"";
-  $("deliveryLocation").value=row.location||"";
-  $("deliveryNote").value=row.tracking_note||"";
-  $("deliveryDialog").classList.add("show");
+
+  try{
+    if(action==="accept"){
+      if(!confirm("Accept this order?"))return;
+      await updateOrderStatus(orderItemId,"Accepted");
+      alert("Order accepted successfully.");
+    }
+
+    else if(action==="reject"){
+      if(!confirm("Reject this order?"))return;
+      await updateOrderStatus(orderItemId,"Rejected");
+      alert("Order rejected.");
+    }
+
+    else if(action==="delivery"){
+      deliveryOrderItemId=orderItemId;
+
+      const address=[
+        order.address,
+        order.city,
+        order.state,
+        order.pincode
+      ].filter(Boolean).join(", ");
+
+      $("deliveryCustomerName").value=order.customer_name||"";
+      $("deliveryCustomerMobile").value=order.mobile||"";
+      $("deliveryCustomerEmail").value=order.email||"";
+      $("deliveryCustomerAddress").value=address;
+
+      $("deliveryTracking").value="";
+      $("deliveryCourier").value="";
+      $("deliveryLocation").value="";
+      $("deliveryNote").value="";
+
+      $("deliveryDialog").classList.add("show");
+    }
+
+    else if(action==="ship"){
+      const trackingNumber=order.tracking_number||"";
+      const courierName=order.courier_name||"";
+      const location=order.location||"";
+
+      if(!confirm("Mark this order as shipped?"))return;
+
+      await updateOrderStatus(orderItemId,"Shipped",{
+        trackingNumber,
+        courierName,
+        location
+      });
+
+      alert("Order marked as shipped.");
+    }
+
+    else if(action==="delivered"){
+      if(!confirm("Confirm that this order has been delivered?"))return;
+      await updateOrderStatus(orderItemId,"Delivered");
+      alert("Order marked as delivered.");
+    }
+
+    else if(action==="cancel"){
+      cancelOrderId=orderItemId;
+      $("cancelReason").value="";
+      $("cancelNote").value="";
+      $("cancelNote").style.display="none";
+      $("cancelDialog").classList.add("show");
+    }
+
+  }catch(error){
+    console.error("Order action error:",error);
+    alert("Could not update order: "+error.message);
+  }
 }
 
 $("closeDelivery").onclick=()=>{
@@ -843,34 +909,58 @@ $("closeDelivery").onclick=()=>{
 };
 
 $("submitDelivery").onclick=async()=>{
-  if(!deliveryOrderItemId) return;
-  const courier=$("deliveryCourier").value.trim();
-  if(!courier){
-    alert("Please enter courier name.");
+  if(!deliveryOrderItemId)return;
+
+  const trackingNumber=$("deliveryTracking").value.trim();
+  const courierName=$("deliveryCourier").value.trim();
+  const location=$("deliveryLocation").value.trim();
+  const note=$("deliveryNote").value.trim();
+
+  if(!trackingNumber){
+    alert("Please enter the tracking number.");
+    $("deliveryTracking").focus();
     return;
   }
+
+  if(!courierName){
+    alert("Please enter the courier name.");
+    $("deliveryCourier").focus();
+    return;
+  }
+
   const button=$("submitDelivery");
   button.disabled=true;
-  const ok=await updateOrderStatus(deliveryOrderItemId,"Processing",{
-    p_tracking_number:$("deliveryTracking").value.trim()||null,
-    p_courier_name:courier,
-    p_location:$("deliveryLocation").value.trim()||null,
-    p_note:$("deliveryNote").value.trim()||null
-  });
-  button.disabled=false;
-  if(ok){
+  button.textContent="Saving…";
+
+  try{
+    await updateOrderStatus(deliveryOrderItemId,"Processing",{
+      trackingNumber,
+      courierName,
+      location,
+      note
+    });
+
     $("deliveryDialog").classList.remove("show");
     deliveryOrderItemId=null;
+    alert("Delivery details saved. Order is now processing.");
+
+  }catch(error){
+    console.error("Delivery update error:",error);
+    alert("Could not save delivery details: "+error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="Start Processing";
   }
 };
 
-/* ORDER CANCELLATION */
+
+/* -------------------- ORDER CANCELLATION -------------------- */
+
 $("cancelWriteToggle").onclick=()=>{
-  const noteBox=$("cancelNote");
-  const isHidden=noteBox.style.display==="none";
-  noteBox.style.display=isHidden?"block":"none";
-  $("cancelWriteToggle").textContent=isHidden?"Hide Note":"Write a Note";
-  if(isHidden) noteBox.focus();
+  const textarea=$("cancelNote");
+  const visible=textarea.style.display!=="none";
+  textarea.style.display=visible?"none":"block";
+  $("cancelWriteToggle").textContent=visible?"Write a Note":"Hide Note";
 };
 
 $("closeCancel").onclick=()=>{
@@ -879,54 +969,66 @@ $("closeCancel").onclick=()=>{
 };
 
 $("confirmCancel").onclick=async()=>{
+  if(!cancelOrderId)return;
+
   const reason=$("cancelReason").value;
+  const note=$("cancelNote").value.trim();
+
   if(!reason){
-    alert("Please select a reason.");
+    alert("Please select a cancellation reason.");
+    $("cancelReason").focus();
     return;
   }
-  const detail=$("cancelNote").value.trim();
-  if(reason==="Other"&&!detail){
-    alert("Please write a note for the selected Other reason.");
+
+  if(reason==="Other"&&!note){
+    alert("Please provide details for the Other reason.");
     $("cancelNote").style.display="block";
-    $("cancelWriteToggle").textContent="Hide Note";
     $("cancelNote").focus();
     return;
   }
-  const note=detail?reason+" - "+detail:reason;
-  const row=orders.find(x=>String(x.order_item_id)===String(cancelOrderId));
-  if(!row){
-    alert("Order item not found. Reload orders and try again.");
-    return;
-  }
+
+  const finalNote=note?`${reason}: ${note}`:reason;
   const button=$("confirmCancel");
   button.disabled=true;
-  const ok=await updateOrderStatus(cancelOrderId,"Cancelled",{
-    p_tracking_number:row.tracking_number||null,
-    p_courier_name:row.courier_name||null,
-    p_location:row.location||null,
-    p_note:note
-  });
-  button.disabled=false;
-  if(ok){
+  button.textContent="Cancelling…";
+
+  try{
+    await updateOrderStatus(cancelOrderId,"Cancelled",{
+      note:finalNote
+    });
+
     $("cancelDialog").classList.remove("show");
-    $("cancelReason").value="Out of Stock";
-    $("cancelNote").value="";
-    $("cancelNote").style.display="none";
-    $("cancelWriteToggle").textContent="Write a Note";
     cancelOrderId=null;
+    alert("Order cancellation request submitted.");
+
+  }catch(error){
+    console.error("Order cancellation error:",error);
+    alert("Could not cancel order: "+error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="Confirm Cancellation";
   }
 };
 
-/* RETURNS */
+
+/* -------------------- RETURNS -------------------- */
+
 async function loadReturns(){
-  $("returnsList").innerHTML='<div class="empty">Loading returns…</div>';
+  $("returnsList").innerHTML='<div class="empty">Loading return requests…</div>';
+
   const {data,error}=await supabase.from("returns")
-    .select("*").eq("seller_id",currentUser.id)
+    .select("*")
+    .eq("seller_id",currentUser.id)
     .order("created_at",{ascending:false});
+
   if(error){
-    $("returnsList").innerHTML=`<div class="empty">Could not load returns: ${escapeHtml(error.message)}</div>`;
+    console.error("Returns loading error:",error);
+    $("returnsList").innerHTML=
+      `<div class="empty">Could not load returns: ${escapeHtml(error.message)}</div>`;
+    $("statReturns").textContent="0";
     return;
   }
+
   returns=data||[];
   $("statReturns").textContent=returns.length;
   renderReturns();
@@ -934,92 +1036,191 @@ async function loadReturns(){
 
 function renderReturns(){
   if(!returns.length){
-    $("returnsList").innerHTML='<div class="empty">No return requests.</div>';
+    $("returnsList").innerHTML='<div class="empty">No return requests found.</div>';
     return;
   }
-  $("returnsList").innerHTML=returns.map(r=>`
-    <div class="row">
-      <div class="grow">
-        <strong>Return #${escapeHtml(r.id)}</strong>
-        <div>Order Item #${escapeHtml(r.order_item_id)} · ${escapeHtml(r.reason||"No reason provided")}</div>
-        <div class="muted">Status: <span class="badge">${escapeHtml(r.status||"Return Requested")}</span></div>
-        ${r.description?`<div class="muted">${escapeHtml(r.description)}</div>`:""}
-      </div>
-      <div class="row-actions">
-        <select data-return="${escapeHtml(r.id)}">
-          <option value="">Update status</option>
-          <option value="Under Review">Under Review</option>
-          <option value="Return Approved">Return Approved</option>
-          <option value="Return Rejected">Return Rejected</option>
-          <option value="Pickup Scheduled">Pickup Scheduled</option>
-          <option value="Product Received">Product Received</option>
-        </select>
-      </div>
-    </div>
-  `).join("");
 
-  $("returnsList").querySelectorAll("[data-return]").forEach(select=>{
-    select.onchange=async()=>{
-      if(!select.value) return;
-      const selectedStatus=select.value;
-      select.disabled=true;
-      const {error}=await supabase.rpc("update_seller_return_status",{
-        p_return_id:Number(select.dataset.return),
-        p_status:selectedStatus
-      });
-      if(error){
-        alert("Return update failed: "+error.message);
-        select.disabled=false;
-        select.value="";
-        return;
+  $("returnsList").innerHTML=returns.map(item=>{
+    const status=item.status||"Under Review";
+    const id=escapeHtml(item.id);
+
+    return `
+      <article class="card">
+        <div class="section-heading">
+          <strong>Return Request #${id}</strong>
+          <span class="badge">${escapeHtml(status)}</span>
+        </div>
+        <p><strong>Order ID:</strong> ${escapeHtml(item.order_id||"Not available")}</p>
+        <p><strong>Reason:</strong> ${escapeHtml(item.reason||item.return_reason||"Not specified")}</p>
+        <p><strong>Details:</strong> ${escapeHtml(item.description||item.note||"Not provided")}</p>
+        <p><strong>Requested:</strong> ${escapeHtml(item.created_at||"Not available")}</p>
+        <div class="actions">
+          ${status==="Under Review"?`
+            <button class="success" data-return-action="Return Approved" data-id="${id}">Approve</button>
+            <button class="danger" data-return-action="Return Rejected" data-id="${id}">Reject</button>
+          `:""}
+          ${status==="Return Approved"?`
+            <button data-return-action="Pickup Scheduled" data-id="${id}">Pickup Scheduled</button>
+          `:""}
+          ${status==="Pickup Scheduled"?`
+            <button data-return-action="Product Received" data-id="${id}">Product Received</button>
+          `:""}
+        </div>
+      </article>`;
+  }).join("");
+
+  $("returnsList").querySelectorAll("[data-return-action]").forEach(button=>{
+    button.addEventListener("click",async()=>{
+      const id=button.dataset.id;
+      const status=button.dataset.returnAction;
+
+      if(!confirm(`Update return status to "${status}"?`))return;
+
+      button.disabled=true;
+
+      try{
+        const {error}=await supabase.rpc("update_seller_return_status",{
+          p_return_id:id,
+          p_status:status
+        });
+
+        if(error)throw error;
+
+        alert("Return status updated.");
+        await loadReturns();
+
+      }catch(error){
+        console.error("Return update error:",error);
+        alert("Could not update return: "+error.message);
+      }finally{
+        button.disabled=false;
       }
-      await loadReturns();
-    };
+    });
   });
 }
 
-/* AUTHENTICATION AND INITIALIZATION */
-async function init(){
-  const {data:{session},error}=await supabase.auth.getSession();
-  if(error) console.error("Session error:",error);
-  if(!session){
-    $("productsList").innerHTML='<div class="empty">Please <a href="login.html">login</a> to access your seller dashboard.</div>';
-    $("ordersList").innerHTML='<div class="empty">Please login to view orders.</div>';
-    $("returnsList").innerHTML='<div class="empty">Please login to view returns.</div>';
+
+/* -------------------- ACCOUNT AND AUTH -------------------- */
+
+async function checkAdmin(user){
+  const adminLink=$("adminMenu");
+  adminLink.classList.add("hidden");
+
+  if(!user)return;
+
+  try{
+    const {data,error}=await supabase.from("admin_users")
+      .select("user_id")
+      .eq("user_id",user.id)
+      .maybeSingle();
+
+    if(!error&&data){
+      adminLink.classList.remove("hidden");
+    }
+  }catch(error){
+    console.error("Admin check error:",error);
+  }
+}
+
+function updateAccountMenu(user){
+  const loginLink=$("loginLink");
+  const logoutButton=$("logoutButton");
+  const profileLink=$("profileLink");
+
+  if(user){
+    loginLink.classList.add("hidden");
+    logoutButton.classList.remove("hidden");
+    profileLink.classList.remove("hidden");
+  }else{
+    loginLink.classList.remove("hidden");
+    logoutButton.classList.add("hidden");
+    $("adminMenu").classList.add("hidden");
+  }
+}
+
+async function initializeDashboard(user){
+  currentUser=user;
+  updateAccountMenu(user);
+
+  if(!user){
+    $("productsList").innerHTML='<div class="empty">Please log in to access your seller dashboard.</div>';
+    $("ordersList").innerHTML='<div class="empty">Please log in to view orders.</div>';
+    $("returnsList").innerHTML='<div class="empty">Please log in to view returns.</div>';
+    $("statProducts").textContent="0";
+    $("statActive").textContent="0";
+    $("statOrders").textContent="0";
+    $("statReturns").textContent="0";
     return;
   }
-  currentUser=session.user;
-  $("loginLink").classList.add("hidden");
-  $("logoutButton").classList.remove("hidden");
 
-  const {data:admin,error:adminError}=await supabase.from("admin_users")
-    .select("user_id").eq("user_id",currentUser.id).maybeSingle();
-  if(adminError) console.error("Admin check error:",adminError);
-  if(admin) $("adminMenu").classList.remove("hidden");
-
-  await Promise.all([loadMyProducts(),loadOrders(),loadReturns()]);
+  await Promise.all([
+    loadMyProducts(),
+    loadOrders(),
+    loadReturns(),
+    checkAdmin(user)
+  ]);
 }
 
 $("logoutButton").onclick=async()=>{
   const {error}=await supabase.auth.signOut();
+
   if(error){
     alert("Logout failed: "+error.message);
     return;
   }
-  location.href="login.html";
+
+  window.location.href="login.html";
 };
 
-supabase.auth.onAuthStateChange((_event,session)=>{
-  if(!session&&currentUser) location.href="login.html";
+
+/* -------------------- INITIAL LOAD -------------------- */
+
+async function startDashboard(){
+  const {data,error}=await supabase.auth.getSession();
+
+  if(error){
+    console.error("Session error:",error);
+    alert("Could not verify your login session. Please log in again.");
+    window.location.href="login.html";
+    return;
+  }
+
+  const user=data.session?.user||null;
+
+  if(!user){
+    updateAccountMenu(null);
+    $("productsList").innerHTML=
+      '<div class="empty">Please log in to access the seller dashboard. <a href="login.html">Login here</a>.</div>';
+    $("ordersList").innerHTML='<div class="empty">Please log in to view orders.</div>';
+    $("returnsList").innerHTML='<div class="empty">Please log in to view returns.</div>';
+    return;
+  }
+
+  await initializeDashboard(user);
+}
+
+supabase.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    currentUser=null;
+    updateAccountMenu(null);
+    window.location.href="login.html";
+  }
 });
 
-init().catch(error=>{
-  console.error("Seller dashboard initialization failed:",error);
-  $("productsList").innerHTML=`<div class="empty">Dashboard could not be initialized: ${escapeHtml(error.message)}</div>`;
+startDashboard().catch(error=>{
+  console.error("Dashboard initialization error:",error);
+  alert("Dashboard could not be loaded: "+error.message);
 });
 </script>
+
 </body>
 </html>
 
 
-              
+
+    
+  
+
+
+
+  
