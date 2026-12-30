@@ -17,6 +17,457 @@
 
 
 
+
+
+
+
+
+
+
+
+PROJECT: ALL-IN-ONE MULTI-VENDOR MARKETPLACE
+GITHUB REPOSITORY:
+oldelectronic/all-in-one-marketplace
+
+BRANCH:
+main
+
+मुख्य उद्देश्य:
+एक प्रोफेशनल, Responsive Multi-Vendor Marketplace बनाना है।
+इसके बाद Android और iOS App भी बनाना है।
+Website, Android App और iOS App एक ही Backend और Database से जुड़ेंगे।
+
+मुख्य Roles:
+1. Customer
+2. Seller
+3. Buyer + Seller
+4. Admin
+
+मुख्य Features:
+1. User Registration और Login
+2. Seller Dashboard
+3. Admin Dashboard
+4. New और Second-Hand Products
+5. Product Add, Edit और Delete
+6. Multiple Product Images
+7. Camera और Gallery Upload
+8. Product Categories और Subcategories
+9. Brand, Model और Product Type
+10. Warranty और Bill Details
+11. Accessories Availability
+12. Stock Quantity
+13. Shopping Cart
+14. Checkout
+15. Orders Management
+16. Buyer-Seller Chat
+17. Returns Management
+18. Payment Integration
+19. Notifications
+20. Security और Responsive Design
+
+महत्वपूर्ण निर्देश:
+- मौजूदा Database की Tables का ही इस्तेमाल करना है।
+- कोई नई Table या Column नहीं बनाना है।
+- Existing Data Delete नहीं करना है।
+- मौजूदा Website Design और Features सुरक्षित रखने हैं।
+- बिना अनुमति GitHub पर कोई बदलाव नहीं करना है।
+- बिना जाँच के Code बदलने का निर्देश नहीं देना है।
+- एक-एक लाइन बदलवाने के बजाय संबंधित गलतियाँ एक साथ बतानी हैं।
+- हर बार GitHub की Latest Main Branch वाली File जाँचनी है।
+- मोबाइल फोन से काम करना है।
+- अनावश्यक Screenshots नहीं माँगने हैं।
+
+--------------------------------------------------
+SUPABASE PRODUCTS TABLE का वास्तविक SCHEMA
+--------------------------------------------------
+
+id                      bigint
+seller_id               uuid
+name                    text
+description             text
+price                   numeric
+condition               text
+image_url               text
+status                  text
+created_at              timestamp with time zone
+category                text
+subcategory             text
+brand                   text
+model                   text
+product_type            text
+warranty_status         text
+bill_available          boolean
+accessories_available   boolean
+image_urls              ARRAY
+stock_quantity          integer
+
+महत्वपूर्ण:
+Database में ये Columns मौजूद नहीं हैं:
+
+product_name
+warranty
+stock
+accessories
+images
+
+इनके स्थान पर मौजूदा सही Columns इस्तेमाल करने हैं।
+
+--------------------------------------------------
+SELLER.HTML में अब तक किए गए सुधार
+--------------------------------------------------
+
+1. PRODUCT NAME
+
+पुरानी गलत Payload Line हटाई गई:
+
+product_name:$("productName").value.trim(),
+
+सही Column:
+
+name
+
+2. WARRANTY
+
+पुरानी:
+
+warranty:$("warranty").value.trim(),
+
+नई:
+
+warranty_status:$("warranty").value.trim(),
+
+3. STOCK QUANTITY
+
+पुरानी:
+
+stock:Number($("stock").value||0),
+
+नई:
+
+stock_quantity:Number($("stock").value||0),
+
+4. BILL AVAILABLE
+
+पुरानी:
+
+bill_available:$("bill").value,
+
+नई:
+
+bill_available:$("bill").value === "Yes",
+
+5. ACCESSORIES AVAILABLE
+
+मौजूदा:
+
+accessories_available:$("accessories").value.trim() !== "",
+
+यह Boolean Value सेव करता है।
+
+Database में Accessories के नामों की पूरी सूची सेव करने के लिए कोई Text Column उपलब्ध नहीं है।
+
+6. PRODUCT IMAGES
+
+सही Payload:
+
+image_urls: images,
+image_url: images[0] || null
+
+7. PRODUCT IMAGE DISPLAY
+
+पुराने p.images के स्थान पर p.image_urls इस्तेमाल किया गया है।
+
+8. EDIT PRODUCT WARRANTY
+
+पुरानी:
+
+$("warranty").value=p.warranty||"";
+
+नई:
+
+$("warranty").value=p.warranty_status||"";
+
+9. PRODUCT STOCK DISPLAY
+
+पुरानी:
+
+${p.stock!=null?"· Stock: "+escapeHtml(p.stock):""}
+
+नई:
+
+${p.stock_quantity!=null?"· Stock: "+escapeHtml(p.stock_quantity):""}
+
+10. EDIT PRODUCT NAME
+
+पुरानी:
+
+$("productName").value=p.name||p.product_name||"";
+
+नई:
+
+$("productName").value=p.name||"";
+
+11. EDIT BILL AVAILABLE
+
+पुरानी:
+
+$("bill").value=p.bill_available||"";
+
+नई:
+
+$("bill").value=p.bill_available===true?"Yes":p.bill_available===false?"No":"";
+
+12. EDIT ACCESSORIES
+
+पुरानी:
+
+$("accessories").value=p.accessories||"";
+
+नई:
+
+$("accessories").value=p.accessories_available?"Included":"";
+
+13. EDIT STOCK
+
+पुरानी:
+
+$("stock").value=p.stock??1;
+
+नई:
+
+$("stock").value=p.stock_quantity??1;
+
+--------------------------------------------------
+वर्तमान SELLER.HTML की स्थिति
+--------------------------------------------------
+
+GitHub की Latest Main Branch वाली seller.html जाँची गई है।
+
+अब तक निम्न सुधार दिखाई दिए हैं:
+
+- Product Name Mapping
+- Warranty Mapping
+- Stock Quantity Mapping
+- Bill Boolean Mapping
+- Accessories Availability Mapping
+- Product Image Mapping
+- Edit Product Mapping
+- Product Display Mapping
+
+इन सुधारों के बाद कोई नई Database Table या Column नहीं बनाई गई है।
+
+--------------------------------------------------
+अभी बाकी महत्वपूर्ण जाँच
+--------------------------------------------------
+
+1. Seller Dashboard का पूरा परीक्षण।
+2. Add Product का परीक्षण।
+3. Edit Product का परीक्षण।
+4. Delete Product का परीक्षण।
+5. Camera से Photo Upload।
+6. Gallery से Photo Upload।
+7. Image Compression।
+8. Supabase Storage Upload।
+9. अधिकतम 6 Photos की सीमा।
+10. Product Images की Preview।
+11. Existing Images को Edit करते समय सुरक्षित रखना।
+12. Accessories की वास्तविक Storage Limitation।
+13. Orders Management।
+14. Delivery Details Autofill।
+15. Order Cancellation।
+16. Cancellation Reasons।
+17. Returns Management।
+18. Supabase RPC Functions।
+19. Admin Authentication।
+20. Supabase RLS Policies।
+21. Storage Permissions।
+22. Mobile Responsive Design।
+
+--------------------------------------------------
+SELLER.HTML की महत्वपूर्ण FUNCTIONALITY
+--------------------------------------------------
+
+Supabase URL:
+
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+Storage Bucket:
+
+product-images
+
+Product Table:
+
+products
+
+Returns Table:
+
+returns
+
+Admin Table:
+
+admin_users
+
+मौजूदा RPC Functions:
+
+get_seller_orders()
+update_seller_order_status()
+update_seller_return_status()
+
+इन मौजूदा Functions और Parameters को बिना जाँच बदला नहीं जाना चाहिए।
+
+--------------------------------------------------
+ORDERS MANAGEMENT
+--------------------------------------------------
+
+Orders RPC:
+
+get_seller_orders()
+
+Order Status Update:
+
+update_seller_order_status()
+
+Parameters:
+
+p_order_item_id
+p_status
+p_tracking_number
+p_courier_name
+p_location
+p_note
+
+महत्वपूर्ण:
+- Order Actions में order_item_id इस्तेमाल करना है।
+- Cancellation Reason p_note में भेजना है।
+- p_reason नाम का नया Parameter नहीं बनाना है।
+- Customer Details Autofill सुरक्षित रखना है।
+
+--------------------------------------------------
+RETURNS MANAGEMENT
+--------------------------------------------------
+
+Table:
+
+returns
+
+RPC:
+
+update_seller_return_status()
+
+Parameters:
+
+p_return_id
+p_status
+
+Valid Status:
+
+Under Review
+Return Approved
+Return Rejected
+Pickup Scheduled
+Product Received
+
+RPC Error आने पर गलत Success Message नहीं दिखना चाहिए।
+
+--------------------------------------------------
+ADMIN
+--------------------------------------------------
+
+Table:
+
+admin_users
+
+सही Column:
+
+user_id
+
+Admin Query:
+
+.select("user_id")
+.eq("user_id", currentUser.id)
+
+--------------------------------------------------
+आगे काम करने के निर्देश
+--------------------------------------------------
+
+1. सबसे पहले GitHub की Latest seller.html डाउनलोड करके जाँचें।
+2. पहले से ठीक की हुई Lines दोबारा न बदलवाएँ।
+3. पूरी File में बची हुई गलतियाँ पहचानें।
+4. संबंधित सुधार एक साथ दें।
+5. पुराने Dashboard Design को सुरक्षित रखें।
+6. Existing Hamburger Menu और Bottom Navigation सुरक्षित रखें।
+7. Existing Login और Logout सुरक्षित रखें।
+8. Existing Product CRUD सुरक्षित रखें।
+9. Existing Camera और Gallery Features सुरक्षित रखें।
+10. Existing Orders और Returns Features सुरक्षित रखें।
+11. कोई नई Database Table या Column न बनाएँ।
+12. GitHub पर बिना अनुमति कोई Commit न करें।
+13. Live Backend Test किए बिना यह दावा न करें कि सब कुछ काम कर रहा है।
+
+--------------------------------------------------
+अभी का अगला काम
+--------------------------------------------------
+
+Seller Dashboard में Edit Product का परीक्षण करना है।
+
+वेबसाइट खोलकर किसी पुराने Product पर Edit दबाएँ।
+
+जाँचें:
+
+- Product Name सही दिखाई देता है या नहीं।
+- Warranty सही दिखाई देती है या नहीं।
+- Bill Available सही दिखाई देता है या नहीं।
+- Stock Quantity सही दिखाई देती है या नहीं।
+- Accessories Availability सही दिखाई देती है या नहीं।
+
+इसके बाद Add Product, Image Upload और बाकी Features का परीक्षण करना है।
+
+महत्वपूर्ण:
+अभी पूरी Website को Complete घोषित नहीं करना है।
+पहले सभी Files, Database Mapping और Backend Functions की जाँच करनी है।
+
+GitHub Repository:
+https://github.com/oldelectronic/all-in-one-marketplace
+
+Live Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+
+Worked for 44s
+
+मैंने GitHub की नई seller.html फिर से जाँची है। आपकी पाँचों नई corrections सेव हैं। अब तक की मुख्य गलतियाँ ठीक हो गई हैं:
+
+Stock display और edit mapping
+
+Product name mapping
+
+Bill Boolean mapping
+
+Accessories availability mapping
+
+Warranty mapping
+
+
+अगला कदम: Edit Product का परीक्षण
+
+अभी कोड में कोई बदलाव मत करें।
+
+1. अपनी वेबसाइट खोलें।
+
+
+2. Seller Dashboard में जाएँ।
+
+
+3. किसी पुराने Product के सामने Edit दबाएँ।
+
+
+
+देखें कि Product Name, Warranty, Bill Available और Stock Quantity की जानकारी सही आ रही है या नहीं।
+
+ध्यान दें: Accessories के नाम अभी Database में सुरक्षित नहीं होते; केवल उनकी उपलब्धता (true/false) सेव होती है।
+
+यह परीक्षण करके बताइए। फिर अगला सुधार एक साथ जाँचकर देंगे।
+
 ठीक है। इसका मतलब seller.html में पुरानी images, वाली लाइन नहीं बची है।
 
 अब बिना और कोड बदले वेबसाइट का पुराना कैश हटाकर जाँचते हैं।
