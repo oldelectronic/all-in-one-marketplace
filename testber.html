@@ -947,7 +947,7 @@ document.querySelectorAll(".tabs button").forEach(btn => {
 });
 
 function showTab(id) {
-  document.querySelector(\`.tabs button[data-tab="\${id}"]\`).click();
+  document.querySelector(`.tabs button[data-tab="${id}"]`).click();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -987,7 +987,7 @@ async function loadMyProducts() {
 
   if(error) {
     $("productsList").innerHTML =
-    \`<div class="empty">Could not load products: \${escapeHtml(error.message)}</div>\`;
+    `<div class="empty">Could not load products: ${escapeHtml(error.message)}</div>`;
     return;
   }
 
@@ -1011,22 +1011,22 @@ function renderProducts() {
       ? p.images
       : (p.image_url ? [p.image_url] : []);
 
-    return \`
+    return `
     <div class="row">
-      <img src="\${escapeHtml(pics[0] || "")}" alt="">
+      <img src="${escapeHtml(pics[0] || "")}" alt="">
       <div class="grow">
-        <strong>\${escapeHtml(p.name || p.product_name || "Unnamed product")}</strong>
-        <span>\${money(p.price)} · <span class="badge">\${escapeHtml(p.status || "active")}</span></span>
+        <strong>${escapeHtml(p.name || p.product_name || "Unnamed product")}</strong>
+        <span>${money(p.price)} · <span class="badge">${escapeHtml(p.status || "active")}</span></span>
         <div class="muted">
-          \${escapeHtml(p.category || "")}
-          \${p.stock != null ? "· Stock: " + escapeHtml(p.stock) : ""}
+          ${escapeHtml(p.category || "")}
+          ${p.stock != null ? "· Stock: " + escapeHtml(p.stock) : ""}
         </div>
       </div>
       <div class="row-actions">
-        <button class="secondary" data-edit="\${escapeHtml(p.id)}">Edit</button>
-        <button class="danger" data-delete="\${escapeHtml(p.id)}">Delete</button>
+        <button class="secondary" data-edit="${escapeHtml(p.id)}">Edit</button>
+        <button class="danger" data-delete="${escapeHtml(p.id)}">Delete</button>
       </div>
-    </div>\`;
+    </div>`;
   }).join("");
 
   $("productsList").querySelectorAll("[data-edit]").forEach(b => {
@@ -1141,7 +1141,7 @@ async function uploadPhotos(files) {
 
     const compressed = await compressImage(file);
     const path =
-    \`\${currentUser.id}/\${Date.now()}-\${Math.random().toString(36).slice(2)}.jpg\`;
+    `${currentUser.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
 
     const {error} = await supabase.storage
       .from(STORAGE_BUCKET)
@@ -1164,7 +1164,7 @@ async function uploadPhotos(files) {
 
 function renderPhotoPreview() {
   $("photoPreview").innerHTML = editingPhotos.map(url =>
-    \`<img src="\${escapeHtml(url)}" alt="Product photo">\`
+    `<img src="${escapeHtml(url)}" alt="Product photo">`
   ).join("");
 }
 
@@ -1245,7 +1245,6 @@ $("productForm").addEventListener("submit",async e => {
   }
 });
 
-
 async function loadOrders() {
   $("ordersList").innerHTML =
   '<div class="empty">Loading orders…</div>';
@@ -1254,17 +1253,17 @@ async function loadOrders() {
 
   if(error) {
     $("ordersList").innerHTML =
-    \`<div class="empty">Could not load orders: \${escapeHtml(error.message)}</div>\`;
+    `<div class="empty">Could not load orders: ${escapeHtml(error.message)}</div>`;
     return;
   }
 
   orders = data || [];
-  $("statOrders").textContent = orders.length;
+  $("statOrders").textContent = new Set(orders.map(order => order.order_id)).size;
   renderOrders();
 }
 
 function orderActionButton(label, action, itemId) {
-  return \`<button type="button" data-order-action="\${action}" data-item-id="\${escapeHtml(itemId)}">\${label}</button>\`;
+  return `<button type="button" data-order-action="${action}" data-item-id="${escapeHtml(itemId)}">${label}</button>`;
 }
 
 function renderOrders() {
@@ -1298,23 +1297,23 @@ function renderOrders() {
     const address = [o.address,o.city,o.state,o.pincode]
       .filter(Boolean).join(", ");
 
-    return \`
+    return `
     <div class="row">
-      \${o.image_url ? \`<img src="\${escapeHtml(o.image_url)}" alt="">\` : ""}
+      ${o.image_url ? `<img src="${escapeHtml(o.image_url)}" alt="">` : ""}
       <div class="grow">
-        <strong>Order #\${escapeHtml(o.order_id)} · Item #\${escapeHtml(itemId)}</strong>
-        <div>\${escapeHtml(o.product_name || "Product")} · \${money(o.unit_price)} × \${escapeHtml(o.quantity)} = \${money(o.line_total)}</div>
-        <div class="muted">Customer: \${escapeHtml(o.customer_name || "")} · \${escapeHtml(o.mobile || "")}</div>
-        <div class="muted">\${escapeHtml(address)}</div>
-        <div class="muted">Payment: \${escapeHtml(o.payment_method || "")} / \${escapeHtml(o.payment_status || "")}</div>
-        <div class="muted">Status: <span class="badge">\${escapeHtml(status)}</span></div>
-        \${o.tracking_number ? \`<div class="muted">Tracking: \${escapeHtml(o.tracking_number)}</div>\` : ""}
-        \${o.courier_name ? \`<div class="muted">Courier: \${escapeHtml(o.courier_name)}</div>\` : ""}
-        \${o.location ? \`<div class="muted">Location: \${escapeHtml(o.location)}</div>\` : ""}
-        \${o.tracking_note ? \`<div class="muted">Note: \${escapeHtml(o.tracking_note)}</div>\` : ""}
+        <strong>Order #${escapeHtml(o.order_id)} · Item #${escapeHtml(itemId)}</strong>
+        <div>${escapeHtml(o.product_name || "Product")} · ${money(o.unit_price)} × ${escapeHtml(o.quantity)} = ${money(o.line_total)}</div>
+        <div class="muted">Customer: ${escapeHtml(o.customer_name || "")} · ${escapeHtml(o.mobile || "")}</div>
+        <div class="muted">${escapeHtml(address)}</div>
+        <div class="muted">Payment: ${escapeHtml(o.payment_method || "")} / ${escapeHtml(o.payment_status || "")}</div>
+        <div class="muted">Status: <span class="badge">${escapeHtml(status)}</span></div>
+        ${o.tracking_number ? `<div class="muted">Tracking: ${escapeHtml(o.tracking_number)}</div>` : ""}
+        ${o.courier_name ? `<div class="muted">Courier: ${escapeHtml(o.courier_name)}</div>` : ""}
+        ${o.location ? `<div class="muted">Location: ${escapeHtml(o.location)}</div>` : ""}
+        ${o.tracking_note ? `<div class="muted">Note: ${escapeHtml(o.tracking_note)}</div>` : ""}
       </div>
-      <div class="row-actions">\${actions || '<span class="badge">No further action</span>'}</div>
-    </div>\`;
+      <div class="row-actions">${actions || '<span class="badge">No further action</span>'}</div>
+    </div>`;
   }).join("");
 
   $("ordersList").querySelectorAll("[data-order-action]").forEach(button => {
@@ -1496,7 +1495,7 @@ async function loadReturns() {
 
   if(error) {
     $("returnsList").innerHTML =
-    \`<div class="empty">Could not load returns: \${escapeHtml(error.message)}</div>\`;
+    `<div class="empty">Could not load returns: ${escapeHtml(error.message)}</div>`;
     return;
   }
 
@@ -1512,16 +1511,16 @@ function renderReturns() {
     return;
   }
 
-  $("returnsList").innerHTML = returns.map(r => \`
+  $("returnsList").innerHTML = returns.map(r => `
   <div class="row">
     <div class="grow">
-      <strong>Return #\${escapeHtml(r.id)}</strong>
-      <div>Order Item #\${escapeHtml(r.order_item_id)} · \${escapeHtml(r.reason || "No reason provided")}</div>
-      <div class="muted">Status: <span class="badge">\${escapeHtml(r.status || "Return Requested")}</span></div>
-      \${r.description ? \`<div class="muted">\${escapeHtml(r.description)}</div>\` : ""}
+      <strong>Return #${escapeHtml(r.id)}</strong>
+      <div>Order Item #${escapeHtml(r.order_item_id)} · ${escapeHtml(r.reason || "No reason provided")}</div>
+      <div class="muted">Status: <span class="badge">${escapeHtml(r.status || "Return Requested")}</span></div>
+      ${r.description ? `<div class="muted">${escapeHtml(r.description)}</div>` : ""}
     </div>
     <div class="row-actions">
-      <select data-return="\${escapeHtml(r.id)}">
+      <select data-return="${escapeHtml(r.id)}">
         <option value="">Update status</option>
         <option value="Under Review">Under Review</option>
         <option value="Return Approved">Return Approved</option>
@@ -1530,7 +1529,7 @@ function renderReturns() {
         <option value="Product Received">Product Received</option>
       </select>
     </div>
-  </div>\`).join("");
+  </div>`).join("");
 
   $("returnsList").querySelectorAll("[data-return]").forEach(select => {
     select.onchange = async () => {
@@ -1603,21 +1602,3 @@ init();
 
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
