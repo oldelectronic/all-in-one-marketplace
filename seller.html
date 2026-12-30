@@ -1422,11 +1422,27 @@ async function uploadPhotos(){
 }
 
 async function addSelectedPhotos(files){
-  const selected=[...files].filter(file=>file.type.startsWith("image/"));
+  const selected = [...files].filter(file => {
+    if (!file) return false;
 
-  if(!selected.length) return;
+    const type = (file.type || "").toLowerCase();
+    const name = (file.name || "").toLowerCase();
 
-  if(getAllPhotoCount()+selected.length>6){
+    const imageExtensions = [
+      ".jpg", ".jpeg", ".png", ".webp",
+      ".heic", ".heif", ".avif", ".gif", ".bmp"
+    ];
+
+    return type.startsWith("image/") ||
+      imageExtensions.some(ext => name.endsWith(ext));
+  });
+
+  if (!selected.length) {
+    alert("No supported image files were selected.");
+    return;
+  }
+
+  if (getAllPhotoCount() + selected.length > 6) {
     alert("Maximum 6 photos allowed.");
     return;
   }
