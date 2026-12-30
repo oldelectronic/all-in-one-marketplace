@@ -1293,7 +1293,7 @@ $("productForm").addEventListener("submit",async e=>{
       condition:$("condition").value,
       warranty:$("warranty").value.trim(),
       bill_available:$("bill").value,
-      accessories:$("accessories").value.trim(),
+      accessories_available:$("accessories").value.trim() !== "",
       stock:Number($("stock").value||0),
       description:$("description").value.trim(),
       images,
