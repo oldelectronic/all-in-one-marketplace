@@ -1291,10 +1291,10 @@ $("productForm").addEventListener("submit",async e=>{
       model:$("model").value.trim(),
       product_type:$("productType").value,
       condition:$("condition").value,
-      warranty:$("warranty").value.trim(),
+      warranty_status:$("warranty").value.trim(),
       bill_available:$("bill").value,
       accessories_available:$("accessories").value.trim() !== "",
-      stock:Number($("stock").value||0),
+      stock_quantity:Number($("stock").value||0),    
       description:$("description").value.trim(),
     image_urls: images,
 image_url: images[0] || null
