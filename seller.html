@@ -240,7 +240,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 .tabs{
   display:flex;
-  gap:8px;
+  gap:10px;
   overflow-x:auto;
   margin:15px 0;
   padding:5px 2px 10px;
@@ -248,16 +248,13 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 .tabs button{
   white-space:nowrap;
-  background:var(--blue);
-  color:white;
+  background:white;
+  color:var(--blue);
   border:1px solid var(--blue);
   border-radius:9px;
-  box-shadow:0 2px 6px #102a5608;
-}
-
-.tabs button:hover{
-  background:var(--blue2);
-  border-color:var(--blue2);
+  padding:11px 17px;
+  font-weight:700;
+  transition:.2s;
 }
 
 .tabs button.active{
@@ -671,16 +668,6 @@ textarea{min-height:100px;resize:vertical}
 
 <main>
 
-<section class="hero">
-  <div>
-    <h1>Seller Dashboard</h1>
-    <p>Manage your products, track orders and handle customer return requests from one place.</p>
-  </div>
-  <div class="hero-actions">
-    <button id="addProductTop">＋ Add Product</button>
-    <button class="outline" id="viewProductsTop">View Products</button>
-  </div>
-</section>
 
 <div class="section-heading">
   <h2>Dashboard Overview</h2>
