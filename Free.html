@@ -21,7 +21,43 @@
 
 
 
+ये दोनों errors अलग-अलग वजह से आ रहे हैं। इन्हें देखकर इतना स्पष्ट है कि seller.html में product save करने वाला हिस्सा और image upload वाला हिस्सा ठीक से काम नहीं कर रहे।
 
+1. Could not find the 'accessories' column of 'products' in the schema cache
+
+इसका मतलब है कि तुम्हारा कोड Supabase की products table में accessories नाम का column भेज रहा है, लेकिन Supabase schema cache में यह column मौजूद नहीं है।
+
+कोड में यह field भेजी जा रही है:
+
+accessories: accessories
+
+इसे ठीक करने के दो तरीके हैं:
+
+अगर accessories की जानकारी database में रखनी है, तो products table में सही data type का accessories column जोड़ना होगा।
+
+अगर table में यह column नहीं चाहिए, तो insert और update दोनों जगह से accessories field हटानी होगी।
+
+
+तुमने पहले कहा था कि नई table नहीं बनानी है। इसलिए मैं बिना तुम्हारी पुष्टि के database में कोई column नहीं जोड़ूँगा।
+
+2. Error: Invalid image
+
+यह image upload या image validation के दौरान आ रहा है। संभावित कारण हैं:
+
+चुनी गई image का format code द्वारा स्वीकार नहीं किया जा रहा।
+
+image का data खाली या invalid मिल रहा है।
+
+image compression के बाद upload को गलत data मिल रहा है।
+
+upload function को File या Blob की जगह कोई दूसरा value मिल रहा है।
+
+
+अब सही fix के लिए
+
+मुझे seller.html का वर्तमान GitHub वाला version और products table के columns की सूची चाहिए। पुराने code के आधार पर बदलाव करने से फिर गलती हो सकती है।
+
+मैं दोनों errors को ठीक करते समय बाकी dashboard, product upload, edit और delete functionality को बिना वजह नहीं बदलूँगा।
 
 Worked for 31s
 
