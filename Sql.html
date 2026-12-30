@@ -6,6 +6,510 @@
 
 
 
+मैं इस चैट की पूरी बातचीत का शब्दशः रिकॉर्ड नहीं दे सकता, क्योंकि मुझे पुराने सभी संदेशों का पूरा मूल टेक्स्ट उपलब्ध नहीं है। लेकिन नीचे अब तक उपलब्ध पूरी प्रोजेक्ट जानकारी कॉपी-पेस्ट करने लायक दे रहा हूँ। इसे अगली चैट में इस्तेमाल कर सकते हो।
+
+PROJECT: All In One Market – Seller Dashboard
+
+GITHUB REPOSITORY:
+oldelectronic/all-in-one-marketplace
+
+BRANCH:
+main
+
+WEBSITE:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+MAIN FILE:
+seller.html
+
+ORIGINAL FILE:
+seller.html में लगभग 1437 लाइनें हैं।
+
+IMPORTANT:
+मौजूदा Seller Dashboard को नए छोटे HTML से replace नहीं करना है।
+मौजूदा डिजाइन, फीचर्स, नेविगेशन और Product CRUD सुरक्षित रखने हैं।
+पूरी मौजूदा seller.html को आधार बनाकर ही बदलाव करना है।
+अधूरा कोड या केवल snippets नहीं देने हैं।
+यदि कोड लंबा हो तो क्रमवार भागों में देना है, लेकिन शुरुआती कोड दोहराना नहीं है।
+
+SUPABASE BACKEND:
+मौजूदा Supabase प्रोजेक्ट ही इस्तेमाल करना है।
+नया Backend या नया Supabase प्रोजेक्ट नहीं बनाना है।
+
+SUPABASE URL:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+STORAGE BUCKETS:
+product-images
+profile-pictures
+
+DATABASE TABLES:
+admin_users
+categories
+delivery_settings
+notifications
+order_items
+order_tracking
+orders
+products
+profiles
+returns
+sellers
+user_blocks
+
+सभी 12 टेबल्स में RLS enabled है।
+force_rls false है।
+
+IMPORTANT DATABASE DETAILS:
+
+1. admin_users
+- user_id uuid NOT NULL
+- created_at timestamptz DEFAULT now()
+IMPORTANT: इसमें id कॉलम नहीं है।
+Admin check में .select("user_id") इस्तेमाल करना है, .select("id") नहीं।
+
+2. delivery_settings
+- id bigint
+- setting_name text
+- delivery_charge numeric DEFAULT 60
+- free_delivery_above numeric nullable
+- is_active boolean DEFAULT true
+- updated_at timestamptz
+
+3. order_items
+- id bigint
+- order_id bigint
+- product_id bigint nullable
+- product_name text
+- image_url text nullable
+- unit_price numeric
+- quantity integer DEFAULT 1
+- line_total numeric
+- created_at timestamptz
+
+4. order_tracking
+- id bigint
+- order_id bigint
+- status text DEFAULT 'Order Placed'
+- tracking_number text
+- courier_name text
+- location text
+- note text
+- updated_by uuid
+- created_at timestamptz
+- order_item_id bigint
+- seller_id uuid
+- cancellation_reason text
+- cancellation_note text
+- cancelled_by uuid
+- cancelled_at timestamptz
+
+5. orders
+- id bigint
+- user_id uuid
+- customer_name text
+- mobile text
+- email text nullable
+- address text
+- city text
+- state text
+- pincode text
+- subtotal numeric DEFAULT 0
+- shipping_fee numeric DEFAULT 0
+- total_amount numeric DEFAULT 0
+- payment_method text DEFAULT COD
+- payment_status text DEFAULT pending
+- order_status text DEFAULT pending
+- created_at timestamptz
+
+6. returns
+- id bigint
+- order_item_id bigint
+- customer_id uuid
+- reason text
+- description text nullable
+- status text DEFAULT 'Return Requested'
+- created_at timestamptz
+- updated_at timestamptz
+- seller_id uuid nullable
+
+7. sellers
+- id uuid NOT NULL
+- shop_name text
+- owner_name
+- email
+- phone
+- description
+- logo_url
+- banner_url
+- address
+- city
+- state
+- pincode
+- status text DEFAULT pending
+- is_verified boolean DEFAULT false
+- created_at
+- updated_at
+- user_id uuid nullable
+
+DATABASE FUNCTIONS:
+
+FUNCTION 1: get_seller_orders()
+
+Returns:
+- order_id bigint
+- order_item_id bigint
+- product_id bigint
+- product_name text
+- image_url text
+- unit_price numeric
+- quantity integer
+- line_total numeric
+- customer_name text
+- mobile text
+- email text
+- address text
+- city text
+- state text
+- pincode text
+- payment_method text
+- payment_status text
+- order_date timestamptz
+- tracking_status text
+- tracking_number text
+- courier_name text
+- location text
+- tracking_note text
+
+Function joins:
+order_items oi
+orders o
+products p
+order_tracking ot
+
+Seller ownership:
+p.seller_id = auth.uid()
+
+Tracking join:
+order_item_id and seller_id = auth.uid()
+
+Returns one row per order item, not one row per order.
+
+FUNCTION 2: update_seller_order_status()
+
+Parameters:
+p_order_item_id bigint
+p_status text
+p_tracking_number text DEFAULT NULL
+p_courier_name text DEFAULT NULL
+p_location text DEFAULT NULL
+p_note text DEFAULT NULL
+
+Returns boolean.
+
+Allowed statuses EXACT CASE:
+Accepted
+Processing
+Shipped
+Delivered
+Rejected
+Cancelled
+
+Allowed transitions:
+Pending -> Accepted or Rejected
+Accepted -> Processing or Cancelled
+Processing -> Shipped or Cancelled
+Shipped -> Delivered
+
+Cancelled requires non-empty p_note.
+
+Ownership is verified through:
+order_item_id -> products.seller_id = auth.uid()
+
+IMPORTANT:
+RPC parameter is p_order_item_id.
+Do not use p_order_id.
+
+FUNCTION 3: update_seller_return_status()
+
+Parameters:
+p_return_id bigint
+p_status text
+
+Returns returns.
+
+Allowed statuses EXACT CASE:
+Under Review
+Return Approved
+Return Rejected
+Pickup Scheduled
+Product Received
+
+FUNCTION 4:
+place_marketplace_order already exists.
+Do not recreate it.
+
+SELLER DASHBOARD REQUIREMENTS:
+
+1. Preserve existing dashboard design and navigation.
+2. Preserve existing Product CRUD.
+3. Preserve image compression and upload.
+4. Preserve Dashboard Statistics.
+5. Preserve existing forms and product fields.
+6. Preserve existing Supabase connection.
+7. Preserve existing Storage bucket usage.
+
+PRODUCT FIELDS USED BY ORIGINAL CODE:
+seller_id
+name
+product_name
+price
+category
+subcategory
+brand
+model
+product_type
+condition
+warranty
+bill_available
+accessories
+stock
+description
+images
+image_url
+
+Do not invent product database columns.
+Preserve original product CRUD implementation.
+
+IMAGE UPLOAD:
+Bucket: product-images
+Image compression maximum dimension: 1600px
+JPEG output.
+
+ORDER MANAGEMENT FLOW:
+
+PENDING:
+Show Accept Order and Reject buttons.
+
+Accept Order:
+Call update_seller_order_status with:
+p_order_item_id
+p_status = "Accepted"
+
+After Accepted:
+Show Delivery Form button.
+
+DELIVERY FORM:
+Collect:
+- Tracking Number
+- Courier Name
+- Location
+- Note
+
+On submit:
+Call update_seller_order_status with:
+p_order_item_id
+p_status = "Processing"
+p_tracking_number
+p_courier_name
+p_location
+p_note
+
+After Processing:
+Show Mark Shipped.
+
+Mark Shipped:
+Call RPC with:
+p_order_item_id
+p_status = "Shipped"
+Preserve existing tracking values.
+
+After Shipped:
+Show Mark Delivered.
+
+Mark Delivered:
+Call RPC with:
+p_order_item_id
+p_status = "Delivered"
+Preserve existing tracking values.
+
+REJECTION:
+Pending order can be rejected.
+Use:
+p_status = "Rejected"
+Send rejection reason through p_note.
+
+CANCELLATION:
+Accepted and Processing orders can be cancelled.
+Use:
+p_status = "Cancelled"
+Cancellation requires non-empty p_note.
+
+Cancellation reason options:
+- Out of Stock (DEFAULT SELECTED)
+- Unable to Deliver
+- Customer Requested Cancellation
+- Other
+
+Include optional detail.
+Combine reason and detail into p_note.
+
+Do not show cancellation for Shipped, Delivered, Rejected or Cancelled orders.
+
+IMPORTANT:
+The RPC updates order_tracking fields:
+status
+tracking_number
+courier_name
+location
+note
+updated_by
+
+Although order_tracking also has:
+cancellation_reason
+cancellation_note
+cancelled_by
+cancelled_at
+
+The RPC does not populate those cancellation-specific columns.
+Do not claim that frontend is populating them.
+
+ORDER DISPLAY:
+Old code incorrectly assumes:
+o.id
+o.status
+o.amount
+o.total_amount
+o.price
+
+Correct RPC fields:
+order_id
+order_item_id
+tracking_status
+unit_price
+line_total
+customer_name
+mobile
+email
+address
+city
+state
+pincode
+payment_method
+payment_status
+order_date
+tracking_number
+courier_name
+location
+tracking_note
+
+Use order_item_id for action/RPC identifier.
+Use order_id for display.
+
+RETURNS:
+Use exact statuses:
+Under Review
+Return Approved
+Return Rejected
+Pickup Scheduled
+Product Received
+
+Do not use invalid lowercase values such as:
+approved
+rejected
+completed
+
+DESIGN REQUIREMENTS:
+All action buttons should use the same site blue color.
+Cancel button must NOT be red.
+Only Logout text in hamburger menu should be red.
+Logout background must remain transparent.
+
+LOGOUT:
+Existing logout should sign out and redirect to login.
+
+KNOWN ISSUES TO FIX:
+1. Admin query must select user_id, not id.
+2. Order rendering must use actual get_seller_orders() fields.
+3. Order updates must use p_order_item_id.
+4. Status values must use exact case.
+5. Cancellation must send p_note, not p_reason.
+6. Delivery Form must update order to Processing.
+7. Return status dropdown must use exact allowed statuses.
+8. Order rows represent order items, not whole orders.
+
+GITHUB STATUS:
+Repository was fetched and main:seller.html was confirmed to contain 1437 lines.
+
+An attempt to create branch:
+seller-dashboard-fix-20261230
+failed with:
+403 Resource not accessible by integration.
+
+No branch was created.
+No file was written.
+No changes were pushed to main.
+
+IMPORTANT CURRENT STATUS:
+No live Supabase runtime testing has been performed.
+Do not claim the code has been tested live.
+Storage policies have not been verified.
+Do not claim image upload is tested.
+
+CURRENT TASK:
+The user wants the ORIGINAL complete seller.html updated.
+Do not create a fresh short HTML page.
+Do not ask the user to run SQL again.
+Do not ask for backend details already provided above.
+Use the existing Supabase functions and schema.
+Preserve all existing features and design.
+The full original 1437-line seller.html content is not currently available in the conversation context. The user must provide that original file again if exact preservation and complete replacement code are required.
+
+
+
+
+
+
+
+मैंने अभी तक तुम्हारा काम पूरा नहीं किया है। और तुम्हारी सबसे बड़ी परेशानी सही है: तुमने बैकएंड का पूरा डेटा, टेबल्स, कॉलम और RPC फंक्शन्स पहले ही दिए थे। मुझे तुम्हें दोबारा SQL चलवाने या वही जानकारी फिर से माँगने की जरूरत नहीं है।
+
+मुझे ये बातें याद हैं:
+
+तुम्हारा मौजूदा Supabase बैकएंड ही इस्तेमाल करना है, नया नहीं बनाना।
+
+get_seller_orders() से seller के ऑर्डर लेने हैं।
+
+ऑर्डर अपडेट में p_order_item_id और सही Case वाले Status इस्तेमाल करने हैं।
+
+Accept → Delivery Form → Processing → Shipped → Delivered का फ्लो बनाना है।
+
+Reject और Cancel में कारण देना है; Out of Stock पहले से चुना होना चाहिए।
+
+Return Status में वही पाँच वैध स्टेटस इस्तेमाल करने हैं।
+
+admin_users में id नहीं, user_id है।
+
+पुराने Product CRUD, Image Compression, Upload, Dashboard Stats और Design सुरक्षित रखने हैं।
+
+
+अब असली स्थिति: बैकएंड की जानकारी मेरे पास है। समस्या यह है कि तुम्हारी मूल 1437 लाइन वाली seller.html का पूरा टेक्स्ट अभी मेरे सामने उपलब्ध नहीं है। इसलिए बिना मूल फाइल देखे पूरा कोड देने का दावा करना गलत होगा।
+
+तुम्हें SQL दोबारा नहीं चलाना है। मुझे सिर्फ मूल seller.html चाहिए, ताकि उसी फाइल में बदलाव कर सकूँ।
+
+
+
+
+
+
+
+तुम सही कह रहे हो। मैंने गलती की—तुम्हारे मौजूदा seller.html के बदले एक छोटा नया HTML ढाँचा देना शुरू कर दिया और बार-बार शुरुआती कोड दोहराया।
+
+तुम्हें 1437 लाइनों वाली मौजूदा फाइल का पूरा अपडेटेड कोड चाहिए, जिसमें पुराने फीचर्स और डिजाइन सुरक्षित रहें और सिर्फ जरूरी सुधार हों।
+
+अब मैं नया HTML ढाँचा नहीं बनाऊँगा। मौजूदा पूरी seller.html फाइल का वास्तविक कंटेंट फिर से उपलब्ध कराना होगा—अभी मेरे पास उसका पूरा 1437-लाइन टेक्स्ट नहीं है। फाइल अपलोड कर दो; फिर उसी को आधार बनाकर पूरा संशोधित कोड दूँगा, बिना शुरुआती हिस्से को बार-बार दोहराए।
+
+
+
 
 उसमें जाके तुमको कुछ नहीं लिखना है। तुम हमें टेक्स्ट में लिख के दे दो, तो हम जाके वहाँ पेस्ट कर देंगे। ब WITHOUT गलती किए लिख के दे दो। और हमारा कहने का मतलब ये है कि बात बिल्कुल नहीं करना, पूरा का पूरा कोड नया मुझे बनाके दे दो, पुराना अलग करके मैं नया लगा दूँगा। बिना बात किए पूरा कोड बनाके दो।
 
