@@ -14,6 +14,87 @@
 
 
 
+
+अच्छा, अब RLS Policies की स्थिति स्पष्ट है। तीनों Policies में Seller की पहचान id = auth.uid() से हो रही है।
+
+इसलिए Seller Registration में id को लॉगिन किए हुए User की ID रखना होगा। लेकिन कोड बदलने से पहले user_id कॉलम और status की वास्तविक संरचना भी जाँचेंगे।
+
+अगला स्टेप: Sellers टेबल के Columns जाँचें
+
+Supabase के SQL Editor → New query में यह SQL चलाएँ:
+
+SELECT
+    column_name,
+    data_type,
+    is_nullable,
+    column_default
+FROM information_schema.columns
+WHERE table_schema = 'public'
+  AND table_name = 'sellers'
+ORDER BY ordinal_position;
+
+यह केवल जानकारी पढ़ेगा, कोई बदलाव नहीं करेगा।
+
+इसका पूरा रिजल्ट यहाँ भेजें। उसके बाद हम तय करेंगे कि Registration Form किस तरह sellers टेबल में आवेदन जमा करेगा और pending आवेदन को Admin Approval तक कैसे सुरक्षित रखा जाएगा। अभी GitHub की किसी फाइल में बदलाव न करें।
+
+अच्छा, अब RLS Policies की स्थिति स्पष्ट है। तीनों Policies में Seller की पहचान id = auth.uid() से हो रही है।
+
+इसलिए Seller Registration में id को लॉगिन किए हुए User की ID रखना होगा। लेकिन कोड बदलने से पहले user_id कॉलम और status की वास्तविक संरचना भी जाँचेंगे।
+
+अगला स्टेप: Sellers टेबल के Columns जाँचें
+
+Supabase के SQL Editor → New query में यह SQL चलाएँ:
+
+SELECT
+    column_name,
+    data_type,
+    is_nullable,
+    column_default
+FROM information_schema.columns
+WHERE table_schema = 'public'
+  AND table_name = 'sellers'
+ORDER BY ordinal_position;
+
+यह केवल जानकारी पढ़ेगा, कोई बदलाव नहीं करेगा।
+
+इसका पूरा रिजल्ट यहाँ भेजें। उसके बाद हम तय करेंगे कि Registration Form किस तरह sellers टेबल में आवेदन जमा करेगा और pending आवेदन को Admin Approval तक कैसे सुरक्षित रखा जाएगा। अभी GitHub की किसी फाइल में बदलाव न करें।
+
+अगला स्टेप है Supabase में sellers टेबल की असली RLS Policies जाँचना। इससे पता चलेगा कि Seller Registration सुरक्षित तरीके से आवेदन जमा कर पाएगा या नहीं।
+
+अभी यह करें
+
+1. अपना Supabase Dashboard खोलें।
+
+
+2. Marketplace वाले प्रोजेक्ट में जाएँ।
+
+
+3. बाईं तरफ SQL Editor → New query खोलें।
+
+
+4. नीचे का SQL ज्यों का त्यों पेस्ट करके Run करें।
+
+
+
+SELECT
+    schemaname,
+    tablename,
+    policyname,
+    permissive,
+    roles,
+    cmd,
+    qual,
+    with_check
+FROM pg_policies
+WHERE tablename = 'sellers'
+ORDER BY policyname;
+
+यह केवल Policies की जानकारी पढ़ेगा; डेटाबेस में कोई बदलाव नहीं करेगा।
+
+इसके बाद: जो परिणाम आएँ, उनका स्क्रीनशॉट यहाँ भेज दें। फिर मैं अगला कदम बताऊँगा—id और user_id में सही कॉलम तय करके Seller Registration को सुरक्षित रूप से चालू करने की दिशा में बढ़ेंगे।
+
+ध्यान दें: अभी कोई दूसरी SQL query न चलाएँ और कोई टेबल न बदलें।
+
 इसे सही तरीके से चालू करने के लिए हम एक-एक करके काम करेंगे। सबसे पहले seller.html में Seller Registration का विकल्प बनाएँगे।
 
 पहला स्टेप — Seller Registration का बटन
