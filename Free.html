@@ -9,11 +9,562 @@
 
 
 
+मेरे प्रोजेक्ट का नाम ALL-IN-ONE MARKETPLACE है।
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+Branch:
+main
+
+Live Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+मुख्य फाइल:
+seller.html
+
+मुझे एक प्रोफेशनल, मोबाइल-फ्रेंडली Multi-Vendor Marketplace बनाना है।
+
+==============================
+1. प्रोजेक्ट की जानकारी
+==============================
+
+मेरी वेबसाइट में ये सुविधाएँ होनी चाहिए:
+
+1. Customer Dashboard
+2. Seller Dashboard
+3. Admin Dashboard
+4. Buyer और Seller दोनों की भूमिका
+5. New और Second-Hand Products
+6. Product Add, Edit और Delete
+7. Product Images Upload
+8. अधिकतम 6 Product Photos
+9. Shopping Cart
+10. Checkout
+11. Orders
+12. Chat System
+13. Returns
+14. Payment System
+15. Seller Dashboard
+16. Admin Controls
+
+==============================
+2. SUPABASE DATABASE
+==============================
+
+मेरी Supabase products table में पहले से ये columns मौजूद हैं:
+
+id bigint
+seller_id uuid
+name text
+description text
+price numeric(12,2)
+condition text
+image_url text
+status text
+created_at timestamptz
+category text
+subcategory text
+brand text
+model text
+product_type text
+warranty_status text
+bill_available boolean
+accessories_available boolean
+image_urls ARRAY
+stock_quantity integer
+
+महत्वपूर्ण:
+- कोई नई table नहीं बनानी है।
+- कोई नया column नहीं बनाना है।
+- मौजूद columns के नाम बदलने नहीं हैं।
+- जो column मौजूद नहीं है, उसका इस्तेमाल नहीं करना है।
+
+Price की अधिकतम सीमा:
+9999999999.99
+
+Stock की अधिकतम सीमा:
+2147483647
+
+==============================
+3. PRICE SHORTCUT SYSTEM
+==============================
+
+Price में ये shortcuts काम करने चाहिए:
+
+500 = 500
+2K = 2000
+25K = 25000
+1L = 100000
+2.5L = 250000
+1Cr = 10000000
+
+K, L, LAKH, LAKHS, CR, CRORE और CRORES सपोर्ट होने चाहिए।
+
+यह सिस्टम पहले से seller.html में जोड़ा गया है और Commit हो चुका है।
+
+==============================
+4. STOCK QUANTITY
+==============================
+
+Stock Quantity का default value 369 रखा गया है।
+
+Code:
+
+<div class="field">
+  <label for="stock">Stock Quantity</label>
+  <input id="stock" type="number"
+    min="0"
+    max="2147483647"
+    step="1"
+    value="369">
+</div>
+
+यह बदलाव भी Commit हो चुका है।
+
+==============================
+5. PRODUCT IMAGE UPLOAD
+==============================
+
+मेरी वेबसाइट में:
+
+- Camera से फोटो चुन सकें।
+- Gallery से फोटो चुन सकें।
+- एक बार में अधिकतम 6 फोटो चुन सकें।
+- JPG सपोर्ट हो।
+- JPEG सपोर्ट हो।
+- PNG सपोर्ट हो।
+- WebP सपोर्ट हो।
+- HEIC और HEIF सपोर्ट हो।
+- Android और iPhone पर काम करे।
+- बड़ी फोटो अपने आप compress हो।
+- फोटो Supabase Storage में upload हो।
+
+HEIC library जोड़ी गई है:
+
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+
+पहले Image Upload में ये errors आ रहे थे:
+
+Invalid image
+
+Image format not supported.
+Please select JPG, PNG or WebP.
+
+इस समस्या को ठीक करने का काम चल रहा है।
+
+==============================
+6. COMPRESS IMAGE FUNCTION
+==============================
+
+seller.html में पहले दो compressImage functions मौजूद थे।
+
+पहला function अधूरा था और JavaScript syntax error दे रहा था।
+
+उस पुराने अधूरे function को हटाकर Commit कर दिया गया है।
+
+अभी GitHub पर जाँची गई स्थिति:
+
+File: seller.html
+
+Latest SHA:
+536e9d1d5ddb374d9e4a62d4b2b78ffaf6d1e048
+
+Total lines:
+1913
+
+अब केवल एक function मौजूद है:
+
+async function compressImage(file)
+
+यह line 1211 पर था।
+
+uploadPhotos() line 1337 पर था।
+
+अभी वेबसाइट पर वास्तविक upload test करना बाकी है।
+
+==============================
+7. SETTINGS ICON की समस्या
+==============================
+
+seller.html में Settings वाला आइकन खराब हो गया है।
+
+वर्तमान कोड में असली gear icon नहीं बल्कि तीन लाइन वाला hamburger menu है।
+
+HTML:
+
+<button class="hamb" id="settingsButton" type="button"
+  aria-label="Open menu" aria-expanded="false"
+  aria-controls="settingsMenu">
+  <span></span><span></span><span></span>
+</button>
+
+Menu:
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="settings-menu" id="settingsMenu">
+  ...
+</aside>
+
+JavaScript:
+
+function openMenu(){
+  $("settingsMenu").classList.add("show");
+  $("menuOverlay").classList.add("show");
+  $("settingsButton").setAttribute("aria-expanded","true");
+}
+
+function closeMenu(){
+  $("settingsMenu").classList.remove("show");
+  $("menuOverlay").classList.remove("show");
+  $("settingsButton").setAttribute("aria-expanded","false");
+}
+
+$("settingsButton").onclick = openMenu;
+$("menuClose").onclick = closeMenu;
+$("menuOverlay").onclick = closeMenu;
+
+अभी यह पता लगाना बाकी है कि:
+
+- आइकन दिखाई नहीं दे रहा है?
+- आइकन दबाने पर मेन्यू नहीं खुल रहा?
+- मेन्यू खुलता है लेकिन बंद नहीं होता?
+
+इस समस्या को ठीक करना अगला काम है।
+
+==============================
+8. काम करने के जरूरी नियम
+==============================
+
+मैं मोबाइल से GitHub पर काम करता हूँ।
+
+इसलिए:
+
+1. एक बार में केवल एक काम बताना।
+2. आसान हिंदी में समझाना।
+3. बिना जाँच के कोड नहीं देना।
+4. कोई गलत line number नहीं देना।
+5. पहले GitHub की latest file fetch करके जाँच करना।
+6. यदि कोड बदलना हो तो साफ बताना कि कितनी लाइन से कितनी लाइन तक हटानी है।
+7. पूरा replacement code देना।
+8. शुरुआत और अंत की लाइन स्पष्ट बताना।
+9. मेरे बिना अनुमति GitHub पर कोई बदलाव या Commit नहीं करना।
+10. Supabase में कोई नई table या column नहीं बनाना।
+11. जब तक टेस्ट न हो, वेबसाइट को पूरी तरह ठीक नहीं बताना।
+12. पहले से किए गए काम को दोबारा करने के लिए नहीं कहना।
+
+सबसे पहले seller.html के Settings आइकन की समस्या ठीक करनी है।
+
+उसके बाद Product Image Upload को Android और iPhone पर सही तरीके से चलाना है।
+
+मुझे हर काम एक-एक करके करवाना है।
+
+मेरे प्रोजेक्ट का नाम ALL-IN-ONE MARKETPLACE है।
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+Branch:
+main
+
+Live Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+मुख्य फाइल:
+seller.html
+
+मुझे एक प्रोफेशनल, मोबाइल-फ्रेंडली Multi-Vendor Marketplace बनाना है।
+
+==============================
+1. प्रोजेक्ट की जानकारी
+==============================
+
+मेरी वेबसाइट में ये सुविधाएँ होनी चाहिए:
+
+1. Customer Dashboard
+2. Seller Dashboard
+3. Admin Dashboard
+4. Buyer और Seller दोनों की भूमिका
+5. New और Second-Hand Products
+6. Product Add, Edit और Delete
+7. Product Images Upload
+8. अधिकतम 6 Product Photos
+9. Shopping Cart
+10. Checkout
+11. Orders
+12. Chat System
+13. Returns
+14. Payment System
+15. Seller Dashboard
+16. Admin Controls
+
+==============================
+2. SUPABASE DATABASE
+==============================
+
+मेरी Supabase products table में पहले से ये columns मौजूद हैं:
+
+id bigint
+seller_id uuid
+name text
+description text
+price numeric(12,2)
+condition text
+image_url text
+status text
+created_at timestamptz
+category text
+subcategory text
+brand text
+model text
+product_type text
+warranty_status text
+bill_available boolean
+accessories_available boolean
+image_urls ARRAY
+stock_quantity integer
+
+महत्वपूर्ण:
+- कोई नई table नहीं बनानी है।
+- कोई नया column नहीं बनाना है।
+- मौजूद columns के नाम बदलने नहीं हैं।
+- जो column मौजूद नहीं है, उसका इस्तेमाल नहीं करना है।
+
+Price की अधिकतम सीमा:
+9999999999.99
+
+Stock की अधिकतम सीमा:
+2147483647
+
+==============================
+3. PRICE SHORTCUT SYSTEM
+==============================
+
+Price में ये shortcuts काम करने चाहिए:
+
+500 = 500
+2K = 2000
+25K = 25000
+1L = 100000
+2.5L = 250000
+1Cr = 10000000
+
+K, L, LAKH, LAKHS, CR, CRORE और CRORES सपोर्ट होने चाहिए।
+
+यह सिस्टम पहले से seller.html में जोड़ा गया है और Commit हो चुका है।
+
+==============================
+4. STOCK QUANTITY
+==============================
+
+Stock Quantity का default value 369 रखा गया है।
+
+Code:
+
+<div class="field">
+  <label for="stock">Stock Quantity</label>
+  <input id="stock" type="number"
+    min="0"
+    max="2147483647"
+    step="1"
+    value="369">
+</div>
+
+यह बदलाव भी Commit हो चुका है।
+
+==============================
+5. PRODUCT IMAGE UPLOAD
+==============================
+
+मेरी वेबसाइट में:
+
+- Camera से फोटो चुन सकें।
+- Gallery से फोटो चुन सकें।
+- एक बार में अधिकतम 6 फोटो चुन सकें।
+- JPG सपोर्ट हो।
+- JPEG सपोर्ट हो।
+- PNG सपोर्ट हो।
+- WebP सपोर्ट हो।
+- HEIC और HEIF सपोर्ट हो।
+- Android और iPhone पर काम करे।
+- बड़ी फोटो अपने आप compress हो।
+- फोटो Supabase Storage में upload हो।
+
+HEIC library जोड़ी गई है:
+
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+
+पहले Image Upload में ये errors आ रहे थे:
+
+Invalid image
+
+Image format not supported.
+Please select JPG, PNG or WebP.
+
+इस समस्या को ठीक करने का काम चल रहा है।
+
+==============================
+6. COMPRESS IMAGE FUNCTION
+==============================
+
+seller.html में पहले दो compressImage functions मौजूद थे।
+
+पहला function अधूरा था और JavaScript syntax error दे रहा था।
+
+उस पुराने अधूरे function को हटाकर Commit कर दिया गया है।
+
+अभी GitHub पर जाँची गई स्थिति:
+
+File: seller.html
+
+Latest SHA:
+536e9d1d5ddb374d9e4a62d4b2b78ffaf6d1e048
+
+Total lines:
+1913
+
+अब केवल एक function मौजूद है:
+
+async function compressImage(file)
+
+यह line 1211 पर था।
+
+uploadPhotos() line 1337 पर था।
+
+अभी वेबसाइट पर वास्तविक upload test करना बाकी है।
+
+==============================
+7. SETTINGS ICON की समस्या
+==============================
+
+seller.html में Settings वाला आइकन खराब हो गया है।
+
+वर्तमान कोड में असली gear icon नहीं बल्कि तीन लाइन वाला hamburger menu है।
+
+HTML:
+
+<button class="hamb" id="settingsButton" type="button"
+  aria-label="Open menu" aria-expanded="false"
+  aria-controls="settingsMenu">
+  <span></span><span></span><span></span>
+</button>
+
+Menu:
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="settings-menu" id="settingsMenu">
+  ...
+</aside>
+
+JavaScript:
+
+function openMenu(){
+  $("settingsMenu").classList.add("show");
+  $("menuOverlay").classList.add("show");
+  $("settingsButton").setAttribute("aria-expanded","true");
+}
+
+function closeMenu(){
+  $("settingsMenu").classList.remove("show");
+  $("menuOverlay").classList.remove("show");
+  $("settingsButton").setAttribute("aria-expanded","false");
+}
+
+$("settingsButton").onclick = openMenu;
+$("menuClose").onclick = closeMenu;
+$("menuOverlay").onclick = closeMenu;
+
+अभी यह पता लगाना बाकी है कि:
+
+- आइकन दिखाई नहीं दे रहा है?
+- आइकन दबाने पर मेन्यू नहीं खुल रहा?
+- मेन्यू खुलता है लेकिन बंद नहीं होता?
+
+इस समस्या को ठीक करना अगला काम है।
+
+==============================
+8. काम करने के जरूरी नियम
+==============================
+
+मैं मोबाइल से GitHub पर काम करता हूँ।
+
+इसलिए:
+
+1. एक बार में केवल एक काम बताना।
+2. आसान हिंदी में समझाना।
+3. बिना जाँच के कोड नहीं देना।
+4. कोई गलत line number नहीं देना।
+5. पहले GitHub की latest file fetch करके जाँच करना।
+6. यदि कोड बदलना हो तो साफ बताना कि कितनी लाइन से कितनी लाइन तक हटानी है।
+7. पूरा replacement code देना।
+8. शुरुआत और अंत की लाइन स्पष्ट बताना।
+9. मेरे बिना अनुमति GitHub पर कोई बदलाव या Commit नहीं करना।
+10. Supabase में कोई नई table या column नहीं बनाना।
+11. जब तक टेस्ट न हो, वेबसाइट को पूरी तरह ठीक नहीं बताना।
+12. पहले से किए गए काम को दोबारा करने के लिए नहीं कहना।
+
+सबसे पहले seller.html के Settings आइकन की समस्या ठीक करनी है।
+
+उसके बाद Product Image Upload को Android और iPhone पर सही तरीके से चलाना है।
+
+मुझे हर काम एक-एक करके करवाना है।
+
+
+Worked for 15s
+
+आपकी बातचीत का कॉपी-पेस्ट पेज बनाने की कोशिश की, लेकिन अभी Data Analysis की उपलब्ध सीमा पूरी हो गई है। इसलिए .txt फ़ाइल बनाकर डाउनलोड के लिए देना फिलहाल संभव नहीं हुआ। यह सुविधा लगभग 21 घंटे 39 मिनट बाद फिर उपलब्ध हो सकती है—यह अनुमान है, गारंटी नहीं।
+
+हालाँकि, मैंने seller.html की जाँच कर ली है।
+
+1. Settings आइकन की जाँच
+
+आपकी फाइल में Settings का असली ⚙️ आइकन नहीं, बल्कि तीन लाइन वाला ☰ मेन्यू आइकन है।
+
+उसका HTML और JavaScript मौजूद है। अभी बिना यह जाने कि उसमें क्या खराबी है, कोड बदलना सही नहीं होगा।
+
+मुझे बस यह बताइए:
+
+1. तीन लाइन वाला आइकन दिख ही नहीं रहा?
+
+
+2. आइकन दिखता है, लेकिन दबाने पर मेन्यू नहीं खुलता?
+
+
+3. मेन्यू खुलता है, लेकिन बंद नहीं होता?
 
 
 
+2. बातचीत का कॉपी-पेस्ट पेज
+
+नीचे उपलब्ध बातचीत का प्रोजेक्ट-सार दिया है। यह पूरी पुरानी चैट का शब्दशः transcript नहीं है, बल्कि जरूरी जानकारी का handover है।
+
+Repository: oldelectronic/all-in-one-marketplace
+
+मुख्य फाइल: seller.html
+
+वेबसाइट: https://oldelectronic.github.io/all-in-one-marketplace/
+
+Price shorthand: K, L, Cr वाला parser जोड़ा गया और Commit हुआ।
+
+Stock Quantity: default 369 किया गया।
+
+Product images: अधिकतम 6 फोटो, compression और HEIC/HEIF support पर काम चल रहा है।
+
+Compressor की duplicate अधूरी function हटाई गई।
+
+नवीनतम जाँची गई फाइल में केवल एक compressImage(file) है।
+
+वर्तमान SHA: 536e9d1d5ddb374d9e4a62d4b2b78ffaf6d1e048
+
+अगला काम: Seller Dashboard के ☰ मेन्यू आइकन की समस्या ठीक करना।
 
 
+पहले Settings आइकन वाली समस्या का नंबर बताइए। फिर उसी के अनुसार सही कोड और सटीक लाइन नंबर दूँगा।
+
+
+अभी तक कि अपनी ये बातचीत हो रही है उसकी चैटिंग का पूरा कॉपी पेस्ट लाइक पेज बनाके दे दो कॉपी पेस्ट करने के लिए और सेलर वाली जो सेलर डॉट HTML फाइल है उसका जो सेटिंग वाला आइकन है वो खराब हो गया है वो कैसे सही होगा वो भी बता देना.
 
 
 Worked for 45s
