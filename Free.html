@@ -23,9 +23,691 @@
 
 
 
+Worked for 32s
+
+मैंने आपके GitHub के main ब्रांच में settings.html, index.html और repository की फाइलों की जाँच की है। नीचे आपकी अब तक की बातचीत और नए निर्देशों को मिलाकर एक पूरा Copy-Paste Project Requirement Document तैयार है।
+
+इसे कॉपी करके सुरक्षित रख सकते हैं। इसमें अभी कोई फाइल बदली नहीं गई है।
+
+ALL IN ONE MARKET — SETTINGS PAGE COMPLETE IMPROVEMENT PLAN
+
+PROJECT NAME:
+ALL IN ONE MARKET
+
+PROJECT REPOSITORY:
+oldelectronic/all-in-one-marketplace
+
+MAIN WEBSITE:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+MAIN BRANCH:
+main
+
+MAIN FILE TO IMPROVE:
+settings.html
+
+TEST FILE:
+testber.html
 
 
+==================================================
+1. SETTINGS PAGE HEADER AND DUPLICATE BANNERS
+==================================================
 
+Settings page के Header के नीचे दो अलग-अलग बैनर दिखाई दे रहे हैं।
+
+पहला बैनर:
+Account Settings
+Manage your profile, orders, seller account and marketplace preferences.
+
+दूसरा बैनर:
+Welcome to Account Settings
+Access your account features from one place.
+Duplicate shortcuts have been combined to keep this page simple and organized.
+
+PROBLEM:
+दोनों बैनर लगभग एक ही जानकारी दिखाते हैं।
+इससे Settings Page पर अनावश्यक जगह घिरती है।
+
+REQUIRED CHANGES:
+
+1. दोनों बैनर को अलग-अलग दिखाने के बजाय एक साफ और व्यवस्थित Page Heading रखनी है।
+2. Duplicate Welcome Banner हटाना है।
+3. Header और Main Settings Content के बीच अनावश्यक खाली जगह नहीं होनी चाहिए।
+4. सभी दिखाई देने वाले शब्द English में होने चाहिए।
+5. Mobile और Desktop दोनों पर Design सही दिखना चाहिए।
+
+
+==================================================
+2. ACCOUNT SECURITY SYSTEM
+==================================================
+
+Account Security का बटन अभी सही Security Management System नहीं खोलता।
+
+इसे केवल Login Page या My Profile Page पर Redirect नहीं करना है।
+
+एक Dedicated Account Security System बनाना है।
+
+इसमें निम्न सुविधाएँ होनी चाहिए:
+
+A. Change Password
+- Current Password
+- New Password
+- Confirm New Password
+- Password Update
+- Success and Error Messages
+
+B. Password Recovery
+- Forgot Password
+- Email Password Reset
+- Reset Password Page
+
+C. Email Management
+- Current Email Display
+- Change Email
+- Email Verification Status
+
+D. Login Security
+- Current Login Status
+- Account Session Information
+- Logout Option
+
+E. Account Protection
+- Password Validation
+- Secure Authentication
+- Proper Error Handling
+
+IMPORTANT:
+जहाँ Supabase Authentication की सुविधा उपलब्ध है, वहीं उसका उपयोग करना है।
+कोई नकली Security Button नहीं बनाना है।
+हर बटन वास्तविक काम करना चाहिए।
+
+Account Security के लिए अलग account-security.html पेज बनाया जा सकता है।
+
+Security के नाम पर किसी दूसरे यूजर का Password या निजी Authentication Data नहीं दिखाना है।
+
+
+==================================================
+3. SETTINGS PAGE — ALL BUTTONS FUNCTIONAL
+==================================================
+
+Settings Page पर जितने भी Buttons और Shortcuts हैं, उन सभी की जाँच करनी है।
+
+हर Button के लिए निम्न बातें सुनिश्चित करनी हैं:
+
+1. Button सही Page खोले।
+2. Button सही Section पर ले जाए।
+3. संबंधित सुविधा वास्तव में काम करे।
+4. अगर कोई सुविधा अभी उपलब्ध नहीं है तो उसे Working बताकर नहीं दिखाना है।
+5. Duplicate Buttons हटाने हैं।
+6. गलत या पुराने Links ठीक करने हैं।
+7. Mobile और Desktop पर सभी Buttons सही काम करने चाहिए।
+
+CUSTOMER / BUYER FEATURES:
+
+- My Account
+- Customer Dashboard
+- My Profile
+- Edit Profile
+- My Orders
+- Purchase History
+- Order Tracking
+- Wishlist
+- My Cart
+- Saved Addresses
+- My Reviews
+- My Payments
+- Payment History
+- My Coupons
+- Notifications
+- Customer Support
+
+इनमें Duplicate Shortcuts को एक सही विकल्प में मिलाना है।
+
+उदाहरण:
+My Orders, Purchase History और Order Tracking को एक ही सही Orders Section से जोड़ा जा सकता है।
+
+लेकिन जरूरी सुविधाएँ हटानी नहीं हैं।
+
+
+==================================================
+4. SELLER FEATURES
+==================================================
+
+Seller से संबंधित सभी सुविधाएँ केवल Approved Seller को दिखाई देनी चाहिए।
+
+Seller Features:
+
+- Seller Registration
+- Seller Dashboard
+- Selling History
+- Shop Profile
+- Add Product
+- Edit Product
+- Manage Products
+- Seller Orders
+- Return Requests
+- Customer Messages
+- Seller Support
+- Earnings
+- Payments
+- Payouts
+
+IMPORTANT:
+
+1. Pending Seller को Seller Dashboard का Access नहीं देना है।
+2. Rejected Seller को Seller Dashboard का Access नहीं देना है।
+3. केवल Approved Seller को Seller Dashboard दिखाना है।
+4. Seller की पहचान Supabase में sellers.id = auth.uid() से करनी है।
+5. Seller के Products में seller_id सही Auth UID होना चाहिए।
+6. Buyer को Seller Dashboard के Private Options नहीं दिखने चाहिए।
+
+
+==================================================
+5. SELLER ICON — ROLE BASED VISIBILITY
+==================================================
+
+Homepage के Bottom Navigation में Seller Icon मौजूद है।
+
+लेकिन अभी Homepage के Code में Seller Icon सभी Users को दिखाई देता है।
+
+इसे ठीक करना है।
+
+REQUIRED BEHAVIOUR:
+
+GUEST:
+Seller Icon नहीं दिखेगा।
+
+BUYER:
+Seller Icon नहीं दिखेगा।
+
+PENDING SELLER:
+Seller Icon नहीं दिखेगा।
+
+REJECTED SELLER:
+Seller Icon नहीं दिखेगा।
+
+APPROVED SELLER:
+Seller Icon दिखाई देगा।
+
+ADMIN:
+Admin को अलग Admin Dashboard Access मिलेगा।
+Seller Icon तभी दिखाई देगा जब उसका Seller Account भी Approved हो।
+
+Seller Icon पर क्लिक करने से seller.html खुले।
+
+सिर्फ HTML में Icon छिपाना पर्याप्त नहीं है।
+seller.html में भी Authentication और Authorization की जाँच होनी चाहिए।
+
+Database RLS Policies भी सही रहनी चाहिए।
+
+
+==================================================
+6. SETTINGS ICON — HOMEPAGE जैसा SVG
+==================================================
+
+Homepage index.html में Bottom Navigation के अंदर Settings का Gear SVG Icon मौजूद है।
+
+Settings Page में भी उसी SVG Icon का उपयोग करना है।
+
+Homepage और Settings Page में:
+
+- Icon Design समान हो।
+- Icon का Size समान हो।
+- Stroke Width समान हो।
+- Color समान हो।
+- Alignment समान हो।
+- Mobile और Desktop पर सही दिखे।
+
+तीन लाइन वाला Header Menu Button और Settings Gear Icon अलग-अलग होने चाहिए।
+
+Header Menu Button:
+Three Horizontal Lines
+
+Bottom Navigation Settings Icon:
+Gear / Settings SVG
+
+एक Icon को दूसरे Icon की जगह इस्तेमाल नहीं करना है।
+
+
+==================================================
+7. BUYER AND SELLER ROLE MANAGEMENT
+==================================================
+
+User की Role के अनुसार ही Options दिखाई देने चाहिए।
+
+GUEST:
+- Home
+- Products
+- Cart
+- Login / Signup
+
+BUYER:
+- Home
+- Products
+- Cart
+- Settings
+- Buyer Account Options
+
+APPROVED SELLER:
+- Home
+- Products
+- Seller
+- Cart
+- Settings
+- Buyer Options
+- Seller Options
+
+ADMIN:
+- Admin Dashboard
+- Admin Management Options
+
+यदि Admin का Seller Account भी Approved है, तभी Seller Icon दिखे।
+
+Role Verification Supabase से होनी चाहिए।
+
+Frontend Visibility के साथ Backend Authorization भी अनिवार्य है।
+
+
+==================================================
+8. ADMIN APPLICATION SYSTEM
+==================================================
+
+Buyer या Seller को Admin बनने के लिए Application भेजने की सुविधा चाहिए।
+
+Settings Page पर:
+
+Admin Access Application
+
+Apply for Admin
+
+Application Form में:
+
+- Full Name
+- Email
+- Phone
+- Account Type
+- Experience
+- Reason for Applying
+- Responsibilities
+- Additional Information
+
+Application Status:
+
+- Pending
+- Approved
+- Rejected
+
+IMPORTANT:
+
+Application भेजने से कोई भी User अपने आप Admin नहीं बनेगा।
+
+Existing Admin ही Application Approve या Reject करेगा।
+
+Approval के बाद ही संबंधित User का Auth UID admin_users Table में जोड़ा जाएगा।
+
+Admin Approval प्रक्रिया सुरक्षित Database Function / RPC से होनी चाहिए।
+
+कोई Public Insert Policy बनाकर Admin Rights नहीं देने हैं।
+
+
+==================================================
+9. ADMIN DASHBOARD
+==================================================
+
+admin.html में Admin Applications Section जोड़ना है।
+
+Admin को निम्न सुविधाएँ चाहिए:
+
+- View All Applications
+- View Applicant Details
+- Approve Application
+- Reject Application
+- View Pending Applications
+- View Approved Applications
+- View Rejected Applications
+
+Approval के बाद:
+
+1. Application Status Approved हो।
+2. reviewed_by में Admin UID सेव हो।
+3. reviewed_at में Review Time सेव हो।
+4. Applicant का UID admin_users में सुरक्षित तरीके से जोड़ा जाए।
+5. Applicant को Admin Dashboard का Access मिले।
+
+Reject होने पर Admin Access नहीं मिलना चाहिए।
+
+Existing Admin Accounts को नुकसान नहीं होना चाहिए।
+
+admin.html को तब तक हटाना या बंद नहीं करना है जब तक नया Integration पूरी तरह Test न हो जाए।
+
+
+==================================================
+10. ACCOUNT SETTINGS — DUPLICATE BUTTON REMOVAL
+==================================================
+
+Settings Page में कई Buttons एक ही Page पर जाते हैं।
+
+उदाहरण:
+
+My Account और Customer Dashboard
+My Profile और Edit Profile
+Purchase History और My Orders
+Order Tracking और My Orders
+Notifications के कई Shortcuts
+Seller Dashboard और Selling History
+Manage Products और Add Product
+Chat और Seller Messages
+Customer Support और Contact Support
+
+इनका Audit करना है।
+
+एक ही काम करने वाले Duplicate Buttons को मिलाना है।
+
+लेकिन अलग-अलग काम करने वाली सुविधाओं को नहीं हटाना है।
+
+हर Button के लिए वास्तविक Destination और Functionality जाँचनी है।
+
+
+==================================================
+11. BROKEN LINKS AND PAGE VERIFICATION
+==================================================
+
+Repository में मौजूद वास्तविक HTML Files के अनुसार Links ठीक करने हैं।
+
+मुख्य उपलब्ध Files:
+
+- index.html
+- products.html
+- product-details.html
+- cart.html
+- checkout.html
+- login.html
+- profile.html
+- customer.html
+- seller-registration.html
+- seller.html
+- admin.html
+- settings.html
+- notifications.html
+- testber.html
+
+किसी ऐसे Page का Link नहीं लगाना है जो Repository में मौजूद नहीं है।
+
+हर Link और उसके अंदर मौजूद Section ID की जाँच करनी है।
+
+केवल Page मौजूद होना पर्याप्त नहीं है।
+उस Page पर संबंधित सुविधा भी मौजूद होनी चाहिए।
+
+उदाहरण:
+seller.html#messages तभी उपयोग करना है जब seller.html में वास्तव में messages Section मौजूद हो।
+
+
+==================================================
+12. DESIGN AND COLOUR
+==================================================
+
+पूरी Website में एक समान Design रखना है।
+
+Header / Navigation:
+#102A56
+
+Primary Buttons:
+#1769AA
+
+Button Hover:
+#247FC4
+
+Background:
+#F5F8FC
+
+Cards:
+#FFFFFF
+
+Text:
+#202B3C
+
+Success:
+#16804A
+
+Danger:
+#C62828
+
+Design Requirements:
+
+- Clean Layout
+- Professional Cards
+- Consistent Buttons
+- Responsive Mobile Design
+- Responsive Desktop Design
+- Proper Spacing
+- No Duplicate Banners
+- No Broken Icons
+- No Unnecessary Blank Space
+
+
+==================================================
+13. SUPABASE AUTHENTICATION AND DATABASE
+==================================================
+
+Existing Supabase Project का उपयोग करना है।
+
+Existing Authentication को सुरक्षित रखना है।
+
+Seller Identity:
+sellers.id = auth.uid()
+
+Admin Identity:
+admin_users.user_id = auth.uid()
+
+Admin Applications:
+admin_applications
+
+Seller Status:
+pending / approved / rejected
+
+Admin Application Status:
+pending / approved / rejected
+
+Security Rules:
+
+- Buyer को Admin Rights नहीं मिलनी चाहिए।
+- Buyer को Seller Private Data नहीं दिखना चाहिए।
+- Pending Seller को Seller Dashboard नहीं मिलना चाहिए।
+- Rejected Seller को Seller Dashboard नहीं मिलना चाहिए।
+- Admin Approval के बिना Admin Rights नहीं मिलने चाहिए।
+- Existing RLS Policies को बिना जाँच हटाना नहीं है।
+- Service Role Key कभी Frontend में नहीं डालनी है।
+- Publishable Key का ही Frontend में उपयोग करना है।
+
+
+==================================================
+14. COMPLETE BUTTON TESTING
+==================================================
+
+सभी Buttons को अलग-अलग Test करना है।
+
+BUYER TEST:
+- Login
+- Signup
+- My Profile
+- Edit Profile
+- My Orders
+- Wishlist
+- Cart
+- Checkout
+- Notifications
+- Account Security
+- Admin Application
+
+SELLER TEST:
+- Seller Registration
+- Pending Status
+- Approved Status
+- Seller Dashboard
+- Add Product
+- Edit Product
+- Manage Products
+- Orders
+- Returns
+- Messages
+
+ADMIN TEST:
+- Admin Login
+- Admin Dashboard
+- Seller Applications
+- Product Approval
+- Admin Applications
+- Approve Admin
+- Reject Admin
+
+SECURITY TEST:
+- Buyer को Admin Access न मिले।
+- Buyer को Seller Private Dashboard Access न मिले।
+- Pending Seller को Seller Dashboard Access न मिले।
+- Rejected Seller को Seller Dashboard Access न मिले।
+- Unauthorized User Admin Application Approve न कर सके।
+
+हर Test का Result दर्ज करना है:
+
+PASS
+FAIL
+NOT IMPLEMENTED
+
+
+==================================================
+15. DEVELOPMENT RULES
+==================================================
+
+1. सबसे पहले GitHub की Latest File Fetch करनी है।
+2. पुरानी File के आधार पर बदलाव नहीं करने हैं।
+3. Existing Working Features को बिना वजह नहीं हटाना है।
+4. Duplicate Code को समझकर साफ करना है।
+5. किसी भी Button को बिना Functionality के Working नहीं बताना है।
+6. सभी Links को Verify करना है।
+7. Existing Supabase Tables और RLS को सुरक्षित रखना है।
+8. User स्वयं GitHub पर Code Paste और Commit करेगा।
+9. हर बदलाव के बाद Testing करनी है।
+10. जब तक नया System पूरी तरह Test न हो, पुराने Admin और Seller Dashboard को नहीं हटाना है।
+
+FINAL GOAL:
+
+ALL IN ONE MARKET में एक ऐसा Account Settings System बनाना है जिसमें Buyer, Seller और Admin को उनकी Role के अनुसार सही सुविधाएँ दिखाई दें।
+
+सभी Buttons वास्तविक काम करें।
+Duplicate Banners और Duplicate Shortcuts हटें।
+Account Security System काम करे।
+Homepage जैसा Settings SVG Icon हो।
+Seller Icon केवल Approved Seller को दिखे।
+Admin Application सुरक्षित Approval System से काम करे।
+पूरी Website Mobile और Desktop पर सही चले।
+
+
+---
+
+GitHub पर जाँच के बाद मिली जरूरी बातें
+
+आपके निर्देशों के अनुसार Homepage भी चेक किया है।
+
+जाँच	अभी GitHub में स्थिति
+
+Homepage Settings Gear SVG	मौजूद है
+Settings Page Gear SVG	मौजूद है
+Homepage Seller Icon	मौजूद है
+Homepage Seller Icon की Role Visibility	अभी सभी को दिखाई देने वाला है
+Settings Page Seller Options	Approved Seller या Admin के लिए खुलते हैं
+Account Security	Dedicated Security System अभी बनाना बाकी है
+Admin Application Database	पहले बनाया जा चुका है
+Admin Application Form	Settings में मौजूद है
+Admin Approval Integration	पूरा करना बाकी है
+
+
+एक जरूरी सुधार: GitHub की मौजूदा settings.html में Account Security का Button login.html पर जाता है, जबकि Privacy Settings का Button profile.html पर जाता है। आपने जो Profile Page पर खुलने की बात बताई है, वह Live/Test Page और GitHub के मौजूदा Source के बीच अंतर हो सकता है। इसे बदलने से पहले दोनों को मिलाकर देखना होगा।
+
+एक और बात: Homepage में Gear SVG पहले से मौजूद है। इसलिए नया अलग Icon बनाने की जरूरत नहीं है। उसी SVG को Settings Page में समान रखना है।
+
+
+---
+
+अब आगे क्या करना है?
+
+मेरा सुझाव है कि इसे एक साथ बदलने के बजाय इस क्रम में करें:
+
+पहला चरण — Settings Page की सफाई
+
+दोनों बैनर ठीक करना।
+
+Duplicate Buttons हटाना।
+
+Account Security का सही Page बनाना।
+
+सभी Links की जाँच करना।
+
+
+दूसरा चरण — Role Based Navigation
+
+Homepage के Seller Icon को केवल Approved Seller के लिए दिखाना।
+
+Settings और Homepage के SVG Icons समान करना।
+
+Buyer और Seller के Options अलग करना।
+
+
+तीसरा चरण — Account Security
+
+Password Change
+
+Forgot Password
+
+Email Update
+
+Session Management
+
+
+चौथा चरण — Admin Applications
+
+Application Form
+
+Admin Dashboard में Applications
+
+Secure Approve/Reject
+
+Approval के बाद Admin Access
+
+
+पाँचवाँ चरण — पूरी Testing
+
+Buyer Login
+
+Seller Login
+
+Admin Login
+
+सभी Buttons
+
+सभी Links
+
+Mobile और Desktop
+
+
+सबसे पहले settings.html और index.html को ठीक करना सही रहेगा। उसके बाद Account Security का अलग सिस्टम बनाएँगे। इससे मौजूदा काम सुरक्षित रहेगा और एक-एक सुविधा को टेस्ट करना आसान होगा।
+
+Account Settings
+Manage your profile, orders, seller account and marketplace preferences.
+
+Account Security
+
+Open the login page to manage your account access.
+
+Welcome to Account Settings
+
+Access your account features from one place. Duplicate shortcuts have been combined to keep this page simple and organized
+
+Welcome to Account Settings
+
+Access your account features from one place. Duplicate shortcuts have been combined to keep this page simple and organized
+
+ये हैडर के नीचे जो बैनर वगैरह आ रहे दो ठंगे, एक अकाउंट सेटिंग का, उसमें मैनेज वगैरह लिखा है और एक वेलकम टू का. ये दोनों बैनर अलग करने हैं और क्या बोलते हैं, अभी ये अकाउंट सिक्योरिटी वाला जो बटन है नीचे सबसे नीचे, वो वाला बटन अभी माई प्रोफाइल वाले पेज में खोल के लेके जाता है. तो अकाउंट सिक्योरिटी का सिस्टम चालू तो करना है अपन को, तो इसका भी एक थिंग है, वो मतलब जितनी भी मतलब बटन हैं, सब की सब उसमें जितनी बटन हैं, सब चालू करना है अपन को. तो उसका एक पूरा का पूरा पर्चा बनाके डेटा बना लो कि मेरे को कॉपी पेस्ट करने लाइक टेक्स लिख के दे दो सब कुछ चालू करने के लिए क्या-क्या करना पड़ेगा, ठीक है? और जो वो सेटिंग वाला आइकन है, SPG आइकन, वो लगा नहीं है अभी. तो उसके लिए मैंने तुम जाके पहले होम पेज की वो चेक कर लेना, मेरी उसकी वेबसाइट की जाके, मेरे मतलब गिटहब पे जाके चेक कर लेना क्या-क्या मतलब है सुविधा वहाँ पे, तो वही वाला इसमें भी आइकन डालना, ठीक है? फिर एक-एक करके सबका हाइड करते हैं सेलर वाला, खाली सेलर बस को दिखेगा वो वाला सेलर का आइकन, बाकी जो खरीदी करेगा मतलब बायर जो रहेगा उसको नहीं दिखेगा, ठीक है? अब इस सब का मेरे को एक पूरा टेक्स बनाके दे दो, और साथ में जो-जो अपनी बातचीत हुई है अभी तक की, वो सब का टेक्स बनाके टेक्स में लिख के दे दो, पहले बगैर बातचीत किए, फिर उसके बाद मेरे को बता देना आगे क्या करना है, ठीक है?
 
 ये अब जो सेटिंग.html फाइल है अब उसको दो टुकड़ों में अच्छे से एक-एक पॉइंट चेक करके लिख के दे दो बगैर बात किए.
 
