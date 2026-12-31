@@ -416,6 +416,20 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <button class="refresh" id="refreshBtn">Refresh</button>
   </div>
 
+    <h2 class="section-title">Seller Applications</h2>
+
+  <div class="tabs" id="sellerTabs">
+   <button class="selected" data-seller-filter="pending">Pending</button>
+   <button data-seller-filter="approved">Approved</button>
+   <button data-seller-filter="rejected">Rejected</button>
+   <button data-seller-filter="all">All Sellers</button>
+   <button class="refresh" id="refreshSellersBtn">Refresh</button>
+  </div>
+
+  <div id="sellerList">
+   <div class="message">Loading seller applications...</div>
+  </div>
+
   <div id="productList"></div>
 
   <h2 class="section-title">Return Requests Management</h2>
