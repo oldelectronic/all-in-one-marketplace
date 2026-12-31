@@ -3,755 +3,1362 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102a56">
-<title>Seller Dashboard | All In One Market</title>
+<meta name="theme-color" content="#102A56">
+<title>Account Settings | All In One Market</title>
 
 <style>
-:root{
-  --navy:#102a56;
-  --blue:#1769aa;
-  --blue2:#247fc4;
-  --bg:#f1f5fb;
-  --text:#202b3c;
-  --muted:#667085;
-  --border:#e1e8f2;
-  --danger:#c62828;
-  --green:#16804a;
-  --white:#fff;
-  --shadow:0 5px 20px rgba(16,42,86,.07);
+:root {
+  --navy: #102A56;
+  --primary: #1769AA;
+  --hover: #247FC4;
+  --background: #F5F8FC;
+  --card: #FFFFFF;
+  --text: #202B3C;
+  --muted: #667085;
+  --border: #E2E8F0;
+  --success: #16804A;
+  --danger: #C62828;
 }
 
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font:15px Arial,sans-serif;
-  padding-bottom:85px;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-
-header{
-  min-height:72px;
-  background:var(--navy);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:10px 5%;
-  position:sticky;
-  top:0;
-  z-index:1000;
-  box-shadow:0 3px 12px #102a5630;
-}
-.header-inner{
-  width:100%;
-  max-width:1200px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  min-height:55px;
-}
-.brand{
-  font-weight:900;
-  color:white;
-  font-size:clamp(17px,4.5vw,32px);
-  letter-spacing:1px;
-  text-align:center;
-  white-space:nowrap;
-}
-.hamb{
-  position:absolute;
-  right:0;
-  top:50%;
-  transform:translateY(-50%);
-  width:38px;
-  height:42px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:6px;
-  background:transparent;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-  padding:0;
-}
-.hamb:hover,.hamb:focus,.hamb:active{
-  background:transparent;
-  border:0;
-  box-shadow:none;
-  outline:none;
-}
-.hamb span{
-  display:block;
-  width:25px;
-  height:2.5px;
-  background:white;
-  border-radius:5px;
-  transition:.2s;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-main{
-  max-width:1150px;
-  margin:25px auto;
-  padding:0 16px;
-}
-h1,h2{color:var(--navy)}
-h2{font-size:19px;margin:0 0 16px}
-.muted{color:var(--muted)}
-
-button{
-  border:0;
-  border-radius:8px;
-  padding:11px 15px;
-  background:var(--blue);
-  color:white;
-  font-weight:700;
-  transition:.2s;
-}
-button:hover{background:var(--blue2)}
-button:disabled{opacity:.6;cursor:not-allowed}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;
-  margin:20px 0 24px;
-}
-.card,.panel{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:19px;
-  box-shadow:var(--shadow);
-}
-.stat{
-  position:relative;
-  overflow:hidden;
-  min-height:120px;
-}
-.stat:after{
-  content:"";
-  position:absolute;
-  right:-18px;
-  bottom:-28px;
-  width:85px;
-  height:85px;
-  background:#eaf2fc;
-  border-radius:50%;
-}
-.stat-label{
-  font-size:13px;
-  color:var(--muted);
-  font-weight:700;
-}
-.stat strong{
-  font-size:29px;
-  display:block;
-  margin-top:12px;
-  color:var(--navy);
-  position:relative;
-  z-index:1;
-}
-.section-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:24px 0 12px;
-}
-.section-heading h2{margin:0}
-
-.tabs{
-  display:flex;
-  gap:10px;
-  overflow-x:auto;
-  margin:15px 0;
-  padding:5px 2px 10px;
-}
-.tabs button{
-  white-space:nowrap;
-  background:white;
-  color:#000;
-  border:1px solid var(--blue);
-  border-radius:9px;
-  padding:11px 17px;
-  font-weight:700;
-}
-.tabs button.active{
-  background:var(--blue);
-  color:white;
-  border-color:var(--blue);
-}
-.panel{margin:14px 0}
-.hidden{display:none!important}
-
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-}
-label{
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  color:#435267;
-  margin-bottom:7px;
-}
-input,select,textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid #ccd5e1;
-  border-radius:8px;
-  background:white;
-  color:var(--text);
-}
-input:focus,select:focus,textarea:focus{
-  outline:none;
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px #1769aa18;
-}
-textarea{min-height:100px;resize:vertical}
-.field.full{grid-column:1/-1}
-
-.actions{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-top:16px;
-}
-.secondary{
-  background:#eaf2fc;
-  color:var(--navy);
-}
-.secondary:hover{background:#dce9f8}
-.danger,.success{
-  background:var(--blue);
-  color:white;
-}
-.danger:hover,.success:hover{background:var(--blue2)}
-
-#logoutButton{
-  color:#c62828!important;
-  background:transparent!important;
-  border:0;
-}
-#logoutButton:hover{
-  background:#fff1f1!important;
-  color:#a51d1d!important;
+body {
+  background: var(--background);
+  color: var(--text);
+  padding-bottom: 85px;
 }
 
-.list{display:grid;gap:12px}
-.row{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:14px;
-  background:white;
-}
-.row img{
-  width:75px;
-  height:75px;
-  object-fit:cover;
-  border-radius:9px;
-  background:#eef1f5;
-}
-.row .grow{flex:1;min-width:0}
-.row strong{display:block;margin-bottom:7px}
-.row-actions{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-}
-.badge{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  background:#eaf2fc;
-  color:var(--navy);
-  font-size:12px;
+/* HEADER */
+
+.header {
+  background: var(--navy);
+  color: white;
+  padding: 10px 5%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
-.photo-menu{
-  display:flex;
-  gap:10px;
-  background:#fff;
-  border:1px solid #d5dce7;
-  border-radius:8px;
-  padding:10px;
-  margin:8px 0;
-  box-shadow:0 3px 10px #0001;
-}
-.photo-menu button{
-  flex:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:12px 8px;
-  border:1px solid #d5dce7;
-  border-radius:8px;
-  background:#f8f9fb;
-  color:#667085;
-  font-weight:600;
-  font-size:14px;
-}
-.photo-menu button svg{
-  width:22px;
-  height:22px;
-  flex-shrink:0;
-  stroke:#98a2b3;
-  fill:none;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-#photoPreview{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:10px;
-}
-.photo-item{
-  position:relative;
-  width:75px;
-  height:75px;
-}
-.photo-item img{
-  width:75px;
-  height:75px;
-  object-fit:cover;
-  border-radius:8px;
-}
-.photo-remove{
-  position:absolute;
-  top:-7px;
-  right:-7px;
-  width:23px;
-  height:23px;
-  padding:0;
-  border-radius:50%;
-  background:#c62828;
-  color:white;
-  font-size:16px;
-  line-height:23px;
+.header-inner {
+  max-width: 1100px;
+  min-height: 55px;
+  margin: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  height:68px;
-  background:white;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  border-top:1px solid #dce2eb;
-  box-shadow:0 -2px 10px #00000012;
-  z-index:1500;
-  padding-bottom:env(safe-area-inset-bottom);
-}
-.bottom-nav a{
-  flex:1;
-  height:100%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  text-decoration:none;
-  color:#64748b;
-}
-.bottom-nav a svg{
-  width:23px;
-  height:23px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.bottom-nav a small{font-size:11px;font-weight:600}
-.bottom-nav a.active{color:#193b68}
-
-.menu-overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(9,22,42,.55);
-  z-index:1998;
-  opacity:0;
-  visibility:hidden;
-  transition:.25s;
-}
-.menu-overlay.show{opacity:1;visibility:visible}
-.settings-menu{
-  position:fixed;
-  z-index:1999;
-  top:0;
-  bottom:0;
-  right:0;
-  width:min(360px,88vw);
-  background:white;
-  overflow-y:auto;
-  transform:translateX(105%);
-  transition:transform .25s ease;
-  box-shadow:-5px 0 25px #152b4520;
-  padding:0 0 20px;
-}
-.settings-menu.show{transform:translateX(0)}
-.menu-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  color:white;
-  background:var(--navy);
-  font-weight:800;
-  font-size:17px;
-  padding:20px 18px;
-  position:sticky;
-  top:0;
-  z-index:2;
-}
-.menu-close{
-  background:#ffffff18;
-  color:white;
-  font-size:23px;
-  padding:3px 11px;
-  border:1px solid #ffffff55;
-}
-.menu-group{
-  padding:14px 14px 8px;
-  border-bottom:1px solid var(--border);
-}
-.menu-group h3{
-  font-size:12px;
-  color:#8290a2;
-  letter-spacing:.8px;
-  margin:0 0 8px;
-}
-.menu-group a,.menu-group button{
-  display:block;
-  width:100%;
-  text-align:left;
-  text-decoration:none;
-  color:#26384d;
-  background:none;
-  padding:11px 10px;
-  border-radius:7px;
-  font-size:14px;
-  font-weight:600;
-}
-.menu-group a:hover,.menu-group button:hover{
-  background:#edf2f8;
-  color:var(--blue);
+.header-title {
+  font-size: clamp(20px, 5vw, 30px);
+  font-weight: 900;
+  text-align: center;
 }
 
-.dialog{
-  position:fixed;
-  inset:0;
-  background:#101c2c88;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-  z-index:2000;
-}
-.dialog.show{display:flex}
-.dialog-box{
-  background:white;
-  border-radius:13px;
-  padding:22px;
-  width:min(440px,100%);
-  max-height:90vh;
-  overflow-y:auto;
-  box-shadow:0 10px 35px #0002;
-}
-.empty{
-  text-align:center;
-  color:var(--muted);
-  padding:30px 15px;
-  background:#f8faff;
-  border:1px dashed #d5deeb;
-  border-radius:10px;
-}
-.notice{
-  padding:10px 12px;
-  background:#fff8df;
-  border-radius:8px;
-  color:#755c12;
-  margin:10px 0;
+.settings-wrapper {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
-@media(max-width:700px){
-  main{padding:0 12px;margin:17px auto}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .form-grid{grid-template-columns:1fr}
-  .row{align-items:flex-start;flex-wrap:wrap}
-  .row-actions{width:100%}
-  .row-actions button{padding:9px}
-  .stat{padding:14px;min-height:105px}
-  .stat strong{font-size:25px}
+.menu-button {
+  width: 40px;
+  height: 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
-@media(max-width:380px){
-  .brand{font-size:16px;letter-spacing:0}
-  .hamb{width:32px;height:36px}
-  .hamb span{width:22px}
-  .bottom-nav a small{font-size:10px}
+
+.menu-button span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 5px;
+}
+
+/* SIDE MENU */
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 22, 42, .55);
+  z-index: 1998;
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+}
+
+.menu-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.settings-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(340px, 88vw);
+  height: 100vh;
+  height: 100dvh;
+  background: white;
+  z-index: 1999;
+  overflow-y: auto;
+  transform: translateX(105%);
+  transition: transform .28s ease;
+  box-shadow: -8px 0 30px #00000025;
+  padding-bottom: 25px;
+}
+
+.settings-menu.show {
+  transform: translateX(0);
+}
+
+.menu-top {
+  background: var(--navy);
+  color: white;
+  padding: 20px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.menu-brand {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.menu-close {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #ffffff55;
+  border-radius: 8px;
+  background: #ffffff12;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.menu-section {
+  padding: 15px 14px 5px;
+}
+
+.menu-title {
+  color: #7B8798;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 0 10px 8px;
+}
+
+.settings-menu a {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 7px;
+  margin-bottom: 3px;
+}
+
+.settings-menu a:hover {
+  background: #EDF3FA;
+  color: var(--primary);
+}
+
+.menu-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 8px 14px;
+}
+
+.role-section {
+  display: none;
+}
+
+.role-section.visible {
+  display: block;
+}
+
+.language-menu {
+  padding: 12px 10px;
+}
+
+.language-menu label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+  color: var(--navy);
+}
+
+.language-select {
+  width: 100%;
+  min-height: 45px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #D5DCE8;
+  border-radius: 8px;
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.logout-link {
+  color: var(--danger) !important;
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+  background: var(--navy);
+  color: white;
+  padding: 28px 5%;
+}
+
+.page-heading-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.page-heading h1 {
+  font-size: 26px;
+  margin-bottom: 9px;
+}
+
+.page-heading p {
+  color: #DBE5F5;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* MAIN CONTENT */
+
+.container {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.settings-heading {
+  color: var(--navy);
+  font-size: 18px;
+  margin: 25px 0 13px;
+}
+
+.setting-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px;
+  margin-bottom: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  transition: .2s;
+}
+
+.setting-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 3px 12px #102A5612;
+}
+
+.setting-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.setting-info h3 {
+  color: var(--navy);
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.setting-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ALL PRIMARY BUTTONS */
+
+.setting-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 135px;
+  min-width: 135px;
+  min-height: 40px;
+  padding: 9px 10px;
+  background: var(--primary);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  text-decoration: none;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: normal;
+  transition: background .2s;
+}
+
+.setting-button:hover {
+  background: var(--hover);
+}
+
+.setting-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.setting-button.danger {
+  background: var(--danger);
+}
+
+.setting-button.danger:hover {
+  background: #A91F1F;
+}
+
+.setting-button.success {
+  background: var(--success);
+}
+
+.setting-button.success:hover {
+  background: #11683C;
+}
+
+.status-note {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.role-content {
+  display: none;
+}
+
+.role-content.visible {
+  display: block;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 35px;
+}
+
+footer p {
+  color: #DBE5F5;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 68px;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 10px #00000012;
+  z-index: 1500;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav a {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  color: #64748B;
+}
+
+.bottom-nav a svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-nav a small {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.bottom-nav a.active {
+  color: var(--primary);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 550px) {
+  .header {
+    padding: 12px 4%;
+  }
+
+  .header-title {
+    font-size: 20px;
+  }
+
+  .page-heading {
+    padding: 24px 5%;
+  }
+
+  .page-heading h1 {
+    font-size: 23px;
+  }
+
+  .container {
+    margin: 18px auto;
+    padding: 0 11px;
+  }
+
+  .setting-card {
+    padding: 14px 12px;
+    gap: 9px;
+  }
+
+  .setting-info h3 {
+    font-size: 14px;
+  }
+
+  .setting-info p {
+    font-size: 12px;
+  }
+
+  .setting-button {
+    width: 120px;
+    min-width: 120px;
+    min-height: 38px;
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+
+  .bottom-nav a small {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .header-title {
+    font-size: 19px;
+  }
+
+  .menu-button {
+    width: 32px;
+  }
+
+  .menu-button span {
+    width: 22px;
+  }
+}
+
+@media (max-width: 350px) {
+  .setting-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .setting-button {
+    margin-top: 4px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<!-- HEADER -->
+
+<header class="header">
   <div class="header-inner">
-    <div class="brand">SELLER DASHBOARD</div>
-    <button class="hamb" id="settingsButton" type="button"
-      aria-label="Open menu" aria-expanded="false"
-      aria-controls="settingsMenu">
-      <span></span><span></span><span></span>
-    </button>
+
+    <div class="header-title">
+      <span>Account Settings</span>
+    </div>
+
+    <div class="settings-wrapper">
+      <button
+        class="menu-button"
+        id="menuButton"
+        type="button"
+        aria-label="Open Menu"
+        aria-expanded="false"
+        aria-controls="settingsMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
   </div>
 </header>
 
+<!-- MENU OVERLAY -->
+
 <div class="menu-overlay" id="menuOverlay"></div>
 
+<!-- SIDE MENU -->
+
 <aside class="settings-menu" id="settingsMenu">
-  <div class="menu-head">
-    <span>MENU</span>
-    <button class="menu-close" id="menuClose" type="button">×</button>
+
+  <div class="menu-top">
+    <div class="menu-brand">ALL IN ONE MARKET</div>
+
+    <button
+      class="menu-close"
+      id="menuClose"
+      type="button"
+      aria-label="Close Menu">×</button>
   </div>
 
-  <div class="menu-group">
-    <h3>MAIN MENU</h3>
+  <div class="menu-section">
+    <div class="menu-title">MAIN MENU</div>
     <a href="index.html">Home</a>
     <a href="products.html">Explore All Products</a>
-    <a href="products.html?category=Second-Hand">Second-Hand Products</a>
+    <a href="products.html?type=second-hand">Second-Hand Products</a>
     <a href="cart.html">My Cart</a>
-    <a href="seller.html">Seller Center</a>
-    <a href="admin.html" id="adminMenu" class="hidden">Admin Dashboard</a>
   </div>
 
-  <div class="menu-group">
-    <h3>ACCOUNT</h3>
-    <a href="profile.html" id="profileLink">My Profile</a>
-    <a href="settings.html">Settings</a>
-    <a href="login.html" id="loginLink">Login / Sign Up</a>
-    <button id="logoutButton" class="hidden" type="button">Logout</button>
+  <div class="menu-divider"></div>
+
+  <div class="menu-section" id="guestMenu">
+    <div class="menu-title">ACCOUNT</div>
+    <a href="login.html">Login</a>
+    <a href="login.html?mode=signup">Sign Up</a>
   </div>
+
+  <div class="menu-section role-section" id="customerQuickMenu">
+    <div class="menu-title">CUSTOMER ACCOUNT</div>
+    <a href="customer.html">Customer Dashboard</a>
+    <a href="profile.html">My Profile</a>
+    <a href="customer.html#ordersSection">My Orders</a>
+    <a href="cart.html">My Cart</a>
+    <a href="settings.html#all-settings">All Account Options</a>
+  </div>
+
+  <div class="menu-section role-section" id="sellerQuickMenu">
+    <div class="menu-title">SELLER CENTER</div>
+    <a href="seller.html">Seller Dashboard</a>
+    <a href="seller-registration.html">Seller Registration</a>
+  </div>
+
+  <div class="menu-section role-section" id="adminQuickMenu">
+    <div class="menu-title">ADMINISTRATION</div>
+    <a href="admin.html">Admin Dashboard</a>
+  </div>
+
+  <div class="menu-divider"></div>
+
+  <div class="menu-section">
+    <div class="menu-title">LANGUAGE</div>
+
+    <div class="language-menu">
+      <label for="languageSelect">Select Your Language</label>
+
+      <select id="languageSelect" class="language-select">
+        <option value="English">English</option>
+        <option value="Hindi">हिन्दी</option>
+        <option value="Bengali">বাংলা</option>
+        <option value="Gujarati">ગુજરાતી</option>
+        <option value="Marathi">मराठी</option>
+        <option value="Tamil">தமிழ்</option>
+        <option value="Telugu">తెలుగు</option>
+        <option value="Punjabi">ਪੰਜਾਬੀ</option>
+        <option value="Urdu">اردو</option>
+        <option value="Kannada">ಕನ್ನಡ</option>
+        <option value="Malayalam">മലയാളം</option>
+        <option value="Nepali">नेपाली</option>
+        <option value="Arabic">العربية</option>
+        <option value="Chinese">中文</option>
+        <option value="Japanese">日本語</option>
+        <option value="Korean">한국어</option>
+        <option value="Russian">Русский</option>
+        <option value="German">Deutsch</option>
+        <option value="French">Français</option>
+        <option value="Spanish">Español</option>
+        <option value="Portuguese">Português</option>
+        <option value="Italian">Italiano</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="menu-divider"></div>
+
+  <div class="menu-section">
+    <div class="menu-title">ACCOUNT ACCESS</div>
+
+    <a href="login.html" id="loginLink">Login / Sign Up</a>
+
+    <a
+      href="#"
+      class="logout-link"
+      id="logoutLink"
+      style="display:none">Logout</a>
+  </div>
+
 </aside>
 
-<main>
+<!-- PAGE HEADING -->
 
-<div class="section-heading">
-  <h2>Dashboard Overview</h2>
-  <span class="muted">Your store at a glance</span>
-</div>
-
-<div class="grid">
-  <div class="card stat">
-    <span class="stat-label">Total Products</span>
-    <strong id="statProducts">0</strong>
-  </div>
-  <div class="card stat">
-    <span class="stat-label">Active Products</span>
-    <strong id="statActive">0</strong>
-  </div>
-  <div class="card stat">
-    <span class="stat-label">Orders</span>
-    <strong id="statOrders">0</strong>
-  </div>
-  <div class="card stat">
-    <span class="stat-label">Return Requests</span>
-    <strong id="statReturns">0</strong>
-  </div>
-</div>
-
-<div class="section-heading">
-  <h2>Manage Your Store</h2>
-  <span class="muted">Products, orders and returns</span>
-</div>
-
-<div class="tabs">
-  <button class="active" data-tab="productsPanel">My Products</button>
-  <button data-tab="productFormPanel">Add / Edit Product</button>
-  <button data-tab="ordersPanel">Orders</button>
-  <button data-tab="returnsPanel">Returns</button>
-</div>
-
-<section class="panel" id="productsPanel">
-  <h2>My Products</h2>
-  <div id="productsList" class="list">
-    <div class="empty">Loading products…</div>
+<section class="page-heading">
+  <div class="page-heading-inner">
+    <h1>Account Settings</h1>
+    <p>Manage your marketplace account, orders, preferences and services.</p>
   </div>
 </section>
 
-<section class="panel hidden" id="productFormPanel">
-  <h2 id="formTitle">Add New Product</h2>
+<!-- MAIN SETTINGS -->
 
-  <form id="productForm">
-    <input type="hidden" id="productId">
+<main class="container" id="all-settings">
 
-    <div class="form-grid">
-      <div class="field">
-        <label for="productName">Product Name *</label>
-        <input id="productName" required maxlength="150">
-      </div>
+  <!-- CUSTOMER ACCOUNT -->
 
-      <div class="field">
-        <label for="price">Price (₹) *</label>
-        <input id="price" type="number" min="0" step="0.01" required>
-      </div>
+  <h2 class="settings-heading">CUSTOMER ACCOUNT</h2>
 
-      <div class="field">
-        <label for="category">Category *</label>
-        <select id="category" required>
-          <option value="">Select category</option>
-          <option>Mobiles</option><option>Electronics</option>
-          <option>Fashion</option><option>Kids Products</option>
-          <option>Footwear</option><option>Home & Kitchen</option>
-          <option>Furniture</option><option>Grocery</option>
-          <option>Beauty</option><option>Health</option>
-          <option>Sports</option><option>Toys</option>
-          <option>Books</option><option>Automobiles</option>
-          <option>Computers</option><option>Watches</option>
-          <option>Jewellery</option><option>Gifts</option>
-          <option>Other Products</option>
-        </select>
-      </div>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>My Account</h3>
+      <p>Open your customer account dashboard.</p>
+    </div>
+    <a href="customer.html" class="setting-button">My Account</a>
+  </div>
 
-      <div class="field">
-        <label for="subcategory">Subcategory</label>
-        <input id="subcategory">
-      </div>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Customer Dashboard</h3>
+      <p>View your customer account.</p>
+    </div>
+    <a href="customer.html" class="setting-button">Dashboard</a>
+  </div>
 
-      <div class="field">
-        <label for="brand">Brand</label>
-        <input id="brand">
-      </div>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>My Profile</h3>
+      <p>View and update your personal information and profile picture.</p>
+    </div>
+    <a href="profile.html" class="setting-button">My Profile</a>
+  </div>
 
-      <div class="field">
-        <label for="model">Model</label>
-        <input id="model">
-      </div>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Edit Profile</h3>
+      <p>Update your name, contact information and profile details.</p>
+    </div>
+    <a href="profile.html" class="setting-button">Edit Profile</a>
+  </div>
 
-      <div class="field">
-        <label for="productType">Product Type</label>
-        <select id="productType">
-          <option value="">Select</option>
-          <option>New</option><option>Used</option><option>Refurbished</option>
-        </select>
-      </div>
+  <div class="setting-card" id="purchase-history">
+    <div class="setting-info">
+      <h3>Purchase History</h3>
+      <p>View purchased products and order history.</p>
+    </div>
+    <a href="customer.html#ordersSection" class="setting-button">View History</a>
+  </div>
 
-      <div class="field">
-        <label for="condition">Condition</label>
-        <select id="condition">
-          <option value="">Select</option>
-          <option>Excellent</option><option>Good</option>
-          <option>Fair</option><option>Needs Repair</option>
-        </select>
-      </div>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>My Orders</h3>
+      <p>View your orders and delivery updates.</p>
+    </div>
+    <a href="customer.html#ordersSection" class="setting-button">My Orders</a>
+  </div>
 
-      <div class="field">
-        <label for="warranty">Warranty</label>
-        <input id="warranty" placeholder="e.g. 6 months / No warranty">
-      </div>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Order Tracking</h3>
+      <p>Open your order information to check tracking details.</p>
+    </div>
+    <a href="customer.html#ordersSection" class="setting-button">Track Orders</a>
+  </div>
 
-      <div class="field">
-        <label for="bill">Bill Available?</label>
-        <select id="bill">
-          <option value="">Select</option><option>Yes</option><option>No</option>
-        </select>
-      </div>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Wishlist</h3>
+      <p>Open your saved products.</p>
+    </div>
+    <a href="profile.html?section=wishlist" class="setting-button">Wishlist</a>
+  </div>
 
-      <div class="field">
-        <label for="accessories">Accessories</label>
-        <input id="accessories" placeholder="Included accessories">
-      </div>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>My Cart</h3>
+      <p>Review products added to your shopping cart.</p>
+    </div>
+    <a href="cart.html" class="setting-button">Open Cart</a>
+  </div>
 
-      <div class="field">
-        <label for="stock">Stock Quantity</label>
-        <input id="stock" type="number" min="0" value="1">
-      </div>
+  <div class="setting-card" id="addresses">
+    <div class="setting-info">
+      <h3>Saved Addresses</h3>
+      <p>Manage your delivery addresses.</p>
+    </div>
+    <a href="profile.html?section=addresses" class="setting-button">Addresses</a>
+  </div>
 
-      <div class="field full">
-        <label for="description">Description *</label>
-        <textarea id="description" required></textarea>
-      </div>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>My Reviews</h3>
+      <p>Open your customer account to access product reviews.</p>
+    </div>
+    <a href="customer.html#reviews" class="setting-button">My Reviews</a>
+  </div>
 
-      <div class="field full">
-        <label>Product Photos (up to 6)</label>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>My Payments</h3>
+      <p>Open your customer account payment area.</p>
+    </div>
+    <a href="customer.html#payments" class="setting-button">My Payments</a>
+  </div>
 
-        <div class="photo-menu" id="productPhotoMenu">
-          <button type="button" id="openProductCamera">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
-              <circle cx="12" cy="13" r="4"/>
-            </svg>
-            Camera
-          </button>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>My Coupons</h3>
+      <p>View your available customer coupons.</p>
+    </div>
+    <a href="customer.html#coupons" class="setting-button">My Coupons</a>
+  </div>
 
-          <button type="button" id="openProductGallery">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <circle cx="8.5" cy="8.5" r="1.5"/>
-              <path d="m21 15-5-5L5 21"/>
-            </svg>
-            Gallery
-          </button>
-        </div>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Notifications</h3>
+      <p>Open your notification page.</p>
+    </div>
+    <a href="notifications.html" class="setting-button">Notifications</a>
+  </div>
 
-        <input type="file" id="productPhotosCamera"
-          accept="image/*" capture="environment" hidden>
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Customer Support</h3>
+      <p>Get help with your account and orders.</p>
+    </div>
+    <a href="support.html" class="setting-button">Get Support</a>
+  </div>
 
-        <input type="file" id="productPhotos"
-          accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <!-- ADMIN APPLICATION CARD -->
 
-        <div id="photoPreview"></div>
-
-        <div class="muted" style="font-size:12px;margin-top:6px">
-          Images are compressed before upload. Maximum 6 photos.
-        </div>
-      </div>
+  <div class="setting-card" id="adminApplicationCard">
+    <div class="setting-info">
+      <h3>Admin Access Application</h3>
+      <p>Apply to become a Marketplace Admin. Your application will be reviewed by an existing Admin.</p>
     </div>
 
-    <div class="actions">
-      <button type="submit" id="saveProductButton">Save Product</button>
-      <button type="button" class="secondary" id="resetForm">Clear</button>
-      <button type="button" class="secondary" id="cancelEdit">Cancel</button>
+    <button
+      type="button"
+      class="setting-button"
+      id="openAdminApplication">
+      Apply for Admin
+    </button>
+  </div>
+
+  <!-- SELLER ACCOUNT -->
+
+  <section class="role-content" id="sellerContent">
+
+    <h2 class="settings-heading">SELLER ACCOUNT</h2>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Selling History</h3>
+        <p>Track your listed products and selling activities.</p>
+      </div>
+      <a href="seller.html" class="setting-button">Selling History</a>
     </div>
-    <p id="formMessage" class="muted"></p>
-  </form>
-</section>
 
-<section class="panel hidden" id="ordersPanel">
-  <h2>My Orders</h2>
-  <div id="ordersList" class="list">
-    <div class="empty">Loading orders…</div>
-  </div>
-</section>
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Seller Registration</h3>
+        <p>Open the seller registration area.</p>
+      </div>
+      <a href="seller-registration.html" class="setting-button">Registration</a>
+    </div>
 
-<section class="panel hidden" id="returnsPanel">
-  <h2>Return Requests</h2>
-  <div id="returnsList" class="list">
-    <div class="empty">Loading returns…</div>
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Seller Dashboard</h3>
+        <p>Manage your seller account.</p>
+      </div>
+      <a href="seller.html" class="setting-button">Dashboard</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Shop Profile</h3>
+        <p>Open your seller shop profile.</p>
+      </div>
+      <a href="seller.html#shop-profile" class="setting-button">Shop Profile</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Add Product</h3>
+        <p>Open the seller product listing page.</p>
+      </div>
+      <a href="seller.html" class="setting-button">Add Product</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Manage Products</h3>
+        <p>Manage your listed products.</p>
+      </div>
+      <a href="seller.html" class="setting-button">Manage Products</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Seller Orders</h3>
+        <p>View customer orders for your shop.</p>
+      </div>
+      <a href="seller.html#orders" class="setting-button">Seller Orders</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Return Requests</h3>
+        <p>View customer return requests.</p>
+      </div>
+      <a href="seller.html#returns" class="setting-button">Returns</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Earnings</h3>
+        <p>Open your seller earnings area.</p>
+      </div>
+      <a href="seller.html#earnings" class="setting-button">Earnings</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Payments</h3>
+        <p>Open seller payment information.</p>
+      </div>
+      <a href="seller.html#payments" class="setting-button">Payments</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Payouts</h3>
+        <p>Open seller payout information.</p>
+      </div>
+      <a href="seller.html#payouts" class="setting-button">Payouts</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Customer Messages</h3>
+        <p>Open seller messages.</p>
+      </div>
+      <a href="seller.html#messages" class="setting-button">Messages</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Seller Support</h3>
+        <p>Get help with seller account matters.</p>
+      </div>
+      <a href="support.html" class="setting-button">Seller Support</a>
+    </div>
+
+  </section>
+
+  <!-- ADMIN ACCOUNT -->
+
+  <section class="role-content" id="adminContent">
+
+    <h2 class="settings-heading">ADMINISTRATION</h2>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Admin Dashboard</h3>
+        <p>Open marketplace administration.</p>
+      </div>
+      <a href="admin.html" class="setting-button">Admin Dashboard</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>User Management</h3>
+        <p>Open user administration.</p>
+      </div>
+      <a href="admin.html#users" class="setting-button">Manage Users</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Seller Management</h3>
+        <p>Open seller administration.</p>
+      </div>
+      <a href="admin.html#sellers" class="setting-button">Manage Sellers</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Product Management</h3>
+        <p>Manage marketplace products.</p>
+      </div>
+      <a href="admin.html" class="setting-button">Products</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Pending Products</h3>
+        <p>Open pending product review area.</p>
+      </div>
+      <a href="admin.html#pending" class="setting-button">Pending</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Approved Products</h3>
+        <p>Open approved products area.</p>
+      </div>
+      <a href="admin.html#approved" class="setting-button">Approved</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Rejected Products</h3>
+        <p>Open rejected products area.</p>
+      </div>
+      <a href="admin.html#rejected" class="setting-button">Rejected</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Categories Management</h3>
+        <p>Open category administration.</p>
+      </div>
+      <a href="admin.html#categories" class="setting-button">Categories</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Brands Management</h3>
+        <p>Open brand administration.</p>
+      </div>
+      <a href="admin.html#brands" class="setting-button">Brands</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Orders Management</h3>
+        <p>Open order administration.</p>
+      </div>
+      <a href="admin.html#orders" class="setting-button">Orders</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Return Requests</h3>
+        <p>Manage return requests.</p>
+      </div>
+      <a href="admin.html" class="setting-button">Return Requests</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Refund Management</h3>
+        <p>Open refund administration.</p>
+      </div>
+      <a href="admin.html#refunds" class="setting-button">Refunds</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Payments Management</h3>
+        <p>Open payment administration.</p>
+      </div>
+      <a href="admin.html#payments" class="setting-button">Payments</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Transactions</h3>
+        <p>Open marketplace transaction records.</p>
+      </div>
+      <a href="admin.html#transactions" class="setting-button">Transactions</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Commission Management</h3>
+        <p>Open commission administration.</p>
+      </div>
+      <a href="admin.html#commission" class="setting-button">Commission</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Seller Payouts</h3>
+        <p>Open seller payout administration.</p>
+      </div>
+      <a href="admin.html#payouts" class="setting-button">Seller Payouts</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Coupons Management</h3>
+        <p>Open coupon administration.</p>
+      </div>
+      <a href="admin.html#coupons" class="setting-button">Coupons</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Offers Management</h3>
+        <p>Open offer administration.</p>
+      </div>
+      <a href="admin.html#offers" class="setting-button">Offers</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Homepage Banners</h3>
+        <p>Open homepage banner management.</p>
+      </div>
+      <a href="admin.html#banners" class="setting-button">Banners</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Notifications</h3>
+        <p>Open notification administration.</p>
+      </div>
+      <a href="admin.html#notifications" class="setting-button">Notifications</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Reports</h3>
+        <p>Open marketplace reports.</p>
+      </div>
+      <a href="admin.html#reports" class="setting-button">Reports</a>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-info">
+        <h3>Website Settings</h3>
+        <p>Open website administration settings.</p>
+      </div>
+      <a href="admin.html#settings" class="setting-button">Website Settings</a>
+    </div>
+
+  </section>
+
+  <!-- PRODUCT OPTIONS -->
+
+  <h2 class="settings-heading">PRODUCT OPTIONS</h2>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Product Details</h3>
+      <p>Browse products and open their detail pages.</p>
+    </div>
+    <a href="products.html" class="setting-button">Products</a>
   </div>
-</section>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Add to Cart</h3>
+      <p>Open your shopping cart.</p>
+    </div>
+    <a href="cart.html" class="setting-button">Add to Cart</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Buy Now</h3>
+      <p>Continue shopping from the product listing page.</p>
+    </div>
+    <a href="products.html" class="setting-button">Buy Products</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Add to Wishlist</h3>
+      <p>Open your wishlist area.</p>
+    </div>
+    <a href="profile.html?section=wishlist" class="setting-button">Wishlist</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Compare Products</h3>
+      <p>Open product listings to choose products to compare.</p>
+    </div>
+    <a href="products.html" class="setting-button">Compare</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Contact Seller</h3>
+      <p>Open product listings to find seller contact options.</p>
+    </div>
+    <a href="products.html" class="setting-button">Find Seller</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Product Reviews</h3>
+      <p>Open the customer area for product reviews.</p>
+    </div>
+    <a href="customer.html#reviews" class="setting-button">Reviews</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Report Product</h3>
+      <p>Open product listings to locate the relevant product.</p>
+    </div>
+    <a href="products.html" class="setting-button">Find Product</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Share Product</h3>
+      <p>Open product listings to select a product to share.</p>
+    </div>
+    <a href="products.html" class="setting-button">Products</a>
+  </div>
+
+  <!-- SECOND-HAND PRODUCTS -->
+
+  <h2 class="settings-heading">SECOND-HAND PRODUCTS</h2>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Second-Hand Products</h3>
+      <p>Browse second-hand product listings.</p>
+    </div>
+    <a href="products.html?type=second-hand" class="setting-button">Browse Used</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Sell Used Product</h3>
+      <p>Open the seller area to list products.</p>
+    </div>
+    <a href="seller-registration.html" class="setting-button">Sell Used Product</a>
+  </div>
+
+  <!-- CHAT AND NOTIFICATIONS -->
+
+  <h2 class="settings-heading">CHAT &amp; NOTIFICATIONS</h2>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Chat</h3>
+      <p>Open the available messaging area.</p>
+    </div>
+    <a href="support.html" class="setting-button">Open Chat</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Notifications</h3>
+      <p>Open your notification page.</p>
+    </div>
+    <a href="notifications.html" class="setting-button">Notifications</a>
+  </div>
+
+  <!-- ORDERS AND PAYMENTS -->
+
+  <h2 class="settings-heading">ORDERS &amp; PAYMENTS</h2>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Order Details</h3>
+      <p>Open your orders to view individual order details.</p>
+    </div>
+    <a href="customer.html#ordersSection" class="setting-button">Order Details</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Track Order</h3>
+      <p>Open your order history.</p>
+    </div>
+    <a href="customer.html#ordersSection" class="setting-button">Track Order</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Cancel Order</h3>
+      <p>Open your orders to view available order actions.</p>
+    </div>
+    <a href="customer.html#ordersSection" class="setting-button">My Orders</a>
+  </div>
+
+  <div class="setting-card">
+    <div class="setting-info">
+      <h3>Payment History</h3>
+      <p>Open your customer payment information.</p>
+    </div>
+    <a href="customer.html#payments" class="setting-button">Payments</a>
+  </div>
+
+  <!-- ADMIN APPLICATION FORM -->
+
+  <div class="application-overlay" id="applicationOverlay">
+
+    <div
+      class="application-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="applicationTitle">
+
+      <div class="application-header">
+        <h2 id="applicationTitle">Admin Access Application</h2>
+
+        <button
+          type="button"
+          class="application-close"
+          id="closeAdminApplication"
+          aria-label="Close Application">×</button>
+      </div>
+
+      <form id="adminApplicationForm">
+
+        <label for="appFullName">Full Name *</label>
+        <input
+          type="text"
+          id="appFullName"
+          maxlength="100"
+          autocomplete="name"
+          required>
+
+        <label for="appEmail">Email Address *</label>
+        <input
+          type="email"
+          id="appEmail"
+          maxlength="255"
+          autocomplete="email"
+          required>
+
+        <label for="appPhone">Phone Number *</label>
+        <input
+          type="tel"
+          id="appPhone"
+          maxlength="20"
+          autocomplete="tel"
+          required>
+
+        <label for="appAccountType">Account Type *</label>
+        <select id="appAccountType" required>
+          <option value="">Select Account Type</option>
+          <option value="buyer">Buyer</option>
+          <option value="seller">Seller</option>
+        </select>
+
+        <label for="appExperience">Relevant Experience</label>
+        <textarea
+          id="appExperience"
+          rows="3"
+          maxlength="2000"
+          placeholder="Describe your relevant experience."></textarea>
+
+        <label for="appReason">Reason for Applying *</label>
+        <textarea
+          id="appReason"
+          rows="4"
+          maxlength="3000"
+          required
+          placeholder="Explain why you want to become a Marketplace Admin."></textarea>
+
+        <label for="appResponsibilities">Responsibilities You Can Handle</label>
+        <textarea
+          id="appResponsibilities"
+          rows="3"
+          maxlength="2000"
+          placeholder="Describe the responsibilities you can handle."></textarea>
+
+        <label for="appAdditionalInfo">Additional Information</label>
+        <textarea
+          id="appAdditionalInfo"
+          rows="3"
+          maxlength="2000"
+          placeholder="Any other relevant information."></textarea>
+
+        <p class="application-notice">
+          Submitting this form does not grant Admin access.
+          An existing Admin must review your application.
+        </p>
+
+        <p
+          class="application-message"
+          id="applicationMessage"
+          role="status"
+          aria-live="polite"></p>
+
+        <button
+          type="submit"
+          class="setting-button application-submit"
+          id="submitAdminApplication">
+          Submit Application
+        </button>
+
+      </form>
+    </div>
+  </div>
 
 </main>
 
-<nav class="bottom-nav">
+<!-- FOOTER -->
+
+<footer>
+  <h3>ALL IN ONE MARKET</h3>
+  <p>One Marketplace for Buyers and Sellers.</p>
+  <p>&copy; <span id="currentYear"></span> All In One Market. All rights reserved.</p>
+</footer>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav" aria-label="Bottom Navigation">
+
   <a href="index.html">
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m3 10 9-7 9 7"/>
-      <path d="M5 9v12h14V9"/>
+      <path d="M3 10.5L12 3l9 7.5"/>
+      <path d="M5 9.5V21h14V9.5"/>
       <path d="M9 21v-7h6v7"/>
     </svg>
     <small>Home</small>
@@ -759,20 +1366,12 @@ textarea{min-height:100px;resize:vertical}
 
   <a href="products.html">
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="8" height="8" rx="1"/>
-      <rect x="13" y="3" width="8" height="8" rx="1"/>
-      <rect x="3" y="13" width="8" height="8" rx="1"/>
-      <rect x="13" y="13" width="8" height="8" rx="1"/>
+      <rect x="3" y="3" width="7" height="7" rx="1"/>
+      <rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <rect x="14" y="14" width="7" height="7" rx="1"/>
     </svg>
     <small>Products</small>
-  </a>
-
-  <a href="seller.html" class="active">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="8" r="4"/>
-      <path d="M4 21a8 8 0 0 1 16 0"/>
-    </svg>
-    <small>Seller</small>
   </a>
 
   <a href="cart.html">
@@ -784,978 +1383,625 @@ textarea{min-height:100px;resize:vertical}
     <small>Cart</small>
   </a>
 
-  <a href="settings.html">
+  <a href="settings.html" class="active" aria-current="page">
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-      <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l-2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 21a8 8 0 0 1 16 0"/>
     </svg>
     <small>Settings</small>
   </a>
+
 </nav>
 
-<div class="dialog" id="cancelDialog">
-  <div class="dialog-box">
-    <h2>Cancel Order</h2>
+<!-- SUPABASE LIBRARY -->
 
-    <label for="cancelReason">Cancellation reason</label>
-    <select id="cancelReason">
-      <option value="">Select cancellation reason</option>
-      <option value="Product Damaged">Product Damaged</option>
-      <option value="Product Broken">Product Broken</option>
-      <option value="Product Quality Issue">Product Quality Issue</option>
-      <option value="Out of Stock">Out of Stock</option>
-      <option value="Product Unavailable">Product Unavailable</option>
-      <option value="Inventory Mismatch">Inventory Mismatch</option>
-      <option value="Delivery Delay">Delivery Delay</option>
-      <option value="Courier Service Unavailable">Courier Service Unavailable</option>
-      <option value="Delivery Location Not Serviceable">Delivery Location Not Serviceable</option>
-      <option value="Unable to Deliver">Unable to Deliver</option>
-      <option value="Seller Unable to Fulfill">Seller Unable to Fulfill</option>
-      <option value="Incorrect Product Details">Incorrect Product Details</option>
-      <option value="Incorrect Price">Incorrect Price</option>
-      <option value="Customer Requested Cancellation">Customer Requested Cancellation</option>
-      <option value="Payment Issue">Payment Issue</option>
-      <option value="Duplicate Order">Duplicate Order</option>
-      <option value="Other">Other</option>
-    </select>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <button type="button" class="secondary" id="cancelWriteToggle"
-      style="margin-top:10px">Write a Note</button>
+<style>
+/* ADMIN APPLICATION MODAL */
 
-    <textarea id="cancelNote"
-      placeholder="Write additional details..."
-      style="margin-top:10px;display:none"></textarea>
-
-    <div class="actions">
-      <button class="danger" id="confirmCancel" type="button">
-        Confirm Cancellation
-      </button>
-      <button class="secondary" id="closeCancel" type="button">
-        Close
-      </button>
-    </div>
-  </div>
-</div>
-
-<div class="dialog" id="deliveryDialog">
-  <div class="dialog-box">
-    <h2>Delivery Details</h2>
-    <h3>Customer Details</h3>
-
-    <label for="deliveryCustomerName">Customer Name</label>
-    <input id="deliveryCustomerName" type="text" readonly>
-
-    <label for="deliveryCustomerMobile">Mobile Number</label>
-    <input id="deliveryCustomerMobile" type="text" readonly>
-
-    <label for="deliveryCustomerEmail">Email</label>
-    <input id="deliveryCustomerEmail" type="text" readonly>
-
-    <label for="deliveryCustomerAddress">Delivery Address</label>
-    <textarea id="deliveryCustomerAddress" readonly></textarea>
-
-    <hr style="margin:18px 0;border:0;border-top:1px solid #e1e8f2">
-
-    <h3>Delivery Information</h3>
-
-    <label for="deliveryTracking">Tracking Number</label>
-    <input id="deliveryTracking" type="text" placeholder="Tracking number">
-
-    <label for="deliveryCourier" style="margin-top:12px">Courier Name</label>
-    <input id="deliveryCourier" type="text" placeholder="Courier name">
-
-    <label for="deliveryLocation" style="margin-top:12px">Location</label>
-    <input id="deliveryLocation" type="text" placeholder="Current location">
-
-    <label for="deliveryNote" style="margin-top:12px">Note</label>
-    <textarea id="deliveryNote" placeholder="Delivery note (optional)"></textarea>
-
-    <div class="actions">
-      <button id="submitDelivery" type="button">Start Processing</button>
-      <button class="secondary" id="closeDelivery" type="button">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-const SUPABASE_URL = "https://idbhxadgsqcjhiiuduli.supabase.co";
-const SUPABASE_KEY = "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
-const STORAGE_BUCKET = "product-images";
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-const $ = id => document.getElementById(id);
-
-let currentUser = null;
-let products = [];
-let orders = [];
-let returns = [];
-let editingPhotos = [];
-let newPhotoFiles = [];
-let previewUrls = [];
-let cancelOrderId = null;
-let deliveryOrderItemId = null;
-
-function openMenu(){
-  $("settingsMenu").classList.add("show");
-  $("menuOverlay").classList.add("show");
-  $("settingsButton").setAttribute("aria-expanded","true");
+.application-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(9, 22, 42, .65);
 }
 
-function closeMenu(){
-  $("settingsMenu").classList.remove("show");
-  $("menuOverlay").classList.remove("show");
-  $("settingsButton").setAttribute("aria-expanded","false");
+.application-overlay.show {
+  display: flex;
 }
 
-$("settingsButton").onclick = openMenu;
-$("menuClose").onclick = closeMenu;
-$("menuOverlay").onclick = closeMenu;
+.application-modal {
+  width: min(520px, 100%);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 15px 50px #00000035;
+}
 
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){
-    closeMenu();
-    $("cancelDialog").classList.remove("show");
-    $("deliveryDialog").classList.remove("show");
+.application-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 17px 20px;
+  color: white;
+  background: var(--navy);
+}
+
+.application-header h2 {
+  font-size: 18px;
+}
+
+.application-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff55;
+  border-radius: 7px;
+  color: white;
+  background: transparent;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+#adminApplicationForm {
+  padding: 20px;
+}
+
+#adminApplicationForm label {
+  display: block;
+  margin: 13px 0 7px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#adminApplicationForm input,
+#adminApplicationForm select,
+#adminApplicationForm textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #CBD5E1;
+  border-radius: 7px;
+  background: white;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+#adminApplicationForm input:focus,
+#adminApplicationForm select:focus,
+#adminApplicationForm textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px #1769AA18;
+}
+
+#adminApplicationForm textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.application-notice {
+  margin: 17px 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: #EDF3FA;
+  color: var(--navy);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.application-message {
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.application-message.error {
+  color: var(--danger);
+}
+
+.application-message.success {
+  color: var(--success);
+}
+
+.application-submit {
+  width: 100%;
+  margin-top: 10px;
+}
+</style>
+
+<script>
+/* =====================================
+   SUPABASE CONFIGURATION
+===================================== */
+
+const SUPABASE_URL =
+  "https://idbhxadgsqcjhiiuduli.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* =====================================
+   COMMON ELEMENTS
+===================================== */
+
+const menuButton = document.getElementById("menuButton");
+const menuClose = document.getElementById("menuClose");
+const settingsMenu = document.getElementById("settingsMenu");
+const menuOverlay = document.getElementById("menuOverlay");
+
+const guestMenu = document.getElementById("guestMenu");
+const customerQuickMenu = document.getElementById("customerQuickMenu");
+const sellerQuickMenu = document.getElementById("sellerQuickMenu");
+const adminQuickMenu = document.getElementById("adminQuickMenu");
+
+const sellerContent = document.getElementById("sellerContent");
+const adminContent = document.getElementById("adminContent");
+
+const loginLink = document.getElementById("loginLink");
+const logoutLink = document.getElementById("logoutLink");
+
+const applicationOverlay =
+  document.getElementById("applicationOverlay");
+
+const openAdminApplication =
+  document.getElementById("openAdminApplication");
+
+const closeAdminApplication =
+  document.getElementById("closeAdminApplication");
+
+const adminApplicationForm =
+  document.getElementById("adminApplicationForm");
+
+const applicationMessage =
+  document.getElementById("applicationMessage");
+
+const submitAdminApplication =
+  document.getElementById("submitAdminApplication");
+
+/* =====================================
+   MENU OPEN / CLOSE
+===================================== */
+
+function openSettingsMenu() {
+  settingsMenu.classList.add("show");
+  menuOverlay.classList.add("show");
+  menuButton.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+}
+
+function closeSettingsMenu() {
+  settingsMenu.classList.remove("show");
+  menuOverlay.classList.remove("show");
+  menuButton.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+
+menuButton.addEventListener("click", openSettingsMenu);
+menuClose.addEventListener("click", closeSettingsMenu);
+menuOverlay.addEventListener("click", closeSettingsMenu);
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeSettingsMenu();
+    closeApplicationForm();
   }
 });
 
-document.querySelectorAll(".settings-menu a").forEach(link=>{
-  link.addEventListener("click",closeMenu);
-});
+/* =====================================
+   APPLICATION FORM OPEN / CLOSE
+===================================== */
 
-function showTab(id){
-  const button = document.querySelector(`.tabs button[data-tab="${id}"]`);
-  if(!button) return;
+function openApplicationForm() {
+  applicationMessage.textContent = "";
+  applicationMessage.className = "application-message";
 
-  document.querySelectorAll(".tabs button").forEach(b=>
-    b.classList.remove("active")
-  );
-  button.classList.add("active");
-
-  ["productsPanel","productFormPanel","ordersPanel","returnsPanel"]
-    .forEach(panelId=>{
-      $(panelId).classList.toggle("hidden",panelId!==id);
-    });
-
-  window.scrollTo({top:0,behavior:"smooth"});
+  applicationOverlay.classList.add("show");
+  document.body.style.overflow = "hidden";
 }
 
-document.querySelectorAll(".tabs button").forEach(btn=>{
-  btn.addEventListener("click",()=>showTab(btn.dataset.tab));
-});
-
-$("cancelEdit").onclick = ()=>{
-  resetProductForm();
-  showTab("productsPanel");
-};
-$("resetForm").onclick = resetProductForm;
-
-function escapeHtml(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+function closeApplicationForm() {
+  applicationOverlay.classList.remove("show");
+  document.body.style.overflow = "";
 }
 
-function money(value){
-  return "₹"+Number(value||0).toLocaleString("en-IN");
-}
-
-function setMessage(message,error=false){
-  $("formMessage").textContent=message;
-  $("formMessage").style.color=error?"#c62828":"#16804a";
-}
-
-function clearPreviewUrls(){
-  previewUrls.forEach(url=>URL.revokeObjectURL(url));
-  previewUrls=[];
-}
-
-function getAllPhotoCount(){
-  return editingPhotos.length+newPhotoFiles.length;
-}
-
-function renderPhotoPreview(){
-  clearPreviewUrls();
-
-  const preview=$("photoPreview");
-  preview.innerHTML="";
-
-  editingPhotos.forEach((url,index)=>{
-    const item=document.createElement("div");
-    item.className="photo-item";
-
-    const img=document.createElement("img");
-    img.src=url;
-    img.alt="Product photo";
-
-    const remove=document.createElement("button");
-    remove.type="button";
-    remove.className="photo-remove";
-    remove.textContent="×";
-    remove.title="Remove photo";
-    remove.onclick=()=>{
-      editingPhotos.splice(index,1);
-      renderPhotoPreview();
-    };
-
-    item.append(img,remove);
-    preview.appendChild(item);
-  });
-
-  newPhotoFiles.forEach((file,index)=>{
-    const item=document.createElement("div");
-    item.className="photo-item";
-
-    const img=document.createElement("img");
-    const url=URL.createObjectURL(file);
-    previewUrls.push(url);
-    img.src=url;
-    img.alt="New product photo";
-
-    const remove=document.createElement("button");
-    remove.type="button";
-    remove.className="photo-remove";
-    remove.textContent="×";
-    remove.title="Remove photo";
-    remove.onclick=()=>{
-      newPhotoFiles.splice(index,1);
-      renderPhotoPreview();
-    };
-
-    item.append(img,remove);
-    preview.appendChild(item);
-  });
-}
-
-async function loadMyProducts(){
-  $("productsList").innerHTML='<div class="empty">Loading products…</div>';
-
-  const {data,error}=await supabase
-    .from("products")
-    .select("*")
-    .eq("seller_id",currentUser.id)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    $("productsList").innerHTML=
-      `<div class="empty">Could not load products: ${escapeHtml(error.message)}</div>`;
-    return;
-  }
-
-  products=data||[];
-  $("statProducts").textContent=products.length;
-  $("statActive").textContent=
-    products.filter(p=>p.status==="active"||!p.status).length;
-
-  renderProducts();
-}
-
-function renderProducts(){
-  if(!products.length){
-    $("productsList").innerHTML=
-      '<div class="empty">You have not added any products yet.</div>';
-    return;
-  }
-
-  $("productsList").innerHTML=products.map(p=>{
-    const pics=Array.isArray(p.images)
-      ?p.images
-      :(p.image_url?[p.image_url]:[]);
-
-    return `
-      <div class="row">
-        <img src="${escapeHtml(pics[0]||"")}" alt="">
-        <div class="grow">
-          <strong>${escapeHtml(p.name||p.product_name||"Unnamed product")}</strong>
-          <span>${money(p.price)} · <span class="badge">${escapeHtml(p.status||"active")}</span></span>
-          <div class="muted">
-            ${escapeHtml(p.category||"")}
-            ${p.stock!=null?"· Stock: "+escapeHtml(p.stock):""}
-          </div>
-        </div>
-        <div class="row-actions">
-          <button class="secondary" data-edit="${escapeHtml(p.id)}">Edit</button>
-          <button class="danger" data-delete="${escapeHtml(p.id)}">Delete</button>
-        </div>
-      </div>`;
-  }).join("");
-
-  $("productsList").querySelectorAll("[data-edit]").forEach(button=>{
-    button.onclick=()=>editProduct(button.dataset.edit);
-  });
-
-  $("productsList").querySelectorAll("[data-delete]").forEach(button=>{
-    button.onclick=()=>deleteProduct(button.dataset.delete);
-  });
-}
-
-function editProduct(id){
-  const p=products.find(item=>String(item.id)===String(id));
-  if(!p) return;
-
-  resetProductForm();
-
-  $("productId").value=p.id;
-  $("productName").value=p.name||p.product_name||"";
-  $("price").value=p.price??"";
-  $("category").value=p.category||"";
-  $("subcategory").value=p.subcategory||"";
-  $("brand").value=p.brand||"";
-  $("model").value=p.model||"";
-  $("productType").value=p.product_type||"";
-  $("condition").value=p.condition||"";
-  $("warranty").value=p.warranty||"";
-  $("bill").value=p.bill_available||"";
-  $("accessories").value=p.accessories||"";
-  $("stock").value=p.stock??1;
-  $("description").value=p.description||"";
-
-  editingPhotos=Array.isArray(p.images)
-    ?[...p.images]
-    :(p.image_url?[p.image_url]:[]);
-
-  renderPhotoPreview();
-  $("formTitle").textContent="Edit Product";
-  $("saveProductButton").textContent="Update Product";
-  setMessage("");
-  showTab("productFormPanel");
-}
-
-async function deleteProduct(id){
-  if(!confirm("Are you sure you want to delete this product?")) return;
-
-  const {error}=await supabase
-    .from("products")
-    .delete()
-    .eq("id",id)
-    .eq("seller_id",currentUser.id);
-
-  if(error){
-    alert("Delete failed: "+error.message);
-    return;
-  }
-
-  await loadMyProducts();
-}
-
-function resetProductForm(){
-  $("productForm").reset();
-  $("productId").value="";
-  $("stock").value=1;
-
-  editingPhotos=[];
-  newPhotoFiles=[];
-  $("productPhotos").value="";
-  $("productPhotosCamera").value="";
-
-  clearPreviewUrls();
-  $("photoPreview").innerHTML="";
-  $("formTitle").textContent="Add New Product";
-  $("saveProductButton").textContent="Save Product";
-  setMessage("");
-}
-
-async function compressImage(file){
-  return new Promise((resolve,reject)=>{
-    const img=new Image();
-    const url=URL.createObjectURL(file);
-
-    img.onload=()=>{
-      const max=1600;
-      const scale=Math.min(1,max/Math.max(img.width,img.height));
-      const canvas=document.createElement("canvas");
-
-      canvas.width=Math.round(img.width*scale);
-      canvas.height=Math.round(img.height*scale);
-
-      const context=canvas.getContext("2d");
-      if(!context){
-        URL.revokeObjectURL(url);
-        reject(new Error("Image processing is not supported."));
-        return;
-      }
-
-      context.drawImage(img,0,0,canvas.width,canvas.height);
-
-      canvas.toBlob(blob=>{
-        URL.revokeObjectURL(url);
-
-        if(blob){
-          resolve(new File(
-            [blob],
-            file.name.replace(/\.[^.]+$/,"")+".jpg",
-            {type:"image/jpeg"}
-          ));
-        }else{
-          reject(new Error("Image compression failed"));
-        }
-      },"image/jpeg",.82);
-    };
-
-    img.onerror=()=>{
-      URL.revokeObjectURL(url);
-      reject(new Error("Invalid image"));
-    };
-
-    img.src=url;
-  });
-}
-
-async function uploadPhotos(){
-  const urls=[...editingPhotos];
-
-  for(const file of newPhotoFiles){
-    const compressed=await compressImage(file);
-    const path=
-      `${currentUser.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
-
-    const {error}=await supabase.storage
-      .from(STORAGE_BUCKET)
-      .upload(path,compressed,{
-        contentType:"image/jpeg",
-        upsert:false
-      });
-
-    if(error) throw error;
-
-    const {data}=supabase.storage
-      .from(STORAGE_BUCKET)
-      .getPublicUrl(path);
-
-    urls.push(data.publicUrl);
-  }
-
-  return urls;
-}
-
-async function addSelectedPhotos(files){
-  const selected=[...files].filter(file=>file.type.startsWith("image/"));
-
-  if(!selected.length) return;
-
-  if(getAllPhotoCount()+selected.length>6){
-    alert("Maximum 6 photos allowed.");
-    return;
-  }
-
-  newPhotoFiles.push(...selected);
-  renderPhotoPreview();
-}
-
-$("openProductCamera").addEventListener("click",()=>{
-  $("productPhotosCamera").click();
-});
-
-$("openProductGallery").addEventListener("click",()=>{
-  $("productPhotos").click();
-});
-
-$("productPhotosCamera").addEventListener("change",async e=>{
-  const files=[...e.target.files];
-  e.target.value="";
-  await addSelectedPhotos(files);
-});
-
-$("productPhotos").addEventListener("change",async e=>{
-  const files=[...e.target.files];
-  e.target.value="";
-  await addSelectedPhotos(files);
-});
-
-$("productForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!currentUser) return;
-
-  if(getAllPhotoCount()>6){
-    setMessage("Maximum 6 photos allowed.",true);
-    return;
-  }
-
-  const btn=$("saveProductButton");
-  btn.disabled=true;
-  setMessage("Saving product…");
-
-  try{
-    const images=await uploadPhotos();
-
-    const payload={
-      seller_id:currentUser.id,
-      name:$("productName").value.trim(),
-      product_name:$("productName").value.trim(),
-      price:Number($("price").value),
-      category:$("category").value,
-      subcategory:$("subcategory").value.trim(),
-      brand:$("brand").value.trim(),
-      model:$("model").value.trim(),
-      product_type:$("productType").value,
-      condition:$("condition").value,
-      warranty:$("warranty").value.trim(),
-      bill_available:$("bill").value,
-      accessories:$("accessories").value.trim(),
-      stock:Number($("stock").value||0),
-      description:$("description").value.trim(),
-      images,
-      image_url:images[0]||null
-    };
-
-    const id=$("productId").value;
-
-    const result=id
-      ?await supabase.from("products")
-        .update(payload)
-        .eq("id",id)
-        .eq("seller_id",currentUser.id)
-      :await supabase.from("products").insert(payload);
-
-    if(result.error) throw result.error;
-
-    setMessage("Product saved successfully.");
-    resetProductForm();
-    await loadMyProducts();
-    showTab("productsPanel");
-
-  }catch(err){
-    setMessage("Error: "+(err.message||"Something went wrong"),true);
-  }finally{
-    btn.disabled=false;
+openAdminApplication.addEventListener(
+  "click",
+  openApplicationForm
+);
+
+closeAdminApplication.addEventListener(
+  "click",
+  closeApplicationForm
+);
+
+applicationOverlay.addEventListener("click", function(event) {
+  if (event.target === applicationOverlay) {
+    closeApplicationForm();
   }
 });
 
-/* ORDERS */
+/* =====================================
+   APPLICATION MESSAGE
+===================================== */
 
-async function loadOrders(){
-  $("ordersList").innerHTML='<div class="empty">Loading orders…</div>';
-
-  const {data,error}=await supabase.rpc("get_seller_orders");
-
-  if(error){
-    $("ordersList").innerHTML=
-      `<div class="empty">Could not load orders: ${escapeHtml(error.message)}</div>`;
-    return;
-  }
-
-  orders=data||[];
-  $("statOrders").textContent=
-    new Set(orders.map(order=>order.order_id)).size;
-
-  renderOrders();
+function showApplicationMessage(message, type) {
+  applicationMessage.textContent = message;
+  applicationMessage.className = "application-message " + type;
 }
 
-function orderActionButton(label,action,itemId){
-  return `<button type="button"
-    data-order-action="${action}"
-    data-item-id="${escapeHtml(itemId)}">${label}</button>`;
-}
+/* =====================================
+   LOGIN AND ROLE CHECKING
+===================================== */
 
-function renderOrders(){
-  if(!orders.length){
-    $("ordersList").innerHTML='<div class="empty">No orders found.</div>';
-    return;
-  }
+async function checkLogin() {
+  try {
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
 
-  $("ordersList").innerHTML=orders.map(o=>{
-    const status=String(o.tracking_status||"Pending");
-    const itemId=o.order_item_id;
-    let actions="";
-
-    if(status==="Pending"){
-      actions=
-        orderActionButton("Accept Order","accept",itemId)+
-        orderActionButton("Reject Order","reject",itemId);
-    }else if(status==="Accepted"){
-      actions=
-        orderActionButton("Delivery Form","delivery",itemId)+
-        orderActionButton("Cancel Order","cancel",itemId);
-    }else if(status==="Processing"){
-      actions=
-        orderActionButton("Mark Shipped","shipped",itemId)+
-        orderActionButton("Cancel Order","cancel",itemId);
-    }else if(status==="Shipped"){
-      actions=orderActionButton("Mark Delivered","delivered",itemId);
+    if (sessionError) {
+      throw sessionError;
     }
 
-    const address=[o.address,o.city,o.state,o.pincode]
-      .filter(Boolean).join(", ");
+    if (!session) {
+      guestMenu.style.display = "block";
+      customerQuickMenu.classList.remove("visible");
+      sellerQuickMenu.classList.remove("visible");
+      adminQuickMenu.classList.remove("visible");
 
-    return `
-      <div class="row">
-        ${o.image_url?`<img src="${escapeHtml(o.image_url)}" alt="">`:""}
-        <div class="grow">
-          <strong>Order #${escapeHtml(o.order_id)} · Item #${escapeHtml(itemId)}</strong>
-          <div>${escapeHtml(o.product_name||"Product")} · ${money(o.unit_price)} × ${escapeHtml(o.quantity)} = ${money(o.line_total)}</div>
-          <div class="muted">Customer: ${escapeHtml(o.customer_name||"")} · ${escapeHtml(o.mobile||"")}</div>
-          <div class="muted">${escapeHtml(address)}</div>
-          <div class="muted">Payment: ${escapeHtml(o.payment_method||"")} / ${escapeHtml(o.payment_status||"")}</div>
-          <div class="muted">Status: <span class="badge">${escapeHtml(status)}</span></div>
-          ${o.tracking_number?`<div class="muted">Tracking: ${escapeHtml(o.tracking_number)}</div>`:""}
-          ${o.courier_name?`<div class="muted">Courier: ${escapeHtml(o.courier_name)}</div>`:""}
-          ${o.location?`<div class="muted">Location: ${escapeHtml(o.location)}</div>`:""}
-          ${o.tracking_note?`<div class="muted">Note: ${escapeHtml(o.tracking_note)}</div>`:""}
-        </div>
-        <div class="row-actions">${actions||'<span class="badge">No further action</span>'}</div>
-      </div>`;
-  }).join("");
+      sellerContent.classList.remove("visible");
+      adminContent.classList.remove("visible");
 
-  $("ordersList").querySelectorAll("[data-order-action]").forEach(button=>{
-    button.onclick=async()=>{
-      const id=button.dataset.itemId;
-      const action=button.dataset.orderAction;
+      loginLink.style.display = "flex";
+      logoutLink.style.display = "none";
 
-      if(action==="accept"){
-        await updateOrderStatus(id,"Accepted");
-
-      }else if(action==="reject"){
-        const reason=prompt("Enter rejection reason:");
-        if(reason&&reason.trim()){
-          await updateOrderStatus(id,"Rejected",{p_note:reason.trim()});
-        }
-
-      }else if(action==="delivery"){
-        openDeliveryDialog(id);
-
-      }else if(action==="shipped"||action==="delivered"){
-        const row=orders.find(x=>
-          String(x.order_item_id)===String(id)
-        );
-
-        if(!row) return;
-
-        await updateOrderStatus(id,action==="shipped"?"Shipped":"Delivered",{
-          p_tracking_number:row.tracking_number||null,
-          p_courier_name:row.courier_name||null,
-          p_location:row.location||null,
-          p_note:row.tracking_note||null
-        });
-
-      }else if(action==="cancel"){
-        cancelOrderId=id;
-        $("cancelReason").value="";
-        $("cancelNote").value="";
-        $("cancelNote").style.display="none";
-        $("cancelWriteToggle").textContent="Write a Note";
-        $("cancelDialog").classList.add("show");
-      }
-    };
-  });
-}
-
-async function updateOrderStatus(orderItemId,status,extra={}){
-  const {data,error}=await supabase.rpc(
-    "update_seller_order_status",
-    {
-      p_order_item_id:Number(orderItemId),
-      p_status:status,
-      p_tracking_number:extra.p_tracking_number??null,
-      p_courier_name:extra.p_courier_name??null,
-      p_location:extra.p_location??null,
-      p_note:extra.p_note??null
+      return;
     }
-  );
 
-  if(error){
-    alert("Order update failed: "+error.message);
-    return false;
+    const user = session.user;
+
+    guestMenu.style.display = "none";
+    customerQuickMenu.classList.add("visible");
+
+    loginLink.style.display = "none";
+    logoutLink.style.display = "flex";
+
+    /* CHECK ADMIN ROLE */
+
+    const { data: adminRecord, error: adminError } =
+      await supabaseClient
+        .from("admin_users")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (adminError) {
+      throw adminError;
+    }
+
+    const isAdmin = !!adminRecord;
+
+    /* CHECK APPROVED SELLER ROLE */
+
+    const { data: sellerRecord, error: sellerError } =
+      await supabaseClient
+        .from("sellers")
+        .select("id,status")
+        .eq("id", user.id)
+        .eq("status", "approved")
+        .maybeSingle();
+
+    if (sellerError) {
+      throw sellerError;
+    }
+
+    const isSeller = !!sellerRecord;
+
+    /* SHOW ROLE-BASED AREAS */
+
+    if (isSeller || isAdmin) {
+      sellerQuickMenu.classList.add("visible");
+      sellerContent.classList.add("visible");
+    } else {
+      sellerQuickMenu.classList.remove("visible");
+      sellerContent.classList.remove("visible");
+    }
+
+    if (isAdmin) {
+      adminQuickMenu.classList.add("visible");
+      adminContent.classList.add("visible");
+    } else {
+      adminQuickMenu.classList.remove("visible");
+      adminContent.classList.remove("visible");
+    }
+
+    /* CHECK PREVIOUS APPLICATION */
+
+    await checkExistingApplication(user.id);
+
+  } catch (error) {
+    console.error("Account access error:", error);
+    alert("Unable to verify account access. Please refresh the page.");
   }
-
-  /* RPC returns boolean. A false result is not a successful update. */
-  if(data===false){
-    alert("Order update was not completed. Check the order status and allowed status transition.");
-    return false;
-  }
-
-  await loadOrders();
-  return true;
 }
 
-function openDeliveryDialog(orderItemId){
-  const row=orders.find(x=>
-    String(x.order_item_id)===String(orderItemId)
-  );
+/* =====================================
+   CHECK EXISTING ADMIN APPLICATION
+===================================== */
 
-  if(!row){
-    alert("Order details not found. Please reload orders.");
+async function checkExistingApplication(userId) {
+  const { data, error } = await supabaseClient
+    .from("admin_applications")
+    .select("id,status")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false })
+    .limit(1);
+
+  if (error) {
+    console.error("Application status error:", error);
     return;
   }
 
-  deliveryOrderItemId=orderItemId;
-
-  $("deliveryCustomerName").value=row.customer_name||"";
-  $("deliveryCustomerMobile").value=row.mobile||"";
-  $("deliveryCustomerEmail").value=row.email||"";
-
-  $("deliveryCustomerAddress").value=[
-    row.address,row.city,row.state,row.pincode
-  ].filter(Boolean).join(", ");
-
-  $("deliveryTracking").value=row.tracking_number||"";
-  $("deliveryCourier").value=row.courier_name||"";
-  $("deliveryLocation").value=row.location||"";
-  $("deliveryNote").value=row.tracking_note||"";
-
-  $("deliveryDialog").classList.add("show");
-}
-
-$("closeDelivery").onclick=()=>{
-  $("deliveryDialog").classList.remove("show");
-  deliveryOrderItemId=null;
-};
-
-$("submitDelivery").onclick=async()=>{
-  if(!deliveryOrderItemId) return;
-
-  const courier=$("deliveryCourier").value.trim();
-
-  if(!courier){
-    alert("Please enter courier name.");
+  if (!data || data.length === 0) {
+    openAdminApplication.disabled = false;
+    openAdminApplication.textContent = "Apply for Admin";
     return;
   }
 
-  const button=$("submitDelivery");
-  button.disabled=true;
+  const application = data[0];
 
-  try{
-    const ok=await updateOrderStatus(
-      deliveryOrderItemId,
-      "Processing",
-      {
-        p_tracking_number:$("deliveryTracking").value.trim()||null,
-        p_courier_name:courier,
-        p_location:$("deliveryLocation").value.trim()||null,
-        p_note:$("deliveryNote").value.trim()||null
-      }
+  if (application.status === "pending") {
+    openAdminApplication.disabled = true;
+    openAdminApplication.textContent = "Application Pending";
+  } else if (application.status === "approved") {
+    openAdminApplication.disabled = true;
+    openAdminApplication.textContent = "Application Approved";
+  } else if (application.status === "rejected") {
+    openAdminApplication.disabled = false;
+    openAdminApplication.textContent = "Apply Again";
+  }
+}
+
+/* =====================================
+   SUBMIT ADMIN APPLICATION
+===================================== */
+
+adminApplicationForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  submitAdminApplication.disabled = true;
+  submitAdminApplication.textContent = "Submitting...";
+
+  try {
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError) {
+      throw sessionError;
+    }
+
+    if (!session) {
+      showApplicationMessage(
+        "Please log in before submitting your application.",
+        "error"
+      );
+      return;
+    }
+
+    const user = session.user;
+
+    const fullName =
+      document.getElementById("appFullName").value.trim();
+
+    const email =
+      document.getElementById("appEmail").value.trim();
+
+    const phone =
+      document.getElementById("appPhone").value.trim();
+
+    const accountType =
+      document.getElementById("appAccountType").value;
+
+    const experience =
+      document.getElementById("appExperience").value.trim();
+
+    const reason =
+      document.getElementById("appReason").value.trim();
+
+    const responsibilities =
+      document.getElementById("appResponsibilities").value.trim();
+
+    const additionalInfo =
+      document.getElementById("appAdditionalInfo").value.trim();
+
+    if (!fullName || !email || !phone || !accountType || !reason) {
+      showApplicationMessage(
+        "Please complete all required fields.",
+        "error"
+      );
+      return;
+    }
+
+    if (!["buyer", "seller"].includes(accountType)) {
+      showApplicationMessage(
+        "Please select a valid account type.",
+        "error"
+      );
+      return;
+    }
+
+    /* PREVENT DUPLICATE PENDING OR APPROVED APPLICATIONS */
+
+    const { data: existingApplications, error: existingError } =
+      await supabaseClient
+        .from("admin_applications")
+        .select("id,status")
+        .eq("user_id", user.id)
+        .in("status", ["pending", "approved"])
+        .limit(1);
+
+    if (existingError) {
+      throw existingError;
+    }
+
+    if (existingApplications && existingApplications.length > 0) {
+      const existingStatus = existingApplications[0].status;
+
+      showApplicationMessage(
+        existingStatus === "pending"
+          ? "You already have a pending application."
+          : "Your application has already been approved.",
+        "error"
+      );
+
+      await checkExistingApplication(user.id);
+      return;
+    }
+
+    /* INSERT APPLICATION */
+
+    const applicationData = {
+      user_id: user.id,
+      full_name: fullName,
+      email: email,
+      phone: phone,
+      account_type: accountType,
+      experience: experience || null,
+      reason: reason,
+      responsibilities: responsibilities || null,
+      additional_info: additionalInfo || null,
+      status: "pending"
+    };
+
+    const { error: insertError } = await supabaseClient
+      .from("admin_applications")
+      .insert(applicationData);
+
+    if (insertError) {
+      throw insertError;
+    }
+
+    showApplicationMessage(
+      "Your application has been submitted successfully. An existing Admin will review it.",
+      "success"
     );
 
-    if(ok){
-      $("deliveryDialog").classList.remove("show");
-      deliveryOrderItemId=null;
-    }
-  }finally{
-    button.disabled=false;
-  }
-};
+    adminApplicationForm.reset();
 
-/* ORDER CANCELLATION */
+    await checkExistingApplication(user.id);
 
-$("cancelWriteToggle").onclick=()=>{
-  const noteBox=$("cancelNote");
-  const isHidden=noteBox.style.display==="none";
+    setTimeout(function() {
+      closeApplicationForm();
+    }, 2200);
 
-  noteBox.style.display=isHidden?"block":"none";
-  $("cancelWriteToggle").textContent=isHidden?"Hide Note":"Write a Note";
+  } catch (error) {
+    console.error("Application submission error:", error);
 
-  if(isHidden) noteBox.focus();
-};
-
-$("closeCancel").onclick=()=>{
-  $("cancelDialog").classList.remove("show");
-  cancelOrderId=null;
-};
-
-$("confirmCancel").onclick=async()=>{
-  const reason=$("cancelReason").value;
-
-  if(!reason){
-    alert("Please select a reason.");
-    return;
-  }
-
-  const detail=$("cancelNote").value.trim();
-
-  if(reason==="Other"&&!detail){
-    alert("Please write a note for the selected Other reason.");
-    $("cancelNote").style.display="block";
-    $("cancelWriteToggle").textContent="Hide Note";
-    $("cancelNote").focus();
-    return;
-  }
-
-  const note=detail?reason+" - "+detail:reason;
-
-  const row=orders.find(x=>
-    String(x.order_item_id)===String(cancelOrderId)
-  );
-
-  if(!row){
-    alert("Order item not found. Reload orders and try again.");
-    return;
-  }
-
-  const button=$("confirmCancel");
-  button.disabled=true;
-
-  try{
-    const ok=await updateOrderStatus(
-      cancelOrderId,
-      "Cancelled",
-      {
-        p_tracking_number:row.tracking_number||null,
-        p_courier_name:row.courier_name||null,
-        p_location:row.location||null,
-        p_note:note
-      }
+    showApplicationMessage(
+      error.message || "Unable to submit your application. Please try again.",
+      "error"
     );
 
-    if(ok){
-      $("cancelDialog").classList.remove("show");
-      $("cancelReason").value="";
-      $("cancelNote").value="";
-      $("cancelNote").style.display="none";
-      $("cancelWriteToggle").textContent="Write a Note";
-      cancelOrderId=null;
-    }
-  }finally{
-    button.disabled=false;
-  }
-};
-
-/* RETURNS */
-
-async function loadReturns(){
-  $("returnsList").innerHTML='<div class="empty">Loading returns…</div>';
-
-  const {data,error}=await supabase
-    .from("returns")
-    .select("*")
-    .eq("seller_id",currentUser.id)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    $("returnsList").innerHTML=
-      `<div class="empty">Could not load returns: ${escapeHtml(error.message)}</div>`;
-    return;
-  }
-
-  returns=data||[];
-  $("statReturns").textContent=returns.length;
-  renderReturns();
-}
-
-function renderReturns(){
-  if(!returns.length){
-    $("returnsList").innerHTML='<div class="empty">No return requests.</div>';
-    return;
-  }
-
-  $("returnsList").innerHTML=returns.map(r=>`
-    <div class="row">
-      <div class="grow">
-        <strong>Return #${escapeHtml(r.id)}</strong>
-        <div>Order Item #${escapeHtml(r.order_item_id)} · ${escapeHtml(r.reason||"No reason provided")}</div>
-        <div class="muted">Status: <span class="badge">${escapeHtml(r.status||"Return Requested")}</span></div>
-        ${r.description?`<div class="muted">${escapeHtml(r.description)}</div>`:""}
-      </div>
-      <div class="row-actions">
-        <select data-return="${escapeHtml(r.id)}">
-          <option value="">Update status</option>
-          <option value="Under Review">Under Review</option>
-          <option value="Return Approved">Return Approved</option>
-          <option value="Return Rejected">Return Rejected</option>
-          <option value="Pickup Scheduled">Pickup Scheduled</option>
-          <option value="Product Received">Product Received</option>
-        </select>
-      </div>
-    </div>
-  `).join("");
-
-  $("returnsList").querySelectorAll("[data-return]").forEach(select=>{
-    select.onchange=async()=>{
-      if(!select.value) return;
-
-      const selectedStatus=select.value;
-      select.disabled=true;
-
-      try{
-        const {error}=await supabase.rpc(
-          "update_seller_return_status",
-          {
-            p_return_id:Number(select.dataset.return),
-            p_status:selectedStatus
-          }
-        );
-
-        if(error){
-          alert("Return update failed: "+error.message);
-          select.value="";
-          return;
-        }
-
-        await loadReturns();
-      }finally{
-        select.disabled=false;
-      }
-    };
-  });
-}
-
-/* AUTHENTICATION AND INITIALIZATION */
-
-async function init(){
-  const {
-    data:{session},
-    error
-  }=await supabase.auth.getSession();
-
-  if(error){
-    console.error("Session error:",error);
-  }
-
-  if(!session){
-    $("productsList").innerHTML=
-      '<div class="empty">Please <a href="login.html">login</a> to access your seller dashboard.</div>';
-    $("ordersList").innerHTML='<div class="empty">Please login to view orders.</div>';
-    $("returnsList").innerHTML='<div class="empty">Please login to view returns.</div>';
-    return;
-  }
-
-  currentUser=session.user;
-
-  $("loginLink").classList.add("hidden");
-  $("logoutButton").classList.remove("hidden");
-
-  const {data:admin,error:adminError}=await supabase
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id",currentUser.id)
-    .maybeSingle();
-
-  if(adminError){
-    console.error("Admin check error:",adminError);
-  }
-
-  if(admin){
-    $("adminMenu").classList.remove("hidden");
-  }
-
-  await Promise.all([
-    loadMyProducts(),
-    loadOrders(),
-    loadReturns()
-  ]);
-}
-
-$("logoutButton").onclick=async()=>{
-  const {error}=await supabase.auth.signOut();
-
-  if(error){
-    alert("Logout failed: "+error.message);
-    return;
-  }
-
-  location.href="login.html";
-};
-
-supabase.auth.onAuthStateChange((_event,session)=>{
-  if(!session&&currentUser){
-    location.href="login.html";
+  } finally {
+    submitAdminApplication.disabled = false;
+    submitAdminApplication.textContent = "Submit Application";
   }
 });
 
-init().catch(error=>{
-  console.error("Seller dashboard initialization failed:",error);
-  $("productsList").innerHTML=
-    `<div class="empty">Dashboard could not be initialized: ${escapeHtml(error.message)}</div>`;
+/* =====================================
+   LOGOUT
+===================================== */
+
+logoutLink.addEventListener("click", async function(event) {
+  event.preventDefault();
+
+  const confirmed = confirm("Are you sure you want to log out?");
+
+  if (!confirmed) {
+    return;
+  }
+
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      throw error;
+    }
+
+    window.location.href = "login.html";
+
+  } catch (error) {
+    console.error("Logout error:", error);
+    alert("Unable to log out. Please try again.");
+  }
+});
+
+/* =====================================
+   LANGUAGE PREFERENCE
+===================================== */
+
+const languageSelect = document.getElementById("languageSelect");
+
+const savedLanguage = localStorage.getItem("marketplaceLanguage");
+
+if (savedLanguage) {
+  languageSelect.value = savedLanguage;
+}
+
+languageSelect.addEventListener("change", function() {
+  localStorage.setItem(
+    "marketplaceLanguage",
+    languageSelect.value
+  );
+
+  alert(
+    "Language preference saved. Full translation support must be configured separately."
+  );
+});
+
+/* =====================================
+   CURRENT YEAR
+===================================== */
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+/* =====================================
+   AUTH STATE CHANGES
+===================================== */
+
+supabaseClient.auth.onAuthStateChange(function(event, session) {
+  if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "TOKEN_REFRESHED") {
+    setTimeout(checkLogin, 0);
+  }
+});
+
+/* =====================================
+   INITIAL PAGE LOAD
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function() {
+  checkLogin();
 });
 </script>
 
