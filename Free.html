@@ -10,13 +10,290 @@
 
 
 
+अगला स्टेप: Admin Success Message ठीक करना
+
+GitHub में admin.html खोलें।
+
+1. लाइन नंबर 747 पर जाएँ।
+
+
+2. यह पुराना कोड खोजें:
 
 
 
+alert("Seller "+action+"d successfully!");
+
+3. इसे हटाकर यह कोड पेस्ट करें:
 
 
 
+alert(status==="approved"
+ ? "Seller approved successfully!"
+ : "Seller rejected successfully!");
 
+4. Commit changes करें।
+
+
+
+Commit message लिखें:
+
+Fix seller approval success message
+
+हो जाने पर मुझे “हो गया” लिखें। फिर हम Seller Registration का वास्तविक टेस्ट करेंगे।
+
+
+
+Worked for 26s
+
+मैंने GitHub की main ब्रांच पर चारों फाइलें दोबारा चेक की हैं। मुख्य Seller Registration और Admin Approval का कोड सही जगह मौजूद है।
+
+1. GitHub पर फाइनल चेक
+
+Repository: oldelectronic/all-in-one-marketplace
+
+फाइल	जाँच का परिणाम
+
+admin.html	Seller Applications सेक्शन सही क्रम में है
+seller-registration.html	Login, आवेदन जमा करना और Pending Status का कोड मौजूद है
+seller.html	Admin और Approved Seller की जाँच मौजूद है
+settings.html	Seller Registration के लिंक और Approved Seller की पहचान सही है
+
+
+admin.html में क्रम भी सही है:
+
+1. Product Management
+
+
+2. Product List
+
+
+3. Seller Applications
+
+
+4. Return Requests Management
+
+
+
+Approve और Reject के बटन, चारों Seller Filters और Refresh बटन का JavaScript भी मौजूद है।
+
+एक छोटी गलती मिली है
+
+admin.html की लाइन 747 पर Success Alert का टेक्स्ट गलत बन रहा है।
+
+वर्तमान कोड:
+
+alert("Seller "+action+"d successfully!");
+
+इसे इस कोड से बदलें:
+
+alert(status==="approved"
+ ? "Seller approved successfully!"
+ : "Seller rejected successfully!");
+
+यह सिर्फ Success Message की गलती है, Approval Logic की नहीं।
+
+ध्यान दें: GitHub की फाइलें जाँची हैं, लेकिन वास्तविक Supabase Database में आवेदन जमा करके Approve/Reject का लाइव टेस्ट अभी नहीं किया है। इसलिए पूरे सिस्टम को लाइव काम करता हुआ प्रमाणित नहीं कहूँगा।
+
+
+---
+
+2. अब तक के काम का कॉपी-पेस्ट टेक्स्ट
+
+नीचे दिया गया पूरा टेक्स्ट कॉपी करके सुरक्षित रख लें। आगे इसी प्रोजेक्ट पर काम जारी रखने में यह संदर्भ काम आएगा।
+
+PROJECT CONTINUATION NOTES
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+Branch:
+main
+
+Live Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+PROJECT:
+Online Marketplace with Customer, Seller and Admin functionality.
+
+DESIGN COLORS:
+Header/Nav: #102A56
+Primary Buttons: #1769AA
+Hover: #247FC4
+Background: #F5F8FC
+Cards: #FFFFFF
+Text: #202B3C
+Success: #16804A
+Danger: #C62828
+
+SUPABASE:
+URL:
+https://idbhxadgsqcjhiiuduli.supabase.co
+
+Publishable Key:
+sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq
+
+SELLER DATABASE:
+Table: sellers
+
+Important columns:
+id
+shop_name
+owner_name
+email
+phone
+description
+logo_url
+banner_url
+address
+city
+state
+pincode
+status
+is_verified
+created_at
+updated_at
+user_id
+
+IMPORTANT:
+Seller identity is id = auth.uid().
+Do not use user_id for seller identity.
+The user_id column is legacy and should remain untouched.
+
+SELLER REGISTRATION:
+File: seller-registration.html
+
+Features:
+- Login required.
+- Checks existing seller application.
+- Uses sellers.id = currentUser.id.
+- Approved sellers see Seller Dashboard link.
+- Pending sellers see pending application message.
+- New applications are inserted with status pending.
+- is_verified is set to false.
+- Existing applications can be updated.
+
+SELLER DASHBOARD:
+File: seller.html
+
+Features:
+- Login required.
+- Checks admin_users for admin access.
+- Checks sellers table using id = currentUser.id.
+- Only approved sellers can access Seller Dashboard.
+- Admin users can also access the dashboard.
+- Loads seller products, orders and returns.
+
+SETTINGS:
+File: settings.html
+
+Seller Registration links point to:
+seller-registration.html
+
+Seller role check uses:
+sellers.id = user.id
+
+Seller role requires:
+status = approved
+
+ADMIN:
+File: admin.html
+
+Seller Applications section has been added.
+
+Features:
+- Pending filter.
+- Approved filter.
+- Rejected filter.
+- All Sellers filter.
+- Refresh button.
+- Seller application details.
+- Approve button.
+- Reject button.
+
+Approval updates:
+status = approved
+is_verified = true
+
+Rejection updates:
+status = rejected
+is_verified = false
+
+Admin seller records are updated using:
+.eq("id", sellerId)
+
+ADMIN DATABASE:
+Admin table:
+admin_users
+
+Admin identity:
+admin_users.user_id = auth.uid()
+
+ADMIN RLS POLICIES:
+Seller admin SELECT and UPDATE policies have already been created successfully.
+
+Existing seller policies:
+sellers_insert_own
+sellers_select_own
+sellers_update_own
+
+Admin policies:
+sellers_admin_select_all
+sellers_admin_update_all
+
+IMPORTANT PROJECT RULES:
+- Always fetch the latest GitHub file before giving line numbers.
+- Give exact line numbers and copy-paste-ready code.
+- Do not modify Free.html, Sql.html or testber.html.
+- Do not claim to have committed changes.
+- The user commits changes themselves.
+- Do not repeat SQL policies that have already been created.
+- Do not change seller identity from id to user_id.
+
+LATEST GITHUB CHECK:
+admin.html SHA:
+f4fac8a0798c009d4cba40f5b3d1ae6aa42ba797
+
+seller-registration.html SHA:
+275b2b366d37b1bd43ed2059884a73014a8aa012
+
+seller.html SHA:
+c6837fb1a3135139caaa3cf8ffe17ace7c1d4f2a
+
+settings.html SHA:
+f1bc65ea02661a205bc43b93d4f13423171e05d6
+
+NEXT TASKS:
+1. Fix the success alert text in admin.html line 747.
+2. Commit the change.
+3. Test seller registration using a normal user account.
+4. Login as admin and check whether the pending application appears.
+5. Test Approve and Reject.
+6. Verify approved seller can access seller.html.
+7. Verify pending or rejected seller cannot access seller dashboard.
+
+Do not claim live functionality is verified until these tests are completed.
+
+
+---
+
+3. अब आगे क्या करना है?
+
+पहले admin.html की लाइन 747 वाला छोटा सुधार कर दीजिए और Commit कर दीजिए।
+
+उसके बाद हम वास्तविक टेस्ट करेंगे:
+
+सामान्य यूज़र से Seller Application जमा करना।
+
+Admin Dashboard में आवेदन देखना।
+
+Approve करना।
+
+Seller Dashboard खुल रहा है या नहीं, जाँचना।
+
+
+अभी कोड की संरचना सही दिख रही है। अगला जरूरी चरण वास्तविक टेस्टिंग है।
+
+अब फाइनल चेक भी कर लो जाके और जो भी अभी तक अपनी बातचीत हुई है उसका एक टेक्स्ट में लिख के दे दो कॉपी पेस्ट करने वाला तो मैं वो कर दूँ जब तक ठीक है और जाके चेक कर लो गिटहब पे
 
 
 Worked for 10s
