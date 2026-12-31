@@ -17,6 +17,423 @@
 
 
 
+
+
+
+
+Worked for 16s
+
+अगला काम है Admin Dashboard में Seller Applications का Approval System बनाना।
+
+मैंने आपकी admin.html फाइल भी GitHub की main ब्रांच से चेक की है। उसमें अभी Product Management और Return Management हैं, लेकिन Seller Applications का सेक्शन नहीं है।
+
+पहले एक जरूरी काम: Supabase RLS Permissions
+
+आपकी मौजूदा sellers RLS Policies में Seller अपने रिकॉर्ड को ही देख और अपडेट कर सकता है। Admin को सभी Seller Applications देखने और उनका Status बदलने की अनुमति अभी दी हुई नहीं है।
+
+इसलिए पहले Supabase में ये दो Policies जोड़नी होंगी।
+
+Supabase → SQL Editor → New Query में यह SQL Copy-Paste करें:
+
+CREATE POLICY "sellers_admin_select_all"
+ON public.sellers
+FOR SELECT
+TO authenticated
+USING (
+  EXISTS (
+    SELECT 1
+    FROM public.admin_users
+    WHERE admin_users.user_id = auth.uid()
+  )
+);
+
+CREATE POLICY "sellers_admin_update_all"
+ON public.sellers
+FOR UPDATE
+TO authenticated
+USING (
+  EXISTS (
+    SELECT 1
+    FROM public.admin_users
+    WHERE admin_users.user_id = auth.uid()
+  )
+)
+WITH CHECK (
+  EXISTS (
+    SELECT 1
+    FROM public.admin_users
+    WHERE admin_users.user_id = auth.uid()
+  )
+);
+
+ये Policies केवल admin_users में दर्ज Admin को Seller Applications देखने और अपडेट करने देंगी। आपकी मौजूदा Seller Policies भी बनी रहेंगी।
+
+अभी केवल यह SQL चलाएँ। सफल होने पर बताइए। उसके बाद मैं admin.html में Seller Applications का पूरा Approve / Reject सिस्टम जोड़ने के लिए सही जगह और Copy-Paste कोड दूँगा।
+
+
+Worked for 6s
+
+मैंने GitHub की main ब्रांच से आपकी नवीनतम seller.html फाइल चेक कर ली है।
+
+जाँच का परिणाम: कोड सही जगह लगा है। ✅
+
+init() फंक्शन में बदलाव सही तरीके से हुआ है।
+
+मैंने ये सभी बातें जाँची हैं:
+
+1. if(!session) वाला पुराना Login Check सुरक्षित है।
+
+
+2. currentUser=session.user; के ठीक बाद नया कोड लगाया गया है।
+
+
+3. Admin Verification admin_users टेबल से हो रहा है।
+
+
+4. Seller Verification sellers टेबल में id = currentUser.id से हो रहा है।
+
+
+5. केवल status === "approved" वाला Seller Dashboard खोल सकता है।
+
+
+6. Pending या बिना Registration वाला Seller settings.html पर वापस जाएगा।
+
+
+7. loadMyProducts(), loadOrders() और loadReturns() सही जगह मौजूद हैं।
+
+
+8. init() का आखिरी } भी सही है।
+
+
+
+JavaScript के इस हिस्से में कोई Syntax Error दिखाई नहीं दिया।
+
+अगला काम
+
+अब हमें admin.html में Seller Applications सेक्शन बनाना है, जहाँ Admin Pending Applications देखकर Seller को Approve या Reject कर सकेगा।
+
+अभी seller.html में कोई बदलाव करने की जरूरत नहीं है।
+
+
+1. seller.html में कौन-सा कोड लगाना है?
+
+आपने जो पुराना कोड भेजा था, उसे पूरा हटाकर उसकी जगह यह कोड लगाएँ:
+
+currentUser=session.user;
+
+$("loginLink").classList.add("hidden");
+$("logoutButton").classList.remove("hidden");
+
+/* ADMIN CHECK */
+
+const {data:admin,error:adminError}=await supabase
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
+
+if(adminError){
+  console.error("Admin check error:",adminError);
+}
+
+if(admin){
+  $("adminMenu").classList.remove("hidden");
+}
+
+/* SELLER APPROVAL CHECK */
+
+const {data:seller,error:sellerError}=await supabase
+  .from("sellers")
+  .select("id,status")
+  .eq("id",currentUser.id)
+  .maybeSingle();
+
+if(sellerError){
+  console.error("Seller check error:",sellerError);
+}
+
+if(!admin && (!seller || seller.status!=="approved")){
+  alert("आपका Seller Account अभी Approved नहीं है। पहले Seller Registration करें और Admin Approval का इंतजार करें।");
+  window.location.href="settings.html";
+  return;
+}
+
+/* LOAD SELLER DASHBOARD */
+
+await Promise.all([
+  loadMyProducts(),
+  loadOrders(),
+  loadReturns()
+]);
+
+इसके नीचे पहले से मौजूद } को रहने दें। उसे डिलीट नहीं करना है।
+
+
+---
+
+2. अब तक के प्रोजेक्ट का पूरा कॉपी-पेस्ट नोट
+
+नीचे का टेक्स्ट भविष्य की बातचीत में इस्तेमाल करने के लिए सुरक्षित रख सकते हैं।
+
+PROJECT NAME: ALL IN ONE MARKETPLACE
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+Branch:
+main
+
+Live Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+PROJECT TYPE:
+Multi-vendor Marketplace
+
+मुख्य सिस्टम:
+1. Customer Account
+2. Seller Account
+3. Admin Account
+4. New Products
+5. Second-Hand Products
+6. Product Management
+7. Shopping Cart
+8. Checkout
+9. Orders
+10. Returns
+11. Customer-Seller Chat
+12. Seller Dashboard
+13. Admin Dashboard
+
+DESIGN COLORS:
+Header/Nav: #102A56
+Primary Button: #1769AA
+Hover: #247FC4
+Background: #F5F8FC
+Cards: #FFFFFF
+Text: #202B3C
+Success: #16804A
+Danger: #C62828
+
+IMPORTANT PROJECT RULES:
+
+1. User खुद GitHub में Commit करता है।
+2. बिना अनुमति GitHub पर कोई बदलाव Commit नहीं करना।
+3. Supabase में कोई नया Table या Column बिना अनुमति नहीं बनाना।
+4. एक समय में एक ही काम करना।
+5. पुराने कोड की सही जगह देखकर ही नया कोड देना।
+6. हमेशा नवीनतम GitHub फाइल देखकर Line Numbers बताना।
+7. पूरा कोड बदलना हो तो स्पष्ट बताना।
+8. केवल कुछ कोड बदलना हो तो पुराना और नया दोनों कोड देना।
+9. Free.html, Sql.html और testber.html को नहीं बदलना।
+10. product-details.html में पहले Icon Size का बदलाव पूरा हो चुका है।
+
+CURRENT TASK: SELLER REGISTRATION SYSTEM
+
+उद्देश्य:
+Customer को Become a Seller विकल्प देना और Seller Registration की सुविधा शुरू करना।
+
+Seller Registration Flow:
+
+1. Customer Login करेगा।
+2. settings.html में Become a Seller पर क्लिक करेगा।
+3. seller-registration.html खुलेगा।
+4. Customer Business Details भरेगा।
+5. Application Supabase में Pending Status के साथ जमा होगा।
+6. Admin Application देखेगा।
+7. Admin Approve या Reject करेगा।
+8. केवल Approved Seller को Seller Dashboard मिलेगा।
+
+SELLER REGISTRATION FIELDS:
+
+- Shop Name
+- Owner Name
+- Email
+- Mobile
+- Business Description
+- Address
+- City
+- State
+- PIN Code
+- Shop Logo URL
+- Shop Banner URL
+
+SUPABASE SELLERS TABLE:
+
+id uuid NOT NULL
+shop_name text NOT NULL
+owner_name text
+email text
+phone text
+description text
+logo_url text
+banner_url text
+address text
+city text
+state text
+pincode text
+status text NOT NULL DEFAULT 'pending'
+is_verified boolean DEFAULT false
+created_at timestamptz DEFAULT now()
+updated_at timestamptz DEFAULT now()
+user_id uuid NULL
+
+IMPORTANT RLS POLICIES:
+
+sellers_insert_own:
+WITH CHECK (id = auth.uid())
+
+sellers_select_own:
+USING (id = auth.uid())
+
+sellers_update_own:
+USING (id = auth.uid())
+WITH CHECK (id = auth.uid())
+
+IMPORTANT:
+Seller Registration में id = auth.uid() इस्तेमाल करना है।
+user_id को RLS Identity के रूप में इस्तेमाल नहीं करना है।
+Admin और Seller अधिकार अलग-अलग रखने हैं।
+Seller Registration से किसी को Admin अधिकार नहीं मिलने चाहिए।
+
+COMPLETED / CURRENT CHANGES:
+
+1. नई फाइल seller-registration.html बनाई गई।
+2. उसमें Seller Registration Form का कोड लगाया गया।
+3. Form में Supabase Integration जोड़ा गया।
+4. Application Pending Status के साथ Insert होगा।
+5. settings.html में तीन लिंक बदले गए:
+
+Become a Seller:
+seller-registration.html
+
+Registration:
+seller-registration.html
+
+Become a Seller Card:
+seller-registration.html
+
+6. settings.html में Seller Verification का कोड बदला गया।
+अब sellers Table में id = user.id और status = approved चेक होता है।
+
+7. seller.html में Seller Dashboard Protection का काम चल रहा है।
+
+CURRENT STEP:
+
+seller.html में init() Function के अंदर पुराने Admin Check और Dashboard Loading Code को बदलकर नया कोड लगाया जा रहा है।
+
+नया कोड:
+- Admin Check
+- Seller Approval Check
+- केवल Approved Seller को Dashboard Access
+- Admin को अलग से Access
+
+इसके बाद अगला काम:
+
+admin.html में Seller Applications Section बनाना।
+
+Admin Features:
+- Pending Applications देखना
+- Seller Details देखना
+- Approve Button
+- Reject Button
+- Application Status दिखाना
+
+IMPORTANT:
+Admin Access केवल admin_users Table से ही निर्धारित होगा।
+Seller Approval से Admin Access नहीं मिलना चाहिए।
+
+WORKING STYLE:
+
+- हिंदी में जवाब देना।
+- एक बार में एक Step बताना।
+- सीधे बताना कि कौन-सी फाइल खोलनी है।
+- पुराने कोड का सटीक हिस्सा बताना।
+- नया कोड Copy-Paste के लिए देना।
+- अनावश्यक SQL Checks दोबारा नहीं पूछना।
+- User को खुद GitHub Commit करने देना।
+
+
+---
+
+अगला काम
+
+पहले seller.html का नया कोड लगाकर Commit करें। उसके बाद हम admin.html में Seller Applications – Approve / Reject System बनाएँगे।
+
+seller.html में init() फंक्शन खोलें।
+
+1. पुराना कोड कहाँ से कहाँ तक डिलीट करना है?
+
+इस लाइन से:
+
+currentUser=session.user;
+
+और इस हिस्से के अंत तक:
+
+await Promise.all([
+  loadMyProducts(),
+  loadOrders(),
+  loadReturns()
+]);
+
+इन दोनों के बीच का पूरा पुराना कोड डिलीट करें।
+
+2. उसकी जगह यह पूरा कोड लगाएँ
+
+currentUser=session.user;
+
+$("loginLink").classList.add("hidden");
+$("logoutButton").classList.remove("hidden");
+
+// ADMIN CHECK
+const {data:admin,error:adminError}=await supabase
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
+
+if(adminError){
+  console.error("Admin check error:",adminError);
+}
+
+if(admin){
+  $("adminMenu").classList.remove("hidden");
+}
+
+// SELLER APPROVAL CHECK
+const {data:seller,error:sellerError}=await supabase
+  .from("sellers")
+  .select("id,status")
+  .eq("id",currentUser.id)
+  .maybeSingle();
+
+if(sellerError){
+  console.error("Seller check error:",sellerError);
+}
+
+if(!admin && (!seller || seller.status!=="approved")){
+  alert("आपका Seller Account अभी Approved नहीं है। पहले Seller Registration करें और Admin Approval का इंतजार करें।");
+  window.location.href="settings.html";
+  return;
+}
+
+// LOAD SELLER DASHBOARD
+await Promise.all([
+  loadMyProducts(),
+  loadOrders(),
+  loadReturns()
+]);
+
+3. ध्यान रखें
+
+ऊपर वाला नया कोड केवल पुराने कोड की जगह लगाना है।
+
+if(!session){...} वाला हिस्सा डिलीट नहीं करना है।
+
+नए कोड के बाद init() का जो आखिरी } पहले से मौजूद है, उसे भी नहीं हटाना है।
+
+
+इसके बाद फाइल Save करके GitHub पर Commit करें।
+
 अब अगला स्टेप है GitHub में नई seller-registration.html फाइल बनाना।
 
 अभी आपको यह करना है
