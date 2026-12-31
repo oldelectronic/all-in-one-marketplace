@@ -744,8 +744,9 @@ async function updateSellerStatus(id,status){
   return;
  }
 
- alert("Seller "+action+"d successfully!");
-
+ alert(status==="approved"
+ ? "Seller approved successfully!"
+ : "Seller rejected successfully!");
  await loadSellers();
 }
 
