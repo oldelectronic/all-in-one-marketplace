@@ -6,6 +6,300 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+PROJECT HANDOVER – ALL IN ONE MARKETPLACE
+
+GitHub Repository:
+oldelectronic/all-in-one-marketplace
+
+Branch:
+main
+
+Live Website:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+महत्वपूर्ण निर्देश:
+1. मैं मोबाइल से GitHub पर काम करता हूँ।
+2. मुझे एक बार में एक ही स्टेप बताना है।
+3. बिना मेरी अनुमति GitHub फाइल में कोई बदलाव या Commit नहीं करना है।
+4. Supabase में कोई नई Table या Column नहीं बनाना है।
+5. पहले मौजूदा कोड और Database Schema जाँचना है।
+6. गलत या अनुमानित Line Numbers नहीं देने हैं।
+7. जिस फाइल में बदलाव करना हो, पहले उसकी Latest GitHub Version देखनी है।
+8. कोड बदलने के लिए पूरा सही Copy-Paste Code देना है।
+9. कोई फीचर ठीक होने की पुष्टि बिना टेस्ट किए नहीं करनी है।
+
+PROJECT GOAL:
+एक Complete Multi-Vendor Marketplace बनाना है जिसमें:
+- Customer Account
+- Seller Account
+- Admin Account
+- Seller Registration
+- Seller Approval
+- Product Upload
+- Multiple Product Images
+- New और Secondhand Products
+- Product Categories
+- Product Search
+- Shopping Cart
+- Checkout
+- Orders
+- Seller Dashboard
+- Admin Dashboard
+- Customer-Seller Chat
+- Return System
+- Payment System
+- Responsive Mobile Website
+
+GITHUB FILES:
+1. seller.html
+2. Free.html
+3. Sql.html
+4. testber.html
+5. login.html
+6. profile.html
+7. Project all in one market.html
+
+--------------------------------
+PART 1 – seller.html में बाकी काम
+--------------------------------
+
+A. Homepage और Navigation
+1. Homepage का Home Icon ठीक करना है।
+2. Homepage का Speaker/Speech Icon खराब है, उसे ठीक करना है।
+3. Settings/Hamburger Menu Icon ठीक करना है।
+4. Settings Menu खुलने और बंद होने की functionality जाँचनी है।
+5. Mobile और Desktop दोनों पर सभी Icons की स्थिति जाँचनी है।
+6. Header और Navigation की Responsive Design जाँचनी है।
+
+B. Product Upload
+1. Android और iPhone Camera से फोटो Upload होना चाहिए।
+2. Gallery से फोटो Upload होना चाहिए।
+3. JPG, JPEG, PNG, WebP और HEIC/HEIF सपोर्ट जाँचना है।
+4. एक Product के लिए अधिकतम 6 Photos Upload होने चाहिए।
+5. बड़ी 15–25 MB फोटो अपने आप Compress होनी चाहिए।
+6. Supabase Storage में फोटो सही Upload होनी चाहिए।
+7. Upload के बाद Product की फोटो सही दिखाई देनी चाहिए।
+8. Invalid Image और Image Format Not Supported जैसी Errors ठीक करनी हैं।
+9. पुराने और कम कीमत वाले Android फोन पर भी Upload टेस्ट करना है।
+
+C. Product Information
+1. Product Name
+2. Description
+3. Price
+4. Condition
+5. Category
+6. Subcategory
+7. Brand
+8. Model
+9. Product Type
+10. Warranty Status
+11. Bill Available
+12. Accessories Available
+13. Stock Quantity
+
+ध्यान दें:
+Supabase products Table में पहले से मौजूद Columns ही इस्तेमाल करने हैं।
+
+Price Parser पहले से बनाया गया है:
+500 = 500
+2K = 2000
+25K = 25000
+1L = 100000
+2.5L = 250000
+1Cr = 10000000
+
+इस Parser को खराब नहीं करना है।
+
+Stock Quantity के लिए Integer की Maximum Limit:
+2147483647
+
+D. Product Management
+1. Uploaded Products की Listing जाँचना।
+2. Product Edit करना।
+3. Product Delete करना।
+4. Product की Multiple Images दिखाना।
+5. Stock Quantity Update करना।
+6. Product Status Update करना।
+7. Product Details सही Save और Load होना।
+
+--------------------------------
+PART 2 – SELLER REGISTRATION
+--------------------------------
+
+Free.html में Seller Registration Form मौजूद है।
+
+Form Fields:
+- Shop Name
+- Owner Name
+- Shop Description
+
+Submit Button:
+Submit Seller Application
+
+Seller Registration के लिए Supabase की sellers Table इस्तेमाल होती है।
+
+महत्वपूर्ण Database समस्या:
+
+Free.html में sellers Table का SQL मिला था।
+
+उसमें ये Columns मिले:
+- id
+- shop_name
+- owner_name
+- email
+- phone
+- description
+- logo_url
+- banner_url
+- address
+- city
+- state
+- pincode
+- status
+- is_verified
+- created_at
+- updated_at
+
+Sql.html और पुराने Audit में user_id Column का भी उल्लेख है।
+
+इसलिए id और user_id के बीच Ownership का अंतर जाँचना जरूरी है।
+
+RLS Policies में भी id और user_id को लेकर अलग-अलग नियम मिले हैं।
+
+एक public_sellers View में shop_description और shop_logo_url का उल्लेख है, जबकि Table DDL में description और logo_url हैं।
+
+इन सभी Mismatches को जाँचना है।
+
+अभी तक Supabase में चलाए गए Read-Only SQL Result के अनुसार:
+
+total_sellers = 0
+pending_sellers = 0
+approved_sellers = 0
+rejected_sellers = 0
+suspended_sellers = 0
+
+इसका मतलब अभी sellers Table में कोई Seller Record नहीं है।
+
+अगले काम:
+1. sellers Table के सभी Columns Verify करना।
+2. id और user_id की भूमिका समझना।
+3. RLS Policies जाँचना।
+4. Registration Submit Function जाँचना।
+5. Registration में सही User ID Save हो रही है या नहीं जाँचना।
+6. Pending Seller Application सही Save होनी चाहिए।
+7. Admin Approval System जाँचना।
+8. Approved Seller को Seller Dashboard Access मिलना चाहिए।
+
+कोई नया Table या Column नहीं बनाना है।
+
+--------------------------------
+PART 3 – SUPABASE DATABASE
+--------------------------------
+
+Products Table के मौजूदा Columns:
+
+id
+seller_id
+name
+description
+price
+condition
+image_url
+status
+created_at
+category
+subcategory
+brand
+model
+product_type
+warranty_status
+bill_available
+accessories_available
+image_urls
+stock_quantity
+
+महत्वपूर्ण:
+product_name नाम का Column नहीं है।
+warranty नाम का Column नहीं है।
+stock नाम का Column नहीं है।
+accessories नाम का Column नहीं है।
+images नाम का Column नहीं है।
+
+सही Columns इस्तेमाल करने हैं।
+
+--------------------------------
+PART 4 – अन्य फाइलों में बाकी काम
+--------------------------------
+
+Free.html:
+1. Seller Registration Form की जाँच।
+2. Seller Application Submit Function की जाँच।
+3. Supabase sellers Table के साथ Integration ठीक करना।
+4. Seller Approval Flow जाँचना।
+5. Customer और Seller के बीच सही Navigation जाँचना।
+
+Sql.html:
+1. मौजूदा SQL और Database Documentation जाँचना।
+2. Sellers Table के पुराने और नए Schema में अंतर जाँचना।
+3. RLS Policies की जानकारी Verify करना।
+4. Database में बिना अनुमति कोई बदलाव नहीं करना।
+
+login.html:
+1. Login और Registration Flow जाँचना।
+2. User Role सही पहचानना।
+3. Login के बाद सही Dashboard पर भेजना।
+
+profile.html:
+1. Profile Details Save और Update होना।
+2. Profile Photo Upload जाँचना।
+3. Existing Supabase Columns का सही इस्तेमाल।
+
+testber.html:
+1. मौजूद Testing Features जाँचना।
+2. टूटे हुए Functions और Errors ठीक करना।
+
+Project all in one market.html:
+1. Main Marketplace Integration जाँचना।
+2. Homepage और Product Listing जाँचना।
+3. सभी Pages के Navigation Links जाँचना।
+
+--------------------------------
+PART 5 – अभी सबसे पहले क्या करना है
+--------------------------------
+
+सबसे पहले seller.html की Latest GitHub File जाँचनी है।
+
+फिर एक-एक करके इन चीजों पर काम करना है:
+
+1. Homepage का Speaker/Speech Icon ठीक करना।
+2. Home Icon ठीक करना।
+3. Settings/Hamburger Icon ठीक करना।
+4. Settings Menu की Open/Close Functionality जाँचना।
+5. Product Image Upload का वास्तविक टेस्ट करना।
+6. HEIC/HEIF और बड़ी Photos की Compression जाँचना।
+7. Product Save और Edit Functionality टेस्ट करना।
+8. Seller Registration और Supabase Integration ठीक करना।
+
+ध्यान रहे:
+एक बार में केवल एक समस्या पर काम करना है।
+पहले समस्या पहचाननी है, फिर समाधान देना है।
+मेरी अनुमति के बिना कोई GitHub Commit नहीं करना है।
+
+
 Worked for 12s
 
 यह Register Your Shop सिस्टम आपकी Free.html फाइल में पहले से बना हुआ है। इसे चालू करने के लिए मुख्य रूप से Supabase और Admin Approval का सही तरीके से काम करना जरूरी है।
