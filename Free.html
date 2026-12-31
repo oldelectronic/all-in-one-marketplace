@@ -6,7 +6,74 @@
 
 
 
+Worked for 12s
 
+यह Register Your Shop सिस्टम आपकी Free.html फाइल में पहले से बना हुआ है। इसे चालू करने के लिए मुख्य रूप से Supabase और Admin Approval का सही तरीके से काम करना जरूरी है।
+
+मैंने आपकी Free.html फाइल का कोड जाँचा है।
+
+यह सिस्टम कैसे काम करेगा?
+
+1. ग्राहक पहले अपनी वेबसाइट पर Login करेगा।
+
+
+2. वह Register Your Shop फॉर्म खोलेगा।
+
+
+3. Shop Name, Owner Name और Shop Description भरेगा।
+
+
+4. Submit Seller Application दबाएगा।
+
+
+5. आवेदन Supabase की sellers table में सेव होगा।
+
+
+6. आवेदन का Status pending रहेगा।
+
+
+7. Admin आवेदन देखकर Approve करेगा।
+
+
+8. Approve होने के बाद Seller को Seller Dashboard का Access मिलेगा।
+
+
+
+आपकी फाइल में ये कोड पहले से मौजूद हैं
+
+Form: लगभग लाइन 14639
+
+Submit Function: लाइन 14680
+
+Supabase में आवेदन सेव करने का कोड: लाइन 14709
+
+Seller Status जाँचने का कोड: लाइन 14774
+
+
+इसे चालू करने से पहले एक बात जाँचनी है
+
+आपके Supabase में sellers नाम की Table होनी चाहिए। उसमें ये Columns होने चाहिए:
+
+id
+
+user_id
+
+shop_name
+
+owner_name
+
+description
+
+status
+
+is_verified
+
+
+और RLS Policies भी सही होनी चाहिए।
+
+मेरा पहला सवाल: क्या आपके Supabase में sellers नाम की Table पहले से बनी हुई है?
+
+अभी कोई SQL चलाने या नई Table बनाने की जरूरत नहीं है। पहले इसकी पुष्टि करते हैं।
 
 
 मेरे प्रोजेक्ट का नाम ALL-IN-ONE MARKETPLACE है।
