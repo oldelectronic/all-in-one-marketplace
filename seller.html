@@ -1862,28 +1862,47 @@ async function init(){
 
   currentUser=session.user;
 
-  $("loginLink").classList.add("hidden");
-  $("logoutButton").classList.remove("hidden");
+$("loginLink").classList.add("hidden");
+$("logoutButton").classList.remove("hidden");
 
-  const {data:admin,error:adminError}=await supabase
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id",currentUser.id)
-    .maybeSingle();
+// ADMIN CHECK
+const {data:admin,error:adminError}=await supabase
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
 
-  if(adminError){
-    console.error("Admin check error:",adminError);
-  }
+if(adminError){
+  console.error("Admin check error:",adminError);
+}
 
-  if(admin){
-    $("adminMenu").classList.remove("hidden");
-  }
+if(admin){
+  $("adminMenu").classList.remove("hidden");
+}
 
-  await Promise.all([
-    loadMyProducts(),
-    loadOrders(),
-    loadReturns()
-  ]);
+// SELLER APPROVAL CHECK
+const {data:seller,error:sellerError}=await supabase
+  .from("sellers")
+  .select("id,status")
+  .eq("id",currentUser.id)
+  .maybeSingle();
+
+if(sellerError){
+  console.error("Seller check error:",sellerError);
+}
+
+if(!admin && (!seller || seller.status!=="approved")){
+  alert("आपका Seller Account अभी Approved नहीं है। पहले Seller Registration करें और Admin Approval का इंतजार करें।");
+  window.location.href="settings.html";
+  return;
+}
+
+// LOAD SELLER DASHBOARD
+await Promise.all([
+  loadMyProducts(),
+  loadOrders(),
+  loadReturns()
+]);
 }
 
 $("logoutButton").onclick=async()=>{
