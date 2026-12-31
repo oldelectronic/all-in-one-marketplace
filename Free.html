@@ -15,6 +15,66 @@
 
 
 
+
+
+
+
+Worked for 18s
+
+आप सही कह रहे हैं। आपने यह जानकारी पहले ही कई बार जाँची है। मुझे दोबारा वही SQL जाँच करवाने के बजाय पहले GitHub की मौजूदा फाइलें देखनी चाहिए थीं। इस बार मैंने main ब्रांच की तीनों फाइलें दोबारा जाँची हैं।
+
+GitHub में असली समस्या मिली है
+
+1. settings.html — Become a Seller और Registration दोनों बटन अभी seller.html पर जाते हैं।
+
+
+2. seller.html — इसमें Registration Form है ही नहीं। यह सीधे Seller Dashboard खोलता है।
+
+
+3. settings.html — Seller की पहचान user_id से करता है, जबकि आपकी RLS Policies id = auth.uid() पर आधारित हैं।
+
+
+4. admin.html — इसमें Seller Applications को Approve या Reject करने का सेक्शन नहीं है।
+
+
+
+अब अगला वास्तविक काम
+
+हम एक अलग फाइल बनाएँगे:
+
+seller-registration.html
+
+इसमें:
+
+Shop Name
+
+Owner Name
+
+Email और Mobile
+
+Business Description
+
+Address, City, State और PIN Code
+
+Shop Logo और Banner
+
+Submit Application बटन
+
+
+आवेदन जमा होने पर sellers टेबल में:
+
+id = लॉगिन User की ID
+
+status = pending
+
+is_verified = false
+
+
+रहेगा। इससे आवेदन अपने आप Approved नहीं होगा और Admin की पहचान भी अलग ही रहेगी।
+
+अभी कोई SQL या डेटाबेस बदलाव नहीं चाहिए।
+
+अगला कदम इसी नई Registration फाइल का कोड तैयार करना है। मैं आपके मौजूदा GitHub डिज़ाइन और Supabase संरचना के अनुसार काम करूँगा; आपकी अनुमति के बिना GitHub पर कोई बदलाव या Commit नहीं करूँगा।
 अच्छा, अब RLS Policies की स्थिति स्पष्ट है। तीनों Policies में Seller की पहचान id = auth.uid() से हो रही है।
 
 इसलिए Seller Registration में id को लॉगिन किए हुए User की ID रखना होगा। लेकिन कोड बदलने से पहले user_id कॉलम और status की वास्तविक संरचना भी जाँचेंगे।
