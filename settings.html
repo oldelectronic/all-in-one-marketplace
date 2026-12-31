@@ -607,8 +607,8 @@ aria-label="Close Menu">×</button>
   <a href="settings.html#all-settings">All Account Options</a>  
  </div>   <div class="menu-section role-section" id="sellerQuickMenu">  
   <div class="menu-title">SELLER CENTER</div>  
-  <a href="seller.html">Seller Dashboard</a>  
-  <a href="seller.html">Become a Seller</a>  
+  <a href="seller.html">Seller Dashboard</a>     
+<a href="seller-registration.html">Become a Seller</a>
  </div>   <div class="menu-section role-section" id="adminQuickMenu">  
   <div class="menu-title">ADMINISTRATION</div>  
   <a href="admin.html">Admin Dashboard</a>  
@@ -795,7 +795,7 @@ aria-label="Close Menu">×</button>
     <h3>Seller Registration</h3>  
     <p>Open the seller registration area.</p>  
    </div>  
-   <a href="seller.html" class="setting-button">Registration</a>  
+   <a href="seller-registration.html" class="setting-button">Registration</a>
   </div>    <div class="setting-card">  
    <div class="setting-info">  
     <h3>Seller Dashboard</h3>  
@@ -1280,8 +1280,8 @@ aria-label="Close Menu">×</button>
   <div class="setting-info">  
    <h3>Become a Seller</h3>  
    <p>Open seller registration and account setup.</p>  
-  </div>  
-  <a href="seller.html" class="setting-button">Become a Seller</a>  
+  </div> 
+    <a href="seller-registration.html" class="setting-button">Become a Seller</a> 
  </div>   <div class="setting-card">  
   <div class="setting-info">  
    <h3>Logout</h3>  
@@ -1469,25 +1469,25 @@ async function checkLogin(){
   console.error("Admin verification error:",error);  
  }  
   
- /* SELLER CHECK */  
-  
- let isSeller=false;  
-  
- try{  
-  
-  const {data:sellerRecord,error:sellerError}=await supabase  
-   .from("sellers")  
-   .select("user_id")  
-   .eq("user_id",user.id)  
-   .maybeSingle();  
-  
-  if(!sellerError && sellerRecord){  
-   isSeller=true;  
-  }  
-  
- }catch(error){  
-  console.error("Seller verification error:",error);  
- }  
+ /* SELLER CHECK */
+
+let isSeller=false;
+
+try{
+
+ const {data:sellerRecord,error:sellerError}=await supabase
+  .from("sellers")
+  .select("id,status")
+  .eq("id",user.id)
+  .maybeSingle();
+
+ if(!sellerError && sellerRecord && sellerRecord.status==="approved"){
+  isSeller=true;
+ }
+
+}catch(error){
+ console.error("Seller verification error:",error);
+}
   
  if(isAdmin){  
   show(adminQuickMenu,true);  
