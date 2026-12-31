@@ -511,7 +511,12 @@ const message = document.getElementById("message");
 const dashboard = document.getElementById("dashboard");
 const productList = document.getElementById("productList");
 const returnList = document.getElementById("returnList");
+ 
+const sellerList = document.getElementById("sellerList");
 
+let allSellers = [];
+let currentSellerFilter = "pending";
+ 
 const settingsButton = document.getElementById("settingsButton");
 const sideMenu = document.getElementById("sideMenu");
 const menuOverlay = document.getElementById("menuOverlay");
@@ -623,14 +628,138 @@ async function checkAdmin(){
 
  message.style.display = "none";
  dashboard.style.display = "block";
-
- await Promise.all([
+ 
+await Promise.all([
   loadProducts(),
-  loadReturns()
- ]);
+  loadReturns(),
+  loadSellers()
+]);
 }
 
 /* PRODUCT MANAGEMENT */
+
+ /* SELLER APPLICATION MANAGEMENT */
+
+async function loadSellers(){
+
+ sellerList.innerHTML =
+  '<div class="message">Loading seller applications...</div>';
+
+ const {data,error} = await db
+  .from("sellers")
+  .select("id,shop_name,owner_name,email,phone,description,address,city,state,pincode,status,is_verified,created_at")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  sellerList.innerHTML =
+   '<div class="message">Could not load sellers: '+
+   escapeHTML(error.message)+'</div>';
+  return;
+ }
+
+ allSellers = data || [];
+
+ renderSellers();
+}
+
+function renderSellers(){
+
+ const sellers = currentSellerFilter==="all"
+  ? allSellers
+  : allSellers.filter(s=>s.status===currentSellerFilter);
+
+ if(!sellers.length){
+  sellerList.innerHTML =
+   '<div class="message">No seller applications found.</div>';
+  return;
+ }
+
+ sellerList.innerHTML = sellers.map(s=>`
+
+  <div class="return-card">
+
+   <h3>${escapeHTML(s.shop_name)}</h3>
+
+   <p><strong>Owner:</strong> ${escapeHTML(s.owner_name)}</p>
+   <p><strong>Email:</strong> ${escapeHTML(s.email)}</p>
+   <p><strong>Phone:</strong> ${escapeHTML(s.phone)}</p>
+   <p><strong>Description:</strong> ${escapeHTML(s.description)}</p>
+   <p><strong>Address:</strong> ${escapeHTML(s.address)}</p>
+   <p><strong>City:</strong> ${escapeHTML(s.city)}</p>
+   <p><strong>State:</strong> ${escapeHTML(s.state)}</p>
+   <p><strong>Pincode:</strong> ${escapeHTML(s.pincode)}</p>
+
+   <p><strong>Status:</strong> ${escapeHTML(s.status)}</p>
+
+   <div class="actions">
+
+    ${s.status!=="approved"?`
+     <button class="approve"
+      data-seller-id="${escapeHTML(s.id)}"
+      data-seller-action="approved">
+      Approve
+     </button>
+    `:""}
+
+    ${s.status!=="rejected"?`
+     <button class="reject"
+      data-seller-id="${escapeHTML(s.id)}"
+      data-seller-action="rejected">
+      Reject
+     </button>
+    `:""}
+
+   </div>
+
+  </div>
+
+ `).join("");
+}
+
+async function updateSellerStatus(id,status){
+
+ const action = status==="approved" ? "approve" : "reject";
+
+ if(!confirm("Are you sure you want to "+action+" this seller?")){
+  return;
+ }
+
+ const {data,error} = await db
+  .from("sellers")
+  .update({
+   status:status,
+   is_verified:status==="approved"
+  })
+  .eq("id",id)
+  .select("id,status")
+  .maybeSingle();
+
+ if(error){
+  alert("Seller update failed: "+error.message);
+  return;
+ }
+
+ if(!data){
+  alert("Seller status was not updated. Please check admin permissions.");
+  return;
+ }
+
+ alert("Seller "+action+"d successfully!");
+
+ await loadSellers();
+}
+
+sellerList.addEventListener("click",async event=>{
+
+ const button = event.target.closest("[data-seller-action]");
+
+ if(!button) return;
+
+ await updateSellerStatus(
+  button.dataset.sellerId,
+  button.dataset.sellerAction
+ );
+});
 
 async function loadProducts(){
 
@@ -901,6 +1030,28 @@ document.querySelectorAll("[data-return-filter]").forEach(button=>{
 document.getElementById("refreshReturnsBtn")
  .addEventListener("click",loadReturns);
 
+/* SELLER FILTERS */
+
+document.querySelectorAll("[data-seller-filter]").forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  currentSellerFilter = button.dataset.sellerFilter;
+
+  document.querySelectorAll("[data-seller-filter]").forEach(btn=>
+   btn.classList.remove("selected")
+  );
+
+  button.classList.add("selected");
+
+  renderSellers();
+ });
+
+});
+
+document.getElementById("refreshSellersBtn")
+ .addEventListener("click",loadSellers);
+ 
 checkAdmin();
 </script>
 
