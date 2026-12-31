@@ -15,11 +15,295 @@
 
 
 
+Worked for 46s
+
+मैंने GitHub की main ब्रांच में मौजूद सभी 16 HTML फाइलें चेक की हैं। Bottom Navigation वाले 14 पेजों के SVG और CSS की तुलना भी की है।
+
+अभी सभी जगह कोड एक जैसा नहीं है। ये अंतर मिले हैं:
+
+1. Settings आइकन में अंतर
+
+इन 10 फाइलों में Settings का SVG एक जैसा है:
+
+index.html
+
+products.html
+
+seller.html
+
+cart.html
+
+settings.html
+
+customer.html
+
+admin.html
+
+profile.html
+
+notifications.html
+
+checkout.html
+
+
+लेकिन इन 4 फाइलों में अंतर है:
+
+फाइल	मिली हुई समस्या
+
+Free.html	पुराना Settings SVG
+Sql.html	पुराना Settings SVG
+testber.html	पुराना Settings SVG
+product-details.html	Settings SVG का अलग वर्जन
+
+
+2. आइकन के आकार में अंतर
+
+इन फाइलों में CSS की भी समस्या मिली:
+
+फाइल	समस्या
+
+Free.html	flex-shrink: 0 मौजूद नहीं
+testber.html	flex-shrink: 0 मौजूद नहीं
+product-details.html	आइकन 22×22 है, बाकी 23×23 हैं
+
+
+profile.html में अतिरिक्त display:block भी है, लेकिन बाकी मुख्य साइज़ 23×23 ही है।
+
+3. जिन फाइलों में Bottom Navigation नहीं मिला
+
+login.html
+
+Project all in one market.html
+
+
+इनमें Bottom Navigation मौजूद नहीं है।
+
+
+---
+
+अब अगला काम
+
+मेरी सलाह है कि पहले ये चार फाइलें ठीक करें:
+
+1. Free.html
+
+
+2. Sql.html
+
+
+3. testber.html
+
+
+4. product-details.html
 
 
 
+इनमें Settings SVG को बाकी 10 पेजों जैसा करना है। साथ ही CSS का आकार भी एक जैसा करना है।
+
+ध्यान दें: मैंने अभी कोई GitHub फाइल नहीं बदली है। यह जाँच GitHub के कोड की है, लाइव ब्राउज़र में दृश्य परीक्षण अभी बाकी है।
+
+पहले Free.html ठीक करते हैं। उसके बाद एक-एक करके बाकी फाइलें सुधारेंगे।
 
 
+अब तुम जाके सारे के सारे पेज चेक करके आओ, मैंने सब में एक्सा कोड कर दिया है। अगर कहीं बचा हो तो बता देना। जाके गिटहब में चेक करके आओ, सब जगह मैंने एक्सा कोड कर दिया है। अब कहीं बचा हो तो बता देना।
+
+अब अगला काम है तीनों पेज के Settings आइकन को एक जैसा करना और लाइव वेबसाइट पर जाँचना।
+
+पहला काम
+
+ seller.html में Products पेज वाला नया Settings SVG कोड लगाओ और GitHub पर Commit करो।
+
+इसके बाद मुझे बताना। मैं नवीनतम तीनों फाइलें (index.html, products.html, seller.html) चेक करके अगला सुधार बताऊँगा।
+
+अभी कोई दूसरा बदलाव मत करना।
+
+PROJECT NAME: ALL-IN-ONE MARKETPLACE
+
+GITHUB REPOSITORY:
+https://github.com/oldelectronic/all-in-one-marketplace
+
+BRANCH:
+main
+
+LIVE WEBSITE:
+https://oldelectronic.github.io/all-in-one-marketplace/
+
+
+========================================
+1. WEBSITE DESIGN THEME
+========================================
+
+वेबसाइट के लिए Blue + White + Dark Navy थीम चुनी गई है।
+
+COLOR CODES:
+
+Header / Navigation: #102A56
+Primary Buttons:     #1769AA
+Button Hover:        #247FC4
+Background:          #F5F8FC
+Cards:               #FFFFFF
+Main Text:           #202B3C
+Success:             #16804A
+Danger:              #C62828
+
+
+========================================
+2. BOTTOM NAVIGATION
+========================================
+
+वेबसाइट के Bottom Navigation में पाँच विकल्प हैं:
+
+1. Home
+2. Products
+3. Seller
+4. Cart
+5. Settings
+
+सभी पाँच आइकनों का आकार और स्टाइल एक जैसा होना चाहिए।
+
+SVG का सामान्य CSS:
+
+.bottom-nav a svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+
+========================================
+3. SELLER.HTML SETTINGS ICON
+========================================
+
+समस्या:
+Seller Dashboard के Bottom Navigation में Settings
+का Gear Icon सही दिखाई नहीं दे रहा था।
+
+पहले Homepage का SVG इस्तेमाल किया गया,
+लेकिन उससे समस्या पूरी तरह ठीक नहीं हुई।
+
+इसके बाद Products पेज की फाइल जाँची गई।
+
+Products.html में Settings का SVG अलग मिला।
+
+Products.html से मिला सही SVG:
+
+<svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+    <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
+</svg>
+
+इसे Seller.html के Settings SVG की जगह लगाने के
+लिए दिया गया है।
+
+ध्यान दें:
+इस बदलाव के बाद अंतिम परिणाम अभी सत्यापित नहीं हुआ है।
+
+
+========================================
+4. INDEX.HTML में बदलाव
+========================================
+
+Homepage की Bottom Navigation में भी Settings
+Icon से संबंधित बदलाव किया गया है।
+
+यूजर ने स्वयं Index.html का कोड बदला है।
+
+अभी अंतिम लाइव परिणाम की पुष्टि बाकी है।
+
+
+========================================
+5. PRODUCTS.HTML की जाँच
+========================================
+
+यूजर ने यह लिंक दिया:
+
+https://oldelectronic.github.io/all-in-one-marketplace/products.html
+
+GitHub की Products.html फाइल जाँची गई।
+
+Products पेज में:
+- Home Icon
+- Products Icon
+- Seller Icon
+- Cart Icon
+- Settings Icon
+
+पाँचों Bottom Navigation विकल्प मौजूद हैं।
+
+Products पेज का Settings SVG Seller और Homepage
+में पहले इस्तेमाल किए गए SVG से अलग था।
+
+इसीलिए Products पेज का Settings SVG कोड
+Seller.html में इस्तेमाल करने के लिए दिया गया।
+
+
+========================================
+6. IMPORTANT WORKING RULES
+========================================
+
+1. एक समय में एक ही समस्या ठीक करनी है।
+
+2. किसी फाइल में बदलाव बताने से पहले GitHub की
+   नवीनतम फाइल जाँचनी है।
+
+3. पुराने Line Numbers पर भरोसा नहीं करना है।
+
+4. कोड देते समय पूरा Copy-Paste वाला कोड देना है।
+
+5. यह स्पष्ट बताना है कि कौन-सा पुराना कोड हटाना है
+   और नया कोड कहाँ लगाना है।
+
+6. बिना जाँच किए यह नहीं कहना है कि समस्या ठीक हो गई।
+
+7. GitHub पर Commit यूजर स्वयं करेगा।
+
+8. यूजर की अनुमति के बिना Repository में बदलाव
+   या Commit नहीं करना है।
+
+9. एक समस्या पूरी होने के बाद ही अगला काम शुरू करना है।
+
+10. वेबसाइट का मौजूदा Blue + White + Dark Navy
+    Theme बनाए रखना है।
+
+
+========================================
+7. CURRENT STATUS
+========================================
+
+PROJECT:
+All-in-One Marketplace
+
+CURRENT TASK:
+Bottom Navigation Settings Icon को सही करना।
+
+FILES INVOLVED:
+- seller.html
+- index.html
+- products.html
+
+LATEST ACTIONS:
+- Seller.html का Settings SVG जाँचा गया।
+- Index.html का Settings SVG बदला गया।
+- Products.html का Settings SVG जाँचा गया।
+- Products.html का Settings SVG Seller.html में
+  लगाने के लिए दिया गया।
+
+PENDING:
+- Seller.html में नया SVG लगाने के बाद जाँच।
+- Index.html में बदलाव के बाद जाँच।
+- Live Website पर पाँचों Navigation Icons
+  की समानता जाँचना।
+- Mobile और Desktop दोनों पर परीक्षण करना।
+
+IMPORTANT:
+अभी किसी भी बदलाव को अंतिम रूप से Verified
+नहीं माना जाएगा, जब तक Live Website पर जाँच
+नहीं हो जाती।
 Worked for 15s
 
 मैंने GitHub पर दोनों फाइलों का कोड चेक किया है। अभी कोई बदलाव या कमिट नहीं किया है।
