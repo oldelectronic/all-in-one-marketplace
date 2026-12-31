@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a56">
+<title>Seller Registration | All In One Market</title>
+
+<style>
+:root{
+  --navy:#102a56;
+  --blue:#1769aa;
+  --hover:#247fc4;
+  --bg:#f5f8fc;
+  --text:#202b3c;
+  --border:#dce5f0;
+  --green:#16804a;
+  --red:#c62828;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px Arial,sans-serif;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:20px 15px;
+  text-align:center;
+  font-size:23px;
+  font-weight:900;
+}
+.container{
+  max-width:760px;
+  margin:25px auto;
+  padding:0 15px;
+}
+.card{
+  background:white;
+  padding:24px;
+  border-radius:13px;
+  box-shadow:0 5px 20px rgba(16,42,86,.08);
+}
+h2{margin:0 0 8px;color:var(--navy)}
+.subtitle{color:#667085;margin:0 0 22px;line-height:1.5}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.field{margin-bottom:16px}
+.field.full{grid-column:1/-1}
+label{
+  display:block;
+  font-weight:700;
+  margin-bottom:7px;
+}
+input,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  font:15px Arial,sans-serif;
+  outline:none;
+  background:white;
+}
+input:focus,textarea:focus{
+  border-color:var(--blue);
+}
+textarea{min-height:95px;resize:vertical}
+button{
+  border:0;
+  border-radius:7px;
+  padding:13px 20px;
+  background:var(--blue);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+button:hover{background:var(--hover)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.back{
+  display:inline-block;
+  margin-bottom:15px;
+  color:var(--blue);
+  text-decoration:none;
+  font-weight:700;
+}
+#message{
+  margin-top:16px;
+  line-height:1.5;
+  font-weight:700;
+}
+.status-box{
+  padding:18px;
+  background:#f1f6fc;
+  border-radius:9px;
+  line-height:1.7;
+}
+.hidden{display:none!important}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .card{padding:18px}
+  header{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>SELLER REGISTRATION</header>
+
+<div class="container">
+  <a class="back" href="settings.html">← Back to Settings</a>
+
+  <div class="card">
+    <h2>Become a Seller</h2>
+    <p class="subtitle">
+      अपने Shop या Business की जानकारी भरें। आवेदन Admin की मंजूरी के बाद सक्रिय होगा।
+    </p>
+
+    <div id="loading">कृपया प्रतीक्षा करें...</div>
+
+    <div id="statusBox" class="status-box hidden"></div>
+
+    <form id="sellerForm" class="hidden">
+
+      <div class="grid">
+
+        <div class="field">
+          <label for="shop_name">Shop / Business Name *</label>
+          <input id="shop_name" required maxlength="150">
+        </div>
+
+        <div class="field">
+          <label for="owner_name">Owner Name *</label>
+          <input id="owner_name" required maxlength="150">
+        </div>
+
+        <div class="field">
+          <label for="email">Email *</label>
+          <input id="email" type="email" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Mobile Number *</label>
+          <input id="phone" type="tel" required maxlength="20">
+        </div>
+
+        <div class="field full">
+          <label for="description">Business Description</label>
+          <textarea id="description" maxlength="2000"
+            placeholder="अपने Business और Products के बारे में बताएं"></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="address">Full Address *</label>
+          <textarea id="address" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="city">City *</label>
+          <input id="city" required>
+        </div>
+
+        <div class="field">
+          <label for="state">State *</label>
+          <input id="state" required>
+        </div>
+
+        <div class="field">
+          <label for="pincode">PIN Code *</label>
+          <input id="pincode" type="text" required maxlength="10">
+        </div>
+
+        <div class="field">
+          <label for="logo_url">Shop Logo URL (Optional)</label>
+          <input id="logo_url" type="url" placeholder="https://...">
+        </div>
+
+        <div class="field full">
+          <label for="banner_url">Shop Banner URL (Optional)</label>
+          <input id="banner_url" type="url" placeholder="https://...">
+        </div>
+
+      </div>
+
+      <button type="submit" id="submitButton">
+        Submit Seller Application
+      </button>
+
+      <div id="message"></div>
+    </form>
+
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL =
+"https://idbhxadgsqcjhiiuduli.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_pAxCjCKbMqwDwO_w8yMhag_PwPsdPNq";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const form = document.getElementById("sellerForm");
+const loading = document.getElementById("loading");
+const statusBox = document.getElementById("statusBox");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+
+let currentUser = null;
+let existingApplication = null;
+
+function showStatus(text){
+  loading.classList.add("hidden");
+  form.classList.add("hidden");
+  statusBox.textContent = text;
+  statusBox.classList.remove("hidden");
+}
+
+function showMessage(text,error=false){
+  message.textContent = text;
+  message.style.color = error ? "#c62828" : "#16804a";
+}
+
+function fill(id,value){
+  document.getElementById(id).value = value || "";
+}
+
+async function initialize(){
+
+  const {data:{session},error} =
+    await supabase.auth.getSession();
+
+  if(error){
+    showStatus("Login जाँचने में समस्या हुई। दोबारा प्रयास करें।");
+    return;
+  }
+
+  if(!session){
+    showStatus("Seller Registration के लिए पहले Login करें।");
+    setTimeout(()=>{
+      window.location.href = "login.html";
+    },1500);
+    return;
+  }
+
+  currentUser = session.user;
+
+  const {data:application,error:fetchError} =
+    await supabase
+      .from("sellers")
+      .select("*")
+      .eq("id",currentUser.id)
+      .maybeSingle();
+
+  if(fetchError){
+    showStatus("Application की जानकारी लोड नहीं हुई: "+fetchError.message);
+    return;
+  }
+
+  existingApplication = application;
+
+  if(application && application.status === "approved"){
+    showStatus("आपका Seller Account Approved है। Seller Dashboard खोलें।");
+
+    const link = document.createElement("a");
+    link.href = "seller.html";
+    link.textContent = "Open Seller Dashboard";
+    link.style.display = "inline-block";
+    link.style.marginTop = "12px";
+    link.style.color = "#1769aa";
+    statusBox.appendChild(document.createElement("br"));
+    statusBox.appendChild(link);
+    return;
+  }
+
+  if(application && application.status === "pending"){
+    showStatus("आपका Seller Application पहले से जमा है और Admin Approval का इंतजार कर रहा है।");
+    return;
+  }
+
+  fill("email",currentUser.email);
+
+  const metadata = currentUser.user_metadata || {};
+  fill("owner_name",metadata.full_name || metadata.name || "");
+
+  if(application){
+    fill("shop_name",application.shop_name);
+    fill("owner_name",application.owner_name);
+    fill("email",application.email || currentUser.email);
+    fill("phone",application.phone);
+    fill("description",application.description);
+    fill("address",application.address);
+    fill("city",application.city);
+    fill("state",application.state);
+    fill("pincode",application.pincode);
+    fill("logo_url",application.logo_url);
+    fill("banner_url",application.banner_url);
+  }
+
+  loading.classList.add("hidden");
+  form.classList.remove("hidden");
+}
+
+form.addEventListener("submit",async function(event){
+
+  event.preventDefault();
+
+  if(!currentUser) return;
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+  showMessage("");
+
+  const applicationData = {
+    id: currentUser.id,
+    shop_name: document.getElementById("shop_name").value.trim(),
+    owner_name: document.getElementById("owner_name").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    address: document.getElementById("address").value.trim(),
+    city: document.getElementById("city").value.trim(),
+    state: document.getElementById("state").value.trim(),
+    pincode: document.getElementById("pincode").value.trim(),
+    logo_url: document.getElementById("logo_url").value.trim() || null,
+    banner_url: document.getElementById("banner_url").value.trim() || null,
+    status: "pending",
+    is_verified: false,
+    updated_at: new Date().toISOString()
+  };
+
+  let result;
+
+  if(existingApplication){
+    result = await supabase
+      .from("sellers")
+      .update(applicationData)
+      .eq("id",currentUser.id);
+  }else{
+    result = await supabase
+      .from("sellers")
+      .insert(applicationData);
+  }
+
+  if(result.error){
+    showMessage("Application जमा नहीं हुआ: "+result.error.message,true);
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Seller Application";
+    return;
+  }
+
+  showStatus("आपका Seller Application सफलतापूर्वक जमा हो गया है। अभी आपका Status PENDING है। Admin Approval के बाद Seller Dashboard उपलब्ध होगा।");
+});
+
+initialize();
+</script>
+
+</body>
+</html>
