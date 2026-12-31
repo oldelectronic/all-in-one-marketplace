@@ -7,19 +7,6 @@
 <title>Account Settings | All In One Market</title>
 
 <style>
-:root {
-  --navy: #102A56;
-  --primary: #1769AA;
-  --hover: #247FC4;
-  --background: #F5F8FC;
-  --card: #FFFFFF;
-  --text: #202B3C;
-  --muted: #667085;
-  --border: #E2E8F0;
-  --success: #16804A;
-  --danger: #C62828;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -28,17 +15,15 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--text);
+  background: #F5F8FC;
+  color: #202B3C;
   padding-bottom: 85px;
 }
 
-/* HEADER */
-
 .header {
-  background: var(--navy);
+  background: #102A56;
   color: white;
-  padding: 10px 5%;
+  padding: 12px 5%;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -46,16 +31,16 @@ body {
 
 .header-inner {
   max-width: 1100px;
-  min-height: 55px;
   margin: auto;
-  position: relative;
+  min-height: 48px;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  position: relative;
 }
 
 .header-title {
-  font-size: clamp(20px, 5vw, 30px);
+  font-size: 23px;
   font-weight: 900;
   text-align: center;
 }
@@ -63,37 +48,33 @@ body {
 .settings-wrapper {
   position: absolute;
   right: 0;
-  top: 50%;
-  transform: translateY(-50%);
 }
 
 .menu-button {
-  width: 40px;
-  height: 42px;
+  width: 38px;
+  height: 40px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 6px;
-  background: transparent;
   border: 0;
+  background: transparent;
   cursor: pointer;
 }
 
 .menu-button span {
   display: block;
   width: 25px;
-  height: 3px;
+  height: 2.5px;
   background: white;
   border-radius: 5px;
 }
 
-/* SIDE MENU */
-
 .menu-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(9, 22, 42, .55);
+  background: rgba(9,22,42,.55);
   z-index: 1998;
   opacity: 0;
   visibility: hidden;
@@ -117,7 +98,6 @@ body {
   overflow-y: auto;
   transform: translateX(105%);
   transition: transform .28s ease;
-  box-shadow: -8px 0 30px #00000025;
   padding-bottom: 25px;
 }
 
@@ -126,9 +106,9 @@ body {
 }
 
 .menu-top {
-  background: var(--navy);
+  background: #102A56;
   color: white;
-  padding: 20px 18px;
+  padding: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -147,7 +127,7 @@ body {
   height: 35px;
   border: 1px solid #ffffff55;
   border-radius: 8px;
-  background: #ffffff12;
+  background: transparent;
   color: white;
   font-size: 23px;
   cursor: pointer;
@@ -161,7 +141,7 @@ body {
   color: #7B8798;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
   padding: 0 10px 8px;
 }
 
@@ -170,7 +150,7 @@ body {
   display: flex;
   align-items: center;
   padding: 10px;
-  color: var(--text);
+  color: #26364D;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
@@ -180,12 +160,12 @@ body {
 
 .settings-menu a:hover {
   background: #EDF3FA;
-  color: var(--primary);
+  color: #1769AA;
 }
 
 .menu-divider {
   height: 1px;
-  background: var(--border);
+  background: #E9EDF3;
   margin: 8px 14px;
 }
 
@@ -197,6 +177,10 @@ body {
   display: block;
 }
 
+.logout-link {
+  color: #C62828 !important;
+}
+
 .language-menu {
   padding: 12px 10px;
 }
@@ -206,30 +190,24 @@ body {
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 9px;
-  color: var(--navy);
+  color: #102A56;
 }
 
 .language-select {
   width: 100%;
-  min-height: 45px;
+  min-height: 44px;
   padding: 10px;
-  background: white;
   border: 1px solid #D5DCE8;
   border-radius: 8px;
-  color: var(--navy);
+  color: #102A56;
+  background: white;
   font-size: 14px;
 }
 
-.logout-link {
-  color: var(--danger) !important;
-}
-
-/* PAGE HEADING */
-
 .page-heading {
-  background: var(--navy);
+  background: #173D70;
   color: white;
-  padding: 28px 5%;
+  padding: 30px 5%;
 }
 
 .page-heading-inner {
@@ -248,26 +226,40 @@ body {
   line-height: 1.6;
 }
 
-/* MAIN CONTENT */
-
 .container {
   max-width: 900px;
-  margin: 25px auto;
+  margin: 26px auto;
   padding: 0 15px;
 }
 
+.welcome-card,
+.setting-card {
+  background: white;
+  border: 1px solid #E5EAF2;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 13px;
+}
+
+.welcome-card h2 {
+  color: #102A56;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.welcome-card p {
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 .settings-heading {
-  color: var(--navy);
+  color: #102A56;
   font-size: 18px;
-  margin: 25px 0 13px;
+  margin: 27px 0 13px;
 }
 
 .setting-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 17px;
-  margin-bottom: 13px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -276,8 +268,8 @@ body {
 }
 
 .setting-card:hover {
-  border-color: var(--primary);
-  box-shadow: 0 3px 12px #102A5612;
+  border-color: #247FC4;
+  box-shadow: 0 3px 12px #102A560F;
 }
 
 .setting-info {
@@ -286,71 +278,43 @@ body {
 }
 
 .setting-info h3 {
-  color: var(--navy);
+  color: #102A56;
   font-size: 16px;
   margin-bottom: 7px;
 }
 
 .setting-info p {
-  color: var(--muted);
+  color: #667085;
   font-size: 13px;
   line-height: 1.6;
 }
-
-/* ALL PRIMARY BUTTONS */
 
 .setting-button {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 135px;
-  min-width: 135px;
-  min-height: 40px;
-  padding: 9px 10px;
-  background: var(--primary);
+  width: 132px;
+  min-height: 39px;
+  padding: 9px 8px;
+  background: #1769AA;
   color: white;
-  border: 0;
-  border-radius: 6px;
+  border-radius: 5px;
   text-decoration: none;
   text-align: center;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: bold;
+  border: 0;
   cursor: pointer;
-  white-space: normal;
-  transition: background .2s;
 }
 
 .setting-button:hover {
-  background: var(--hover);
+  background: #247FC4;
 }
 
 .setting-button:disabled {
   opacity: .6;
   cursor: not-allowed;
-}
-
-.setting-button.danger {
-  background: var(--danger);
-}
-
-.setting-button.danger:hover {
-  background: #A91F1F;
-}
-
-.setting-button.success {
-  background: var(--success);
-}
-
-.setting-button.success:hover {
-  background: #11683C;
-}
-
-.status-note {
-  color: var(--muted);
-  margin-top: 10px;
-  font-size: 13px;
-  line-height: 1.6;
 }
 
 .role-content {
@@ -361,10 +325,14 @@ body {
   display: block;
 }
 
-/* FOOTER */
+.status-note {
+  color: #C62828;
+  margin-top: 10px;
+  font-size: 13px;
+}
 
 footer {
-  background: var(--navy);
+  background: #102A56;
   color: white;
   text-align: center;
   padding: 25px 15px;
@@ -377,8 +345,6 @@ footer p {
   margin-top: 8px;
 }
 
-/* BOTTOM NAVIGATION */
-
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -389,7 +355,7 @@ footer p {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #DCE2EB;
   box-shadow: 0 -2px 10px #00000012;
   z-index: 1500;
   padding-bottom: env(safe-area-inset-bottom);
@@ -423,22 +389,125 @@ footer p {
 }
 
 .bottom-nav a.active {
-  color: var(--primary);
+  color: #193B68;
 }
 
-/* RESPONSIVE */
+.application-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(9,22,42,.65);
+}
 
-@media (max-width: 550px) {
-  .header {
-    padding: 12px 4%;
-  }
+.application-overlay.show {
+  display: flex;
+}
 
+.application-modal {
+  width: min(520px, 100%);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 12px;
+}
+
+.application-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 20px;
+  color: white;
+  background: #102A56;
+}
+
+.application-header h2 {
+  font-size: 18px;
+}
+
+.application-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff55;
+  border-radius: 7px;
+  color: white;
+  background: transparent;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+#adminApplicationForm {
+  padding: 20px;
+}
+
+#adminApplicationForm label {
+  display: block;
+  margin: 13px 0 7px;
+  color: #102A56;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#adminApplicationForm input,
+#adminApplicationForm select,
+#adminApplicationForm textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #CBD5E1;
+  border-radius: 7px;
+  background: white;
+  color: #202B3C;
+  font-size: 14px;
+}
+
+#adminApplicationForm textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.application-notice {
+  margin: 17px 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: #EDF3FA;
+  color: #102A56;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.application-message {
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.application-message.error {
+  color: #C62828;
+}
+
+.application-message.success {
+  color: #16804A;
+}
+
+.application-submit {
+  width: 100%;
+  margin-top: 10px;
+}
+
+@media(max-width:550px) {
   .header-title {
     font-size: 20px;
   }
 
   .page-heading {
-    padding: 24px 5%;
+    padding: 25px 5%;
   }
 
   .page-heading h1 {
@@ -464,33 +533,13 @@ footer p {
   }
 
   .setting-button {
-    width: 120px;
-    min-width: 120px;
+    width: 115px;
     min-height: 38px;
-    padding: 8px 6px;
     font-size: 11px;
   }
-
-  .bottom-nav a small {
-    font-size: 10px;
-  }
 }
 
-@media (max-width: 380px) {
-  .header-title {
-    font-size: 19px;
-  }
-
-  .menu-button {
-    width: 32px;
-  }
-
-  .menu-button span {
-    width: 22px;
-  }
-}
-
-@media (max-width: 350px) {
+@media(max-width:350px) {
   .setting-card {
     align-items: flex-start;
     flex-direction: column;
@@ -511,7 +560,7 @@ footer p {
   <div class="header-inner">
 
     <div class="header-title">
-      <span>Account Settings</span>
+      Account Settings
     </div>
 
     <div class="settings-wrapper">
@@ -522,20 +571,20 @@ footer p {
         aria-label="Open Menu"
         aria-expanded="false"
         aria-controls="settingsMenu">
+
         <span></span>
         <span></span>
         <span></span>
+
       </button>
     </div>
 
   </div>
 </header>
 
-<!-- MENU OVERLAY -->
+<!-- SIDE MENU -->
 
 <div class="menu-overlay" id="menuOverlay"></div>
-
-<!-- SIDE MENU -->
 
 <aside class="settings-menu" id="settingsMenu">
 
@@ -550,50 +599,66 @@ footer p {
   </div>
 
   <div class="menu-section">
+
     <div class="menu-title">MAIN MENU</div>
+
     <a href="index.html">Home</a>
-    <a href="products.html">Explore All Products</a>
+    <a href="products.html">Explore Products</a>
     <a href="products.html?type=second-hand">Second-Hand Products</a>
     <a href="cart.html">My Cart</a>
+
   </div>
 
   <div class="menu-divider"></div>
 
   <div class="menu-section" id="guestMenu">
+
     <div class="menu-title">ACCOUNT</div>
+
     <a href="login.html">Login</a>
     <a href="login.html?mode=signup">Sign Up</a>
+
   </div>
 
   <div class="menu-section role-section" id="customerQuickMenu">
+
     <div class="menu-title">CUSTOMER ACCOUNT</div>
-    <a href="customer.html">Customer Dashboard</a>
+
     <a href="profile.html">My Profile</a>
     <a href="customer.html#ordersSection">My Orders</a>
-    <a href="cart.html">My Cart</a>
-    <a href="settings.html#all-settings">All Account Options</a>
+    <a href="settings.html">Account Settings</a>
+
   </div>
 
   <div class="menu-section role-section" id="sellerQuickMenu">
+
     <div class="menu-title">SELLER CENTER</div>
+
     <a href="seller.html">Seller Dashboard</a>
     <a href="seller-registration.html">Seller Registration</a>
+
   </div>
 
   <div class="menu-section role-section" id="adminQuickMenu">
+
     <div class="menu-title">ADMINISTRATION</div>
+
     <a href="admin.html">Admin Dashboard</a>
+
   </div>
 
   <div class="menu-divider"></div>
 
   <div class="menu-section">
+
     <div class="menu-title">LANGUAGE</div>
 
     <div class="language-menu">
+
       <label for="languageSelect">Select Your Language</label>
 
       <select id="languageSelect" class="language-select">
+
         <option value="English">English</option>
         <option value="Hindi">हिन्दी</option>
         <option value="Bengali">বাংলা</option>
@@ -610,19 +675,22 @@ footer p {
         <option value="Chinese">中文</option>
         <option value="Japanese">日本語</option>
         <option value="Korean">한국어</option>
-        <option value="Russian">Русский</option>
         <option value="German">Deutsch</option>
         <option value="French">Français</option>
         <option value="Spanish">Español</option>
         <option value="Portuguese">Português</option>
-        <option value="Italian">Italiano</option>
+        <option value="Russian">Русский</option>
+
       </select>
+
     </div>
+
   </div>
 
   <div class="menu-divider"></div>
 
   <div class="menu-section">
+
     <div class="menu-title">ACCOUNT ACCESS</div>
 
     <a href="login.html" id="loginLink">Login / Sign Up</a>
@@ -632,6 +700,7 @@ footer p {
       class="logout-link"
       id="logoutLink"
       style="display:none">Logout</a>
+
   </div>
 
 </aside>
@@ -639,146 +708,214 @@ footer p {
 <!-- PAGE HEADING -->
 
 <section class="page-heading">
+
   <div class="page-heading-inner">
+
     <h1>Account Settings</h1>
-    <p>Manage your marketplace account, orders, preferences and services.</p>
+
+    <p>
+      Manage your profile, orders, seller account and marketplace preferences.
+    </p>
+
   </div>
+
 </section>
 
-<!-- MAIN SETTINGS -->
+<!-- SETTINGS CONTENT -->
 
 <main class="container" id="all-settings">
 
+  <div class="welcome-card">
+
+    <h2>Welcome to Account Settings</h2>
+
+    <p>
+      Access your account features from one place.
+      Duplicate shortcuts have been combined to keep this page simple and organized.
+    </p>
+
+  </div>
+
   <!-- CUSTOMER ACCOUNT -->
 
-  <h2 class="settings-heading">CUSTOMER ACCOUNT</h2>
+  <h2 class="settings-heading">MY ACCOUNT</h2>
 
   <div class="setting-card">
-    <div class="setting-info">
-      <h3>My Account</h3>
-      <p>Open your customer account dashboard.</p>
-    </div>
-    <a href="customer.html" class="setting-button">My Account</a>
-  </div>
 
-  <div class="setting-card">
-    <div class="setting-info">
-      <h3>Customer Dashboard</h3>
-      <p>View your customer account.</p>
-    </div>
-    <a href="customer.html" class="setting-button">Dashboard</a>
-  </div>
-
-  <div class="setting-card">
     <div class="setting-info">
       <h3>My Profile</h3>
-      <p>View and update your personal information and profile picture.</p>
+      <p>
+        Open your personal account to view and edit your profile information.
+        Your account details and profile editing options are available there.
+      </p>
     </div>
+
     <a href="profile.html" class="setting-button">My Profile</a>
+
   </div>
 
   <div class="setting-card">
-    <div class="setting-info">
-      <h3>Edit Profile</h3>
-      <p>Update your name, contact information and profile details.</p>
-    </div>
-    <a href="profile.html" class="setting-button">Edit Profile</a>
-  </div>
 
-  <div class="setting-card" id="purchase-history">
-    <div class="setting-info">
-      <h3>Purchase History</h3>
-      <p>View purchased products and order history.</p>
-    </div>
-    <a href="customer.html#ordersSection" class="setting-button">View History</a>
-  </div>
-
-  <div class="setting-card">
     <div class="setting-info">
       <h3>My Orders</h3>
-      <p>View your orders and delivery updates.</p>
+      <p>
+        View your purchase history, order details and delivery updates.
+      </p>
     </div>
+
     <a href="customer.html#ordersSection" class="setting-button">My Orders</a>
+
   </div>
 
   <div class="setting-card">
-    <div class="setting-info">
-      <h3>Order Tracking</h3>
-      <p>Open your order information to check tracking details.</p>
-    </div>
-    <a href="customer.html#ordersSection" class="setting-button">Track Orders</a>
-  </div>
 
-  <div class="setting-card">
     <div class="setting-info">
       <h3>Wishlist</h3>
-      <p>Open your saved products.</p>
+      <p>View your saved products.</p>
     </div>
+
     <a href="profile.html?section=wishlist" class="setting-button">Wishlist</a>
+
   </div>
 
   <div class="setting-card">
+
     <div class="setting-info">
       <h3>My Cart</h3>
       <p>Review products added to your shopping cart.</p>
     </div>
+
     <a href="cart.html" class="setting-button">Open Cart</a>
+
   </div>
 
-  <div class="setting-card" id="addresses">
+  <div class="setting-card">
+
     <div class="setting-info">
       <h3>Saved Addresses</h3>
-      <p>Manage your delivery addresses.</p>
+      <p>View and manage your delivery addresses.</p>
     </div>
+
     <a href="profile.html?section=addresses" class="setting-button">Addresses</a>
+
   </div>
 
   <div class="setting-card">
+
     <div class="setting-info">
       <h3>My Reviews</h3>
-      <p>Open your customer account to access product reviews.</p>
+      <p>Open your customer review area.</p>
     </div>
+
     <a href="customer.html#reviews" class="setting-button">My Reviews</a>
+
   </div>
 
   <div class="setting-card">
+
     <div class="setting-info">
       <h3>My Payments</h3>
-      <p>Open your customer account payment area.</p>
+      <p>View your customer payment information.</p>
     </div>
+
     <a href="customer.html#payments" class="setting-button">My Payments</a>
+
   </div>
 
   <div class="setting-card">
+
     <div class="setting-info">
       <h3>My Coupons</h3>
       <p>View your available customer coupons.</p>
     </div>
+
     <a href="customer.html#coupons" class="setting-button">My Coupons</a>
+
   </div>
 
   <div class="setting-card">
+
     <div class="setting-info">
       <h3>Notifications</h3>
-      <p>Open your notification page.</p>
+      <p>View your account notifications.</p>
     </div>
+
     <a href="notifications.html" class="setting-button">Notifications</a>
+
   </div>
+
+  <!-- SELLER REGISTRATION -->
+
+  <h2 class="settings-heading">SELLER ACCOUNT</h2>
 
   <div class="setting-card">
+
     <div class="setting-info">
-      <h3>Customer Support</h3>
-      <p>Get help with your account and orders.</p>
+      <h3>Seller Registration</h3>
+      <p>
+        Apply to become a seller and register your marketplace shop.
+      </p>
     </div>
-    <a href="support.html" class="setting-button">Get Support</a>
+
+    <a href="seller-registration.html" class="setting-button">
+      Seller Registration
+    </a>
+
   </div>
 
-  <!-- ADMIN APPLICATION CARD -->
+  <!-- SELLER DASHBOARD -->
+
+  <section class="role-content" id="sellerContent">
+
+    <h2 class="settings-heading">SELLER CENTER</h2>
+
+    <div class="setting-card">
+
+      <div class="setting-info">
+        <h3>Seller Dashboard</h3>
+        <p>
+          Manage your shop, products, orders, returns and seller activities
+          from one place.
+        </p>
+      </div>
+
+      <a href="seller.html" class="setting-button">Seller Dashboard</a>
+
+    </div>
+
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+
+  <section class="role-content" id="adminContent">
+
+    <h2 class="settings-heading">ADMINISTRATION</h2>
+
+    <div class="setting-card">
+
+      <div class="setting-info">
+        <h3>Admin Dashboard</h3>
+        <p>
+          Manage marketplace users, sellers, products, orders and applications.
+        </p>
+      </div>
+
+      <a href="admin.html" class="setting-button">Admin Dashboard</a>
+
+    </div>
+
+  </section>
+
+  <!-- ADMIN APPLICATION -->
 
   <div class="setting-card" id="adminApplicationCard">
+
     <div class="setting-info">
       <h3>Admin Access Application</h3>
-      <p>Apply to become a Marketplace Admin. Your application will be reviewed by an existing Admin.</p>
+      <p>
+        Apply to become a Marketplace Admin.
+        Your application will be reviewed by an existing Admin.
+      </p>
     </div>
 
     <button
@@ -787,457 +924,185 @@ footer p {
       id="openAdminApplication">
       Apply for Admin
     </button>
+
   </div>
 
-  <!-- SELLER ACCOUNT -->
+    <!-- PRODUCT OPTIONS -->
 
-  <section class="role-content" id="sellerContent">
-
-    <h2 class="settings-heading">SELLER ACCOUNT</h2>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Selling History</h3>
-        <p>Track your listed products and selling activities.</p>
-      </div>
-      <a href="seller.html" class="setting-button">Selling History</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Seller Registration</h3>
-        <p>Open the seller registration area.</p>
-      </div>
-      <a href="seller-registration.html" class="setting-button">Registration</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Seller Dashboard</h3>
-        <p>Manage your seller account.</p>
-      </div>
-      <a href="seller.html" class="setting-button">Dashboard</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Shop Profile</h3>
-        <p>Open your seller shop profile.</p>
-      </div>
-      <a href="seller.html#shop-profile" class="setting-button">Shop Profile</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Add Product</h3>
-        <p>Open the seller product listing page.</p>
-      </div>
-      <a href="seller.html" class="setting-button">Add Product</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Manage Products</h3>
-        <p>Manage your listed products.</p>
-      </div>
-      <a href="seller.html" class="setting-button">Manage Products</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Seller Orders</h3>
-        <p>View customer orders for your shop.</p>
-      </div>
-      <a href="seller.html#orders" class="setting-button">Seller Orders</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Return Requests</h3>
-        <p>View customer return requests.</p>
-      </div>
-      <a href="seller.html#returns" class="setting-button">Returns</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Earnings</h3>
-        <p>Open your seller earnings area.</p>
-      </div>
-      <a href="seller.html#earnings" class="setting-button">Earnings</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Payments</h3>
-        <p>Open seller payment information.</p>
-      </div>
-      <a href="seller.html#payments" class="setting-button">Payments</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Payouts</h3>
-        <p>Open seller payout information.</p>
-      </div>
-      <a href="seller.html#payouts" class="setting-button">Payouts</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Customer Messages</h3>
-        <p>Open seller messages.</p>
-      </div>
-      <a href="seller.html#messages" class="setting-button">Messages</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Seller Support</h3>
-        <p>Get help with seller account matters.</p>
-      </div>
-      <a href="support.html" class="setting-button">Seller Support</a>
-    </div>
-
-  </section>
-
-  <!-- ADMIN ACCOUNT -->
-
-  <section class="role-content" id="adminContent">
-
-    <h2 class="settings-heading">ADMINISTRATION</h2>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Admin Dashboard</h3>
-        <p>Open marketplace administration.</p>
-      </div>
-      <a href="admin.html" class="setting-button">Admin Dashboard</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>User Management</h3>
-        <p>Open user administration.</p>
-      </div>
-      <a href="admin.html#users" class="setting-button">Manage Users</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Seller Management</h3>
-        <p>Open seller administration.</p>
-      </div>
-      <a href="admin.html#sellers" class="setting-button">Manage Sellers</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Product Management</h3>
-        <p>Manage marketplace products.</p>
-      </div>
-      <a href="admin.html" class="setting-button">Products</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Pending Products</h3>
-        <p>Open pending product review area.</p>
-      </div>
-      <a href="admin.html#pending" class="setting-button">Pending</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Approved Products</h3>
-        <p>Open approved products area.</p>
-      </div>
-      <a href="admin.html#approved" class="setting-button">Approved</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Rejected Products</h3>
-        <p>Open rejected products area.</p>
-      </div>
-      <a href="admin.html#rejected" class="setting-button">Rejected</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Categories Management</h3>
-        <p>Open category administration.</p>
-      </div>
-      <a href="admin.html#categories" class="setting-button">Categories</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Brands Management</h3>
-        <p>Open brand administration.</p>
-      </div>
-      <a href="admin.html#brands" class="setting-button">Brands</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Orders Management</h3>
-        <p>Open order administration.</p>
-      </div>
-      <a href="admin.html#orders" class="setting-button">Orders</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Return Requests</h3>
-        <p>Manage return requests.</p>
-      </div>
-      <a href="admin.html" class="setting-button">Return Requests</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Refund Management</h3>
-        <p>Open refund administration.</p>
-      </div>
-      <a href="admin.html#refunds" class="setting-button">Refunds</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Payments Management</h3>
-        <p>Open payment administration.</p>
-      </div>
-      <a href="admin.html#payments" class="setting-button">Payments</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Transactions</h3>
-        <p>Open marketplace transaction records.</p>
-      </div>
-      <a href="admin.html#transactions" class="setting-button">Transactions</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Commission Management</h3>
-        <p>Open commission administration.</p>
-      </div>
-      <a href="admin.html#commission" class="setting-button">Commission</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Seller Payouts</h3>
-        <p>Open seller payout administration.</p>
-      </div>
-      <a href="admin.html#payouts" class="setting-button">Seller Payouts</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Coupons Management</h3>
-        <p>Open coupon administration.</p>
-      </div>
-      <a href="admin.html#coupons" class="setting-button">Coupons</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Offers Management</h3>
-        <p>Open offer administration.</p>
-      </div>
-      <a href="admin.html#offers" class="setting-button">Offers</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Homepage Banners</h3>
-        <p>Open homepage banner management.</p>
-      </div>
-      <a href="admin.html#banners" class="setting-button">Banners</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Notifications</h3>
-        <p>Open notification administration.</p>
-      </div>
-      <a href="admin.html#notifications" class="setting-button">Notifications</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Reports</h3>
-        <p>Open marketplace reports.</p>
-      </div>
-      <a href="admin.html#reports" class="setting-button">Reports</a>
-    </div>
-
-    <div class="setting-card">
-      <div class="setting-info">
-        <h3>Website Settings</h3>
-        <p>Open website administration settings.</p>
-      </div>
-      <a href="admin.html#settings" class="setting-button">Website Settings</a>
-    </div>
-
-  </section>
-
-  <!-- PRODUCT OPTIONS -->
-
-  <h2 class="settings-heading">PRODUCT OPTIONS</h2>
+  <h2 class="settings-heading">MARKETPLACE</h2>
 
   <div class="setting-card">
+
     <div class="setting-info">
-      <h3>Product Details</h3>
-      <p>Browse products and open their detail pages.</p>
+      <h3>Explore Products</h3>
+      <p>
+        Browse marketplace products and view product details.
+      </p>
     </div>
-    <a href="products.html" class="setting-button">Products</a>
+
+    <a href="products.html" class="setting-button">Explore Products</a>
+
   </div>
 
   <div class="setting-card">
-    <div class="setting-info">
-      <h3>Add to Cart</h3>
-      <p>Open your shopping cart.</p>
-    </div>
-    <a href="cart.html" class="setting-button">Add to Cart</a>
-  </div>
 
-  <div class="setting-card">
-    <div class="setting-info">
-      <h3>Buy Now</h3>
-      <p>Continue shopping from the product listing page.</p>
-    </div>
-    <a href="products.html" class="setting-button">Buy Products</a>
-  </div>
-
-  <div class="setting-card">
-    <div class="setting-info">
-      <h3>Add to Wishlist</h3>
-      <p>Open your wishlist area.</p>
-    </div>
-    <a href="profile.html?section=wishlist" class="setting-button">Wishlist</a>
-  </div>
-
-  <div class="setting-card">
-    <div class="setting-info">
-      <h3>Compare Products</h3>
-      <p>Open product listings to choose products to compare.</p>
-    </div>
-    <a href="products.html" class="setting-button">Compare</a>
-  </div>
-
-  <div class="setting-card">
-    <div class="setting-info">
-      <h3>Contact Seller</h3>
-      <p>Open product listings to find seller contact options.</p>
-    </div>
-    <a href="products.html" class="setting-button">Find Seller</a>
-  </div>
-
-  <div class="setting-card">
-    <div class="setting-info">
-      <h3>Product Reviews</h3>
-      <p>Open the customer area for product reviews.</p>
-    </div>
-    <a href="customer.html#reviews" class="setting-button">Reviews</a>
-  </div>
-
-  <div class="setting-card">
-    <div class="setting-info">
-      <h3>Report Product</h3>
-      <p>Open product listings to locate the relevant product.</p>
-    </div>
-    <a href="products.html" class="setting-button">Find Product</a>
-  </div>
-
-  <div class="setting-card">
-    <div class="setting-info">
-      <h3>Share Product</h3>
-      <p>Open product listings to select a product to share.</p>
-    </div>
-    <a href="products.html" class="setting-button">Products</a>
-  </div>
-
-  <!-- SECOND-HAND PRODUCTS -->
-
-  <h2 class="settings-heading">SECOND-HAND PRODUCTS</h2>
-
-  <div class="setting-card">
     <div class="setting-info">
       <h3>Second-Hand Products</h3>
-      <p>Browse second-hand product listings.</p>
+      <p>
+        Browse available second-hand product listings.
+      </p>
     </div>
-    <a href="products.html?type=second-hand" class="setting-button">Browse Used</a>
+
+    <a href="products.html?type=second-hand" class="setting-button">
+      Browse Used
+    </a>
+
+  </div>
+
+  <!-- CHAT -->
+
+  <h2 class="settings-heading">MESSAGES &amp; SUPPORT</h2>
+
+  <div class="setting-card">
+
+    <div class="setting-info">
+      <h3>Messages</h3>
+      <p>
+        Open the available messaging area.
+      </p>
+    </div>
+
+    <a href="seller.html#messages" class="setting-button">Messages</a>
+
   </div>
 
   <div class="setting-card">
+
     <div class="setting-info">
-      <h3>Sell Used Product</h3>
-      <p>Open the seller area to list products.</p>
+      <h3>Customer Support</h3>
+      <p>
+        Get help with your account, orders and marketplace questions.
+      </p>
     </div>
-    <a href="seller-registration.html" class="setting-button">Sell Used Product</a>
+
+    <a href="support.html" class="setting-button">Contact Support</a>
+
   </div>
 
-  <!-- CHAT AND NOTIFICATIONS -->
+  <!-- INFORMATION AND POLICIES -->
 
-  <h2 class="settings-heading">CHAT &amp; NOTIFICATIONS</h2>
-
-  <div class="setting-card">
-    <div class="setting-info">
-      <h3>Chat</h3>
-      <p>Open the available messaging area.</p>
-    </div>
-    <a href="support.html" class="setting-button">Open Chat</a>
-  </div>
+  <h2 class="settings-heading">INFORMATION &amp; POLICIES</h2>
 
   <div class="setting-card">
+
     <div class="setting-info">
-      <h3>Notifications</h3>
-      <p>Open your notification page.</p>
+      <h3>About Us</h3>
+      <p>Learn more about All In One Market.</p>
     </div>
-    <a href="notifications.html" class="setting-button">Notifications</a>
-  </div>
 
-  <!-- ORDERS AND PAYMENTS -->
+    <a href="about.html" class="setting-button">About Us</a>
 
-  <h2 class="settings-heading">ORDERS &amp; PAYMENTS</h2>
-
-  <div class="setting-card">
-    <div class="setting-info">
-      <h3>Order Details</h3>
-      <p>Open your orders to view individual order details.</p>
-    </div>
-    <a href="customer.html#ordersSection" class="setting-button">Order Details</a>
   </div>
 
   <div class="setting-card">
+
     <div class="setting-info">
-      <h3>Track Order</h3>
-      <p>Open your order history.</p>
+      <h3>Contact Us</h3>
+      <p>Contact the marketplace team.</p>
     </div>
-    <a href="customer.html#ordersSection" class="setting-button">Track Order</a>
+
+    <a href="contact.html" class="setting-button">Contact Us</a>
+
   </div>
 
   <div class="setting-card">
+
     <div class="setting-info">
-      <h3>Cancel Order</h3>
-      <p>Open your orders to view available order actions.</p>
+      <h3>Privacy Policy</h3>
+      <p>Read the marketplace privacy policy.</p>
     </div>
-    <a href="customer.html#ordersSection" class="setting-button">My Orders</a>
+
+    <a href="privacy.html" class="setting-button">Privacy Policy</a>
+
   </div>
 
   <div class="setting-card">
+
     <div class="setting-info">
-      <h3>Payment History</h3>
-      <p>Open your customer payment information.</p>
+      <h3>Terms &amp; Conditions</h3>
+      <p>Read the terms and conditions.</p>
     </div>
-    <a href="customer.html#payments" class="setting-button">Payments</a>
+
+    <a href="terms.html" class="setting-button">Terms &amp; Conditions</a>
+
   </div>
 
-  <!-- ADMIN APPLICATION FORM -->
+  <div class="setting-card">
+
+    <div class="setting-info">
+      <h3>Return &amp; Refund Policy</h3>
+      <p>Read the return and refund policy.</p>
+    </div>
+
+    <a href="return-policy.html" class="setting-button">Return Policy</a>
+
+  </div>
+
+  <div class="setting-card">
+
+    <div class="setting-info">
+      <h3>Shipping Policy</h3>
+      <p>Read the shipping policy.</p>
+    </div>
+
+    <a href="shipping.html" class="setting-button">Shipping Policy</a>
+
+  </div>
+
+  <div class="setting-card">
+
+    <div class="setting-info">
+      <h3>Cancellation Policy</h3>
+      <p>Read the cancellation policy.</p>
+    </div>
+
+    <a href="cancellation.html" class="setting-button">Cancellation Policy</a>
+
+  </div>
+
+  <!-- ACCOUNT PREFERENCES -->
+
+  <h2 class="settings-heading">ACCOUNT PREFERENCES</h2>
+
+  <div class="setting-card">
+
+    <div class="setting-info">
+      <h3>Account Security</h3>
+      <p>
+        Open the login page to manage your account access.
+      </p>
+    </div>
+
+    <a href="login.html" class="setting-button">Account Security</a>
+
+  </div>
+
+  <div class="setting-card">
+
+    <div class="setting-info">
+      <h3>Privacy Settings</h3>
+      <p>
+        Open your profile page to review your account information.
+      </p>
+    </div>
+
+    <a href="profile.html" class="setting-button">Privacy Settings</a>
+
+  </div>
+
+  <p id="accountMessage" class="status-note" role="status"></p>
+
+  <!-- ADMIN APPLICATION MODAL -->
 
   <div class="application-overlay" id="applicationOverlay">
 
@@ -1248,6 +1113,7 @@ footer p {
       aria-labelledby="applicationTitle">
 
       <div class="application-header">
+
         <h2 id="applicationTitle">Admin Access Application</h2>
 
         <button
@@ -1255,11 +1121,13 @@ footer p {
           class="application-close"
           id="closeAdminApplication"
           aria-label="Close Application">×</button>
+
       </div>
 
       <form id="adminApplicationForm">
 
         <label for="appFullName">Full Name *</label>
+
         <input
           type="text"
           id="appFullName"
@@ -1268,6 +1136,7 @@ footer p {
           required>
 
         <label for="appEmail">Email Address *</label>
+
         <input
           type="email"
           id="appEmail"
@@ -1276,6 +1145,7 @@ footer p {
           required>
 
         <label for="appPhone">Phone Number *</label>
+
         <input
           type="tel"
           id="appPhone"
@@ -1284,6 +1154,7 @@ footer p {
           required>
 
         <label for="appAccountType">Account Type *</label>
+
         <select id="appAccountType" required>
           <option value="">Select Account Type</option>
           <option value="buyer">Buyer</option>
@@ -1291,6 +1162,7 @@ footer p {
         </select>
 
         <label for="appExperience">Relevant Experience</label>
+
         <textarea
           id="appExperience"
           rows="3"
@@ -1298,6 +1170,7 @@ footer p {
           placeholder="Describe your relevant experience."></textarea>
 
         <label for="appReason">Reason for Applying *</label>
+
         <textarea
           id="appReason"
           rows="4"
@@ -1305,7 +1178,10 @@ footer p {
           required
           placeholder="Explain why you want to become a Marketplace Admin."></textarea>
 
-        <label for="appResponsibilities">Responsibilities You Can Handle</label>
+        <label for="appResponsibilities">
+          Responsibilities You Can Handle
+        </label>
+
         <textarea
           id="appResponsibilities"
           rows="3"
@@ -1313,6 +1189,7 @@ footer p {
           placeholder="Describe the responsibilities you can handle."></textarea>
 
         <label for="appAdditionalInfo">Additional Information</label>
+
         <textarea
           id="appAdditionalInfo"
           rows="3"
@@ -1338,7 +1215,9 @@ footer p {
         </button>
 
       </form>
+
     </div>
+
   </div>
 
 </main>
@@ -1346,9 +1225,13 @@ footer p {
 <!-- FOOTER -->
 
 <footer>
+
   <h3>ALL IN ONE MARKET</h3>
-  <p>One Marketplace for Buyers and Sellers.</p>
-  <p>&copy; <span id="currentYear"></span> All In One Market. All rights reserved.</p>
+
+  <p>Your One-Stop Online Marketplace</p>
+
+  <p>&copy; <span id="currentYear"></span> All Rights Reserved</p>
+
 </footer>
 
 <!-- BOTTOM NAVIGATION -->
@@ -1356,175 +1239,62 @@ footer p {
 <nav class="bottom-nav" aria-label="Bottom Navigation">
 
   <a href="index.html">
+
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 10.5L12 3l9 7.5"/>
-      <path d="M5 9.5V21h14V9.5"/>
+      <path d="m3 10 9-7 9 7"/>
+      <path d="M5 9v12h14V9"/>
       <path d="M9 21v-7h6v7"/>
     </svg>
+
     <small>Home</small>
+
   </a>
 
   <a href="products.html">
+
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="7" height="7" rx="1"/>
-      <rect x="14" y="3" width="7" height="7" rx="1"/>
-      <rect x="3" y="14" width="7" height="7" rx="1"/>
-      <rect x="14" y="14" width="7" height="7" rx="1"/>
+      <rect x="3" y="3" width="8" height="8" rx="1"/>
+      <rect x="13" y="3" width="8" height="8" rx="1"/>
+      <rect x="3" y="13" width="8" height="8" rx="1"/>
+      <rect x="13" y="13" width="8" height="8" rx="1"/>
     </svg>
+
     <small>Products</small>
+
   </a>
 
   <a href="cart.html">
+
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 3h2l2.5 12h11L21 7H6"/>
       <circle cx="9" cy="20" r="1"/>
       <circle cx="18" cy="20" r="1"/>
     </svg>
+
     <small>Cart</small>
+
   </a>
 
   <a href="settings.html" class="active" aria-current="page">
+
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="8" r="4"/>
       <path d="M4 21a8 8 0 0 1 16 0"/>
     </svg>
+
     <small>Settings</small>
+
   </a>
 
 </nav>
 
-<!-- SUPABASE LIBRARY -->
+<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<style>
-/* ADMIN APPLICATION MODAL */
-
-.application-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
-  background: rgba(9, 22, 42, .65);
-}
-
-.application-overlay.show {
-  display: flex;
-}
-
-.application-modal {
-  width: min(520px, 100%);
-  max-height: 90vh;
-  max-height: 90dvh;
-  overflow-y: auto;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 15px 50px #00000035;
-}
-
-.application-header {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 17px 20px;
-  color: white;
-  background: var(--navy);
-}
-
-.application-header h2 {
-  font-size: 18px;
-}
-
-.application-close {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border: 1px solid #ffffff55;
-  border-radius: 7px;
-  color: white;
-  background: transparent;
-  font-size: 23px;
-  cursor: pointer;
-}
-
-#adminApplicationForm {
-  padding: 20px;
-}
-
-#adminApplicationForm label {
-  display: block;
-  margin: 13px 0 7px;
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-#adminApplicationForm input,
-#adminApplicationForm select,
-#adminApplicationForm textarea {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid #CBD5E1;
-  border-radius: 7px;
-  background: white;
-  color: var(--text);
-  font-size: 14px;
-  outline: none;
-}
-
-#adminApplicationForm input:focus,
-#adminApplicationForm select:focus,
-#adminApplicationForm textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px #1769AA18;
-}
-
-#adminApplicationForm textarea {
-  resize: vertical;
-  min-height: 75px;
-}
-
-.application-notice {
-  margin: 17px 0;
-  padding: 12px;
-  border-radius: 7px;
-  background: #EDF3FA;
-  color: var(--navy);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.application-message {
-  margin: 10px 0;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.application-message.error {
-  color: var(--danger);
-}
-
-.application-message.success {
-  color: var(--success);
-}
-
-.application-submit {
-  width: 100%;
-  margin-top: 10px;
-}
-</style>
-
 <script>
-/* =====================================
-   SUPABASE CONFIGURATION
-===================================== */
+
+/* SUPABASE CONFIGURATION */
 
 const SUPABASE_URL =
   "https://idbhxadgsqcjhiiuduli.supabase.co";
@@ -1537,9 +1307,7 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-/* =====================================
-   COMMON ELEMENTS
-===================================== */
+/* COMMON ELEMENTS */
 
 const menuButton = document.getElementById("menuButton");
 const menuClose = document.getElementById("menuClose");
@@ -1575,21 +1343,23 @@ const applicationMessage =
 const submitAdminApplication =
   document.getElementById("submitAdminApplication");
 
-/* =====================================
-   MENU OPEN / CLOSE
-===================================== */
+/* MENU */
 
 function openSettingsMenu() {
   settingsMenu.classList.add("show");
   menuOverlay.classList.add("show");
+
   menuButton.setAttribute("aria-expanded", "true");
+
   document.body.style.overflow = "hidden";
 }
 
 function closeSettingsMenu() {
   settingsMenu.classList.remove("show");
   menuOverlay.classList.remove("show");
+
   menuButton.setAttribute("aria-expanded", "false");
+
   document.body.style.overflow = "";
 }
 
@@ -1597,27 +1367,24 @@ menuButton.addEventListener("click", openSettingsMenu);
 menuClose.addEventListener("click", closeSettingsMenu);
 menuOverlay.addEventListener("click", closeSettingsMenu);
 
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closeSettingsMenu();
-    closeApplicationForm();
-  }
+settingsMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", closeSettingsMenu);
 });
 
-/* =====================================
-   APPLICATION FORM OPEN / CLOSE
-===================================== */
+/* ADMIN APPLICATION MODAL */
 
 function openApplicationForm() {
   applicationMessage.textContent = "";
   applicationMessage.className = "application-message";
 
   applicationOverlay.classList.add("show");
+
   document.body.style.overflow = "hidden";
 }
 
 function closeApplicationForm() {
   applicationOverlay.classList.remove("show");
+
   document.body.style.overflow = "";
 }
 
@@ -1637,61 +1404,74 @@ applicationOverlay.addEventListener("click", function(event) {
   }
 });
 
-/* =====================================
-   APPLICATION MESSAGE
-===================================== */
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeSettingsMenu();
+    closeApplicationForm();
+  }
+});
+
+/* APPLICATION MESSAGE */
 
 function showApplicationMessage(message, type) {
   applicationMessage.textContent = message;
-  applicationMessage.className = "application-message " + type;
+
+  applicationMessage.className =
+    "application-message " + type;
 }
 
-/* =====================================
-   LOGIN AND ROLE CHECKING
-===================================== */
+/* ROLE VISIBILITY */
+
+function show(element, visible) {
+  element.classList.toggle("visible", !!visible);
+}
+
+/* LOGIN AND ROLE CHECK */
 
 async function checkLogin() {
+
   try {
+
     const {
       data: { session },
-      error: sessionError
+      error
     } = await supabaseClient.auth.getSession();
 
-    if (sessionError) {
-      throw sessionError;
+    if (error) {
+      throw error;
     }
 
-    if (!session) {
-      guestMenu.style.display = "block";
-      customerQuickMenu.classList.remove("visible");
-      sellerQuickMenu.classList.remove("visible");
-      adminQuickMenu.classList.remove("visible");
+    const user = session?.user;
+    const loggedIn = !!user;
 
-      sellerContent.classList.remove("visible");
-      adminContent.classList.remove("visible");
+    loginLink.style.display = loggedIn ? "none" : "flex";
+    logoutLink.style.display = loggedIn ? "flex" : "none";
 
-      loginLink.style.display = "flex";
-      logoutLink.style.display = "none";
+    show(guestMenu, !loggedIn);
+    show(customerQuickMenu, loggedIn);
 
+    show(sellerQuickMenu, false);
+    show(adminQuickMenu, false);
+
+    show(sellerContent, false);
+    show(adminContent, false);
+
+    if (!user) {
+      openAdminApplication.disabled = false;
+      openAdminApplication.textContent = "Apply for Admin";
       return;
     }
 
-    const user = session.user;
+    /* ADMIN CHECK */
 
-    guestMenu.style.display = "none";
-    customerQuickMenu.classList.add("visible");
-
-    loginLink.style.display = "none";
-    logoutLink.style.display = "flex";
-
-    /* CHECK ADMIN ROLE */
-
-    const { data: adminRecord, error: adminError } =
-      await supabaseClient
-        .from("admin_users")
-        .select("user_id")
-        .eq("user_id", user.id)
-        .maybeSingle();
+    const {
+      data: adminRecord,
+      error: adminError
+    } = await supabaseClient
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
 
     if (adminError) {
       throw adminError;
@@ -1699,15 +1479,17 @@ async function checkLogin() {
 
     const isAdmin = !!adminRecord;
 
-    /* CHECK APPROVED SELLER ROLE */
+    /* SELLER CHECK */
 
-    const { data: sellerRecord, error: sellerError } =
-      await supabaseClient
-        .from("sellers")
-        .select("id,status")
-        .eq("id", user.id)
-        .eq("status", "approved")
-        .maybeSingle();
+    const {
+      data: sellerRecord,
+      error: sellerError
+    } = await supabaseClient
+      .from("sellers")
+      .select("id,status")
+      .eq("id", user.id)
+      .eq("status", "approved")
+      .maybeSingle();
 
     if (sellerError) {
       throw sellerError;
@@ -1715,39 +1497,32 @@ async function checkLogin() {
 
     const isSeller = !!sellerRecord;
 
-    /* SHOW ROLE-BASED AREAS */
-
     if (isSeller || isAdmin) {
-      sellerQuickMenu.classList.add("visible");
-      sellerContent.classList.add("visible");
-    } else {
-      sellerQuickMenu.classList.remove("visible");
-      sellerContent.classList.remove("visible");
+      show(sellerQuickMenu, true);
+      show(sellerContent, true);
     }
 
     if (isAdmin) {
-      adminQuickMenu.classList.add("visible");
-      adminContent.classList.add("visible");
-    } else {
-      adminQuickMenu.classList.remove("visible");
-      adminContent.classList.remove("visible");
+      show(adminQuickMenu, true);
+      show(adminContent, true);
     }
-
-    /* CHECK PREVIOUS APPLICATION */
 
     await checkExistingApplication(user.id);
 
   } catch (error) {
-    console.error("Account access error:", error);
-    alert("Unable to verify account access. Please refresh the page.");
+
+    console.error("Account verification error:", error);
+
+    document.getElementById("accountMessage").textContent =
+      "Unable to verify account access. Please refresh the page.";
+
   }
 }
 
-/* =====================================
-   CHECK EXISTING ADMIN APPLICATION
-===================================== */
+/* CHECK EXISTING ADMIN APPLICATION */
 
 async function checkExistingApplication(userId) {
+
   const { data, error } = await supabaseClient
     .from("admin_applications")
     .select("id,status")
@@ -1769,28 +1544,34 @@ async function checkExistingApplication(userId) {
   const application = data[0];
 
   if (application.status === "pending") {
+
     openAdminApplication.disabled = true;
     openAdminApplication.textContent = "Application Pending";
+
   } else if (application.status === "approved") {
+
     openAdminApplication.disabled = true;
     openAdminApplication.textContent = "Application Approved";
-  } else if (application.status === "rejected") {
+
+  } else {
+
     openAdminApplication.disabled = false;
     openAdminApplication.textContent = "Apply Again";
+
   }
 }
 
-/* =====================================
-   SUBMIT ADMIN APPLICATION
-===================================== */
+/* SUBMIT ADMIN APPLICATION */
 
 adminApplicationForm.addEventListener("submit", async function(event) {
+
   event.preventDefault();
 
   submitAdminApplication.disabled = true;
   submitAdminApplication.textContent = "Submitting...";
 
   try {
+
     const {
       data: { session },
       error: sessionError
@@ -1801,10 +1582,12 @@ adminApplicationForm.addEventListener("submit", async function(event) {
     }
 
     if (!session) {
+
       showApplicationMessage(
         "Please log in before submitting your application.",
         "error"
       );
+
       return;
     }
 
@@ -1835,46 +1618,52 @@ adminApplicationForm.addEventListener("submit", async function(event) {
       document.getElementById("appAdditionalInfo").value.trim();
 
     if (!fullName || !email || !phone || !accountType || !reason) {
+
       showApplicationMessage(
         "Please complete all required fields.",
         "error"
       );
+
       return;
     }
 
     if (!["buyer", "seller"].includes(accountType)) {
+
       showApplicationMessage(
         "Please select a valid account type.",
         "error"
       );
+
       return;
     }
 
-    /* PREVENT DUPLICATE PENDING OR APPROVED APPLICATIONS */
+    /* CHECK PREVIOUS APPLICATION */
 
-    const { data: existingApplications, error: existingError } =
-      await supabaseClient
-        .from("admin_applications")
-        .select("id,status")
-        .eq("user_id", user.id)
-        .in("status", ["pending", "approved"])
-        .limit(1);
+    const {
+      data: existingApplications,
+      error: existingError
+    } = await supabaseClient
+      .from("admin_applications")
+      .select("id,status")
+      .eq("user_id", user.id)
+      .in("status", ["pending", "approved"])
+      .limit(1);
 
     if (existingError) {
       throw existingError;
     }
 
     if (existingApplications && existingApplications.length > 0) {
-      const existingStatus = existingApplications[0].status;
 
       showApplicationMessage(
-        existingStatus === "pending"
+        existingApplications[0].status === "pending"
           ? "You already have a pending application."
           : "Your application has already been approved.",
         "error"
       );
 
       await checkExistingApplication(user.id);
+
       return;
     }
 
@@ -1910,11 +1699,10 @@ adminApplicationForm.addEventListener("submit", async function(event) {
 
     await checkExistingApplication(user.id);
 
-    setTimeout(function() {
-      closeApplicationForm();
-    }, 2200);
+    setTimeout(closeApplicationForm, 2200);
 
   } catch (error) {
+
     console.error("Application submission error:", error);
 
     showApplicationMessage(
@@ -1923,17 +1711,17 @@ adminApplicationForm.addEventListener("submit", async function(event) {
     );
 
   } finally {
+
     submitAdminApplication.disabled = false;
     submitAdminApplication.textContent = "Submit Application";
+
   }
+
 });
 
-/* =====================================
-   LOGOUT
-===================================== */
+/* LOGOUT */
 
-logoutLink.addEventListener("click", async function(event) {
-  event.preventDefault();
+async function performLogout() {
 
   const confirmed = confirm("Are you sure you want to log out?");
 
@@ -1942,6 +1730,7 @@ logoutLink.addEventListener("click", async function(event) {
   }
 
   try {
+
     const { error } = await supabaseClient.auth.signOut();
 
     if (error) {
@@ -1951,59 +1740,70 @@ logoutLink.addEventListener("click", async function(event) {
     window.location.href = "login.html";
 
   } catch (error) {
+
     console.error("Logout error:", error);
-    alert("Unable to log out. Please try again.");
+
+    document.getElementById("accountMessage").textContent =
+      "Unable to log out. Please try again.";
+
   }
+}
+
+logoutLink.addEventListener("click", function(event) {
+  event.preventDefault();
+  performLogout();
 });
 
-/* =====================================
-   LANGUAGE PREFERENCE
-===================================== */
+/* LANGUAGE PREFERENCE */
 
-const languageSelect = document.getElementById("languageSelect");
+const languageSelect =
+  document.getElementById("languageSelect");
 
-const savedLanguage = localStorage.getItem("marketplaceLanguage");
+const savedLanguage =
+  localStorage.getItem("marketplaceLanguage") || "English";
 
-if (savedLanguage) {
+if (
+  [...languageSelect.options].some(
+    option => option.value === savedLanguage
+  )
+) {
   languageSelect.value = savedLanguage;
 }
 
 languageSelect.addEventListener("change", function() {
+
   localStorage.setItem(
     "marketplaceLanguage",
     languageSelect.value
   );
 
-  alert(
-    "Language preference saved. Full translation support must be configured separately."
-  );
 });
 
-/* =====================================
-   CURRENT YEAR
-===================================== */
+/* CURRENT YEAR */
 
 document.getElementById("currentYear").textContent =
   new Date().getFullYear();
 
-/* =====================================
-   AUTH STATE CHANGES
-===================================== */
+/* AUTH STATE CHANGES */
 
-supabaseClient.auth.onAuthStateChange(function(event, session) {
-  if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "TOKEN_REFRESHED") {
+supabaseClient.auth.onAuthStateChange(function(event) {
+
+  if (
+    event === "SIGNED_IN" ||
+    event === "SIGNED_OUT" ||
+    event === "TOKEN_REFRESHED"
+  ) {
     setTimeout(checkLogin, 0);
   }
+
 });
 
-/* =====================================
-   INITIAL PAGE LOAD
-===================================== */
+/* INITIAL LOAD */
 
-document.addEventListener("DOMContentLoaded", function() {
-  checkLogin();
-});
+checkLogin();
+
 </script>
 
 </body>
 </html>
+  
