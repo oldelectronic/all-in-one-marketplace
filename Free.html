@@ -19,6 +19,49 @@
 
 
 
+Worked for 10s
+
+admin.html का latest code मिल गया है। अब हम Seller Applications का सेक्शन जोड़ेंगे, जहाँ Admin को Seller की applications दिखाई देंगी।
+
+स्टेप 1: HTML में Seller Applications सेक्शन जोड़ें
+
+admin.html में यह हिस्सा खोजें:
+
+<div id="productList"></div>
+
+  <h2 class="section-title">Return Requests Management</h2>
+
+इसके बीच में, यानी productList के तुरंत बाद और Return Requests Management से पहले, यह पूरा कोड पेस्ट करें:
+
+<h2 class="section-title">Seller Applications</h2>
+
+  <div class="tabs" id="sellerTabs">
+   <button class="selected" data-seller-filter="pending">Pending</button>
+   <button data-seller-filter="approved">Approved</button>
+   <button data-seller-filter="rejected">Rejected</button>
+   <button data-seller-filter="all">All Sellers</button>
+   <button class="refresh" id="refreshSellersBtn">Refresh</button>
+  </div>
+
+  <div id="sellerList">
+   <div class="message">Loading seller applications...</div>
+  </div>
+
+ध्यान दें: अभी सिर्फ यह HTML सेक्शन जोड़ें। पुराने कोड को हटाना या बदलना नहीं है।
+
+यह करने के बाद बताइए—फिर अगला स्टेप दूँगा, जिसमें applications को Supabase से लोड करने का JavaScript जोड़ेंगे।
+
+बहुत अच्छा! ✅ इसका मतलब दोनों Admin RLS Policies सफलतापूर्वक बन गई हैं।
+
+अब अगला Step
+
+GitHub में admin.html फाइल खोलें।
+
+अभी उसमें कोई बदलाव मत करना।
+
+मुझे बस बताइए कि फाइल खोल ली है। फिर मैं आपको Seller Applications सेक्शन जोड़ने के लिए पुराना कोड कहाँ से कहाँ तक रखना है और उसकी जगह कौन-सा नया कोड लगाना है, बिल्कुल Copy-Paste के लिए दूँगा।
+
+Success. No rows returnedये आया है लश्ट बताओ.
 
 
 Worked for 16s
