@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coupons & Offers | All in One Market</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b4d}
+header{background:#102b50;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0;font-size:22px}
+header a{color:white;text-decoration:none;font-size:14px}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+.heading h1{margin:0 0 8px;font-size:27px}
+.heading p{color:#718096;margin:0 0 25px}
+.coupon-form{background:white;padding:22px;border-radius:12px;margin-bottom:25px;box-shadow:0 3px 12px #142b4610}
+.coupon-form h3{margin-top:0}
+.form-row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:180px;padding:13px;border:1px solid #d7dfeb;border-radius:8px;font-size:15px}
+button{border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-weight:bold}
+.apply-btn{background:#174d89;color:white}
+.message{margin-top:12px;font-size:14px}
+.success-msg{color:#16834b}
+.error-msg{color:#c03939}
+.section-title{margin:25px 0 15px}
+.coupon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.coupon-card{background:white;border-radius:12px;padding:20px;border:1px solid #e3eaf3;box-shadow:0 3px 12px #142b4608}
+.coupon-card h3{margin:0 0 8px;color:#174d89;font-size:21px}
+.discount{font-size:25px;font-weight:bold;color:#16834b;margin:10px 0}
+.coupon-code{display:inline-block;background:#edf3fc;border:1px dashed #174d89;padding:9px 14px;border-radius:6px;font-weight:bold;letter-spacing:1px}
+.coupon-card p{font-size:14px;color:#65758b;line-height:1.5}
+.coupon-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;flex-wrap:wrap}
+.copy-btn{background:#e8f0fc;color:#174d89}
+.expiry{font-size:12px;color:#718096}
+.empty{background:white;padding:30px;text-align:center;border-radius:10px;color:#718096}
+.notice{margin-top:25px;background:#fff8e5;border:1px solid #f4dfa6;padding:14px;border-radius:8px;font-size:13px;color:#795b16;line-height:1.5}
+@media(max-width:650px){.coupon-grid{grid-template-columns:1fr}.heading h1{font-size:23px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>All in One Market</h2>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <h1>Coupons & Offers</h1>
+    <p>Find available offers and apply a coupon at checkout.</p>
+  </div>
+
+  <section class="coupon-form">
+    <h3>Apply Coupon Code</h3>
+
+    <div class="form-row">
+      <input type="text" id="couponInput" placeholder="Enter coupon code">
+      <button class="apply-btn" onclick="applyCoupon()">Apply Coupon</button>
+    </div>
+
+    <div class="message" id="couponMessage"></div>
+  </section>
+
+  <h2 class="section-title">Available Coupons</h2>
+
+  <section class="coupon-grid" id="couponGrid">
+
+    <article class="coupon-card">
+      <h3>WELCOME10</h3>
+      <div class="discount">10% OFF</div>
+      <p>Get 10% discount on your eligible order.</p>
+      <p>Minimum order: ₹499</p>
+      <div class="coupon-footer">
+        <span class="coupon-code">WELCOME10</span>
+        <button class="copy-btn" onclick="copyCoupon('WELCOME10')">Copy Code</button>
+      </div>
+      <div class="expiry">Demo expiry: 31 December 2027</div>
+    </article>
+
+    <article class="coupon-card">
+      <h3>SAVE100</h3>
+      <div class="discount">₹100 OFF</div>
+      <p>Save ₹100 on eligible purchases.</p>
+      <p>Minimum order: ₹999</p>
+      <div class="coupon-footer">
+        <span class="coupon-code">SAVE100</span>
+        <button class="copy-btn" onclick="copyCoupon('SAVE100')">Copy Code</button>
+      </div>
+      <div class="expiry">Demo expiry: 31 December 2027</div>
+    </article>
+
+    <article class="coupon-card">
+      <h3>SHOP15</h3>
+      <div class="discount">15% OFF</div>
+      <p>Get 15% off on eligible products.</p>
+      <p>Minimum order: ₹1499</p>
+      <div class="coupon-footer">
+        <span class="coupon-code">SHOP15</span>
+        <button class="copy-btn" onclick="copyCoupon('SHOP15')">Copy Code</button>
+      </div>
+      <div class="expiry">Demo expiry: 31 December 2027</div>
+    </article>
+
+    <article class="coupon-card">
+      <h3>FREESHIP</h3>
+      <div class="discount">FREE SHIPPING</div>
+      <p>Get free shipping on eligible orders.</p>
+      <p>Minimum order: ₹499</p>
+      <div class="coupon-footer">
+        <span class="coupon-code">FREESHIP</span>
+        <button class="copy-btn" onclick="copyCoupon('FREESHIP')">Copy Code</button>
+      </div>
+      <div class="expiry">Demo expiry: 31 December 2027</div>
+    </article>
+
+  </section>
+
+  <div class="notice">
+    Demo coupons only: These sample coupon codes are not connected to
+    checkout or a real discount system. Actual coupon validation and
+    discount application will be connected with the backend later.
+  </div>
+
+</main>
+<script>
+const couponData = {
+  WELCOME10:{
+    type:"percent",
+    value:10,
+    minimum:499,
+    description:"10% discount"
+  },
+  SAVE100:{
+    type:"fixed",
+    value:100,
+    minimum:999,
+    description:"₹100 discount"
+  },
+  SHOP15:{
+    type:"percent",
+    value:15,
+    minimum:1499,
+    description:"15% discount"
+  },
+  FREESHIP:{
+    type:"shipping",
+    value:0,
+    minimum:499,
+    description:"Free shipping"
+  }
+};
+
+function applyCoupon(){
+  const input=document.getElementById("couponInput");
+  const message=document.getElementById("couponMessage");
+  const code=input.value.trim().toUpperCase();
+
+  message.className="message";
+
+  if(!code){
+    message.textContent="Please enter a coupon code.";
+    message.classList.add("error-msg");
+    return;
+  }
+
+  if(!couponData[code]){
+    message.textContent="Invalid coupon code.";
+    message.classList.add("error-msg");
+    return;
+  }
+
+  const coupon=couponData[code];
+
+  message.textContent=
+    code+" is a demo coupon ("+coupon.description+"). "+
+    "Actual discount will be verified at checkout.";
+
+  message.classList.add("success-msg");
+}
+
+async function copyCoupon(code){
+  try{
+    await navigator.clipboard.writeText(code);
+    alert("Coupon code copied: "+code);
+  }catch(error){
+    const temp=document.createElement("textarea");
+    temp.value=code;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    temp.remove();
+    alert("Coupon code copied: "+code);
+  }
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+  
