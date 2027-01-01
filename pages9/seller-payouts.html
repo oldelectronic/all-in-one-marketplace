@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Payouts | All in One Market</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b4d}
+header{background:#102b50;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0;font-size:22px}
+header a{color:white;text-decoration:none;font-size:14px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.heading h1{margin:0 0 8px;font-size:27px}
+.heading p{color:#718096;margin:0 0 25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #142b4610}
+.card span{font-size:13px;color:#718096}
+.card h2{font-size:23px;color:#174d89;margin:12px 0 0}
+.section{background:white;padding:20px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 12px #142b4610}
+.section h2{margin-top:0;font-size:19px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select{padding:11px;border:1px solid #d7dfeb;border-radius:7px;font-size:14px}
+input{flex:1;min-width:180px}
+select{min-width:140px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #edf0f5;font-size:14px}
+th{background:#f7f9fc;color:#52647c}
+.status{padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.completed{background:#e4f7ed;color:#16834b}
+.pending{background:#fff4d8;color:#946500}
+.processing{background:#e8f0fc;color:#174d89}
+.empty{text-align:center;padding:25px;color:#718096}
+.notice{padding:14px;background:#fff8e5;border:1px solid #f4dfa6;border-radius:8px;color:#795b16;font-size:13px;line-height:1.5}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.heading h1{font-size:23px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>All in One Market</h2>
+  <a href="../seller.html">← Seller Dashboard</a>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <h1>Seller Payouts</h1>
+    <p>Track your payout records and payment status.</p>
+  </div>
+
+  <section class="stats">
+    <div class="card">
+      <span>Total Payouts</span>
+      <h2 id="totalPayouts">₹0</h2>
+    </div>
+    <div class="card">
+      <span>Completed Payouts</span>
+      <h2 id="completedPayouts">₹0</h2>
+    </div>
+    <div class="card">
+      <span>Pending Payouts</span>
+      <h2 id="pendingPayouts">₹0</h2>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Payout History</h2>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search Payout ID...">
+
+      <select id="statusFilter">
+        <option value="all">All Status</option>
+        <option value="Completed">Completed</option>
+        <option value="Pending">Pending</option>
+        <option value="Processing">Processing</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Payout ID</th>
+            <th>Date</th>
+            <th>Payment Method</th>
+            <th>Amount</th>
+            <th>Transaction ID</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="payoutList"></tbody>
+      </table>
+
+      <div class="empty" id="emptyMessage" style="display:none">
+        No payout records found.
+      </div>
+    </div>
+  </section>
+
+  <div class="notice">
+    Demo records only. No real money transfer or payout request is
+    performed on this page. Actual payouts will require backend
+    integration and verified seller payment details.
+  </div>
+
+</main>
+<script>
+const payouts=[
+  {
+    id:"PAY-1001",
+    date:"2026-12-20",
+    method:"Bank Transfer (Demo)",
+    amount:2250,
+    transaction:"DEMO-TXN-1001",
+    status:"Completed"
+  },
+  {
+    id:"PAY-1002",
+    date:"2026-12-22",
+    method:"UPI (Demo)",
+    amount:1620,
+    transaction:"DEMO-TXN-1002",
+    status:"Pending"
+  },
+  {
+    id:"PAY-1003",
+    date:"2026-12-25",
+    method:"Bank Transfer (Demo)",
+    amount:1080,
+    transaction:"DEMO-TXN-1003",
+    status:"Processing"
+  }
+];
+
+function money(amount){
+  return "₹"+amount.toLocaleString("en-IN");
+}
+
+function updateSummary(){
+  const completed=payouts.filter(p=>p.status==="Completed");
+  const pending=payouts.filter(p=>p.status==="Pending");
+
+  const total=payouts.reduce((sum,p)=>sum+p.amount,0);
+  const completedTotal=completed.reduce((sum,p)=>sum+p.amount,0);
+  const pendingTotal=pending.reduce((sum,p)=>sum+p.amount,0);
+
+  document.getElementById("totalPayouts").textContent=money(total);
+  document.getElementById("completedPayouts").textContent=money(completedTotal);
+  document.getElementById("pendingPayouts").textContent=money(pendingTotal);
+}
+
+function renderPayouts(){
+  const search=document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const status=document.getElementById("statusFilter").value;
+
+  const filtered=payouts.filter(p=>
+    p.id.toLowerCase().includes(search) &&
+    (status==="all" || p.status===status)
+  );
+
+  const list=document.getElementById("payoutList");
+  list.innerHTML="";
+
+  document.getElementById("emptyMessage").style.display=
+    filtered.length ? "none" : "block";
+
+  filtered.forEach(p=>{
+    const row=document.createElement("tr");
+
+    row.innerHTML=`
+      <td>${p.id}</td>
+      <td>${p.date}</td>
+      <td>${p.method}</td>
+      <td>${money(p.amount)}</td>
+      <td>${p.transaction}</td>
+      <td>
+        <span class="status ${p.status.toLowerCase()}">
+          ${p.status}
+        </span>
+      </td>
+    `;
+
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("searchInput")
+  .addEventListener("input",renderPayouts);
+
+document.getElementById("statusFilter")
+  .addEventListener("change",renderPayouts);
+
+updateSummary();
+renderPayouts();
+</script>
+
+</body>
+</html>
+
+
+
+  
