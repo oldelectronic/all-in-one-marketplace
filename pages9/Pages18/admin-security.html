@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Security | All in One Market</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#102b50;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;background:#24558d;padding:10px 15px;border-radius:7px}
+.container{max-width:900px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#64748b;margin-bottom:22px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #102b5010;margin-bottom:20px}
+.card h2{font-size:19px;margin-bottom:15px}
+label{display:block;font-size:14px;font-weight:bold;margin:14px 0 7px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px}
+button{padding:12px 18px;border:0;border-radius:7px;background:#1d4f91;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#153b70}
+.secondary{background:#64748b}
+.row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #e2e8f0}
+.row input{width:20px;height:20px}
+.notice{padding:13px;background:#eff6ff;border-radius:8px;color:#1e40af;font-size:13px;line-height:1.6;margin-top:15px}
+.message{font-size:13px;color:#64748b;margin-top:12px}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(max-width:600px){h1{font-size:23px}.row{align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>All in One Market — Admin</h2>
+<a href="../admin.html">Back to Admin</a>
+</header>
+
+<main class="container">
+
+<h1>Admin Security</h1>
+<p class="subtitle">Review account security and session settings.</p>
+
+<section class="card">
+<h2>Account Security</h2>
+
+<label for="adminEmail">Admin Email</label>
+<input type="email" id="adminEmail" placeholder="Enter admin email">
+
+<label for="sessionTimeout">Session Timeout</label>
+<select id="sessionTimeout">
+<option value="15">15 minutes</option>
+<option value="30">30 minutes</option>
+<option value="60">60 minutes</option>
+<option value="120">2 hours</option>
+</select>
+
+<div class="row">
+<div>
+<strong>Login Notifications</strong>
+<p class="message">Receive alerts about account logins.</p>
+</div>
+<input type="checkbox" id="loginAlerts" checked>
+</div>
+
+<div class="row">
+<div>
+<strong>Security Alerts</strong>
+<p class="message">Enable security alert preferences.</p>
+</div>
+<input type="checkbox" id="securityAlerts" checked>
+</div>
+
+<button id="saveBtn" style="margin-top:18px">Save Preferences</button>
+<p class="message" id="saveMessage"></p>
+</section>
+
+<section class="card">
+<h2>Password Management</h2>
+
+<p class="message">
+Use the authentication provider's secure password recovery process.
+This page does not store or change passwords.
+</p>
+
+<button id="passwordBtn" style="margin-top:15px">Open Account Profile</button>
+</section>
+
+<section class="card">
+<h2>Security Information</h2>
+
+<div class="row">
+<strong>Admin Authentication</strong>
+<span>Managed by Supabase Auth</span>
+</div>
+
+<div class="row">
+<strong>Admin Access</strong>
+<span>Protected by database permissions</span>
+</div>
+
+<div class="row">
+<strong>Password Storage</strong>
+<span>Handled by authentication provider</span>
+</div>
+
+<div class="notice">
+Important: These settings are only a front-end preferences interface.
+Real security enforcement must be configured through Supabase Auth,
+database policies and verified admin permissions.
+</div>
+</section>
+
+</main>
+
+<footer>© 2027 All in One Market. All rights reserved.</footer>
+
+<script>
+const STORAGE_KEY="allInOneMarketSecurityPreferences";
+
+const ids=[
+"adminEmail",
+"sessionTimeout",
+"loginAlerts",
+"securityAlerts"
+];
+
+function savePreferences(){
+const data={};
+
+ids.forEach(id=>{
+const element=document.getElementById(id);
+data[id]=element.type==="checkbox"
+?element.checked
+:element.value;
+});
+
+localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+
+document.getElementById("saveMessage").textContent=
+"Preferences saved in this browser.";
+}
+
+function loadPreferences(){
+try{
+const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+
+ids.forEach(id=>{
+if(data[id]===undefined)return;
+
+const element=document.getElementById(id);
+
+if(element.type==="checkbox"){
+element.checked=Boolean(data[id]);
+}else{
+element.value=data[id];
+}
+});
+}catch(error){
+document.getElementById("saveMessage").textContent=
+"Could not load preferences.";
+}
+}
+
+document.getElementById("saveBtn")
+.addEventListener("click",savePreferences);
+
+document.getElementById("passwordBtn")
+.addEventListener("click",()=>{
+window.location.href="../profile.html";
+});
+
+loadPreferences();
+</script>
+
+</body>
+</html>
