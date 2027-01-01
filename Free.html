@@ -4,7 +4,825 @@
 
 
 
+Worked for 2m 40s
 
+इस बार मैंने अनुमान के आधार पर रिपोर्ट नहीं बनाई। GitHub की main ब्रांच से सभी 46 वेबसाइट HTML फाइलों का पूरा source fetch करके उनके links, JavaScript references, forms, Supabase connections, localStorage और demo functionality की जाँच की है।
+
+आपकी बात सही है—होम पेज के अलावा कई पेजों में असली समस्या यह है कि कुछ पेज केवल दिखने के लिए बने हैं, लेकिन उनका डेटा Supabase से जुड़ा ही नहीं है।
+
+1. पूरी वेबसाइट का Audit Summary
+
+Repository में कुल 49 HTML फाइलें मिलीं:
+
+श्रेणी	फाइलें
+
+वेबसाइट के मुख्य और सहायक पेज	45
+Test page (testber.html)	1
+Archive/Documentation फाइलें (Free.html, Sql.html, Project all in one market.html)	3
+कुल	49
+
+
+सबसे बड़ी समस्याएँ
+
+1. Settings में 37 गलत या बिना target वाले hash links मिले। इनमें 29 अलग-अलग target IDs शामिल हैं।
+
+
+2. कई nested pages के Home, Admin और दूसरे navigation links गलत relative paths पर जाते हैं।
+
+
+3. Contact और Support के forms अभी वास्तविक संदेश भेजते ही नहीं हैं।
+
+
+4. Wishlist, Chat, Addresses, Reviews, Compare और कई Admin pages demo या temporary data पर चलते हैं।
+
+
+5. Seller Shop, Admin Settings, Admin Categories और दूसरे पेजों में localStorage इस्तेमाल हो रहा है, Supabase नहीं।
+
+
+6. Products page में image_urls और Second-Hand filter से जुड़ी समस्याएँ हैं।
+
+
+7. Settings में Guest menu, Admin Application और Language selection की functionality अधूरी है।
+
+
+
+
+---
+
+2. हर फाइल की अलग-अलग गलतियों की सूची
+
+A. मुख्य वेबसाइट और Account Pages
+
+1. index.html — Home Page
+
+स्थिति: कोई बड़ी पक्की source-code गलती नहीं मिली।
+
+Supabase से Featured Products लोड करने का कोड मौजूद है।
+
+Login और Admin verification मौजूद हैं।
+
+Products के लिए Realtime subscription भी मौजूद है।
+
+
+आपके बताए अनुसार Home Page को अभी सही काम करने वाला मानकर इसमें बदलाव की जरूरत नहीं दिखती।
+
+2. products.html
+
+मिली समस्याएँ: 2 मुख्य
+
+Products की Supabase query में image_urls नहीं लिया गया है। केवल image_url लिया जा रहा है। Seller page कई images को image_urls में रखता है। ऐसी स्थिति में Product Listing में सही image की जगह placeholder आ सकता है।
+
+Second-Hand filter में mismatch है। Settings से products.html?type=second-hand भेजा जाता है, जबकि Products page condition=used पढ़ता है। इसलिए Settings से Second-Hand Products खोलने पर सही filter लागू नहीं होता।
+
+
+3. product-details.html
+
+मिली समस्या: 1
+
+contactSeller() केवल alert दिखाता है: Seller contact system बाद में जोड़ा जाएगा। असली Seller Contact या Messaging नहीं होता।
+
+Product को Cart में डालने का हिस्सा localStorage पर आधारित है।
+
+
+4. cart.html
+
+मिली समस्या: 1 महत्वपूर्ण integration limitation
+
+Cart का डेटा shoppingCart नाम से localStorage में रहता है।
+
+Supabase में अलग से Customer Cart save/load करने की functionality नहीं मिली।
+
+दूसरे device या browser में Cart अपने-आप उपलब्ध नहीं होगा।
+
+
+यह अपने-आप में JavaScript error नहीं है, लेकिन अगर आपको account-based persistent cart चाहिए तो यह अधूरा है।
+
+5. checkout.html
+
+स्थिति: Supabase integration मौजूद, Backend verification बाकी
+
+place_marketplace_order RPC इस्तेमाल हो रहा है।
+
+Order बनने के बाद orders table से saved totals पढ़े जा रहे हैं।
+
+Cart success के बाद clear किया जाता है।
+
+
+जाँच बाकी: Supabase में RPC का वास्तविक अस्तित्व, parameter signature, permissions और RLS। केवल HTML देखकर इनकी पुष्टि नहीं की जा सकती।
+
+6. login.html
+
+स्थिति: Supabase Auth जुड़ा हुआ है।
+
+Login और Signup मौजूद हैं।
+
+Password reset मौजूद है।
+
+Signup में account_type: "customer" भेजा जाता है।
+
+Seller बनने की प्रक्रिया अलग Seller Registration page से होती है।
+
+
+इस source scan में कोई निश्चित broken link या missing DOM element नहीं मिला। Signup, email confirmation और photo upload को live account से टेस्ट करना बाकी है।
+
+7. profile.html
+
+मिली समस्याएँ: 2
+
+इसमें Wishlist और Saved Addresses के लिए वे sections मौजूद नहीं हैं जिन पर Settings से भेजा जा रहा है।
+
+profile.html?section=wishlist और profile.html?section=addresses को संभालने वाला query routing नहीं मिला।
+
+
+Profile update और profile picture upload के लिए Supabase code मौजूद है।
+
+8. customer.html
+
+मिली समस्या: 3 missing feature destinations
+
+#reviews target मौजूद नहीं है।
+
+#payments target मौजूद नहीं है।
+
+#coupons target मौजूद नहीं है।
+
+
+इसमें एक जरूरी सुधार: customer.html#ordersSection सही है। उस ID का section मौजूद है। पहले की रिपोर्ट में इसे गलत बताना मेरी गलती थी।
+
+Customer page में Orders, Tracking, Order Items और Returns से संबंधित Supabase code मौजूद है।
+
+9. seller.html
+
+मिली समस्याएँ: 2 मुख्य
+
+Stock Quantity input का default value 369 है। यह गलत default है।
+
+Settings में जिन Seller sections के links दिए गए हैं—Shop Profile, Orders, Returns, Earnings, Payments, Payouts और Messages—उनके matching hash IDs Seller page में नहीं मिले।
+
+
+Seller page में असली Supabase integration मौजूद है:
+
+Products
+
+Orders
+
+Returns
+
+Seller approval verification
+
+
+10. seller-registration.html
+
+स्थिति: Supabase integration मौजूद।
+
+Seller application sellers table में insert/update होती है।
+
+Pending और Approved status check होता है।
+
+इस source scan में कोई निश्चित broken navigation नहीं मिला।
+
+
+Live Supabase permissions और application submission की पुष्टि बाकी है।
+
+11. seller-shop.html
+
+मिली समस्याएँ: 2
+
+Shop Profile केवल localStorage में save होता है। Supabase में नहीं।
+
+Settings में Shop Profile का link seller.html#shop-profile है, जबकि यह अलग seller-shop.html फाइल है।
+
+इसके अपने navigation में ../seller.html दिया गया है। यह root-level फाइल के लिए गलत relative path है।
+
+
+इसलिए Shop Profile अभी वास्तविक marketplace seller profile नहीं बनाता।
+
+12. notifications.html
+
+स्थिति: Supabase integration मौजूद।
+
+Notifications table से data load होता है।
+
+Read और Delete functionality का code मौजूद है।
+
+Login check मौजूद है।
+
+
+Live permissions और notification delivery का परीक्षण बाकी है।
+
+
+---
+
+B. Settings Page — सबसे ज्यादा गलतियाँ
+
+13. settings.html
+
+मिली समस्याएँ: कम-से-कम 5 मुख्य समूह, 37 गलत hash references और 3 गलत section-query links।
+
+समस्या 1: Guest Menu छिपता नहीं
+
+guestMenu पर role-section class नहीं लगी है।
+
+CSS में केवल .role-section और .role-section.visible को hide/show किया गया है। इसलिए JavaScript का show(guestMenu, false) Guest Menu को वास्तव में hide नहीं करता।
+
+नतीजा: Login करने के बाद भी Guest Login/Signup विकल्प दिखाई दे सकते हैं।
+
+समस्या 2: Notifications और Customer Support के HTML cards गलत तरीके से nested हैं
+
+Notifications card के बंद होने से पहले Customer Support और Admin Application cards शुरू हो जाते हैं।
+
+इससे HTML structure और card layout गलत हो सकता है।
+
+समस्या 3: Admin Application बटन काम नहीं करता
+
+openAdminApplication बटन मौजूद है, लेकिन उसके लिए कोई click handler नहीं मिला।
+
+नतीजा: Apply for Admin दबाने पर कोई application submit नहीं होती।
+
+समस्या 4: Language selection अधूरा है
+
+Language चुनने पर केवल localStorage में value save होती है।
+
+पूरी वेबसाइट के text को चुनी हुई भाषा में बदलने वाला translation system नहीं मिला।
+
+समस्या 5: Section routing गलत है
+
+Settings में sectionMap है, लेकिन Wishlist और Addresses के links Profile page पर भेजे जाते हैं। Profile page इन query parameters को संभालता नहीं है।
+
+समस्या 6: 37 गलत hash links
+
+ये सभी links अपने destination page में मौजूद न होने वाले IDs पर भेजते हैं।
+
+Customer links:
+
+customer.html#reviews
+
+customer.html#payments
+
+customer.html#coupons
+
+
+Seller links:
+
+seller.html#shop-profile
+
+seller.html#orders
+
+seller.html#returns
+
+seller.html#earnings
+
+seller.html#payments
+
+seller.html#payouts
+
+seller.html#messages — कई जगह इस्तेमाल हुआ है।
+
+
+Admin links:
+
+admin.html#users
+
+admin.html#sellers
+
+admin.html#pending
+
+admin.html#approved
+
+admin.html#rejected
+
+admin.html#categories
+
+admin.html#brands
+
+admin.html#orders
+
+admin.html#refunds
+
+admin.html#payments
+
+admin.html#transactions
+
+admin.html#commission
+
+admin.html#payouts
+
+admin.html#coupons
+
+admin.html#offers
+
+admin.html#banners
+
+admin.html#notifications
+
+admin.html#reports
+
+admin.html#settings
+
+
+इनमें से संबंधित कई features की अलग-अलग HTML फाइलें repository में मौजूद हैं, लेकिन Settings उन्हें सही जगह नहीं भेजता।
+
+समस्या 7: गलत Policy links
+
+privacy.html दिया गया है, जबकि असली फाइल Privacy.html है।
+
+return-policy.html दिया गया है, जबकि असली फाइल Refund-Policy.html है।
+
+
+GitHub Pages पर filename case और सही path का महत्व है।
+
+
+---
+
+C. Support और Policy Pages
+
+14. contact.html
+
+मिली समस्या: 1 बड़ी
+
+Contact form का JavaScript खुद बताता है कि Backend submission जुड़ा नहीं है।
+
+Submit करने पर संदेश आता है कि आपका message भेजा नहीं गया।
+
+15. support.html
+
+मिली समस्याएँ: 2
+
+Support Request form अभी backend से जुड़ा नहीं है।
+
+Privacy Policy link privacy.html गलत नाम से दिया गया है।
+
+
+इसलिए Support Request submit करने से वास्तविक support ticket नहीं बनती।
+
+16. about.html
+
+मिली समस्या: 1
+
+Privacy Policy का link privacy.html है, जबकि असली फाइल Privacy.html है।
+
+
+17. Privacy.html
+
+स्थिति: कोई पक्की source-code या broken-link समस्या नहीं मिली।
+
+18. Refund-Policy.html
+
+मिली समस्या: 1
+
+Privacy Policy का link गलत filename case में है।
+
+
+19. terms.html
+
+मिली समस्याएँ: 2
+
+Privacy Policy का link गलत है।
+
+Return Policy के लिए return-policy.html दिया गया है, जो मौजूद नहीं है।
+
+
+20. shipping.html
+
+मिली समस्याएँ: 2
+
+Privacy Policy link गलत।
+
+Return Policy link गलत।
+
+
+21. cancellation.html
+
+मिली समस्याएँ: 2
+
+return-policy.html मौजूद नहीं है।
+
+privacy.html का case गलत है।
+
+
+
+---
+
+3. Nested Pages — जहाँ Navigation और Backend अधूरे हैं
+
+इन pages में काफी functionality केवल demo या temporary data पर आधारित है।
+
+22. pages/pages/chat.html
+
+मिली समस्याएँ: 2 समूह
+
+Chat messages केवल JavaScript के temporary conversations object में रहते हैं।
+
+Supabase या किसी persistent messaging backend से connection नहीं मिला।
+
+Home, Customer और Products के relative links गलत हैं।
+
+
+नतीजा: Page refresh करने पर भेजे गए messages गायब हो जाते हैं।
+
+23. pages/wishlist.html
+
+मिली समस्या: 1 बड़ी
+
+इसमें Sample Product One और Sample Product Two hardcoded हैं।
+
+Remove केवल HTML से card हटाता है।
+
+Add to Cart केवल alert दिखाता है।
+
+वास्तविक saved Wishlist या Cart integration नहीं है।
+
+
+24. pages15/admin-activity.html
+
+मिली समस्या: 1 बड़ी
+
+activities=[] खाली array है।
+
+Page खुद बताता है कि Backend connection pending है।
+
+वास्तविक Admin Activity Logs नहीं आते।
+
+
+25. pages3/compare.html
+
+मिली समस्या: 1 बड़ी
+
+Smartphone A और Smartphone B hardcoded हैं।
+
+Products page से चुने हुए असली products की comparison नहीं होती।
+
+Remove और Clear केवल temporary JavaScript array पर काम करते हैं।
+
+
+26. pages3/pages4/addresses.html
+
+मिली समस्याएँ: 2
+
+Addresses केवल let addresses=[] में रखे जाते हैं।
+
+Supabase और persistent storage connection नहीं मिला।
+
+Refresh के बाद addresses गायब हो जाते हैं।
+
+Home, Customer और Products के relative paths गलत हैं।
+
+
+27. pages3/pages4/pages5/pages6/payments.html
+
+मिली समस्याएँ: 2
+
+Payment records hardcoded sample data हैं।
+
+Page खुद Demo page बताता है।
+
+असली Orders या Payment records Supabase से नहीं आते।
+
+Home link गलत relative path पर है।
+
+
+28. pages3/pages4/pages5/pages7/coupons.html
+
+मिली समस्याएँ: 2
+
+Coupon codes Demo हैं।
+
+असली coupon validation या Supabase integration नहीं है।
+
+Home link गलत relative path पर है।
+
+
+29. pages3/pages4/pages5/pages7/pages8/seller-earnings.html
+
+मिली समस्याएँ: 2
+
+Earnings records hardcoded sample data हैं।
+
+Seller के असली Orders और Earnings से जुड़ाव नहीं है।
+
+Seller Dashboard और Seller Payouts के links गलत relative paths पर हैं।
+
+
+30. pages3/pages4/pages5/reviews.html
+
+मिली समस्याएँ: 2
+
+Reviews केवल JavaScript array में रखे जाते हैं।
+
+Page refresh पर नए reviews गायब हो जाते हैं।
+
+Supabase Reviews table से connection नहीं मिला।
+
+Home, Customer और Products के navigation paths गलत हैं।
+
+
+
+---
+
+4. Admin Pages — बहुत सारे केवल Frontend Demo हैं
+
+31. pages9/Pages17/Admin-settings.html
+
+मिली समस्याएँ: 2
+
+सभी settings केवल localStorage में save होती हैं।
+
+ये असली website-wide settings नहीं बदलतीं।
+
+Admin Dashboard का relative link गलत है।
+
+
+32. pages9/Pages18/admin-security.html
+
+मिली समस्याएँ: 2
+
+Security preferences केवल localStorage में save होती हैं।
+
+ये Supabase Auth की वास्तविक security enforcement नहीं करतीं।
+
+Admin और Profile के relative links गलत हैं।
+
+
+33. pages9/Pages20/admin-backup.html
+
+मिली समस्याएँ: 2
+
+असली Database Backup नहीं बनता।
+
+Storage Backup और Automatic Backup configured नहीं हैं।
+
+Export buttons भी वास्तविक database records export नहीं करते।
+
+Admin Dashboard का relative link गलत है।
+
+
+34. pages9/Pages21/admin-system-health.html
+
+मिली समस्याएँ: 2
+
+Database Health Check जुड़ा नहीं है।
+
+Authentication और Storage status वास्तविक रूप से check नहीं होते।
+
+Check Browser Status केवल browser में JavaScript उपलब्ध होने की पुष्टि करता है।
+
+Admin Dashboard का relative link गलत है।
+
+
+35. pages9/Pages22/admin-announcements.html
+
+मिली समस्याएँ: 2
+
+Announcements केवल browser localStorage में रहते हैं।
+
+सभी Customers या Sellers को notification/broadcast नहीं जाता।
+
+Admin Dashboard का relative link गलत है।
+
+
+36. pages9/Pages23/admin-faq.html
+
+मिली समस्याएँ: 2
+
+FAQ केवल browser localStorage में save होता है।
+
+Public website के FAQ system से connection नहीं मिला।
+
+Admin Dashboard का relative link गलत है।
+
+
+37. pages9/pages12/admin-users.html
+
+मिली समस्याएँ: 2
+
+Users का demo data इस्तेमाल होता है।
+
+Block/Unblock केवल temporary JavaScript data बदलता है।
+
+Supabase Auth users या profiles table से वास्तविक user management नहीं जुड़ा।
+
+Admin Dashboard का relative link गलत है।
+
+
+38. pages9/pages12/pages13/admin-categories.html
+
+मिली समस्याएँ: 2
+
+Categories केवल localStorage में save होती हैं।
+
+Supabase की categories table से connection नहीं है।
+
+Admin Dashboard का relative link गलत है।
+
+
+39. pages9/pages14/admin-reports.html
+
+मिली समस्याएँ: 2
+
+Page खुद बताता है कि Supabase से जुड़ा नहीं है।
+
+Report generation में currentRows=[] रखा जाता है।
+
+इसलिए वास्तविक Sales, Orders, Customers और Sellers reports नहीं बनतीं।
+
+CSV export के लिए भी कोई live records उपलब्ध नहीं होते।
+
+Admin Dashboard का relative link गलत है।
+
+
+40. pages9/pages16/admin-notifications.html
+
+मिली समस्याएँ: 2
+
+Notifications केवल temporary JavaScript array में रखे जाते हैं।
+
+Supabase Notifications table या Users तक वास्तविक broadcast नहीं होता।
+
+Admin Dashboard का relative link गलत है।
+
+
+41. pages9/pages19/admin-audit-logs.html
+
+मिली समस्याएँ: 2
+
+logs=[] खाली array है।
+
+Live audit logging जुड़ी नहीं है।
+
+Admin Dashboard का relative link गलत है।
+
+
+42. pages9/seller-payouts.html
+
+मिली समस्या: 1 बड़ी
+
+इसमें PAY-1001, PAY-1002 और PAY-1003 जैसे demo payout records हैं।
+
+असली Seller Payout या Bank/UPI transfer नहीं होता।
+
+Page खुद बताता है कि वास्तविक payout request और money transfer नहीं किया जाता।
+
+
+
+---
+
+5. बाकी फाइलें
+
+43. seller-shop.html
+
+ऊपर इसकी समस्या बताई गई है—यह localStorage-only demo है और Settings से सही तरह linked नहीं है।
+
+44. Details369/support.html
+
+मिली समस्याएँ: 2
+
+इस nested copy में root pages के links गलत relative paths पर हैं।
+
+Root support.html का duplicate version है, लेकिन इसकी navigation सही नहीं है।
+
+
+45. Details369/Details369/contact.html
+
+मिली समस्या: 1 बड़ा समूह
+
+यह root contact.html की nested duplicate copy है।
+
+इसमें Home, Products, Customer, Profile, About, Privacy और दूसरे root links गलत relative paths पर जाते हैं।
+
+कुल 14 local link references गलत resolve होते हैं।
+
+
+46. testber.html
+
+स्थिति: Test page
+
+यह अलग test page है।
+
+इसे production website के सामान्य navigation में नहीं रखना चाहिए।
+
+इसके Supabase और Home page से मिलते-जुलते code को production source समझकर सीधे इस्तेमाल नहीं करना चाहिए।
+
+
+
+---
+
+6. पूरे Repository में Navigation की गलतियाँ
+
+यह हिस्सा विशेष रूप से महत्वपूर्ण है, क्योंकि एक ही गलती कई pages को प्रभावित करती है।
+
+फाइल	गलत navigation
+
+Details369/Details369/contact.html	14 local links गलत
+Details369/support.html	13 local links गलत
+pages/pages/chat.html	Home, Customer, Products paths गलत
+pages3/pages4/addresses.html	Home, Customer, Products paths गलत
+pages3/pages4/pages5/pages6/payments.html	Home path गलत
+pages3/pages4/pages5/pages7/coupons.html	Home path गलत
+pages3/pages4/pages5/reviews.html	Home, Customer, Products paths गलत
+pages3/pages4/pages5/pages7/pages8/seller-earnings.html	Seller Dashboard और Payouts paths गलत
+pages9/Pages17/Admin-settings.html	Admin Dashboard path गलत
+pages9/Pages18/admin-security.html	Admin और Profile paths गलत
+pages9/Pages20/admin-backup.html	Admin Dashboard path गलत
+pages9/Pages21/admin-system-health.html	Admin Dashboard path गलत
+pages9/Pages22/admin-announcements.html	Admin Dashboard path गलत
+pages9/Pages23/admin-faq.html	Admin Dashboard path गलत
+pages9/pages12/admin-users.html	Admin Dashboard path गलत
+pages9/pages12/pages13/admin-categories.html	Admin Dashboard path गलत
+pages9/pages14/admin-reports.html	Admin Dashboard path गलत
+pages9/pages16/admin-notifications.html	Admin Dashboard path गलत
+pages9/pages19/admin-audit-logs.html	Admin Dashboard path गलत
+seller-shop.html	Root से ../seller.html गलत
+
+
+इसके अलावा Policy pages में filename की गलतियाँ हैं:
+
+privacy.html → Privacy.html
+
+return-policy.html → Refund-Policy.html
+
+
+
+---
+
+7. सबसे जरूरी बात: कौन-से पेज वास्तव में Backend से जुड़े हैं?
+
+इससे स्पष्ट होता है कि आपकी वेबसाइट में कौन-से हिस्से वास्तविक data पर काम कर रहे हैं और कौन-से अभी demo हैं।
+
+Feature	मौजूदा स्थिति
+
+Home / Featured Products	Supabase connected
+Login / Signup	Supabase Auth connected
+Product Listing	Supabase connected
+Product Details	Supabase connected
+Customer Orders	Supabase connected
+Seller Dashboard	Supabase connected
+Seller Registration	Supabase connected
+Profile	Supabase connected
+Notifications	Supabase connected
+Checkout	Supabase RPC इस्तेमाल करता है; live verification बाकी
+Cart	Browser localStorage
+Wishlist	Demo
+Chat	Demo
+Addresses	Temporary in-memory
+Compare	Hardcoded sample
+Reviews	Temporary in-memory
+Payments	Demo
+Coupons	Demo
+Seller Earnings	Demo
+Seller Payouts	Demo
+Admin Users	Demo
+Admin Categories	localStorage
+Admin Reports	Backend disconnected
+Admin Notifications	Temporary in-memory
+Admin Activity	Backend disconnected
+Admin Audit Logs	Backend disconnected
+Admin Backup	Backend disconnected
+Admin System Health	Backend disconnected
+Admin Announcements	localStorage
+Admin FAQ	localStorage
+Admin Security	localStorage preferences
+Admin Website Settings	localStorage
+
+
+
+---
+
+8. मेरी Audit का निष्कर्ष
+
+आपकी वेबसाइट की सबसे बड़ी समस्या केवल कुछ HTML links नहीं हैं। असली समस्या यह है कि कई pages का Frontend बना हुआ है, लेकिन उनके पीछे वास्तविक data flow और Supabase integration नहीं है।
+
+इसलिए केवल links ठीक करने से पूरी वेबसाइट काम नहीं करने लगेगी।
+
+काम की प्राथमिकता यह होनी चाहिए:
+
+1. Settings और सभी Navigation links ठीक करना।
+
+
+2. Products, Product Details, Cart और Checkout का पूरा flow verify करना।
+
+
+3. Customer Dashboard, Wishlist, Addresses, Reviews और Payments को वास्तविक data से जोड़ना।
+
+
+4. Seller Dashboard, Shop Profile, Earnings और Payouts को सही करना।
+
+
+5. Admin के सभी Demo pages को मौजूदा Supabase tables और permissions से जोड़ना।
+
+
+6. Support, Contact और Chat को वास्तविक submission/messaging system से जोड़ना।
+
+
+7. अंत में प्रत्येक role से पूरे flow का परीक्षण करना।
+
+
+
+महत्वपूर्ण सीमा: यह main branch के source code का static audit है। मैंने सभी 46 HTML फाइलें fetch की हैं, लेकिन इस रिपोर्ट को 46 pages का live browser click-test या Supabase database/RLS audit नहीं कह रहा हूँ। RPC, database policies और live account behavior की अलग जाँच जरूरी है।
+
+अभी तक किसी भी फाइल में बदलाव नहीं किया गया है और न ही कोई commit/push किया गया है।
+
+Repository: [GitHub Repository](https://github.com/oldelectronic/all-in-one-marketplace?utm_source=chatgpt.com)
+Live Website: [All In One Market – Live Website](https://oldelectronic.github.io/all-in-one-marketplace/index.html?utm_source=chatgpt.com)
 
 
 Worked for 55s
