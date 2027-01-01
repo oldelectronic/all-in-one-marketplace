@@ -361,16 +361,6 @@ header{
  color:#193b68;
 }
 
-/* SELLER NAVIGATION VISIBILITY */
-
-.bottom-nav .seller-only{
- display:none;
-}
-
-.bottom-nav.seller-mode .seller-only{
- display:flex;
-}
-
 /* RESPONSIVE */
 
 @media(max-width:700px){
@@ -408,6 +398,16 @@ header{
   width:23px;
   height:23px;
  }
+}
+
+/* BUYER / SELLER NAVIGATION */
+
+.bottom-nav a.seller-only{
+ display:none;
+}
+
+.bottom-nav a.seller-only.visible{
+ display:flex;
 }
 </style>
 </head>
@@ -449,11 +449,16 @@ header{
   <div class="menu-title">MAIN MENU</div>
 
   <a href="index.html">Home</a>
+
+  <!-- सभी प्रोडक्ट -->
   <a href="products.html"> All Products</a>
+
+  <!-- केवल सेकंड हैंड प्रोडक्ट -->
   <a href="products.html?condition=used">Second-Hand Products</a>
+
   <a href="cart.html">My Cart</a>
   <a href="notifications.html">Notifications</a>
-  <a href="seller.html">Seller Center</a>
+  <a href="seller.html" id="sellerMenuLink" style="display:none">Seller Center</a>
 
   <a href="admin.html" id="adminLink" class="admin-link">
    Admin Dashboard
@@ -489,7 +494,7 @@ header{
  </div>
 </section>
 
-<nav class="bottom-nav" id="bottomNavigation">
+<nav class="bottom-nav">
 
  <a href="index.html" class="active" aria-current="page">
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -510,7 +515,7 @@ header{
   <small>Products</small>
  </a>
 
- <a href="seller.html" class="seller-only" id="sellerNavigationButton">
+ <a href="seller.html" id="sellerNavLink" class="seller-only">
   <svg viewBox="0 0 24 24" aria-hidden="true">
    <circle cx="12" cy="8" r="4"/>
    <path d="M4 21a8 8 0 0 1 16 0"/>
@@ -536,6 +541,7 @@ header{
  </a>
 
 </nav>
+
 <script type="module">
 
 import {createClient} from
@@ -606,58 +612,49 @@ document.getElementById("homeSearch")
  if(event.key==="Enter") searchProducts();
 });
 
-/* LOGIN, USER ROLE AND ADMIN STATUS */
+/* LOGIN, SELLER AND ADMIN STATUS */
 
 const loginLink=document.getElementById("loginLink");
 const profileLink=document.querySelector('a[href="profile.html"]');
 const logoutLink=document.getElementById("logoutLink");
 const adminLink=document.getElementById("adminLink");
-const bottomNavigation=document.getElementById("bottomNavigation");
+const sellerMenuLink=document.getElementById("sellerMenuLink");
+const sellerNavLink=document.getElementById("sellerNavLink");
 
-let roleCheckRunning=false;
+let authCheckSequence=0;
 
-function setBuyerNavigation(){
- bottomNavigation.classList.remove("seller-mode");
-}
-
-function setSellerNavigation(){
- bottomNavigation.classList.add("seller-mode");
+function setSellerVisibility(isSeller){
+ sellerMenuLink.style.display=isSeller?"flex":"none";
+ sellerNavLink.classList.toggle("visible",isSeller);
 }
 
 async function checkLogin(){
 
- if(roleCheckRunning) return;
+ const currentCheck=++authCheckSequence;
 
- roleCheckRunning=true;
+ const {data,error}=await supabase.auth.getSession();
+
+ if(currentCheck!==authCheckSequence) return;
+
+ if(error){
+  console.error("Login check error:",error.message);
+  setSellerVisibility(false);
+  return;
+ }
+
+ const user=data.session?.user;
+ const loggedIn=!!user;
+
+ loginLink.style.display=loggedIn?"none":"flex";
+ profileLink.style.display=loggedIn?"flex":"none";
+ logoutLink.style.display=loggedIn?"flex":"none";
+
+ adminLink.classList.remove("visible");
+ setSellerVisibility(false);
+
+ if(!user) return;
 
  try{
-
-  const {data,error}=await supabase.auth.getSession();
-
-  if(error){
-   console.error("Login check error:",error.message);
-   return;
-  }
-
-  const user=data.session?.user;
-  const loggedIn=!!user;
-
-  loginLink.style.display=loggedIn?"none":"flex";
-  profileLink.style.display=loggedIn?"flex":"none";
-  logoutLink.style.display=loggedIn?"flex":"none";
-
-  adminLink.classList.remove("visible");
-
-  // Default navigation for visitors and Buyers.
-  setBuyerNavigation();
-
-  if(!user) return;
-
-  /*
-   * User role is read from the existing profiles table.
-   * account_type = seller -> five navigation buttons.
-   * account_type = customer -> four navigation buttons.
-   */
 
   const {data:profile,error:profileError}=await supabase
    .from("profiles")
@@ -665,35 +662,33 @@ async function checkLogin(){
    .eq("id",user.id)
    .maybeSingle();
 
+  if(currentCheck!==authCheckSequence) return;
+
   if(profileError){
-   console.error("Profile role check error:",profileError.message);
-  }else if(profile?.account_type==="seller"){
-   setSellerNavigation();
+   console.error("Seller role check error:",profileError.message);
   }else{
-   setBuyerNavigation();
+   const accountType=String(profile?.account_type||"")
+    .trim()
+    .toLowerCase();
+
+   setSellerVisibility(accountType==="seller");
   }
 
-  // Admin visibility is checked separately.
   const {data:adminRecord,error:adminError}=await supabase
    .from("admin_users")
    .select("user_id")
    .eq("user_id",user.id)
    .maybeSingle();
 
+  if(currentCheck!==authCheckSequence) return;
+
   if(!adminError && adminRecord){
    adminLink.classList.add("visible");
-  }else if(adminError){
-   console.error("Admin verification error:",adminError.message);
   }
 
  }catch(error){
-
-  console.error("Account status check error:",error);
-
-  setBuyerNavigation();
-
- }finally{
-  roleCheckRunning=false;
+  console.error("Account verification error:",error);
+  setSellerVisibility(false);
  }
 
 }
@@ -701,7 +696,9 @@ async function checkLogin(){
 checkLogin();
 
 supabase.auth.onAuthStateChange(()=>{
- checkLogin();
+ setTimeout(()=>{
+  checkLogin();
+ },0);
 });
 
 /* LOGOUT */
@@ -760,10 +757,14 @@ function getCondition(condition){
 /* LOAD PRODUCTS */
 
 let loadingProducts=false;
+let reloadProductsQueued=false;
 
 async function loadFeaturedProducts(){
 
- if(loadingProducts) return;
+ if(loadingProducts){
+  reloadProductsQueued=true;
+  return;
+ }
 
  loadingProducts=true;
 
@@ -800,8 +801,18 @@ async function loadFeaturedProducts(){
 
    let image="";
 
-   if(Array.isArray(product.image_urls)&&product.image_urls.length){
-    image=product.image_urls[0];
+   let imageURLs=product.image_urls;
+
+   if(typeof imageURLs==="string"){
+    try{
+     imageURLs=JSON.parse(imageURLs);
+    }catch(error){
+     imageURLs=[];
+    }
+   }
+
+   if(Array.isArray(imageURLs)&&imageURLs.length){
+    image=imageURLs[0];
    }else if(product.image_url){
     image=product.image_url;
    }
@@ -850,7 +861,14 @@ async function loadFeaturedProducts(){
   `;
 
  }finally{
+
   loadingProducts=false;
+
+  if(reloadProductsQueued){
+   reloadProductsQueued=false;
+   loadFeaturedProducts();
+  }
+
  }
 
 }
@@ -886,3 +904,5 @@ window.addEventListener("beforeunload",()=>{
 
 </body>
 </html>
+
+ 
