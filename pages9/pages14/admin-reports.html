@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Reports | All in One Market</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#102b50;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header h2{font-size:22px}
+header a{color:white;text-decoration:none;background:#24558d;padding:10px 15px;border-radius:7px}
+.container{max-width:1200px;margin:30px auto;padding:0 18px}
+.heading{margin-bottom:22px}
+.heading h1{font-size:27px;margin-bottom:7px}
+.heading p{color:#64748b}
+.filters,.card,.table-box{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 14px #102b5010;margin-bottom:20px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.field{display:flex;flex-direction:column;gap:7px;flex:1;min-width:150px}
+label{font-size:13px;font-weight:bold;color:#475569}
+input,select{padding:11px;border:1px solid #cbd5e1;border-radius:7px;width:100%;background:white}
+button{border:0;border-radius:7px;padding:11px 16px;cursor:pointer;font-weight:bold;background:#1d4f91;color:white}
+button:hover{background:#153b70}
+.secondary{background:#64748b}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:22px}
+.stat{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 14px #102b5010}
+.stat p{color:#64748b;font-size:14px;margin-bottom:10px}
+.stat h2{font-size:25px;color:#123d70}
+.table-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.table-head h2{font-size:19px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #e2e8f0;font-size:14px}
+th{background:#f1f5f9;color:#334155}
+.empty{text-align:center;color:#64748b;padding:25px}
+.message{font-size:13px;color:#64748b;margin-top:12px}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+@media(max-width:600px){header h2{font-size:18px}.heading h1{font-size:23px}.filters button{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>All in One Market — Admin</h2>
+  <a href="../admin.html">Back to Admin</a>
+</header>
+
+<main class="container">
+
+  <section class="heading">
+    <h1>Admin Reports Dashboard</h1>
+    <p>View marketplace reports and export report data.</p>
+  </section>
+
+  <section class="filters">
+    <div class="field">
+      <label for="reportType">Report Type</label>
+      <select id="reportType">
+        <option value="sales">Sales Report</option>
+        <option value="orders">Orders Report</option>
+        <option value="customers">Customer Report</option>
+        <option value="sellers">Seller Report</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="startDate">Start Date</label>
+      <input type="date" id="startDate">
+    </div>
+
+    <div class="field">
+      <label for="endDate">End Date</label>
+      <input type="date" id="endDate">
+    </div>
+
+    <button id="generateBtn">Generate Report</button>
+    <button id="exportBtn">Export CSV</button>
+  </section>
+
+  <section class="cards">
+    <div class="stat">
+      <p>Total Sales</p>
+      <h2 id="totalSales">₹0</h2>
+    </div>
+    <div class="stat">
+      <p>Total Orders</p>
+      <h2 id="totalOrders">0</h2>
+    </div>
+    <div class="stat">
+      <p>Total Customers</p>
+      <h2 id="totalCustomers">0</h2>
+    </div>
+    <div class="stat">
+      <p>Total Sellers</p>
+      <h2 id="totalSellers">0</h2>
+    </div>
+  </section>
+
+  <section class="table-box">
+    <div class="table-head">
+      <h2 id="tableTitle">Sales Report</h2>
+      <span id="recordCount">0 Records</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead id="tableHead">
+          <tr>
+            <th>Date</th>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="reportBody">
+          <tr><td colspan="5" class="empty">No report data available.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="message" id="reportMessage">
+      This is a front-end report interface. It is not connected to Supabase yet.
+    </p>
+  </section>
+
+</main>
+
+<footer>© 2027 All in One Market. All rights reserved.</footer>
+
+<script>
+const reportType = document.getElementById("reportType");
+const startDate = document.getElementById("startDate");
+const endDate = document.getElementById("endDate");
+const reportBody = document.getElementById("reportBody");
+const tableHead = document.getElementById("tableHead");
+const tableTitle = document.getElementById("tableTitle");
+const recordCount = document.getElementById("recordCount");
+const reportMessage = document.getElementById("reportMessage");
+
+let currentRows = [];
+
+const reportColumns = {
+  sales: ["Date","Order ID","Customer","Amount","Status"],
+  orders: ["Date","Order ID","Customer","Items","Status"],
+  customers: ["Customer ID","Customer Name","Email","Joined Date","Status"],
+  sellers: ["Seller ID","Shop Name","Email","Joined Date","Status"]
+};
+
+function renderReport(){
+  const type = reportType.value;
+  const columns = reportColumns[type];
+
+  tableTitle.textContent = type.charAt(0).toUpperCase()+type.slice(1)+" Report";
+
+  tableHead.innerHTML = "<tr>"+columns.map(c=>`<th>${c}</th>`).join("")+"</tr>";
+
+  currentRows = [];
+
+  reportBody.innerHTML =
+    `<tr><td colspan="${columns.length}" class="empty">
+    No ${type} data available. Connect Supabase to load live reports.
+    </td></tr>`;
+
+  recordCount.textContent = "0 Records";
+
+  document.getElementById("totalSales").textContent = "₹0";
+  document.getElementById("totalOrders").textContent = "0";
+  document.getElementById("totalCustomers").textContent = "0";
+  document.getElementById("totalSellers").textContent = "0";
+
+  reportMessage.textContent =
+    "No live data is connected. This page currently provides report filters and CSV export structure only.";
+}
+
+function generateReport(){
+  if(startDate.value && endDate.value && startDate.value>endDate.value){
+    alert("End date must be after the start date.");
+    return;
+  }
+  renderReport();
+}
+
+function exportCSV(){
+  if(currentRows.length===0){
+    alert("There is no report data to export yet. Connect Supabase and load report records first.");
+    return;
+  }
+
+  const columns = reportColumns[reportType.value];
+  const csv = [
+    columns.join(","),
+    ...currentRows.map(row=>row.map(value=>
+      `"${String(value).replace(/"/g,'""')}"`
+    ).join(","))
+  ].join("\n");
+
+  const blob = new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = reportType.value+"-report.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("generateBtn").addEventListener("click",generateReport);
+document.getElementById("exportBtn").addEventListener("click",exportCSV);
+reportType.addEventListener("change",renderReport);
+
+renderReport();
+</script>
+
+</body>
+</html>
