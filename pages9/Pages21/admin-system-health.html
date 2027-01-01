@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Health | All in One Market</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#102b50;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;background:#24558d;padding:10px 15px;border-radius:7px}
+.container{max-width:1050px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#64748b;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;padding:21px;border-radius:12px;box-shadow:0 3px 14px #102b5010;margin-bottom:20px}
+.card h2{font-size:18px;margin-bottom:12px}
+.status{display:inline-block;padding:6px 11px;border-radius:20px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:bold}
+.description{font-size:13px;color:#64748b;margin-top:12px;line-height:1.5}
+button{padding:11px 17px;border:0;border-radius:7px;background:#1d4f91;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#153b70}
+.message{font-size:13px;color:#64748b;margin-top:14px}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>All in One Market — Admin</h2>
+<a href="../admin.html">Back to Admin</a>
+</header>
+
+<main class="container">
+
+<h1>System Health Dashboard</h1>
+<p class="subtitle">Monitor marketplace service configuration.</p>
+
+<section class="grid">
+
+<div class="card">
+<h2>Website Status</h2>
+<span class="status">Not Checked</span>
+<p class="description">Live website availability has not been verified by this page.</p>
+</div>
+
+<div class="card">
+<h2>Database Status</h2>
+<span class="status">Not Connected</span>
+<p class="description">Supabase database health check is not configured.</p>
+</div>
+
+<div class="card">
+<h2>Authentication</h2>
+<span class="status">Not Checked</span>
+<p class="description">Authentication service status requires a secure connection.</p>
+</div>
+
+<div class="card">
+<h2>Storage Status</h2>
+<span class="status">Not Checked</span>
+<p class="description">Product and profile storage status is not verified.</p>
+</div>
+
+</section>
+
+<section class="card">
+<h2>System Information</h2>
+
+<p class="description">Application: All in One Market</p>
+<p class="description">Environment: Frontend Dashboard</p>
+<p class="description">Database Provider: Supabase</p>
+<p class="description">Health Monitoring: Not Configured</p>
+
+<br>
+<button id="checkBtn">Check Browser Status</button>
+<p class="message" id="result">
+No system check has been performed.
+</p>
+</section>
+
+<section class="card">
+<h2>Important Information</h2>
+<p class="description">
+This dashboard currently displays configuration information only.
+It does not verify server uptime, database health, storage availability
+or backend performance. Real monitoring requires secure backend health
+endpoints and appropriate permissions.
+</p>
+</section>
+
+</main>
+
+<footer>
+© 2027 All in One Market. All rights reserved.
+</footer>
+
+<script>
+document.getElementById("checkBtn").addEventListener("click",function(){
+
+const result=document.getElementById("result");
+
+result.textContent=
+"Browser check completed. Browser is running and JavaScript is available. Backend services have not been checked.";
+
+});
+</script>
+
+</body>
+</html>
