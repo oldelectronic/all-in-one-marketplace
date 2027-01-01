@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Notifications | All in One Market</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#102b50;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;background:#24558d;padding:10px 15px;border-radius:7px}
+.container{max-width:1000px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#64748b;margin-bottom:22px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 14px #102b5010;margin-bottom:20px}
+label{display:block;font-size:14px;font-weight:bold;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+button{padding:11px 16px;border:0;border-radius:7px;background:#1d4f91;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#153b70}
+.secondary{background:#64748b}
+.notification{padding:16px;border:1px solid #e2e8f0;border-radius:9px;margin-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.notification h3{font-size:16px;margin-bottom:6px}
+.notification p{font-size:14px;color:#64748b}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.empty{text-align:center;color:#64748b;padding:25px}
+.message{margin-top:12px;font-size:13px;color:#64748b}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(max-width:600px){h1{font-size:23px}.notification{align-items:flex-start}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>All in One Market — Admin</h2>
+<a href="../admin.html">Back to Admin</a>
+</header>
+
+<main class="container">
+
+<h1>Admin Notifications</h1>
+<p class="subtitle">Create and manage marketplace notifications.</p>
+
+<section class="card">
+<h2>Create Notification</h2>
+
+<form id="notificationForm">
+
+<label for="title">Notification Title</label>
+<input id="title" type="text" maxlength="100" required>
+
+<label for="description">Message</label>
+<textarea id="description" maxlength="500" required></textarea>
+
+<label for="target">Send To</label>
+<select id="target">
+<option value="all">All Users</option>
+<option value="customers">Customers</option>
+<option value="sellers">Sellers</option>
+</select>
+
+<br><br>
+<button type="submit">Add Notification</button>
+
+<p class="message" id="formMessage">
+Notifications are currently saved only in this browser.
+</p>
+
+</form>
+</section>
+
+<section class="card">
+<h2>Notification List</h2>
+
+<div id="notificationList">
+<p class="empty">No notifications available.</p>
+</div>
+
+<p class="message" id="listMessage">
+This page is not connected to Supabase yet.
+</p>
+</section>
+
+</main>
+
+<footer>© 2027 All in One Market. All rights reserved.</footer>
+
+<script>
+const form=document.getElementById("notificationForm");
+const list=document.getElementById("notificationList");
+const formMessage=document.getElementById("formMessage");
+const listMessage=document.getElementById("listMessage");
+
+let notifications=[];
+
+function safe(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[char]);
+}
+
+function render(){
+if(notifications.length===0){
+list.innerHTML='<p class="empty">No notifications available.</p>';
+return;
+}
+
+list.innerHTML=notifications.map(item=>`
+<div class="notification">
+<div>
+<h3>${safe(item.title)}</h3>
+<p>${safe(item.description)}</p>
+<p>Audience: ${safe(item.target)} | ${safe(item.date)}</p>
+</div>
+<div class="actions">
+<button class="secondary" data-delete="${item.id}">Delete</button>
+</div>
+</div>
+`).join("");
+}
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const title=document.getElementById("title").value.trim();
+const description=document.getElementById("description").value.trim();
+const target=document.getElementById("target").value;
+
+if(!title||!description)return;
+
+notifications.unshift({
+id:Date.now(),
+title,
+description,
+target,
+date:new Date().toLocaleString()
+});
+
+form.reset();
+formMessage.textContent="Notification added to this browser's temporary page data.";
+render();
+});
+
+list.addEventListener("click",function(e){
+const id=e.target.dataset.delete;
+if(!id)return;
+
+notifications=notifications.filter(item=>item.id!==Number(id));
+render();
+});
+
+render();
+</script>
+
+</body>
+</html>
