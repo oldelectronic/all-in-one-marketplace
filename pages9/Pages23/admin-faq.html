@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin FAQ | All in One Market</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#102b50;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;background:#24558d;padding:10px 15px;border-radius:7px}
+.container{max-width:950px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#64748b;margin-bottom:22px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #102b5010;margin-bottom:20px}
+h2{font-size:19px;margin-bottom:15px}
+label{display:block;font-size:14px;font-weight:bold;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}
+textarea{min-height:100px;resize:vertical}
+button{padding:11px 16px;border:0;border-radius:7px;background:#1d4f91;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#153b70}
+.delete{background:#dc2626}
+.secondary{background:#64748b}
+.faq{background:#f8fafc;border:1px solid #e2e8f0;padding:16px;border-radius:9px;margin-top:12px}
+.faq h3{font-size:16px;margin-bottom:8px}
+.faq p{font-size:14px;color:#64748b;line-height:1.6}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.message{font-size:13px;color:#64748b;margin-top:12px}
+.empty{text-align:center;padding:25px;color:#64748b}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(max-width:600px){h1{font-size:23px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>All in One Market — Admin</h2>
+<a href="../admin.html">Back to Admin</a>
+</header>
+
+<main class="container">
+
+<h1>FAQ Management</h1>
+<p class="subtitle">Manage frequently asked questions.</p>
+
+<section class="card">
+
+<h2 id="formTitle">Add New FAQ</h2>
+
+<form id="faqForm">
+
+<label for="question">Question</label>
+<input id="question" maxlength="250" required placeholder="Enter question">
+
+<label for="answer">Answer</label>
+<textarea id="answer" maxlength="1500" required placeholder="Enter answer"></textarea>
+
+<label for="category">Category</label>
+<select id="category">
+<option value="General">General</option>
+<option value="Orders">Orders</option>
+<option value="Payments">Payments</option>
+<option value="Shipping">Shipping</option>
+<option value="Returns">Returns</option>
+<option value="Seller">Seller</option>
+</select>
+
+<br><br>
+<button type="submit" id="saveBtn">Add FAQ</button>
+<button type="button" class="secondary" id="cancelBtn" hidden>Cancel Edit</button>
+
+<p class="message" id="formMessage">
+FAQs are saved in this browser only.
+</p>
+
+</form>
+</section>
+
+<section class="card">
+<h2>All FAQs</h2>
+
+<label for="searchFaq">Search FAQs</label>
+<input id="searchFaq" type="search" placeholder="Search question or answer...">
+
+<div id="faqList">
+<p class="empty">No FAQs added yet.</p>
+</div>
+</section>
+
+</main>
+
+<footer>© 2027 All in One Market. All rights reserved.</footer>
+
+<script>
+const KEY="allInOneMarketAdminFAQs";
+
+const form=document.getElementById("faqForm");
+const question=document.getElementById("question");
+const answer=document.getElementById("answer");
+const category=document.getElementById("category");
+const faqList=document.getElementById("faqList");
+const search=document.getElementById("searchFaq");
+const formMessage=document.getElementById("formMessage");
+
+let faqs=[];
+let editingId=null;
+
+function safe(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[char]);
+}
+
+function saveData(){
+localStorage.setItem(KEY,JSON.stringify(faqs));
+}
+
+function resetForm(){
+form.reset();
+editingId=null;
+document.getElementById("formTitle").textContent="Add New FAQ";
+document.getElementById("saveBtn").textContent="Add FAQ";
+document.getElementById("cancelBtn").hidden=true;
+}
+
+function render(){
+const query=search.value.trim().toLowerCase();
+
+const filtered=faqs.filter(item=>
+(item.question+" "+item.answer+" "+item.category)
+.toLowerCase().includes(query)
+);
+
+if(!filtered.length){
+faqList.innerHTML='<p class="empty">No FAQs found.</p>';
+return;
+}
+
+faqList.innerHTML=filtered.map(item=>`
+<div class="faq">
+<h3>${safe(item.question)}</h3>
+<p>${safe(item.answer).replace(/\n/g,"<br>")}</p>
+<p class="message">Category: ${safe(item.category)}</p>
+<div class="actions">
+<button data-edit="${item.id}">Edit</button>
+<button class="delete" data-delete="${item.id}">Delete</button>
+</div>
+</div>
+`).join("");
+}
+
+form.addEventListener("submit",function(event){
+event.preventDefault();
+
+const q=question.value.trim();
+const a=answer.value.trim();
+
+if(!q||!a)return;
+
+if(editingId!==null){
+faqs=faqs.map(item=>item.id===editingId
+?{...item,question:q,answer:a,category:category.value}
+:item
+);
+formMessage.textContent="FAQ updated in this browser.";
+}else{
+faqs.unshift({
+id:Date.now(),
+question:q,
+answer:a,
+category:category.value
+});
+formMessage.textContent="FAQ added in this browser.";
+}
+
+saveData();
+resetForm();
+render();
+});
+
+faqList.addEventListener("click",function(event){
+
+const editId=event.target.dataset.edit;
+const deleteId=event.target.dataset.delete;
+
+if(editId){
+const item=faqs.find(f=>f.id===Number(editId));
+if(!item)return;
+
+editingId=item.id;
+question.value=item.question;
+answer.value=item.answer;
+category.value=item.category;
+
+document.getElementById("formTitle").textContent="Edit FAQ";
+document.getElementById("saveBtn").textContent="Update FAQ";
+document.getElementById("cancelBtn").hidden=false;
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+if(deleteId){
+if(!confirm("Delete this FAQ?"))return;
+
+faqs=faqs.filter(item=>item.id!==Number(deleteId));
+saveData();
+render();
+}
+});
+
+document.getElementById("cancelBtn").addEventListener("click",resetForm);
+
+search.addEventListener("input",render);
+
+function loadData(){
+try{
+const data=JSON.parse(localStorage.getItem(KEY)||"[]");
+faqs=Array.isArray(data)?data:[];
+}catch(error){
+faqs=[];
+}
+render();
+}
+
+loadData();
+</script>
+
+</body>
+</html>
