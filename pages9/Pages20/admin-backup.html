@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Backup | All in One Market</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#102b50;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;background:#24558d;padding:10px 15px;border-radius:7px}
+.container{max-width:950px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#64748b;margin-bottom:22px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #102b5010;margin-bottom:20px}
+.card h2{font-size:19px;margin-bottom:15px}
+.option{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #e2e8f0}
+.option p{font-size:13px;color:#64748b;margin-top:5px}
+button{padding:11px 16px;border:0;border-radius:7px;background:#1d4f91;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#153b70}
+.secondary{background:#64748b}
+.notice{background:#eff6ff;padding:15px;border-radius:8px;color:#1e40af;font-size:13px;line-height:1.6}
+#message{font-size:13px;color:#64748b;margin-top:15px}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(max-width:600px){h1{font-size:23px}.option{align-items:flex-start;flex-direction:column}.option button{width:100%}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>All in One Market — Admin</h2>
+<a href="../admin.html">Back to Admin</a>
+</header>
+
+<main class="container">
+
+<h1>Admin Backup Center</h1>
+<p class="subtitle">Manage marketplace data export and backup information.</p>
+
+<section class="card">
+<h2>Export Data</h2>
+
+<div class="option">
+<div>
+<strong>Products Data</strong>
+<p>Export product records in CSV format.</p>
+</div>
+<button data-export="products">Export Products</button>
+</div>
+
+<div class="option">
+<div>
+<strong>Orders Data</strong>
+<p>Export order records in CSV format.</p>
+</div>
+<button data-export="orders">Export Orders</button>
+</div>
+
+<div class="option">
+<div>
+<strong>Customers Data</strong>
+<p>Export customer records in CSV format.</p>
+</div>
+<button data-export="customers">Export Customers</button>
+</div>
+
+<div class="option">
+<div>
+<strong>Sellers Data</strong>
+<p>Export seller records in CSV format.</p>
+</div>
+<button data-export="sellers">Export Sellers</button>
+</div>
+
+<p id="message">No live database connection is configured.</p>
+</section>
+
+<section class="card">
+<h2>Backup Information</h2>
+
+<div class="option">
+<div>
+<strong>Database Backup</strong>
+<p>Database backups must be configured through Supabase.</p>
+</div>
+<span>Not Connected</span>
+</div>
+
+<div class="option">
+<div>
+<strong>Storage Backup</strong>
+<p>Product and profile images require separate storage backup.</p>
+</div>
+<span>Not Connected</span>
+</div>
+
+<div class="option">
+<div>
+<strong>Automatic Backup</strong>
+<p>Configure scheduled backups through your database provider.</p>
+</div>
+<span>Not Configured</span>
+</div>
+</section>
+
+<section class="card">
+<h2>Important Security Notice</h2>
+
+<div class="notice">
+This page is a front-end backup interface only. It does not create
+a complete database backup. Never expose your Supabase service-role
+key in frontend HTML or JavaScript. Real backups should be performed
+through a secure server-side process or Supabase backup tools.
+</div>
+</section>
+
+</main>
+
+<footer>© 2027 All in One Market. All rights reserved.</footer>
+
+<script>
+const message=document.getElementById("message");
+
+document.querySelectorAll("[data-export]").forEach(button=>{
+button.addEventListener("click",()=>{
+const type=button.dataset.export;
+
+message.textContent=
+"No "+type+" records are connected. Connect Supabase before exporting live data.";
+});
+});
+</script>
+
+</body>
+</html>
