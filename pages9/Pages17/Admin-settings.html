@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Settings | All in One Market</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#102b50;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header a{color:white;text-decoration:none;background:#24558d;padding:10px 15px;border-radius:7px}
+.container{max-width:900px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#64748b;margin-bottom:22px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #102b5010;margin-bottom:20px}
+.card h2{font-size:19px;margin-bottom:15px}
+label{display:block;font-size:14px;font-weight:bold;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{padding:12px 18px;border:0;border-radius:7px;background:#1d4f91;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#153b70}
+.message{font-size:13px;color:#64748b;margin-top:12px}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid #e2e8f0}
+.toggle-row input{width:20px;height:20px}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>All in One Market — Admin</h2>
+<a href="../admin.html">Back to Admin</a>
+</header>
+
+<main class="container">
+
+<h1>Admin Settings</h1>
+<p class="subtitle">Manage general marketplace settings.</p>
+
+<form id="settingsForm">
+
+<section class="card">
+<h2>Website Information</h2>
+
+<label for="siteName">Website Name</label>
+<input id="siteName" value="All in One Market" required>
+
+<label for="siteEmail">Support Email</label>
+<input id="siteEmail" type="email" placeholder="support@example.com">
+
+<label for="sitePhone">Support Phone</label>
+<input id="sitePhone" type="tel" placeholder="Enter support phone">
+
+<label for="siteDescription">Website Description</label>
+<textarea id="siteDescription" placeholder="Enter website description"></textarea>
+</section>
+
+<section class="card">
+<h2>Marketplace Settings</h2>
+
+<label for="currency">Currency</label>
+<select id="currency">
+<option value="INR">Indian Rupee (INR ₹)</option>
+<option value="USD">US Dollar (USD $)</option>
+</select>
+
+<label for="timezone">Timezone</label>
+<select id="timezone">
+<option value="Asia/Kolkata">India (Asia/Kolkata)</option>
+<option value="UTC">UTC</option>
+</select>
+
+<div class="toggle-row">
+<span>Enable Customer Registration</span>
+<input type="checkbox" id="customerRegistration" checked>
+</div>
+
+<div class="toggle-row">
+<span>Enable Seller Registration</span>
+<input type="checkbox" id="sellerRegistration" checked>
+</div>
+
+<div class="toggle-row">
+<span>Enable Product Reviews</span>
+<input type="checkbox" id="productReviews" checked>
+</div>
+</section>
+
+<section class="card">
+<h2>Save Settings</h2>
+<button type="submit">Save Settings</button>
+<button type="button" id="resetBtn" style="background:#64748b;margin-left:8px">Reset</button>
+<p class="message" id="message">
+Settings are stored locally in this browser only.
+</p>
+</section>
+
+</form>
+
+</main>
+
+<footer>© 2027 All in One Market. All rights reserved.</footer>
+
+<script>
+const form=document.getElementById("settingsForm");
+const message=document.getElementById("message");
+
+const fields=[
+"siteName",
+"siteEmail",
+"sitePhone",
+"siteDescription",
+"currency",
+"timezone",
+"customerRegistration",
+"sellerRegistration",
+"productReviews"
+];
+
+function saveSettings(){
+const data={};
+
+fields.forEach(id=>{
+const element=document.getElementById(id);
+data[id]=element.type==="checkbox"
+?element.checked
+:element.value;
+});
+
+localStorage.setItem("allInOneMarketAdminSettings",JSON.stringify(data));
+message.textContent="Settings saved in this browser.";
+}
+
+function loadSettings(){
+const saved=localStorage.getItem("allInOneMarketAdminSettings");
+if(!saved)return;
+
+try{
+const data=JSON.parse(saved);
+
+fields.forEach(id=>{
+if(data[id]===undefined)return;
+
+const element=document.getElementById(id);
+
+if(element.type==="checkbox"){
+element.checked=Boolean(data[id]);
+}else{
+element.value=data[id];
+}
+});
+}catch(error){
+message.textContent="Could not load saved settings.";
+}
+}
+
+form.addEventListener("submit",function(event){
+event.preventDefault();
+saveSettings();
+});
+
+document.getElementById("resetBtn").addEventListener("click",function(){
+if(!confirm("Reset all settings to default values?"))return;
+
+localStorage.removeItem("allInOneMarketAdminSettings");
+form.reset();
+document.getElementById("siteName").value="All in One Market";
+message.textContent="Settings reset. Changes are local to this browser.";
+});
+
+loadSettings();
+</script>
+
+</body>
+</html>
