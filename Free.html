@@ -7,7 +7,119 @@
 
 
 
+Worked for 55s
 
+आपकी नाराज़गी जायज़ है। मुझे पहले ही settings.html की गहराई से जाँच करके ये गलतियाँ पकड़नी चाहिए थीं। इस बार मैंने GitHub से main ब्रांच की फाइलें लेकर Settings के लिंक, HTML structure, JavaScript और उन लिंक के destination pages को आपस में मिलाकर जाँचा है।
+
+एक बात साफ रखूँ: आपकी लाइव वेबसाइट खोलने की कोशिश की, लेकिन इस समय browser tool उस URL को render नहीं कर पाया। इसलिए नीचे के निष्कर्ष GitHub के मौजूदा source code से verify किए गए हैं—मैं यह दावा नहीं करूँगा कि हर बटन को लाइव वेबसाइट पर क्लिक करके टेस्ट कर लिया है।
+
+1. settings.html में मिली पक्की गलतियाँ
+
+A. गलत या काम न करने वाले लिंक
+
+Settings में विकल्प	अभी किस पेज पर भेजता है	समस्या
+
+Privacy Policy	privacy.html	असली फाइल Privacy.html है। Case-sensitive hosting पर लिंक टूटेगा।
+Return & Refund Policy	return-policy.html	यह फाइल मौजूद नहीं है। असली फाइल Refund-Policy.html है।
+Wishlist	profile.html?section=wishlist	Profile पेज में Wishlist section का संबंधित target नहीं मिला।
+Saved Addresses	profile.html?section=addresses	Profile पेज में Addresses section का target नहीं मिला।
+My Reviews	customer.html#reviews	Customer पेज में reviews ID नहीं मिली।
+My Payments	customer.html#payments	Customer पेज में payments ID नहीं मिली।
+My Coupons	customer.html#coupons	Customer पेज में coupons ID नहीं मिली।
+Compare Products	products.html	असली Compare पेज pages3/compare.html मौजूद है, लेकिन Settings उससे लिंक नहीं करता।
+Chat	seller.html#messages	Seller पेज में messages ID नहीं मिली; अलग Chat पेज मौजूद है।
+
+
+B. Seller के कई लिंक गलत जगह पहुँचते हैं
+
+Settings में ये लिंक हैं:
+
+Earnings → seller.html#earnings
+
+Payments → seller.html#payments
+
+Payouts → seller.html#payouts
+
+Customer Messages → seller.html#messages
+
+
+मौजूदा seller.html में इन चारों के अनुरूप target IDs नहीं मिलीं। इसलिए ये लिंक सही section तक नहीं पहुँचेंगे।
+
+C. Admin के कई लिंक के target मौजूद नहीं हैं
+
+Settings में Admin के लिए admin.html#users, #sellers और दूसरे section links दिए गए हैं। लेकिन मौजूदा admin.html में इन नामों के matching IDs नहीं मिलीं।
+
+इसका मतलब है कि ये links Admin Dashboard खोल सकते हैं, लेकिन माँगा गया specific section नहीं खोलेंगे।
+
+2. Settings के JavaScript में गलतियाँ
+
+समस्या	कोड में क्या मिला	असर
+
+Guest menu छिपता नहीं	guestMenu पर .role-section class नहीं है, जबकि CSS उसी class को छिपाती है।	Login करने के बाद भी Guest Login/Signup menu दिखाई दे सकता है।
+Admin Application बटन अधूरा	openAdminApplication बटन HTML में है, लेकिन JavaScript में उसका click handler नहीं मिला।	Apply for Admin बटन दबाने पर कोई कार्रवाई नहीं होती।
+Language बदलने का विकल्प अधूरा	चयन केवल localStorage में save होता है।	भाषा चुनने पर वेबसाइट का बाकी text translate नहीं होता।
+Wishlist/Addresses section routing नहीं	Settings के section parameters Profile पेज में लागू होते नहीं मिले।	संबंधित विकल्प दबाने पर माँगा गया section नहीं खुलेगा।
+
+
+3. Settings पेज का HTML structure भी गलत है
+
+settings.html में Notifications कार्ड के अंदर गलती से Customer Support और Admin Application के कार्ड रख दिए गए हैं।
+
+इस हिस्से में Notifications का कार्ड बंद करने से पहले नए कार्ड शुरू हो जाते हैं। इससे ये कार्ड अलग-अलग sibling cards की तरह render नहीं होंगे और layout बिगड़ सकता है।
+
+यह हिस्सा ठीक करना जरूरी है:
+
+Notifications कार्ड
+
+Customer Support कार्ड
+
+Admin Access Application कार्ड
+
+
+तीनों अलग-अलग कार्ड होने चाहिए।
+
+4. दूसरे पेजों में भी मिले कुछ महत्वपूर्ण मुद्दे
+
+फाइल	मिली समस्या
+
+pages9/Pages17/Admin-settings.html	../admin.html लिंक गलत relative path पर जाता है।
+pages9/Pages18/admin-security.html	Admin Dashboard का relative path गलत है।
+pages9/Pages20/admin-backup.html	Admin Dashboard का relative path गलत है।
+pages9/Pages21/admin-system-health.html	Admin Dashboard का relative path गलत है।
+pages9/Pages22/admin-announcements.html	Admin Dashboard का relative path गलत है।
+pages9/Pages23/admin-faq.html	Admin Dashboard का relative path गलत है।
+pages9/pages12/admin-users.html	Admin Dashboard का relative path गलत है।
+pages9/pages12/pages13/admin-categories.html	गहरे folder के कारण relative path गलत है।
+pages9/pages14/admin-reports.html	Admin Dashboard का relative path गलत है।
+pages9/pages16/admin-notifications.html	Admin Dashboard का relative path गलत है।
+pages9/pages19/admin-audit-logs.html	Admin Dashboard का relative path गलत है।
+pages3/pages4/addresses.html	Root pages के लिए relative links गलत हैं।
+pages3/pages4/pages5/pages6/payments.html	Root Home लिंक गलत relative path पर जाता है।
+
+
+कुछ अतिरिक्त functionality संबंधी बातें भी मिलीं:
+
+admin-categories.html खुद बताता है कि Categories अभी localStorage में रखी जाती हैं, Supabase की categories table से जुड़ी नहीं हैं।
+
+payments.html खुद को Demo page बताता है और उसमें sample payment records हैं। इसे वास्तविक payment history नहीं समझना चाहिए।
+
+
+5. अभी तक क्या नहीं किया
+
+किसी फाइल में बदलाव नहीं किया।
+
+कोई commit या push नहीं किया।
+
+Supabase की live database settings नहीं बदलीं।
+
+मौजूदा रंग, डिजाइन, SVG icons या layout को नहीं छुआ।
+
+
+आपकी वेबसाइट का source repository यहाँ है: [GitHub Repository](https://github.com/oldelectronic/all-in-one-marketplace?utm_source=chatgpt.com)
+
+और आपकी दी हुई live website का पता: [All In One Market – Live Website](https://oldelectronic.github.io/all-in-one-marketplace/index.html?utm_source=chatgpt.com)
+
+यह अभी पूरी वेबसाइट की अंतिम audit report नहीं है। मैंने Settings और उससे जुड़े destination pages की जाँच की है तथा कई अन्य पेजों के paths और functionality भी cross-check किए हैं। बाकी सभी पेजों की JavaScript, Supabase queries, forms, navigation और role permissions की जाँच पूरी किए बिना मैं उन्हें सही घोषित नहीं करूँगा। अगला काम उसी page-by-page audit को पूरा करना है—बिना कोई मौजूदा functionality हटाए।
 
 Worked for 1m 3s
 
