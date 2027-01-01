@@ -6,6 +6,107 @@
 
 
 
+Worked for 21s
+
+मैंने GitHub की main ब्रांच में index.html और test1.html जाँची हैं।
+
+1. index.html में मिली समस्याएँ
+
+जाँच	स्थिति
+
+Supabase Connection	मौजूद है
+Products Loading	मौजूद है
+Product Details Link	मौजूद है
+Search	काम करने का कोड मौजूद है
+Login / Logout	मौजूद है
+Admin Check	मौजूद है
+Realtime Products	मौजूद है
+Buyer / Seller Navigation	गलत है
+
+
+मुख्य समस्याएँ:
+
+1. अभी सभी यूज़र्स को पाँचों Bottom Navigation बटन दिखते हैं। Buyer को चार और Seller को पाँच दिखाने का सिस्टम नहीं है।
+
+
+2. profiles.account_type से Buyer/Seller की पहचान नहीं हो रही।
+
+
+3. Login की स्थिति बदलने पर checkLogin() दोबारा चलाने का तरीका Supabase Auth के साथ समस्या पैदा कर सकता है।
+
+
+4. अगर image_urls डेटाबेस में JSON String के रूप में है, तो पहली इमेज नहीं दिखेगी।
+
+
+5. Realtime अपडेट आने के समय Products पहले से लोड हो रहे हों, तो नया अपडेट छूट सकता है।
+
+
+6. Seller Center का मेन्यू Buyer को भी दिखाई देता है।
+
+
+
+2. test1.html की स्थिति
+
+GitHub की main ब्रांच में इस नाम की फाइल नहीं मिली। इसलिए उसका कोड जाँचना संभव नहीं हुआ।
+
+3. अब अगला काम
+
+पहले index.html ठीक करना चाहिए:
+
+Seller: Home, Products, Seller, Cart, Settings — पाँच बटन।
+
+Buyer: Home, Products, Cart, Settings — चार बटन।
+
+मौजूदा रंग और SVG बिल्कुल नहीं बदलेंगे।
+
+बाकी मौजूदा फीचर सुरक्षित रहेंगे।
+
+Supabase Auth और Products Realtime की समस्याएँ भी ठीक होंगी।
+
+
+अभी GitHub में कोई बदलाव नहीं किया है। कोड की जाँच स्थिर स्रोत के आधार पर हुई है; वास्तविक Chrome ब्राउज़र टेस्ट नहीं हुआ है।
+
+test1.html GitHub पर अपलोड होने के बाद उसकी भी जाँच हो सकती है।
+
+Worked for 31s
+
+testber.html को दोबारा पढ़कर उसके HTML, CSS, JavaScript और Supabase कनेक्शन की जाँच की है। साथ में Free.html और Sql.html के प्रोजेक्ट नोट्स भी दोबारा देखे हैं।
+
+जाँच में मिली गलतियाँ
+
+1. Login जाँच में संभावित समस्या: onAuthStateChange() के अंदर सीधे async checkLogin() चल रहा है। Supabase session lock की वजह से यह अटक सकता है।
+
+
+2. Seller पहचान: कोड profiles.account_type से Seller पहचानता है। रिकॉर्ड न मिलने पर Buyer navigation दिखाता है।
+
+
+3. Product images: image_urls केवल Array होने पर पढ़ा जाता है। अगर Supabase में यह JSON string के रूप में आया तो पहली image नहीं दिखेगी।
+
+
+4. Realtime updates: पहले से product loading चल रही हो तो नया update आने पर अगली loading छूट सकती है।
+
+
+5. Admin navigation: Admin का bottom navigation अभी Buyer जैसा है। इसका नियम अभी तय नहीं है।
+
+
+
+जाँच का परिणाम
+
+Duplicate HTML IDs: नहीं मिले।
+
+HTML के मुख्य tags: जाँच में संतुलित मिले।
+
+Supabase tables: profiles, admin_users, products।
+
+मौजूदा SVG icons: फ़ाइल में मौजूद हैं।
+
+रंग: Navy/Blue theme मौजूद है।
+
+
+महत्त्वपूर्ण: यह अभी code inspection है। मैंने वास्तविक Supabase login, test account या live product loading चलाकर सत्यापित नहीं किया है। GitHub की फ़ाइल भी नहीं बदली है।
+
+एक बात स्पष्ट कर दें: “टेस्ट स्टूडेंट” से आपका मतलब एक अलग Test Buyer account बनाकर login और product देखने की जाँच करना है, या testber.html का पूरा code ठीक करके देना है?
+
 ये फाइल वगैरह सब पढ़ लिए जो हमें कोड लिख के दे दो दो पार्ट में बगैर गलती किए और बगैर बात किए
 
 Worked for 1m 2s
