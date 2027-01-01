@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment History | All in One Market</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b4d}
+header{background:#102b50;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0;font-size:22px}
+header a{color:white;text-decoration:none;font-size:14px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.page-title{margin-bottom:22px}
+.page-title h1{margin:0 0 8px;font-size:27px}
+.page-title p{margin:0;color:#68778d}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #142b4610}
+.card span{color:#718096;font-size:13px}
+.card h2{margin:10px 0 0;font-size:23px;color:#153b68}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+input,select{padding:12px;border:1px solid #d7dfeb;border-radius:8px;font-size:14px;background:white}
+input{flex:1;min-width:190px}
+select{min-width:150px}
+.table-wrap{background:white;border-radius:12px;overflow-x:auto;box-shadow:0 3px 12px #142b4610}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{padding:15px;text-align:left;border-bottom:1px solid #edf0f5;font-size:14px}
+th{background:#f7f9fc;color:#52647c}
+.status{padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.success{background:#e4f7ed;color:#16834b}
+.pending{background:#fff4d8;color:#946500}
+.failed{background:#fde8e8;color:#c03939}
+.view-btn{border:0;background:#e8f0fc;color:#174d89;padding:8px 12px;border-radius:6px;cursor:pointer}
+.empty{text-align:center;padding:35px;color:#718096}
+.notice{margin-top:18px;padding:13px;background:#fff8e5;border:1px solid #f4dfa6;border-radius:8px;color:#795b16;font-size:13px;line-height:1.5}
+.modal{display:none;position:fixed;inset:0;background:#0007;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:white;padding:24px;border-radius:12px;width:100%;max-width:430px}
+.modal-box h2{margin-top:0}
+.detail-row{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #eee;font-size:14px}
+.close-btn{margin-top:18px;background:#153b68;color:white;border:0;padding:10px 18px;border-radius:7px;cursor:pointer}
+@media(max-width:650px){.summary{grid-template-columns:1fr}.page-title h1{font-size:23px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>All in One Market</h2>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+  <div class="page-title">
+    <h1>Payment History</h1>
+    <p>View your payment records and transaction details.</p>
+  </div>
+
+  <section class="summary">
+    <div class="card">
+      <span>Total Payments</span>
+      <h2 id="totalPayments">₹0</h2>
+    </div>
+    <div class="card">
+      <span>Successful Payments</span>
+      <h2 id="successfulPayments">0</h2>
+    </div>
+    <div class="card">
+      <span>Pending Payments</span>
+      <h2 id="pendingPayments">0</h2>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <input type="search" id="searchInput" placeholder="Search by Order ID...">
+    <select id="statusFilter">
+      <option value="all">All Status</option>
+      <option value="Success">Success</option>
+      <option value="Pending">Pending</option>
+      <option value="Failed">Failed</option>
+    </select>
+  </section>
+
+  <section class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Payment Date</th>
+          <th>Payment Method</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody id="paymentList"></tbody>
+    </table>
+    <div class="empty" id="emptyMessage" style="display:none">
+      No payment records found.
+    </div>
+  </section>
+
+  <div class="notice">
+    Demo page: The transactions displayed here are sample records.
+    This page does not process payments or store real payment credentials.
+  </div>
+</main>
+
+<div class="modal" id="detailsModal">
+  <div class="modal-box">
+    <h2>Payment Details</h2>
+    <div id="paymentDetails"></div>
+    <button class="close-btn" onclick="closeDetails()">Close</button>
+  </div>
+</div>
+
+<script>
+const payments = [
+  {
+    orderId:"AIO-1001",
+    date:"2026-12-20",
+    method:"UPI (Demo)",
+    amount:2499,
+    status:"Success",
+    reference:"DEMO-TXN-1001"
+  },
+  {
+    orderId:"AIO-1002",
+    date:"2026-12-22",
+    method:"Card ending •••• 1234 (Demo)",
+    amount:1599,
+    status:"Pending",
+    reference:"DEMO-TXN-1002"
+  },
+  {
+    orderId:"AIO-1003",
+    date:"2026-12-25",
+    method:"Cash on Delivery (Demo)",
+    amount:899,
+    status:"Success",
+    reference:"DEMO-TXN-1003"
+  },
+  {
+    orderId:"AIO-1004",
+    date:"2026-12-27",
+    method:"UPI (Demo)",
+    amount:3200,
+    status:"Failed",
+    reference:"DEMO-TXN-1004"
+  }
+];
+
+const paymentList = document.getElementById("paymentList");
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+
+function updateSummary(){
+  const successful = payments.filter(p=>p.status==="Success");
+  const pending = payments.filter(p=>p.status==="Pending");
+
+  document.getElementById("totalPayments").textContent =
+    "₹"+successful.reduce((sum,p)=>sum+p.amount,0).toLocaleString("en-IN");
+
+  document.getElementById("successfulPayments").textContent =
+    successful.length;
+
+  document.getElementById("pendingPayments").textContent =
+    pending.length;
+}
+
+function renderPayments(){
+  const search = searchInput.value.toLowerCase().trim();
+  const status = statusFilter.value;
+
+  const filtered = payments.filter(p=>{
+    const matchesSearch = p.orderId.toLowerCase().includes(search);
+    const matchesStatus = status==="all" || p.status===status;
+    return matchesSearch && matchesStatus;
+  });
+
+  paymentList.innerHTML = "";
+
+  document.getElementById("emptyMessage").style.display =
+    filtered.length ? "none" : "block";
+
+  filtered.forEach((p)=>{
+    const originalIndex = payments.indexOf(p);
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${p.orderId}</td>
+      <td>${p.date}</td>
+      <td>${p.method}</td>
+      <td>₹${p.amount.toLocaleString("en-IN")}</td>
+      <td><span class="status ${p.status.toLowerCase()}">${p.status}</span></td>
+      <td><button class="view-btn" onclick="showDetails(${originalIndex})">View</button></td>
+    `;
+
+    paymentList.appendChild(row);
+  });
+}
+function showDetails(index){
+  const p = payments[index];
+
+  document.getElementById("paymentDetails").innerHTML = `
+    <div class="detail-row"><span>Order ID</span><strong>${p.orderId}</strong></div>
+    <div class="detail-row"><span>Payment Date</span><strong>${p.date}</strong></div>
+    <div class="detail-row"><span>Payment Method</span><strong>${p.method}</strong></div>
+    <div class="detail-row"><span>Amount</span><strong>₹${p.amount.toLocaleString("en-IN")}</strong></div>
+    <div class="detail-row"><span>Status</span><strong>${p.status}</strong></div>
+    <div class="detail-row"><span>Reference</span><strong>${p.reference}</strong></div>
+  `;
+
+  document.getElementById("detailsModal").style.display = "flex";
+}
+
+function closeDetails(){
+  document.getElementById("detailsModal").style.display = "none";
+}
+
+document.getElementById("detailsModal").addEventListener("click",function(e){
+  if(e.target===this) closeDetails();
+});
+
+searchInput.addEventListener("input",renderPayments);
+statusFilter.addEventListener("change",renderPayments);
+
+updateSummary();
+renderPayments();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
