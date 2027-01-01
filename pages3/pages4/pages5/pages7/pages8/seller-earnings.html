@@ -1,1 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Earnings | All in One Market</title>
 
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b4d}
+header{background:#102b50;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0;font-size:22px}
+header a{color:white;text-decoration:none;font-size:14px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.heading h1{margin:0 0 8px;font-size:27px}
+.heading p{color:#718096;margin:0 0 25px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #142b4610}
+.card span{font-size:13px;color:#718096}
+.card h2{font-size:23px;color:#174d89;margin:12px 0 0}
+.section{background:white;padding:20px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 12px #142b4610}
+.section h2{margin-top:0;font-size:19px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select{padding:11px;border:1px solid #d7dfeb;border-radius:7px;font-size:14px}
+input{flex:1;min-width:180px}
+select{min-width:140px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #edf0f5;font-size:14px}
+th{background:#f7f9fc;color:#52647c}
+.status{padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.completed{background:#e4f7ed;color:#16834b}
+.pending{background:#fff4d8;color:#946500}
+.processing{background:#e8f0fc;color:#174d89}
+.empty{text-align:center;padding:25px;color:#718096}
+.notice{padding:14px;background:#fff8e5;border:1px solid #f4dfa6;border-radius:8px;color:#795b16;font-size:13px;line-height:1.5}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.stats{grid-template-columns:1fr}.heading h1{font-size:23px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>All in One Market</h2>
+  <a href="../seller.html">← Seller Dashboard</a>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <h1>Seller Earnings</h1>
+    <p>Track your sales, earnings and payment status.</p>
+  </div>
+
+  <section class="stats">
+    <div class="card">
+      <span>Total Earnings</span>
+      <h2 id="totalEarnings">₹0</h2>
+    </div>
+
+    <div class="card">
+      <span>Completed Payments</span>
+      <h2 id="completedEarnings">₹0</h2>
+    </div>
+
+    <div class="card">
+      <span>Pending Payments</span>
+      <h2 id="pendingEarnings">₹0</h2>
+    </div>
+
+    <div class="card">
+      <span>Total Orders</span>
+      <h2 id="totalOrders">0</h2>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Earnings History</h2>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search Order ID...">
+
+      <select id="statusFilter">
+        <option value="all">All Status</option>
+        <option value="Completed">Completed</option>
+        <option value="Pending">Pending</option>
+        <option value="Processing">Processing</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Product</th>
+            <th>Order Amount</th>
+            <th>Seller Earnings</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="earningsList"></tbody>
+      </table>
+
+      <div class="empty" id="emptyMessage" style="display:none">
+        No earnings records found.
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Payment Information</h2>
+    <p>View your payment records and payout information.</p>
+    <a href="seller-payouts.html"
+       style="display:inline-block;background:#174d89;color:white;text-decoration:none;padding:11px 17px;border-radius:7px">
+       View Seller Payouts
+    </a>
+  </section>
+
+  <div class="notice">
+    Demo data only. Earnings and payment records shown here are sample
+    information. Real seller earnings will be calculated from verified
+    orders and connected to the backend later.
+  </div>
+
+</main>
+<script>
+const earnings = [
+  {
+    orderId:"AIO-2001",
+    date:"2026-12-20",
+    product:"Wireless Headphones",
+    amount:2500,
+    sellerAmount:2250,
+    status:"Completed"
+  },
+  {
+    orderId:"AIO-2002",
+    date:"2026-12-22",
+    product:"Smart Watch",
+    amount:1800,
+    sellerAmount:1620,
+    status:"Pending"
+  },
+  {
+    orderId:"AIO-2003",
+    date:"2026-12-24",
+    product:"Bluetooth Speaker",
+    amount:1200,
+    sellerAmount:1080,
+    status:"Processing"
+  },
+  {
+    orderId:"AIO-2004",
+    date:"2026-12-26",
+    product:"Mobile Accessories",
+    amount:900,
+    sellerAmount:810,
+    status:"Completed"
+  }
+];
+
+function money(amount){
+  return "₹"+amount.toLocaleString("en-IN");
+}
+
+function updateSummary(){
+  const completed=earnings.filter(e=>e.status==="Completed");
+  const pending=earnings.filter(e=>e.status==="Pending");
+
+  const total=earnings.reduce((sum,e)=>sum+e.sellerAmount,0);
+
+  const completedTotal=completed.reduce(
+    (sum,e)=>sum+e.sellerAmount,0
+  );
+
+  const pendingTotal=pending.reduce(
+    (sum,e)=>sum+e.sellerAmount,0
+  );
+
+  document.getElementById("totalEarnings").textContent=money(total);
+
+  document.getElementById("completedEarnings").textContent=
+    money(completedTotal);
+
+  document.getElementById("pendingEarnings").textContent=
+    money(pendingTotal);
+
+  document.getElementById("totalOrders").textContent=earnings.length;
+}
+
+function renderEarnings(){
+  const search=document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const status=document.getElementById("statusFilter").value;
+
+  const filtered=earnings.filter(e=>{
+    return e.orderId.toLowerCase().includes(search) &&
+      (status==="all" || e.status===status);
+  });
+
+  const list=document.getElementById("earningsList");
+  list.innerHTML="";
+
+  document.getElementById("emptyMessage").style.display=
+    filtered.length ? "none" : "block";
+
+  filtered.forEach(e=>{
+    const row=document.createElement("tr");
+
+    row.innerHTML=`
+      <td>${e.orderId}</td>
+      <td>${e.date}</td>
+      <td>${e.product}</td>
+      <td>${money(e.amount)}</td>
+      <td>${money(e.sellerAmount)}</td>
+      <td>
+        <span class="status ${e.status.toLowerCase()}">
+          ${e.status}
+        </span>
+      </td>
+    `;
+
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("searchInput")
+  .addEventListener("input",renderEarnings);
+
+document.getElementById("statusFilter")
+  .addEventListener("change",renderEarnings);
+
+updateSummary();
+renderEarnings();
+</script>
+
+</body>
+</html>
+  
