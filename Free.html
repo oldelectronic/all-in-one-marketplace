@@ -9,7 +9,202 @@
 
 
 
+Worked for 1m 3s
 
+मैंने GitHub की main branch से Free.html और Sql.html दोनों पढ़े हैं। अब इनमें दर्ज पुराने निर्देशों और मौजूदा वेबसाइट के कोड के बीच अंतर भी स्पष्ट है।
+
+Repository: [All in One Marketplace – GitHub](https://github.com/oldelectronic/all-in-one-marketplace?utm_source=chatgpt.com)
+
+1. Free.html और Sql.html में क्या मिला?
+
+फाइल	आकार	मुख्य सामग्री
+
+Free.html	लगभग 39,803 लाइनें	पुरानी बातचीत, वेबसाइट के निर्देश, पुराने कोड और सुधारों के नोट्स
+Sql.html	लगभग 21,498 लाइनें	Database से जुड़ी बातचीत, SQL Queries, Functions और पुराने Audit Results
+
+
+महत्वपूर्ण बात: ये दोनों फाइलें साफ-सुथरी अंतिम SQL Schema या वर्तमान वेबसाइट का executable code नहीं हैं। इनमें पुराने और दोहराए गए निर्देश भी हैं। इसलिए इनमें लिखे किसी पुराने SQL को बिना पुष्टि दोबारा चलाना सही नहीं होगा।
+
+2. प्रोजेक्ट के जरूरी नियम
+
+इनको आगे के सभी बदलावों में सुरक्षित रखेंगे:
+
+1. मौजूदा Colors नहीं बदलेंगे।
+
+
+2. SVG Icons नहीं हटाएँगे।
+
+
+3. Header, Footer और Layout नहीं बदलेंगे।
+
+
+4. मौजूदा Buttons का Design नहीं बदलेंगे।
+
+
+5. पुराने काम करने वाले Functions बिना वजह नहीं हटाएँगे।
+
+
+6. मौजूदा Supabase Project ही इस्तेमाल करेंगे।
+
+
+7. नया Database या Backend नहीं बनाएँगे।
+
+
+8. एक समय में एक फाइल ठीक करेंगे।
+
+
+9. पहले Backup, फिर Code Correction और फिर Testing।
+
+
+10. GitHub पर आपकी अनुमति के बिना Commit या Push नहीं करेंगे।
+
+
+
+3. Supabase की दर्ज जानकारी
+
+Sql.html में पहले हुए Database Audit के अनुसार ये 12 Tables दर्ज हैं:
+
+1. admin_users
+
+
+2. categories
+
+
+3. delivery_settings
+
+
+4. notifications
+
+
+5. order_items
+
+
+6. order_tracking
+
+
+7. orders
+
+
+8. products
+
+
+9. profiles
+
+
+10. returns
+
+
+11. sellers
+
+
+12. user_blocks
+
+
+
+Storage Buckets:
+
+product-images
+
+profile-pictures
+
+
+लेकिन यह पुराना Audit Record है। इसे आज के Live Database का प्रमाण नहीं मानेंगे।
+
+4. बदलाव कहाँ से शुरू करना चाहिए?
+
+मेरी सिफारिश है कि शुरुआत Cart → Checkout → Customer Orders से करें।
+
+कारण: यही Marketplace की मुख्य खरीदारी प्रक्रिया है।
+
+क्रम	फाइल	काम
+
+1	cart.html	Cart में Product, Quantity, Price और Stock की जाँच
+2	checkout.html	Customer Details, Address और Order Placement
+3	customer.html	Orders, Order Items और Tracking
+4	seller.html	Seller को सही Orders और Delivery Details
+5	admin.html	Admin Order Management और Permissions
+
+
+सबसे पहले इन दो फाइलों की जाँच होगी
+
+cart.html
+
+Cart में सही Products रहें।
+
+Quantity और Stock सही रहें।
+
+Price सही दिखे।
+
+Cart से Product हटाने पर सही बदलाव हो।
+
+Login और Logout के बाद Cart का व्यवहार जाँचा जाए।
+
+
+checkout.html
+
+Customer Details सही सेव हों।
+
+Order Database में बने।
+
+Order Items सही Product से जुड़ें।
+
+Price और Shipping Server-Side पर calculate हों।
+
+एक ही Order गलती से दो बार न बने।
+
+Order बनने में Error आए तो Cart सुरक्षित रहे।
+
+
+इसके बाद customer.html में उसी Order की पुष्टि करेंगे।
+
+5. एक जरूरी Backend जाँच
+
+checkout.html में यह RPC इस्तेमाल हो रहा है:
+
+supabase.rpc(
+    "place_marketplace_order",
+    orderData
+);
+
+इसलिए Checkout का नया कोड लिखने से पहले इस Function की वास्तविक SQL Definition, Parameters, Tables और Permissions का मिलान करना जरूरी है।
+
+पुराने SQL नोट्स देखकर इसके Parameters या Database Columns का अनुमान नहीं लगाएँगे।
+
+
+---
+
+6. काम शुरू करने की पहली फाइल
+
+PROJECT: ALL IN ONE MARKETPLACE
+
+STARTING FILE: cart.html
+
+GITHUB PATH:
+cart.html
+
+TASK:
+Complete Cart Functionality Audit and Correction.
+
+REQUIREMENTS:
+1. Existing Design and Colors Preserve करने हैं।
+2. SVG Icons नहीं हटाने हैं।
+3. Existing Buttons और Navigation Preserve करने हैं।
+4. Existing Supabase Connection Preserve करना है।
+5. Cart Quantity और Stock Validation ठीक करनी है।
+6. Product Price और Total Calculation जाँचना है।
+7. Checkout के साथ Cart Integration ठीक करनी है।
+8. Existing Functions बिना जरूरत नहीं हटाने हैं।
+9. पूरा Updated HTML Code देना है।
+10. Code देने से पहले JavaScript और HTML References जाँचने हैं।
+11. कोई बदलाव GitHub पर मेरी अनुमति के बिना Commit नहीं करना है।
+
+NEXT FILE:
+checkout.html
+
+THEN:
+customer.html
+
+अंतिम निर्णय: पहले cart.html का पूरा कोड जाँचेंगे, फिर checkout.html और उसके place_marketplace_order RPC से मिलान करेंगे। अभी किसी फाइल में बदलाव नहीं किया है।
 
 Worked for 56s
 
