@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Category Management | All in One Market</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b4d}
+header{background:#102b50;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0;font-size:22px}
+header a{color:white;text-decoration:none}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.heading h1{margin:0 0 8px;font-size:27px}
+.heading p{color:#718096;margin:0 0 25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #142b4610}
+.card span{font-size:13px;color:#718096}
+.card h2{font-size:25px;color:#174d89;margin:12px 0 0}
+.section{background:white;padding:20px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 12px #142b4610}
+.section h2{margin-top:0;font-size:19px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold;color:#52647c}
+input,textarea,select{padding:12px;border:1px solid #d7dfeb;border-radius:7px;font-size:14px;font-family:Arial}
+textarea{min-height:80px;resize:vertical}
+button{padding:11px 16px;border:0;border-radius:7px;cursor:pointer;font-weight:bold}
+.primary{background:#174d89;color:white}
+.secondary{background:#e8edf5;color:#34445c}
+.danger{background:#fde8e8;color:#c03939}
+.success{background:#e4f7ed;color:#16834b}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input{flex:1;min-width:180px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #edf0f5;font-size:14px}
+th{background:#f7f9fc;color:#52647c}
+.status{padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.active{background:#e4f7ed;color:#16834b}
+.inactive{background:#fde8e8;color:#c03939}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{text-align:center;padding:25px;color:#718096}
+.message{margin-top:12px;font-size:14px}
+.notice{padding:14px;background:#fff8e5;border:1px solid #f4dfa6;border-radius:8px;color:#795b16;font-size:13px;line-height:1.5}
+@media(max-width:650px){
+.stats{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.heading h1{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>All in One Market</h2>
+<a href="../admin.html">← Admin Dashboard</a>
+</header>
+
+<main class="container">
+
+<div class="heading">
+<h1>Category Management</h1>
+<p>Create and manage marketplace product categories.</p>
+</div>
+
+<section class="stats">
+<div class="card">
+<span>Total Categories</span>
+<h2 id="totalCategories">0</h2>
+</div>
+
+<div class="card">
+<span>Active Categories</span>
+<h2 id="activeCategories">0</h2>
+</div>
+
+<div class="card">
+<span>Inactive Categories</span>
+<h2 id="inactiveCategories">0</h2>
+</div>
+</section>
+
+<section class="section">
+<h2 id="formTitle">Add New Category</h2>
+
+<form id="categoryForm">
+<input type="hidden" id="editIndex" value="-1">
+
+<div class="form-grid">
+
+<div class="field">
+<label for="categoryName">Category Name</label>
+<input id="categoryName" maxlength="60" required
+placeholder="Enter category name">
+</div>
+
+<div class="field">
+<label for="categoryStatus">Category Status</label>
+<select id="categoryStatus">
+<option value="Active">Active</option>
+<option value="Inactive">Inactive</option>
+</select>
+</div>
+
+<div class="field full">
+<label for="categoryDescription">Description</label>
+<textarea id="categoryDescription" maxlength="300"
+placeholder="Enter category description"></textarea>
+</div>
+
+</div>
+
+<div class="actions" style="margin-top:17px">
+<button type="submit" class="primary" id="saveButton">Add Category</button>
+<button type="button" class="secondary" onclick="resetForm()">Cancel</button>
+</div>
+
+<div class="message" id="formMessage"></div>
+</form>
+</section>
+
+<section class="section">
+<h2>All Categories</h2>
+
+<div class="toolbar">
+<input type="search" id="searchInput"
+placeholder="Search category...">
+
+<select id="filterStatus">
+<option value="all">All Status</option>
+<option value="Active">Active</option>
+<option value="Inactive">Inactive</option>
+</select>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Category Name</th>
+<th>Description</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="categoryList"></tbody>
+</table>
+
+<div class="empty" id="emptyMessage" style="display:none">
+No categories found.
+</div>
+</div>
+</section>
+
+<div class="notice">
+Demo mode: Categories are stored only in this browser using local
+storage. They are not yet connected to the Supabase categories table.
+</div>
+
+</main>
+<script>
+const defaultCategories=[
+{
+id:1,
+name:"Electronics",
+description:"Mobile phones, computers and electronic products.",
+status:"Active"
+},
+{
+id:2,
+name:"Fashion",
+description:"Clothing, footwear and fashion accessories.",
+status:"Active"
+},
+{
+id:3,
+name:"Home & Kitchen",
+description:"Home furniture and kitchen products.",
+status:"Active"
+},
+{
+id:4,
+name:"Beauty & Personal Care",
+description:"Beauty and personal care products.",
+status:"Active"
+},
+{
+id:5,
+name:"Books",
+description:"Books, stationery and educational products.",
+status:"Inactive"
+}
+];
+
+let categories=loadCategories();
+
+function loadCategories(){
+try{
+const saved=localStorage.getItem("aio_admin_categories");
+return saved ? JSON.parse(saved) : [...defaultCategories];
+}catch(error){
+return [...defaultCategories];
+}
+}
+
+function saveCategories(){
+localStorage.setItem(
+"aio_admin_categories",
+JSON.stringify(categories)
+);
+}
+
+function updateSummary(){
+document.getElementById("totalCategories").textContent=
+categories.length;
+
+document.getElementById("activeCategories").textContent=
+categories.filter(c=>c.status==="Active").length;
+
+document.getElementById("inactiveCategories").textContent=
+categories.filter(c=>c.status==="Inactive").length;
+}
+
+function renderCategories(){
+const search=document.getElementById("searchInput")
+.value.toLowerCase().trim();
+
+const status=document.getElementById("filterStatus").value;
+
+const filtered=categories.filter(c=>{
+const matchesSearch=
+c.name.toLowerCase().includes(search) ||
+c.description.toLowerCase().includes(search);
+
+const matchesStatus=status==="all" || c.status===status;
+
+return matchesSearch && matchesStatus;
+});
+
+const list=document.getElementById("categoryList");
+list.innerHTML="";
+
+document.getElementById("emptyMessage").style.display=
+filtered.length ? "none" : "block";
+
+filtered.forEach(category=>{
+const index=categories.indexOf(category);
+const row=document.createElement("tr");
+
+row.innerHTML=`
+<td>${category.id}</td>
+<td>${escapeHTML(category.name)}</td>
+<td>${escapeHTML(category.description)}</td>
+<td>
+<span class="status ${category.status.toLowerCase()}">
+${category.status}
+</span>
+</td>
+<td>
+<div class="actions">
+<button class="primary" onclick="editCategory(${index})">Edit</button>
+<button class="secondary" onclick="toggleStatus(${index})">
+${category.status==="Active"?"Deactivate":"Activate"}
+</button>
+<button class="danger" onclick="deleteCategory(${index})">Delete</button>
+</div>
+</td>
+`;
+
+list.appendChild(row);
+});
+
+updateSummary();
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+}
+
+document.getElementById("categoryForm")
+.addEventListener("submit",function(event){
+event.preventDefault();
+
+const name=document.getElementById("categoryName").value.trim();
+const description=document.getElementById("categoryDescription").value.trim();
+const status=document.getElementById("categoryStatus").value;
+const editIndex=Number(document.getElementById("editIndex").value);
+const message=document.getElementById("formMessage");
+
+if(!name){
+message.textContent="Please enter a category name.";
+message.style.color="#c03939";
+return;
+}
+
+const duplicate=categories.some((c,index)=>
+c.name.toLowerCase()===name.toLowerCase() &&
+index!==editIndex
+);
+
+if(duplicate){
+message.textContent="This category already exists.";
+message.style.color="#c03939";
+return;
+}
+
+if(editIndex>=0){
+categories[editIndex].name=name;
+categories[editIndex].description=description;
+categories[editIndex].status=status;
+message.textContent="Category updated successfully.";
+}else{
+categories.push({
+id:Date.now(),
+name,
+description,
+status
+});
+message.textContent="Category added successfully.";
+}
+
+saveCategories();
+resetForm();
+renderCategories();
+});
+
+function editCategory(index){
+const category=categories[index];
+
+document.getElementById("editIndex").value=index;
+document.getElementById("categoryName").value=category.name;
+document.getElementById("categoryDescription").value=category.description;
+document.getElementById("categoryStatus").value=category.status;
+
+document.getElementById("formTitle").textContent="Edit Category";
+document.getElementById("saveButton").textContent="Update Category";
+
+document.getElementById("formMessage").textContent="";
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleStatus(index){
+const category=categories[index];
+
+category.status=category.status==="Active"?"Inactive":"Active";
+
+saveCategories();
+renderCategories();
+}
+
+function deleteCategory(index){
+const category=categories[index];
+
+if(!confirm("Delete category: "+category.name+"?")) return;
+
+categories.splice(index,1);
+
+saveCategories();
+resetForm();
+renderCategories();
+}
+
+function resetForm(){
+document.getElementById("categoryForm").reset();
+document.getElementById("editIndex").value="-1";
+document.getElementById("formTitle").textContent="Add New Category";
+document.getElementById("saveButton").textContent="Add Category";
+document.getElementById("formMessage").textContent="";
+}
+
+document.getElementById("searchInput")
+.addEventListener("input",renderCategories);
+
+document.getElementById("filterStatus")
+.addEventListener("change",renderCategories);
+
+renderCategories();
+</script>
+
+</body>
+</html>
