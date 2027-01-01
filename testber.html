@@ -183,15 +183,15 @@ header{
  display:none!important;
 }
 
-.admin-link.visible{
- display:flex!important;
-}
-
 .seller-only{
  display:none!important;
 }
 
 .seller-only.visible{
+ display:flex!important;
+}
+
+.admin-link.visible{
  display:flex!important;
 }
 
@@ -448,10 +448,8 @@ header{
 
   <a href="index.html">Home</a>
 
-  <!-- सभी प्रोडक्ट -->
   <a href="products.html"> All Products</a>
 
-  <!-- केवल सेकंड हैंड प्रोडक्ट -->
   <a href="products.html?condition=used">Second-Hand Products</a>
 
   <a href="cart.html">My Cart</a>
@@ -475,17 +473,14 @@ header{
   <a href="settings.html">Settings</a>
   <a href="login.html" id="loginLink">Login / Sign Up</a>
 
-  <a href="#"
-   class="logout-link"
-   id="logoutLink"
+  <a href="#" class="logout-link" id="logoutLink"
    style="display:none">Logout</a>
  </div>
 
 </aside>
 
 <div class="search-area">
- <input type="search"
-  id="homeSearch"
+ <input type="search" id="homeSearch"
   placeholder="Search products..."
   aria-label="Search products">
 </div>
@@ -539,12 +534,10 @@ header{
  </a>
 
  <a href="settings.html">
-  
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
     <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L14 2h-4l-.4 3a8 8 0 0 0-2.6 1.5l-2.4-1-2 3.5 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 2.6 1.5l.4 3h4l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z"/>
-</svg>
-  
+  </svg>
   <small>Settings</small>
  </a>
 
@@ -620,7 +613,7 @@ document.getElementById("homeSearch")
  if(event.key==="Enter") searchProducts();
 });
 
-/* LOGIN, SELLER AND ADMIN STATUS */
+/* LOGIN, ADMIN AND SELLER STATUS */
 
 const loginLink=document.getElementById("loginLink");
 const profileLink=document.querySelector('a[href="profile.html"]');
@@ -631,15 +624,29 @@ const sellerNavLink=document.getElementById("sellerNavLink");
 
 let authCheckSequence=0;
 
-function setSellerNavigation(isSeller){
- sellerMenuLink.classList.toggle("visible",isSeller);
- sellerNavLink.classList.toggle("visible",isSeller);
+function setSellerNavigation(isApproved){
+ const visible=!!isApproved;
+
+ [sellerMenuLink,sellerNavLink].forEach(link=>{
+  if(link){
+   link.classList.toggle("visible",visible);
+  }
+ });
 }
 
 async function checkLogin(){
+
  const sequence=++authCheckSequence;
 
+ loginLink.style.display="flex";
+ profileLink.style.display="none";
+ logoutLink.style.display="none";
+
+ adminLink.classList.remove("visible");
+ setSellerNavigation(false);
+
  try{
+
   const {data,error}=await supabase.auth.getSession();
 
   if(error) throw error;
@@ -652,9 +659,6 @@ async function checkLogin(){
   loginLink.style.display=loggedIn?"none":"flex";
   profileLink.style.display=loggedIn?"flex":"none";
   logoutLink.style.display=loggedIn?"flex":"none";
-
-  adminLink.classList.remove("visible");
-  setSellerNavigation(false);
 
   if(!user) return;
 
@@ -675,17 +679,31 @@ async function checkLogin(){
   if(sequence!==authCheckSequence) return;
 
   if(adminResult.error){
-   console.error("Admin verification error:",adminResult.error);
+
+   console.error(
+    "Admin verification error:",
+    adminResult.error
+   );
+
   }else if(adminResult.data){
+
    adminLink.classList.add("visible");
+
   }
 
   if(sellerResult.error){
-   console.error("Seller verification error:",sellerResult.error);
+
+   console.error(
+    "Seller verification error:",
+    sellerResult.error
+   );
+
    return;
   }
 
-  setSellerNavigation(sellerResult.data?.status==="approved");
+  setSellerNavigation(
+   sellerResult.data?.status==="approved"
+  );
 
  }catch(error){
 
@@ -724,13 +742,17 @@ logoutLink.addEventListener("click",async event=>{
 /* HTML SAFETY */
 
 function escapeHTML(value){
+
  return String(value??"").replace(/[&<>"']/g,char=>({
+
   "&":"&amp;",
   "<":"&lt;",
   ">":"&gt;",
   '"':"&quot;",
   "'":"&#039;"
+
  }[char]));
+
 }
 
 /* CONDITION LABELS */
@@ -738,6 +760,7 @@ function escapeHTML(value){
 function getCondition(condition){
 
  const labels={
+
   new:"Brand New",
   brand_new:"Brand New",
   used:"Second Hand",
@@ -750,6 +773,7 @@ function getCondition(condition){
   for_parts:"For Parts",
   non_working:"Non Working",
   open_box:"Open Box"
+
  };
 
  return labels[condition]||condition||"Not specified";
@@ -758,12 +782,12 @@ function getCondition(condition){
 /* LOAD PRODUCTS */
 
 let loadingProducts=false;
-let productReloadQueued=false;
+let reloadQueued=false;
 
 async function loadFeaturedProducts(){
 
  if(loadingProducts){
-  productReloadQueued=true;
+  reloadQueued=true;
   return;
  }
 
@@ -804,17 +828,27 @@ async function loadFeaturedProducts(){
    let imageUrls=product.image_urls;
 
    if(typeof imageUrls==="string"){
+
     try{
+
      imageUrls=JSON.parse(imageUrls);
+
     }catch(parseError){
-     imageUrls=[];
+
+     imageUrls=[imageUrls];
+
     }
+
    }
 
    if(Array.isArray(imageUrls)&&imageUrls.length){
+
     image=imageUrls[0];
+
    }else if(product.image_url){
+
     image=product.image_url;
+
    }
 
    const imageHTML=image
@@ -828,22 +862,40 @@ async function loadFeaturedProducts(){
     : "Price unavailable";
 
    card.innerHTML=`
+
     <div class="product-image">${imageHTML}</div>
+
     <h3>${escapeHTML(product.name)}</h3>
-    <p class="condition">${escapeHTML(getCondition(product.condition))}</p>
-    <p class="product-category">${escapeHTML(product.category||"Other")}</p>
+
+    <p class="condition">
+     ${escapeHTML(getCondition(product.condition))}
+    </p>
+
+    <p class="product-category">
+     ${escapeHTML(product.category||"Other")}
+    </p>
+
     <p class="price">₹${price}</p>
-    <a href="product-details.html?id=${encodeURIComponent(product.id)}">View Product</a>
+
+    <a href="product-details.html?id=${encodeURIComponent(product.id)}">
+     View Product
+    </a>
+
    `;
 
    const img=card.querySelector("img");
 
    if(img){
+
     img.addEventListener("error",function(){
+
      this.style.display="none";
+
      this.parentElement.innerHTML=
       '<span style="font-size:14px;color:#667085">Image unavailable</span>';
+
     });
+
    }
 
    container.appendChild(card);
@@ -855,21 +907,27 @@ async function loadFeaturedProducts(){
   console.error("Product loading error:",error);
 
   container.innerHTML=`
+
    <div class="empty-products">
     Products could not be loaded. Please refresh the page.
    </div>
+
   `;
 
  }finally{
 
   loadingProducts=false;
 
-  if(productReloadQueued){
-   productReloadQueued=false;
+  if(reloadQueued){
+
+   reloadQueued=false;
+
    loadFeaturedProducts();
+
   }
 
  }
+
 }
 
 /* INITIAL LOAD */
@@ -888,18 +946,30 @@ const productChannel=supabase
    table:"products"
   },
   ()=>{
+
+   if(loadingProducts){
+    reloadQueued=true;
+    return;
+   }
+
    loadFeaturedProducts();
+
   }
  )
  .subscribe(status=>{
+
   console.log("Product realtime status:",status);
+
  });
 
 window.addEventListener("beforeunload",()=>{
+
  supabase.removeChannel(productChannel);
+
 });
 
 </script>
 
 </body>
 </html>
+ 
