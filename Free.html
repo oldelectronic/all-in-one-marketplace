@@ -14,7 +14,266 @@
 
 
 
+हाँ, बिल्कुल ऐसा हो सकता है। आप सभी Policy और Information वाली HTML फाइलों को एक ही फोल्डर में रख सकते हैं। इससे आपका प्रोजेक्ट व्यवस्थित रहेगा।
 
+मैं आपको अभी तक बनी सभी फाइलों की एक सूची और उनका काम एक जगह दे रहा हूँ। इसे कॉपी करके अपने पास सुरक्षित रख लीजिए।
+
+ALL-IN-ONE MARKETPLACE
+
+अब तक बनाई गई HTML फाइलों की सूची
+
+1. support.html
+
+काम: Customer Support Page
+
+इसमें:
+
+Customer Support
+
+Help Center
+
+Report a Problem
+
+Report User
+
+Order Related Help
+
+Seller Support
+
+Frequently Asked Questions (FAQ)
+
+Support Form
+
+
+2. contact.html
+
+काम: Contact Us Page
+
+इसमें:
+
+Contact Information
+
+Contact Form
+
+Email Information
+
+Phone Information
+
+Customer Support Link
+
+
+3. about.html
+
+काम: About Us Page
+
+इसमें:
+
+About Our Marketplace
+
+Our Mission
+
+Our Vision
+
+What We Offer
+
+Why Choose Us
+
+
+4. privacy.html
+
+काम: Privacy Policy Page
+
+इसमें:
+
+Information Collection
+
+Personal Information
+
+Data Usage
+
+Cookies
+
+Data Security
+
+User Privacy Rights
+
+
+5. terms.html
+
+काम: Terms & Conditions Page
+
+इसमें:
+
+Website Usage Rules
+
+Customer Responsibilities
+
+Seller Responsibilities
+
+Product Information
+
+Payments
+
+Account Rules
+
+Marketplace Terms
+
+
+6. return-policy.html
+
+काम: Return & Refund Policy Page
+
+इसमें:
+
+Return Policy
+
+Refund Policy
+
+Return Requests
+
+Damaged Products
+
+Missing Products
+
+Refund Processing
+
+
+7. shipping.html
+
+काम: Shipping & Delivery Policy Page
+
+इसमें:
+
+Shipping Coverage
+
+Order Processing
+
+Delivery Estimates
+
+Shipping Charges
+
+Order Tracking
+
+Delivery Attempts
+
+Damaged Packages
+
+
+8. cancellation.html
+
+काम: Cancellation Policy Page
+
+इसमें:
+
+Order Cancellation
+
+Cancellation Requests
+
+Seller Cancellation
+
+Marketplace Cancellation
+
+Refund After Cancellation
+
+Partial Cancellation
+
+
+
+---
+
+2. इन सभी फाइलों को एक फोल्डर में कैसे रखें?
+
+हाँ, आप ऐसा कर सकते हैं।
+
+अपने प्रोजेक्ट के अंदर एक नया फोल्डर बनाइए:
+
+all-in-one-marketplace/
+│
+├── index.html
+├── login.html
+├── products.html
+├── product-details.html
+├── cart.html
+├── checkout.html
+├── customer.html
+├── seller.html
+├── admin.html
+├── profile.html
+├── settings.html
+│
+└── policies/
+    │
+    ├── support.html
+    ├── contact.html
+    ├── about.html
+    ├── privacy.html
+    ├── terms.html
+    ├── return-policy.html
+    ├── shipping.html
+    └── cancellation.html
+
+फोल्डर का नाम policies रख सकते हैं।
+
+3. एक जरूरी बात
+
+जब आप HTML फाइलों को policies फोल्डर में रखेंगे, तो उनके लिंक में फोल्डर का नाम भी लगाना होगा।
+
+उदाहरण:
+
+पहले:
+
+<a href="support.html">Customer Support</a>
+
+फोल्डर में रखने के बाद:
+
+<a href="policies/support.html">Customer Support</a>
+
+इसी तरह:
+
+<a href="policies/contact.html">Contact Us</a>
+
+<a href="policies/about.html">About Us</a>
+
+<a href="policies/privacy.html">Privacy Policy</a>
+
+<a href="policies/terms.html">Terms & Conditions</a>
+
+<a href="policies/return-policy.html">Return Policy</a>
+
+<a href="policies/shipping.html">Shipping Policy</a>
+
+<a href="policies/cancellation.html">Cancellation Policy</a>
+
+ध्यान दें: इन फाइलों के अंदर मौजूद Home, Support और Footer के दूसरे लिंक भी नए फोल्डर के हिसाब से अपडेट करने होंगे।
+
+
+---
+
+4. आगे कौन-कौन सी फाइलें बनाएँगे?
+
+अगले चरण में ये फाइलें बनाएँगे:
+
+नंबर	HTML File	काम
+
+9	wishlist.html	पसंदीदा Products
+10	chat.html	Customer-Seller Chat
+11	compare.html	Product Comparison
+12	addresses.html	Saved Addresses
+13	reviews.html	Product Reviews
+14	payments.html	Payment History
+15	coupons.html	Coupons & Offers
+16	seller-earnings.html	Seller Earnings
+17	seller-payouts.html	Seller Payouts
+18	reports.html	Admin Reports
+
+
+मेरी सलाह
+
+अभी पहले इन 8 फाइलों को policies फोल्डर में सुरक्षित रखिए।
+
+फिर हम अगली फाइल wishlist.html बनाएँगे।
+
+एक महत्वपूर्ण बात: फोल्डर में फाइलें रखने से वे अपने आप वेबसाइट से जुड़ेंगी नहीं। बाद में सभी Navigation Links और Buttons को सही रास्तों से जोड़ना होगा। Backend और Supabase Integration भी अलग से करना होगा।
 
 अभी तक हमें जान-जान से फाइल बन गई हैं, उनका सब कॉपी पेस्ट में लिख के दे दो कौन-कौन सी फाइल बन गई है और चौथी बताओ कौन सी बनानी है, उसका नाम दे देना और उसका कोड।
 
