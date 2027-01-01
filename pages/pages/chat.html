@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages | All in One Market</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #263449;
+}
+
+header {
+  background: #102b50;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header h1 {
+  font-size: 23px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+.page-title {
+  margin-bottom: 20px;
+}
+
+.page-title h2 {
+  color: #123b69;
+  font-size: 26px;
+}
+
+.page-title p {
+  color: #68778a;
+  margin-top: 5px;
+}
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 600px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.chat-sidebar {
+  border-right: 1px solid #e4eaf1;
+}
+
+.sidebar-heading {
+  padding: 20px;
+  border-bottom: 1px solid #e4eaf1;
+}
+
+.sidebar-heading h3 {
+  color: #123b69;
+  margin-bottom: 12px;
+}
+
+.search-box {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  outline: none;
+}
+
+.contact-list {
+  padding: 10px;
+}
+
+.contact {
+  width: 100%;
+  border: none;
+  background: white;
+  text-align: left;
+  padding: 15px;
+  cursor: pointer;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.contact:hover,
+.contact.active {
+  background: #eaf2ff;
+}
+
+.contact strong {
+  display: block;
+  color: #173c67;
+  font-size: 15px;
+}
+
+.contact small {
+  color: #77869a;
+  display: block;
+  margin-top: 5px;
+}
+
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid #e4eaf1;
+}
+
+.chat-header h3 {
+  color: #123b69;
+}
+
+.chat-header p {
+  color: #16804a;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.messages {
+  flex: 1;
+  padding: 22px;
+  background: #f8fafd;
+  overflow-y: auto;
+  min-height: 380px;
+  max-height: 480px;
+}
+
+.message {
+  max-width: 75%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.received {
+  background: white;
+  border: 1px solid #e4eaf1;
+  margin-right: auto;
+}
+
+.sent {
+  background: #145da0;
+  color: white;
+  margin-left: auto;
+}
+
+.message-time {
+  display: block;
+  font-size: 11px;
+  margin-top: 6px;
+  opacity: 0.7;
+}
+
+.chat-input-area {
+  padding: 15px;
+  border-top: 1px solid #e4eaf1;
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  outline: none;
+}
+
+.send-btn {
+  background: #145da0;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 0 22px;
+  cursor: pointer;
+}
+
+.empty-chat {
+  text-align: center;
+  padding: 70px 20px;
+  color: #77869a;
+}
+
+@media(max-width: 700px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-sidebar {
+    border-right: none;
+    border-bottom: 1px solid #e4eaf1;
+  }
+
+  .contact-list {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .contact {
+    min-width: 150px;
+  }
+
+  .messages {
+    min-height: 300px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>All in One Market</h1>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<div class="container">
+
+  <div class="page-title">
+    <h2>Messages</h2>
+    <p>Chat with customers and sellers.</p>
+  </div>
+
+  <div class="chat-layout">
+
+    <aside class="chat-sidebar">
+
+      <div class="sidebar-heading">
+        <h3>Conversations</h3>
+        <input
+          type="search"
+          class="search-box"
+          id="searchContact"
+          placeholder="Search conversations..."
+        >
+      </div>
+
+      <div class="contact-list" id="contactList">
+
+        <button class="contact active"
+          onclick="openChat('seller','Seller Support')">
+          <strong>Seller Support</strong>
+          <small>Product and order queries</small>
+        </button>
+
+        <button class="contact"
+          onclick="openChat('customer','Customer Support')">
+          <strong>Customer Support</strong>
+          <small>Help and assistance</small>
+        </button>
+
+        <button class="contact"
+          onclick="openChat('store','Store Manager')">
+          <strong>Store Manager</strong>
+          <small>General enquiries</small>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <main class="chat-main">
+
+      <div class="chat-header">
+        <h3 id="chatName">Seller Support</h3>
+        <p>Demo conversation</p>
+      </div>
+
+      <div class="messages" id="messages">
+
+        <div class="message received">
+          Welcome to All in One Market.
+          How can we help you?
+          <span class="message-time">Demo message</span>
+        </div>
+
+      </div>
+
+      <form class="chat-input-area" id="chatForm">
+
+        <input
+          type="text"
+          id="messageInput"
+          placeholder="Type your message..."
+          maxlength="1000"
+          required
+        >
+
+        <button type="submit" class="send-btn">
+          Send
+        </button>
+
+      </form>
+
+    </main>
+
+  </div>
+
+</div>
+<script>
+const conversations = {
+  seller: [
+    {
+      type: "received",
+      text: "Welcome to All in One Market. How can we help you?"
+    }
+  ],
+
+  customer: [
+    {
+      type: "received",
+      text: "Welcome to Customer Support. How can we assist you?"
+    }
+  ],
+
+  store: [
+    {
+      type: "received",
+      text: "Welcome. How can we help with your enquiry?"
+    }
+  ]
+};
+
+let activeChat = "seller";
+
+const messagesBox = document.getElementById("messages");
+const messageInput = document.getElementById("messageInput");
+
+function renderMessages() {
+  messagesBox.innerHTML = "";
+
+  conversations[activeChat].forEach(message => {
+    const div = document.createElement("div");
+
+    div.className = "message " + message.type;
+    div.appendChild(document.createTextNode(message.text));
+
+    const time = document.createElement("span");
+    time.className = "message-time";
+    time.textContent = message.time || "Demo message";
+
+    div.appendChild(time);
+    messagesBox.appendChild(div);
+  });
+
+  messagesBox.scrollTop = messagesBox.scrollHeight;
+}
+
+function openChat(chatId, chatName) {
+  activeChat = chatId;
+
+  document.getElementById("chatName").textContent = chatName;
+
+  document.querySelectorAll(".contact").forEach(button => {
+    button.classList.remove("active");
+
+    if (button.getAttribute("onclick").includes(chatId)) {
+      button.classList.add("active");
+    }
+  });
+
+  renderMessages();
+}
+
+document.getElementById("chatForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const text = messageInput.value.trim();
+
+  if (!text) return;
+
+  conversations[activeChat].push({
+    type: "sent",
+    text: text,
+    time: new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    })
+  });
+
+  messageInput.value = "";
+  renderMessages();
+});
+
+document.getElementById("searchContact").addEventListener("input", function() {
+  const search = this.value.toLowerCase();
+
+  document.querySelectorAll(".contact").forEach(button => {
+    button.style.display =
+      button.textContent.toLowerCase().includes(search)
+        ? "block"
+        : "none";
+  });
+});
+
+renderMessages();
+</script>
+
+<footer style="text-align:center;padding:25px;color:#68778a;">
+  <p>© 2027 All in One Market. All rights reserved.</p>
+  <p style="margin-top:8px;">
+    <a href="../index.html">Home</a> |
+    <a href="../customer.html">My Account</a> |
+    <a href="../products.html">Products</a>
+  </p>
+</footer>
+
+</body>
+</html>
