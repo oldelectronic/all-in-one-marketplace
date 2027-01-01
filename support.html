@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <title>Customer Support | All-in-One Marketplace</title>
+
+  <style>
+    :root {
+      --primary: #12345a;
+      --secondary: #1d5fa7;
+      --light: #f3f6fa;
+      --border: #dce3ec;
+      --text: #243247;
+      --muted: #68778b;
+      --white: #ffffff;
+      --success: #16834a;
+      --shadow: 0 5px 20px rgba(16, 43, 80, 0.07);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: var(--white);
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .top-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .top-links a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: 30px auto 55px;
+    }
+
+    .page-heading {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+      color: var(--primary);
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      max-width: 650px;
+    }
+
+    .section-title {
+      color: var(--primary);
+      font-size: 21px;
+      margin: 30px 0 15px;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .support-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .support-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--secondary);
+    }
+
+    .support-card h3 {
+      color: var(--primary);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .support-card p {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 48px;
+      margin-bottom: 15px;
+    }
+
+    .card-link {
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      margin-top: 25px;
+    }
+
+    .panel h2 {
+      color: var(--primary);
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .panel-description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      padding: 16px 5px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .faq-question:hover {
+      color: var(--secondary);
+    }
+
+    .faq-answer {
+      display: none;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 0 5px 16px;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      transition: transform 0.2s;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px;
+      outline: none;
+      background: var(--white);
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(29, 95, 167, 0.1);
+    }
+
+    textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-block;
+      border: none;
+      border-radius: 7px;
+      background: var(--secondary);
+      color: var(--white);
+      padding: 12px 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+    }
+
+    .btn-secondary {
+      background: #eaf0f7;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: #dce6f2;
+    }
+
+    .notice {
+      padding: 12px 15px;
+      border-radius: 7px;
+      background: #eef5ff;
+      color: var(--primary);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 7px;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .message.success {
+      display: block;
+      background: #eaf7ef;
+      color: var(--success);
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0f0;
+      color: #b42318;
+    }
+
+    .contact-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .contact-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fafbfd;
+    }
+
+    .contact-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .contact-box span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      background: var(--primary);
+      color: var(--white);
+      padding: 25px 6%;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer a {
+      margin: 0 8px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 800px) {
+      .support-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      .container {
+        width: 94%;
+        margin-top: 18px;
+      }
+
+      .page-heading {
+        padding: 22px;
+      }
+
+      .page-heading h1 {
+        font-size: 25px;
+      }
+
+      .support-grid,
+      .form-grid,
+      .contact-details {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .topbar {
+        padding: 14px 4%;
+      }
+
+      .top-links {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="logo">All-in-One Marketplace</a>
+
+    <nav class="top-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="customer.html">My Orders</a>
+      <a href="profile.html">My Profile</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="page-heading">
+      <h1>Customer Support</h1>
+      <p>
+        Welcome to our Support Center. Find answers to common questions,
+        get help with orders, or submit a support request.
+      </p>
+    </section>
+
+    <h2 class="section-title">How Can We Help You?</h2>
+
+    <section class="support-grid">
+
+      <a href="#help-center" class="support-card">
+        <h3>Help Center</h3>
+        <p>Find answers to frequently asked questions about your account and marketplace.</p>
+        <span class="card-link">Visit Help Center →</span>
+      </a>
+
+      <a href="#support-form" class="support-card" data-category="General Support">
+        <h3>Customer Support</h3>
+        <p>Contact our support team for assistance with your marketplace experience.</p>
+        <span class="card-link">Get Support →</span>
+      </a>
+
+      <a href="#support-form" class="support-card" data-category="Order Related Help">
+        <h3>Order Related Help</h3>
+        <p>Ask questions about orders, deliveries, payments, returns, or refunds.</p>
+        <span class="card-link">Get Order Help →</span>
+      </a>
+
+      <a href="#support-form" class="support-card" data-category="Report a Problem">
+        <h3>Report a Problem</h3>
+        <p>Report a technical issue or a problem while using the website.</p>
+        <span class="card-link">Report Problem →</span>
+      </a>
+
+      <a href="#support-form" class="support-card" data-category="Report User">
+        <h3>Report User</h3>
+        <p>Report suspicious activity or a user who may be violating marketplace rules.</p>
+        <span class="card-link">Report User →</span>
+      </a>
+
+      <a href="#support-form" class="support-card" data-category="Seller Support">
+        <h3>Seller Support</h3>
+        <p>Get assistance with seller registration, products, orders, and account issues.</p>
+        <span class="card-link">Seller Help →</span>
+      </a>
+
+    </section>
+
+    <section class="panel" id="help-center">
+      <h2>Frequently Asked Questions</h2>
+      <p class="panel-description">
+        Select a question to view its answer.
+      </p>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          How can I view my orders?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Open the My Orders section from your customer account to view
+          available order information. You may need to sign in first.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          How can I contact a seller?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Use the available product or order information to identify the
+          seller. Contact options depend on the features enabled on the platform.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          How do I request a return?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Open your customer dashboard and check the return options available
+          for the relevant order. Return eligibility depends on the marketplace
+          return policy.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          How can I become a seller?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Visit the Seller Registration page, complete the required information,
+          and submit your application for review.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          What should I do if I find a problem?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Use the support request form below. Select the appropriate category
+          and describe the issue clearly.
+        </div>
+      </div>
+
+    </section>
+        <section class="panel" id="support-form">
+      <h2>Submit a Support Request</h2>
+      <p class="panel-description">
+        Complete the form below to describe the issue you need help with.
+      </p>
+
+      <div class="notice">
+        Support form interface is ready. Requests will not be saved or sent
+        until the backend connection is added.
+      </div>
+
+      <form id="supportRequestForm">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="customerName">Full Name *</label>
+            <input
+              type="text"
+              id="customerName"
+              name="customerName"
+              placeholder="Enter your full name"
+              required
+              maxlength="100"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="customerEmail">Email Address *</label>
+            <input
+              type="email"
+              id="customerEmail"
+              name="customerEmail"
+              placeholder="Enter your email address"
+              required
+              maxlength="150"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="supportCategory">Support Category *</label>
+            <select id="supportCategory" name="supportCategory" required>
+              <option value="">Select a category</option>
+              <option value="General Support">General Support</option>
+              <option value="Order Related Help">Order Related Help</option>
+              <option value="Report a Problem">Report a Problem</option>
+              <option value="Report User">Report User</option>
+              <option value="Seller Support">Seller Support</option>
+              <option value="Payment Issue">Payment Issue</option>
+              <option value="Return and Refund">Return and Refund</option>
+              <option value="Account Issue">Account Issue</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="orderId">Order ID (Optional)</label>
+            <input
+              type="text"
+              id="orderId"
+              name="orderId"
+              placeholder="Enter order ID if applicable"
+              maxlength="100"
+            >
+          </div>
+
+          <div class="form-group full">
+            <label for="subject">Subject *</label>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              placeholder="Briefly describe your issue"
+              required
+              maxlength="150"
+            >
+          </div>
+
+          <div class="form-group full">
+            <label for="description">Describe Your Issue *</label>
+            <textarea
+              id="description"
+              name="description"
+              placeholder="Explain your issue in detail..."
+              required
+              maxlength="3000"
+            ></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn">
+          Submit Request
+        </button>
+
+        <div id="formMessage" class="message" role="status"></div>
+
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Contact Information</h2>
+      <p class="panel-description">
+        Use the official contact details provided by the marketplace.
+      </p>
+
+      <div class="contact-details">
+
+        <div class="contact-box">
+          <strong>Email Support</strong>
+          <span>Support email address will be added here.</span>
+        </div>
+
+        <div class="contact-box">
+          <strong>Phone Support</strong>
+          <span>Support phone number will be added here.</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Important Support Links</h2>
+      <p class="panel-description">
+        Review marketplace information and policies.
+      </p>
+
+      <div class="support-grid">
+
+        <a href="customer.html" class="support-card">
+          <h3>My Orders</h3>
+          <p>Open your customer dashboard and view your orders.</p>
+          <span class="card-link">Open My Orders →</span>
+        </a>
+
+        <a href="seller-registration.html" class="support-card">
+          <h3>Seller Registration</h3>
+          <p>View the seller registration page.</p>
+          <span class="card-link">Become a Seller →</span>
+        </a>
+
+        <a href="profile.html" class="support-card">
+          <h3>My Account</h3>
+          <p>View and manage your profile information.</p>
+          <span class="card-link">Open Profile →</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      © <span id="currentYear"></span> All-in-One Marketplace.
+      All rights reserved.
+    </p>
+
+    <p style="margin-top: 10px;">
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">About Us</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Conditions</a>
+    </p>
+  </footer>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        item.classList.toggle("active");
+      });
+    });
+
+    // Support category selection from support cards
+    document.querySelectorAll("[data-category]").forEach(card => {
+      card.addEventListener("click", () => {
+        const category = card.dataset.category;
+        document.getElementById("supportCategory").value = category;
+      });
+    });
+
+    // Support form front-end validation
+    const supportForm = document.getElementById("supportRequestForm");
+    const formMessage = document.getElementById("formMessage");
+
+    supportForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!supportForm.checkValidity()) {
+        supportForm.reportValidity();
+        return;
+      }
+
+      formMessage.className = "message error";
+      formMessage.textContent =
+        "The form is ready, but backend submission has not been connected yet. Your request has not been sent.";
+    });
+
+    // Footer year
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
