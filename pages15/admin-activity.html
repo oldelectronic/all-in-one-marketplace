@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Activity | All in One Market</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#1e293b}
+header{background:#102b50;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;background:#24558d;padding:10px 15px;border-radius:7px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#64748b;margin-bottom:22px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 14px #102b5010;margin-bottom:20px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.field{flex:1;min-width:160px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px}
+button{padding:11px 16px;border:0;border-radius:7px;background:#1d4f91;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#153b70}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:14px;border-bottom:1px solid #e2e8f0;font-size:14px}
+th{background:#f1f5f9}
+.badge{background:#dcfce7;color:#166534;padding:5px 9px;border-radius:20px;font-size:12px}
+.empty{text-align:center;color:#64748b;padding:25px}
+.message{color:#64748b;font-size:13px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(max-width:600px){h1{font-size:23px}.filters button{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>All in One Market — Admin</h2>
+<a href="../admin.html">Back to Admin</a>
+</header>
+
+<main class="container">
+
+<h1>Admin Activity Log</h1>
+<p class="subtitle">View and filter administrative activities.</p>
+
+<section class="card">
+<div class="filters">
+
+<div class="field">
+<label for="activityType">Activity Type</label>
+<select id="activityType">
+<option value="all">All Activities</option>
+<option value="login">Login</option>
+<option value="product">Product Management</option>
+<option value="seller">Seller Management</option>
+<option value="user">User Management</option>
+<option value="order">Order Management</option>
+</select>
+</div>
+
+<div class="field">
+<label for="search">Search Activity</label>
+<input type="search" id="search" placeholder="Search activity...">
+</div>
+
+<button id="filterBtn">Apply Filter</button>
+<button id="clearBtn">Clear</button>
+
+</div>
+</section>
+
+<section class="card">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Admin</th>
+<th>Activity</th>
+<th>Category</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="activityList">
+<tr>
+<td colspan="5" class="empty">No activity records available.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="message" id="message">
+Activity records will appear here after the backend is connected.
+</p>
+</section>
+
+</main>
+
+<footer>© 2027 All in One Market. All rights reserved.</footer>
+
+<script>
+const activityType=document.getElementById("activityType");
+const search=document.getElementById("search");
+const activityList=document.getElementById("activityList");
+const message=document.getElementById("message");
+
+const activities=[];
+
+function renderActivities(){
+const type=activityType.value;
+const query=search.value.trim().toLowerCase();
+
+const filtered=activities.filter(item=>{
+const matchesType=type==="all"||item.type===type;
+const matchesSearch=
+(item.admin+" "+item.activity+" "+item.category)
+.toLowerCase().includes(query);
+
+return matchesType&&matchesSearch;
+});
+
+if(filtered.length===0){
+activityList.innerHTML=
+'<tr><td colspan="5" class="empty">No activity records found.</td></tr>';
+}else{
+activityList.innerHTML=filtered.map(item=>`
+<tr>
+<td>${escapeHTML(item.date)}</td>
+<td>${escapeHTML(item.admin)}</td>
+<td>${escapeHTML(item.activity)}</td>
+<td>${escapeHTML(item.category)}</td>
+<td><span class="badge">${escapeHTML(item.status)}</span></td>
+</tr>
+`).join("");
+}
+
+message.textContent=
+`${filtered.length} activity record(s) found. Live backend connection is pending.`;
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[char]);
+}
+
+document.getElementById("filterBtn")
+.addEventListener("click",renderActivities);
+
+document.getElementById("clearBtn")
+.addEventListener("click",()=>{
+activityType.value="all";
+search.value="";
+renderActivities();
+});
+
+search.addEventListener("input",renderActivities);
+
+renderActivities();
+</script>
+
+</body>
+</html>
