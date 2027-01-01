@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Reviews | All in One Market</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #263449;
+  line-height: 1.6;
+}
+
+header {
+  background: #102b50;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+header h1 {
+  font-size: 23px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.page-title {
+  margin-bottom: 22px;
+}
+
+.page-title h2 {
+  color: #123b69;
+  font-size: 27px;
+}
+
+.page-title p {
+  color: #68778a;
+  margin-top: 5px;
+}
+
+.review-summary {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+  margin-bottom: 25px;
+}
+
+.rating-number {
+  font-size: 38px;
+  font-weight: bold;
+  color: #123b69;
+}
+
+.stars {
+  color: #f0a500;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.summary-text {
+  color: #68778a;
+  font-size: 14px;
+}
+
+.review-form {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+  margin-bottom: 25px;
+}
+
+.review-form h3 {
+  color: #123b69;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.star-select {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.star-select button {
+  background: none;
+  border: none;
+  color: #c5cbd3;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.star-select button.selected {
+  color: #f0a500;
+}
+
+.submit-btn {
+  background: #145da0;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.review-list {
+  display: grid;
+  gap: 16px;
+}
+
+.review-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.review-top h4 {
+  color: #123b69;
+}
+
+.review-product {
+  color: #68778a;
+  font-size: 13px;
+}
+
+.review-text {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.review-date {
+  color: #8491a2;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  color: #68778a;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #68778a;
+  font-size: 14px;
+}
+
+footer a {
+  color: #245b91;
+  text-decoration: none;
+  margin: 0 6px;
+}
+
+@media(max-width: 600px) {
+  header h1 {
+    font-size: 19px;
+  }
+
+  .review-summary,
+  .review-form,
+  .review-card {
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>All in One Market</h1>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<div class="container">
+
+  <div class="page-title">
+    <h2>Product Reviews & Ratings</h2>
+    <p>Read customer feedback and share your product experience.</p>
+  </div>
+
+  <div class="review-summary">
+    <div>
+      <div class="rating-number" id="averageRating">0.0</div>
+      <div class="stars" id="averageStars">☆☆☆☆☆</div>
+      <div class="summary-text" id="totalReviews">0 reviews</div>
+    </div>
+
+    <div>
+      <h3>Customer Feedback</h3>
+      <p class="summary-text">
+        Ratings and reviews help customers make informed decisions.
+      </p>
+    </div>
+  </div>
+
+  <div class="review-form">
+
+    <h3>Write a Product Review</h3>
+
+    <form id="reviewForm">
+
+      <div class="form-group">
+        <label for="productName">Product Name</label>
+        <input
+          type="text"
+          id="productName"
+          placeholder="Enter product name"
+          maxlength="100"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="customerName">Your Name</label>
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Enter your name"
+          maxlength="80"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Your Rating</label>
+
+        <div class="star-select" id="starSelect">
+          <button type="button" data-rating="1">★</button>
+          <button type="button" data-rating="2">★</button>
+          <button type="button" data-rating="3">★</button>
+          <button type="button" data-rating="4">★</button>
+          <button type="button" data-rating="5">★</button>
+        </div>
+
+        <input type="hidden" id="rating" value="0">
+      </div>
+
+      <div class="form-group">
+        <label for="reviewText">Your Review</label>
+        <textarea
+          id="reviewText"
+          placeholder="Write your product experience..."
+          maxlength="1000"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Submit Review
+      </button>
+
+    </form>
+  </div>
+
+  <h3 style="color:#123b69;margin-bottom:15px;">
+    Customer Reviews
+  </h3>
+
+  <div class="review-list" id="reviewList"></div>
+
+  <div class="empty-state" id="emptyState">
+    <h3>No Reviews Yet</h3>
+    <p>Be the first to share a product review.</p>
+  </div>
+
+</div>
+<script>
+let reviews = [];
+let selectedRating = 0;
+
+const starButtons = document.querySelectorAll(
+  "#starSelect button"
+);
+
+starButtons.forEach(button => {
+  button.addEventListener("click", function() {
+    selectedRating = Number(this.dataset.rating);
+
+    document.getElementById("rating").value =
+      selectedRating;
+
+    updateStars();
+  });
+});
+
+function updateStars() {
+  starButtons.forEach(button => {
+    const rating = Number(button.dataset.rating);
+
+    button.classList.toggle(
+      "selected",
+      rating <= selectedRating
+    );
+  });
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+document.getElementById("reviewForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const productName =
+    document.getElementById("productName").value.trim();
+
+  const customerName =
+    document.getElementById("customerName").value.trim();
+
+  const reviewText =
+    document.getElementById("reviewText").value.trim();
+
+  if (selectedRating < 1 || selectedRating > 5) {
+    alert("Please select a star rating.");
+    return;
+  }
+
+  if (!productName || !customerName || !reviewText) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  reviews.unshift({
+    product: productName,
+    name: customerName,
+    rating: selectedRating,
+    text: reviewText,
+    date: new Date().toLocaleDateString()
+  });
+
+  this.reset();
+
+  selectedRating = 0;
+  updateStars();
+
+  renderReviews();
+  alert("Demo review added successfully.");
+});
+
+function renderReviews() {
+  const list = document.getElementById("reviewList");
+  const empty = document.getElementById("emptyState");
+
+  list.innerHTML = "";
+
+  empty.style.display =
+    reviews.length === 0 ? "block" : "none";
+
+  reviews.forEach(review => {
+    const card = document.createElement("div");
+    card.className = "review-card";
+
+    const top = document.createElement("div");
+    top.className = "review-top";
+
+    const details = document.createElement("div");
+
+    const name = document.createElement("h4");
+    name.textContent = review.name;
+
+    const product = document.createElement("p");
+    product.className = "review-product";
+    product.textContent = review.product;
+
+    details.append(name, product);
+
+    const rating = document.createElement("span");
+    rating.className = "stars";
+    rating.textContent =
+      "★".repeat(review.rating) +
+      "☆".repeat(5 - review.rating);
+
+    top.append(details, rating);
+
+    const text = document.createElement("p");
+    text.className = "review-text";
+    text.textContent = review.text;
+
+    const date = document.createElement("p");
+    date.className = "review-date";
+    date.textContent = review.date;
+
+    card.append(top, text, date);
+    list.appendChild(card);
+  });
+
+  updateSummary();
+}
+
+function updateSummary() {
+  const total = reviews.length;
+
+  const average = total
+    ? reviews.reduce((sum, item) =>
+        sum + item.rating, 0) / total
+    : 0;
+
+  document.getElementById("averageRating").textContent =
+    average.toFixed(1);
+
+  document.getElementById("averageStars").textContent =
+    "★".repeat(Math.round(average)) +
+    "☆".repeat(5 - Math.round(average));
+
+  document.getElementById("totalReviews").textContent =
+    total + (total === 1 ? " review" : " reviews");
+}
+
+renderReviews();
+</script>
+
+<footer>
+  <p>© 2027 All in One Market. All rights reserved.</p>
+
+  <p style="margin-top:8px;">
+    <a href="../index.html">Home</a> |
+    <a href="../products.html">Products</a> |
+    <a href="../customer.html">My Account</a>
+  </p>
+</footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+  
