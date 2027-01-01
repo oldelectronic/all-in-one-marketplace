@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Shop Profile | All in One Market</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172b4d}
+header{background:#102b50;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0;font-size:22px}
+header a{color:white;text-decoration:none}
+.container{max-width:950px;margin:30px auto;padding:0 18px}
+.heading h1{margin:0 0 8px;font-size:27px}
+.heading p{color:#718096;margin:0 0 24px}
+.card{background:white;padding:24px;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 12px #142b4610}
+.card h2{margin-top:0;font-size:19px}
+.shop-header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.shop-icon{width:75px;height:75px;background:#e8f0fc;color:#174d89;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold}
+.shop-header h2{margin:0 0 8px}
+.badge{display:inline-block;padding:6px 11px;border-radius:20px;background:#fff4d8;color:#946500;font-size:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold;color:#52647c}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d7dfeb;border-radius:7px;font-size:14px;font-family:Arial}
+textarea{min-height:100px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;padding:12px 18px;border-radius:7px;cursor:pointer;font-weight:bold}
+.save-btn{background:#174d89;color:white}
+.reset-btn{background:#e8edf5;color:#34445c}
+.message{margin-top:14px;font-size:14px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.info-item{padding:13px;background:#f7f9fc;border-radius:8px}
+.info-item span{display:block;font-size:12px;color:#718096;margin-bottom:6px}
+.info-item strong{font-size:14px;overflow-wrap:anywhere}
+.notice{background:#fff8e5;border:1px solid #f4dfa6;color:#795b16;padding:14px;border-radius:8px;font-size:13px;line-height:1.5}
+@media(max-width:600px){
+.form-grid,.info-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.heading h1{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>All in One Market</h2>
+<a href="../seller.html">← Seller Dashboard</a>
+</header>
+
+<main class="container">
+
+<div class="heading">
+<h1>Seller Shop Profile</h1>
+<p>Manage your marketplace shop information.</p>
+</div>
+
+<section class="card">
+<div class="shop-header">
+<div class="shop-icon" id="shopIcon">S</div>
+<div>
+<h2 id="displayShopName">My Shop</h2>
+<span class="badge">Demo Shop Profile</span>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>Shop Information</h2>
+
+<form id="shopForm">
+<div class="form-grid">
+
+<div class="field">
+<label for="shopName">Shop Name</label>
+<input id="shopName" maxlength="80" required placeholder="Enter shop name">
+</div>
+
+<div class="field">
+<label for="ownerName">Owner Name</label>
+<input id="ownerName" maxlength="80" required placeholder="Enter owner name">
+</div>
+
+<div class="field full">
+<label for="description">Shop Description</label>
+<textarea id="description" maxlength="500" placeholder="Describe your shop"></textarea>
+</div>
+
+<div class="field">
+<label for="category">Shop Category</label>
+<select id="category">
+<option value="">Select Category</option>
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Home & Kitchen</option>
+<option>Beauty & Personal Care</option>
+<option>Books</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label for="email">Contact Email</label>
+<input type="email" id="email" placeholder="Enter business email">
+</div>
+
+<div class="field">
+<label for="phone">Contact Number</label>
+<input type="tel" id="phone" maxlength="15" placeholder="Enter contact number">
+</div>
+
+<div class="field">
+<label for="city">City</label>
+<input id="city" maxlength="80" placeholder="Enter city">
+</div>
+
+<div class="field full">
+<label for="address">Business Address</label>
+<textarea id="address" maxlength="300" placeholder="Enter business address"></textarea>
+</div>
+
+</div>
+
+<div class="actions">
+<button type="submit" class="save-btn">Save Shop Profile</button>
+<button type="reset" class="reset-btn">Reset</button>
+</div>
+
+<div class="message" id="formMessage"></div>
+</form>
+</section>
+
+<section class="card">
+<h2>Shop Details</h2>
+
+<div class="info-grid">
+<div class="info-item">
+<span>Shop Name</span>
+<strong id="infoShopName">My Shop</strong>
+</div>
+
+<div class="info-item">
+<span>Owner</span>
+<strong id="infoOwner">Not added</strong>
+</div>
+
+<div class="info-item">
+<span>Category</span>
+<strong id="infoCategory">Not selected</strong>
+</div>
+
+<div class="info-item">
+<span>City</span>
+<strong id="infoCity">Not added</strong>
+</div>
+
+<div class="info-item">
+<span>Email</span>
+<strong id="infoEmail">Not added</strong>
+</div>
+
+<div class="info-item">
+<span>Contact</span>
+<strong id="infoPhone">Not added</strong>
+</div>
+</div>
+</section>
+<section class="notice">
+Demo page: Shop information is saved only in this browser using
+local storage. It is not yet connected to Supabase or visible to
+other marketplace users. Do not enter sensitive personal or
+financial information here.
+</section>
+
+</main>
+
+<script>
+const form=document.getElementById("shopForm");
+
+const fields=[
+"shopName",
+"ownerName",
+"description",
+"category",
+"email",
+"phone",
+"city",
+"address"
+];
+
+function getShopData(){
+try{
+return JSON.parse(localStorage.getItem("aio_shop_profile")) || {};
+}catch(error){
+return {};
+}
+}
+
+function updateDisplay(data){
+document.getElementById("displayShopName").textContent=
+data.shopName || "My Shop";
+
+document.getElementById("shopIcon").textContent=
+(data.shopName || "S").charAt(0).toUpperCase();
+
+document.getElementById("infoShopName").textContent=
+data.shopName || "Not added";
+
+document.getElementById("infoOwner").textContent=
+data.ownerName || "Not added";
+
+document.getElementById("infoCategory").textContent=
+data.category || "Not selected";
+
+document.getElementById("infoCity").textContent=
+data.city || "Not added";
+
+document.getElementById("infoEmail").textContent=
+data.email || "Not added";
+
+document.getElementById("infoPhone").textContent=
+data.phone || "Not added";
+}
+
+function loadShopData(){
+const data=getShopData();
+
+fields.forEach(id=>{
+document.getElementById(id).value=data[id] || "";
+});
+
+updateDisplay(data);
+}
+
+form.addEventListener("submit",function(event){
+event.preventDefault();
+
+const data={};
+
+fields.forEach(id=>{
+data[id]=document.getElementById(id).value.trim();
+});
+
+try{
+localStorage.setItem(
+"aio_shop_profile",
+JSON.stringify(data)
+);
+
+updateDisplay(data);
+
+const message=document.getElementById("formMessage");
+message.textContent="Shop profile saved successfully.";
+message.style.color="#16834b";
+
+}catch(error){
+document.getElementById("formMessage").textContent=
+"Unable to save information in this browser.";
+
+document.getElementById("formMessage").style.color="#c03939";
+}
+});
+
+form.addEventListener("reset",function(){
+setTimeout(()=>{
+document.getElementById("formMessage").textContent="";
+},0);
+});
+
+loadShopData();
+</script>
+
+</body>
+</html>
