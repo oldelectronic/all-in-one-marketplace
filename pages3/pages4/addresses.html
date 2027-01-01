@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saved Addresses | All in One Market</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #263449;
+}
+
+header {
+  background: #102b50;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+header h1 {
+  font-size: 23px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.page-title {
+  margin-bottom: 22px;
+}
+
+.page-title h2 {
+  color: #123b69;
+  font-size: 27px;
+}
+
+.page-title p {
+  color: #68778a;
+  margin-top: 6px;
+}
+
+.add-address-btn {
+  background: #145da0;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.address-form {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+  margin-bottom: 25px;
+  display: none;
+}
+
+.address-form h3 {
+  color: #123b69;
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.default-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.save-btn {
+  background: #145da0;
+  color: white;
+}
+
+.cancel-btn {
+  background: #e8edf4;
+  color: #263449;
+}
+
+.form-actions button {
+  border: none;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.address-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.address-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+  border: 1px solid #e6ebf2;
+}
+
+.address-card h3 {
+  color: #123b69;
+  margin-bottom: 10px;
+}
+
+.address-card p {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #59697d;
+  overflow-wrap: anywhere;
+}
+
+.default-badge {
+  display: inline-block;
+  background: #e5f5eb;
+  color: #16804a;
+  padding: 5px 9px;
+  border-radius: 15px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.address-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.address-actions button {
+  border: none;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: #e5efff;
+  color: #145da0;
+}
+
+.delete-btn {
+  background: #ffe9e9;
+  color: #c62828;
+}
+
+.default-btn {
+  background: #edf1f5;
+  color: #34465c;
+}
+
+.empty-state {
+  display: none;
+  background: white;
+  padding: 45px 20px;
+  text-align: center;
+  border-radius: 12px;
+  color: #68778a;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #68778a;
+  font-size: 14px;
+}
+
+footer a {
+  color: #245b91;
+  text-decoration: none;
+  margin: 0 6px;
+}
+
+@media(max-width: 600px) {
+  header h1 {
+    font-size: 19px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full {
+    grid-column: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>All in One Market</h1>
+  <a href="../index.html">← Back to Home</a>
+</header>
+
+<div class="container">
+
+  <div class="page-title">
+    <h2>My Saved Addresses</h2>
+    <p>Manage your delivery addresses.</p>
+  </div>
+
+  <button class="add-address-btn" onclick="openForm()">
+    + Add New Address
+  </button>
+
+  <form class="address-form" id="addressForm">
+    <h3 id="formTitle">Add New Address</h3>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" required maxlength="100">
+      </div>
+
+      <div class="form-group">
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" id="mobile" required
+          pattern="[0-9]{10}" maxlength="10"
+          placeholder="10 digit mobile number">
+      </div>
+
+      <div class="form-group full">
+        <label for="addressLine">House No. / Street / Area</label>
+        <textarea id="addressLine" required maxlength="300"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="city">City</label>
+        <input type="text" id="city" required maxlength="80">
+      </div>
+
+      <div class="form-group">
+        <label for="state">State</label>
+        <input type="text" id="state" required maxlength="80">
+      </div>
+
+      <div class="form-group">
+        <label for="pincode">PIN Code</label>
+        <input type="text" id="pincode" required
+          pattern="[0-9]{6}" maxlength="6">
+      </div>
+
+      <div class="form-group">
+        <label for="addressType">Address Type</label>
+        <select id="addressType">
+          <option value="Home">Home</option>
+          <option value="Work">Work</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+    </div>
+
+    <label class="default-check">
+      <input type="checkbox" id="isDefault">
+      Set as default address
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="save-btn">Save Address</button>
+      <button type="button" class="cancel-btn" onclick="closeForm()">
+        Cancel
+      </button>
+    </div>
+  </form>
+
+  <div class="address-list" id="addressList"></div>
+
+  <div class="empty-state" id="emptyState">
+    <h3>No Saved Addresses</h3>
+    <p>Add your first delivery address.</p>
+  </div>
+
+</div>
+
+<script>
+let addresses = [];
+let editingId = null;
+
+const form = document.getElementById("addressForm");
+
+function openForm() {
+  form.style.display = "block";
+  document.getElementById("formTitle").textContent =
+    editingId ? "Edit Address" : "Add New Address";
+
+  form.scrollIntoView({ behavior: "smooth" });
+}
+
+function closeForm() {
+  form.reset();
+  form.style.display = "none";
+  editingId = null;
+  document.getElementById("formTitle").textContent =
+    "Add New Address";
+}
+
+function renderAddresses() {
+  const list = document.getElementById("addressList");
+  const empty = document.getElementById("emptyState");
+
+  list.innerHTML = "";
+
+  empty.style.display =
+    addresses.length === 0 ? "block" : "none";
+
+  addresses.forEach(address => {
+    const card = document.createElement("div");
+    card.className = "address-card";
+
+    const title = document.createElement("h3");
+    title.textContent = address.name;
+
+    card.appendChild(title);
+
+    if (address.isDefault) {
+      const badge = document.createElement("span");
+      badge.className = "default-badge";
+      badge.textContent = "Default Address";
+      card.appendChild(badge);
+    }
+
+    const details = [
+      address.type + " Address",
+      address.mobile,
+      address.line,
+      address.city + ", " + address.state,
+      "PIN Code: " + address.pincode
+    ];
+
+    details.forEach(text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      card.appendChild(p);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "address-actions";
+
+    const edit = document.createElement("button");
+    edit.className = "edit-btn";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => editAddress(address.id));
+
+    const remove = document.createElement("button");
+    remove.className = "delete-btn";
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => deleteAddress(address.id));
+
+    const setDefault = document.createElement("button");
+    setDefault.className = "default-btn";
+    setDefault.textContent = "Set Default";
+    setDefault.addEventListener("click", () => setDefaultAddress(address.id));
+
+    actions.append(edit, remove, setDefault);
+    card.appendChild(actions);
+
+    list.appendChild(card);
+  });
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const address = {
+    id: editingId || Date.now(),
+    name: document.getElementById("fullName").value.trim(),
+    mobile: document.getElementById("mobile").value.trim(),
+    line: document.getElementById("addressLine").value.trim(),
+    city: document.getElementById("city").value.trim(),
+    state: document.getElementById("state").value.trim(),
+    pincode: document.getElementById("pincode").value.trim(),
+    type: document.getElementById("addressType").value,
+    isDefault: document.getElementById("isDefault").checked
+  };
+
+  if (address.isDefault) {
+    addresses.forEach(item => item.isDefault = false);
+  }
+
+  if (editingId) {
+    addresses = addresses.map(item =>
+      item.id === editingId ? address : item
+    );
+  } else {
+    addresses.push(address);
+  }
+
+  if (addresses.length === 1) {
+    addresses[0].isDefault = true;
+  }
+
+  closeForm();
+  renderAddresses();
+});
+
+function editAddress(id) {
+  const address = addresses.find(item => item.id === id);
+  if (!address) return;
+
+  editingId = id;
+
+  document.getElementById("fullName").value = address.name;
+  document.getElementById("mobile").value = address.mobile;
+  document.getElementById("addressLine").value = address.line;
+  document.getElementById("city").value = address.city;
+  document.getElementById("state").value = address.state;
+  document.getElementById("pincode").value = address.pincode;
+  document.getElementById("addressType").value = address.type;
+  document.getElementById("isDefault").checked = address.isDefault;
+
+  openForm();
+}
+
+function deleteAddress(id) {
+  if (!confirm("Are you sure you want to delete this address?")) {
+    return;
+  }
+
+  addresses = addresses.filter(item => item.id !== id);
+
+  if (addresses.length && !addresses.some(item => item.isDefault)) {
+    addresses[0].isDefault = true;
+  }
+
+  renderAddresses();
+}
+
+function setDefaultAddress(id) {
+  addresses.forEach(item => {
+    item.isDefault = item.id === id;
+  });
+
+  renderAddresses();
+}
+
+renderAddresses();
+</script>
+
+<footer>
+  <p>© 2027 All in One Market. All rights reserved.</p>
+  <p style="margin-top:8px;">
+    <a href="../index.html">Home</a> |
+    <a href="../customer.html">My Account</a> |
+    <a href="../products.html">Products</a>
+  </p>
+</footer>
+
+</body>
+</html>
+
